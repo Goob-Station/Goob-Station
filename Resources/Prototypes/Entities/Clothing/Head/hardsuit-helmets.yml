@@ -37,6 +37,9 @@
       head-synth: # Goob - Afterlight synths
       - state: equipped-head-light-synth
         shader: unshaded
+      head-anomalocarid: #imp edit
+      - state: equipped-head-light-anomalocarid
+        shader: unshaded
   - type: Clothing
     clothingVisuals:
       head:
@@ -54,6 +57,10 @@
       head-synth: # Goob - Afterlight synths
       - state: equipped-head-synth
       - state: equipped-head-unshaded-synth
+        shader: unshaded
+      head-anomalocarid: #imp edit
+      - state: equipped-head-anomalocarid
+      - state: equipped-head-unshaded-anomalocarid
         shader: unshaded
   - type: PointLight
     color: "#adffe6"
@@ -137,6 +144,9 @@
       head-dog:
       - state: equipped-head-light-dog
         shader: unshaded
+      head-anomalocarid: #imp edit
+      - state: equipped-head-light-anomalocarid
+        shader: unshaded
   - type: Clothing
     clothingVisuals:
       head:
@@ -153,6 +163,10 @@
       head-hydrakin:
       - state: equipped-head-hydrakin
       - state: equipped-head-unshaded-hydrakin
+        shader: unshaded
+      head-anomalocarid: #imp edit
+      - state: equipped-head-anomalocarid
+      - state: equipped-head-unshaded-anomalocarid
         shader: unshaded
   - type: PointLight
     radius: 6
@@ -239,6 +253,9 @@
       head-hydrakin:
       - state: equipped-head-light-hydrakin
         shader: unshaded
+      head-anomalocarid: #imp edit
+      - state: equipped-head-light-anomalocarid
+        shader: unshaded
   - type: Clothing
     clothingVisuals:
       head:
@@ -256,6 +273,10 @@
       head-hydrakin:
       - state: equipped-head-hydrakin
       - state: equipped-head-unshaded-hydrakin
+        shader: unshaded
+      head-anomalocarid: #imp edit
+      - state: equipped-head-anomalocarid
+      - state: equipped-head-unshaded-anomalocarid
         shader: unshaded
   - type: PointLight
     radius: 6
@@ -1035,6 +1056,10 @@
       head-vox: # Goobstation
       - state: equipped-head-vox
       - state: equipped-head-unshaded-vox
+        shader: unshaded
+      head-anomalocarid: #imp edit
+      - state: equipped-head-anomalocarid
+      - state: equipped-head-unshaded-anomalocarid
         shader: unshaded
       head-hydrakin:
       - state: equipped-head-hydrakin

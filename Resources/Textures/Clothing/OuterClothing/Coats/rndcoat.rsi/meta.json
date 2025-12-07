@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/4f6190e2895e09116663ef282d3ce1d8b35c032e, sprites for resomi made by Pofitlo",
+    "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/4f6190e2895e09116663ef282d3ce1d8b35c032e, sprites for resomi made by Pofitlo. Anom state by atdoop (github) for impstation.",
     "size": {
         "x": 32,
         "y": 32
@@ -51,6 +51,14 @@
         },
         {
             "name": "open-inhand-right",
+            "directions": 4
+        },
+        {
+            "name": "off-equipped-HELMET-anomalocarid",
+            "directions": 4
+        },
+        {
+            "name": "on-equipped-HELMET-anomalocarid",
             "directions": 4
         }
     ]

@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Originally sprited by belay5 (Discord) then recolored by Nairod (Github). equipped-MASK-vox sprited by PuroSlavKing (Github) and recolored by Flareguy, equipped-MASK-feroxi by RedTerror Synth states from Afterlight.",
+    "copyright": "Originally sprited by belay5 (Discord) then recolored by Nairod (Github). equipped-MASK-vox sprited by PuroSlavKing (Github) and recolored by Flareguy, equipped-MASK-feroxi by RedTerror Synth states from Afterlight. Anom edit by Doop for Impstation.",
     "size": {
         "x": 32,
         "y": 32
@@ -40,6 +40,10 @@
         },
         {
             "name": "equipped-MASK-synth",
+            "directions": 4
+        },
+        {
+            "name": "equipped-MASK-anomalocarid",
             "directions": 4
         }
     ]
