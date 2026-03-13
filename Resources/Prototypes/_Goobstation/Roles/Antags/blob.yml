@@ -10,3 +10,4 @@
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 5h # 5h # Goobstation-RoleTime
+  creditImage: /Textures/_Trauma/EndCredits/Antags/blob.png

@@ -5,6 +5,7 @@
   name: department-Cargo
   description: department-Cargo-description
   color: "#A46106"
+  weight: 7 # Trauma
   roles:
   - CargoTechnician
   - Quartermaster
@@ -98,6 +99,7 @@
   name: department-Engineering
   description: department-Engineering-description
   color: "#EFB341"
+  weight: 12 # Trauma
   roles:
   - AtmosphericTechnician
   - ChiefEngineer
@@ -109,6 +111,7 @@
   name: department-Medical
   description: department-Medical-description
   color: "#52B4E9"
+  weight: 10 # Trauma
   roles:
   - Chemist
   - ChiefMedicalOfficer
@@ -138,6 +141,7 @@
   name: department-Science
   description: department-Science-description
   color: "#D381C9"
+  weight: 15 # Trauma
   roles:
   - ResearchDirector
   - Scientist
@@ -149,6 +153,7 @@
   name: department-Silicon
   description: department-Silicon-description
   color: "#D381C9"
+  weight: -15 # Trauma
   roles:
   - Borg
   - StationAi
@@ -158,7 +163,7 @@
   name: department-Specific
   description: department-Specific-description
   color: "#9FED58"
-  weight: 10
+  weight: 0 # Trauma - was 10
   roles:
   - RadioHost # Goobstation
   - Reporter

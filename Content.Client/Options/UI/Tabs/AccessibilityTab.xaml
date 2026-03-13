@@ -1,7 +1,3 @@
-<!--
-SPDX-License-Identifier: AGPL-3.0-or-later
--->
-
 <Control xmlns="https://spacestation14.io"
          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
          xmlns:ui="clr-namespace:Content.Client.Options.UI">
@@ -23,6 +19,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <CheckBox Name="CensorNudityCheckBox" Text="{Loc 'ui-options-censor-nudity'}" />
                 <CheckBox Name="AutoFillHighlightsCheckBox" Text="{Loc 'ui-options-auto-fill-highlights'}" />
                 <CheckBox Name="HighlightSoundCheckBox" Text="{Loc 'ui-options-highlight-sound'}" /> <!-- Goobstation - Highlight chat sounds! -->
+                <CheckBox Name="MovieCreditsCheckBox" Text="{Loc 'round-end-credits-trauma-show-credits'}" />
                 <!-- Goob - highlight color & interaction outline options moved to CustomizationTab -->
             </BoxContainer>
         </ScrollContainer>
