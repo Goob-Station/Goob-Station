@@ -1,16 +1,18 @@
 using Content.Shared.Chat;
 using Content.Shared.Destructible;
+using Content.Shared.Maps;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Physics;
+using Content.Shared.Random.Helpers;
 using Content.Shared.StepTrigger.Systems;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
-using Robust.Shared.Physics.Systems;
-using Robust.Shared.Random;
+using Robust.Shared.Timing;
 
 namespace Content.Goobstation.Shared.Bongle;
 
@@ -22,9 +24,10 @@ public sealed partial class BongleHillSystem : EntitySystem
     [Dependency] private MobStateSystem _mob = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private INetManager _net = default!;
-    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private TurfSystem _turf = default!;
 
     [SubscribeLocalEvent]
     private void OnStartup(Entity<BongleHillComponent> ent, ref ComponentStartup args)
@@ -69,8 +72,10 @@ public sealed partial class BongleHillSystem : EntitySystem
         if (ent.Comp.Points < ent.Comp.PointsToSpread)
             return;
 
+        if (!TrySpread(ent))
+            return;
+
         ent.Comp.Points -= ent.Comp.PointsToSpread;
-        Spread(ent);
     }
 
     [SubscribeLocalEvent]
@@ -79,30 +84,16 @@ public sealed partial class BongleHillSystem : EntitySystem
         _container.EmptyContainer(ent.Comp.Container);
     }
 
-    private void Spread(Entity<BongleHillComponent> ent)
+    private bool TrySpread(Entity<BongleHillComponent> ent)
     {
-        var center = Transform(ent.Owner).Coordinates;
-
-        // Just copied from wraith void portal, checks for unobstructed tile to spawn in.
-        EntityCoordinates coords = default;
-        var attempts = 0;
-        const int maxAttempts = 500; // just like void portal, no reason for this to not be hardcoded.
-
-        do
+        var freeSpots = GetFreePositionsNearby(ent.Owner, ent.Comp.SpreadMinRange, ent.Comp.SpreadMaxRange);
+        if (freeSpots.Count == 0)
         {
-            attempts++;
+            return false;
+        }
 
-            coords = center.Offset(_random.NextVector2(ent.Comp.SpreadMinRange, ent.Comp.SpreadMaxRange));
-
-            // Temporary spawn to check if its obstructed
-            var tempEnt = SpawnAtPosition(ent.Comp.GhostHillProto, coords);
-            bool obstructed = _physics.GetEntitiesIntersectingBody(tempEnt, (int) CollisionGroup.Impassable).Count > 0;
-            QueueDel(tempEnt);
-
-            if (!obstructed)
-                break;
-
-        } while (attempts < maxAttempts);
+        var rand = SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(ent.Owner));
+        var coords = freeSpots[rand.Next(freeSpots.Count)];
 
         var hillCount = 0;
         var ascended = false;
@@ -129,6 +120,46 @@ public sealed partial class BongleHillSystem : EntitySystem
 
         SpawnAtPosition(ent.Comp.HillProto, coords);
         SpawnAtPosition(ent.Comp.BongleProto, coords);
+        return true;
+    }
+
+    // Unobstructed tile check
+    private List<EntityCoordinates> GetFreePositionsNearby(EntityUid uid, float minRange, float maxRange)
+    {
+        var freeSpots = new List<EntityCoordinates>();
+        var xform = Transform(uid);
+
+        if (xform.GridUid is not { } gridUid || !TryComp<MapGridComponent>(gridUid, out var grid))
+        {
+            return freeSpots;
+        }
+
+        var origin = _map.TileIndicesFor(gridUid, grid, xform.Coordinates);
+        var range = (int) MathF.Ceiling(maxRange);
+        var minSquared = minRange * minRange;
+        var maxSquared = maxRange * maxRange;
+
+        for (var x = -range; x <= range; x++)
+        {
+            for (var y = -range; y <= range; y++)
+            {
+                var distanceSquared = x * x + y * y;
+                if (distanceSquared < minSquared || distanceSquared > maxSquared)
+                    continue;
+
+                var tile = origin + new Vector2i(x, y);
+
+                if (!_map.TryGetTileRef(gridUid, grid, tile, out var tileRef) || tileRef.Tile.IsEmpty)
+                    continue;
+
+                if (_turf.IsTileBlocked(gridUid, tile, CollisionGroup.Impassable, grid))
+                    continue;
+
+                freeSpots.Add(_map.GridTileToLocal(gridUid, grid, tile));
+            }
+        }
+
+        return freeSpots;
     }
 
     private int GetPoints(BongleHillComponent comp, EntityUid target)

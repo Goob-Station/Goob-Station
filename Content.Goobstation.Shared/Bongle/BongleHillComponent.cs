@@ -14,7 +14,6 @@ public sealed partial class BongleHillComponent : Component
     [DataField]
     public string ContainerId = "hill";
 
-    [ViewVariables]
     public Container Container = default!;
 
     [ViewVariables]
@@ -44,8 +43,6 @@ public sealed partial class BongleHillComponent : Component
 
     [DataField(required: true)]
     public EntProtoId HillProto;
-
-    public EntProtoId GhostHillProto = "BongleHillGhost";
 
     [DataField(required: true)]
     public EntProtoId BongleProto;
