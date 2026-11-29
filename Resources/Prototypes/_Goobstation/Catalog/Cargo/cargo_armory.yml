@@ -29,3 +29,13 @@
   cost: 30000
   category: cargoproduct-category-name-armory
   group: market
+
+- type: cargoProduct
+  id: CrateArmoryShotgunAntelope
+  icon:
+    sprite: _Goobstation/Objects/Weapons/Guns/Shotguns/antelope.rsi
+    state: icon
+  product: CrateArmoryCombatShotgunAntelope
+  cost: 8000
+  category: cargoproduct-category-name-armory
+  group: market
