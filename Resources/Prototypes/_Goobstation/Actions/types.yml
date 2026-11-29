@@ -89,7 +89,7 @@
     sound: !type:SoundPathSpecifier
       path: /Audio/Effects/thudswoosh.ogg
       params:
-        volume: 6.5
+        volume: 65
 
 - type: entity
   parent: BaseAction
