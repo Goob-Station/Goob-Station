@@ -13,20 +13,10 @@ namespace Content.Goobstation.Shared.StationRadio.Systems;
 
 public sealed partial class VinylPlayerSystem : EntitySystem
 {
-
-    [Dependency] private INetManager _net = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPowerReceiverSystem _power = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<VinylPlayerComponent, EntInsertedIntoContainerMessage>(OnVinylInserted);
-        SubscribeLocalEvent<VinylPlayerComponent, EntRemovedFromContainerMessage>(OnVinylRemove);
-        SubscribeLocalEvent<VinylPlayerComponent, DestructionEventArgs>(OnDestruction);
-        SubscribeLocalEvent<VinylPlayerComponent, PowerChangedEvent>(OnPowerChanged);
-    }
-
+    [SubscribeLocalEvent]
     private void OnPowerChanged(EntityUid uid, VinylPlayerComponent comp, PowerChangedEvent args)
     {
         if (comp.SoundEntity != null && !args.Powered)
@@ -35,70 +25,98 @@ public sealed partial class VinylPlayerSystem : EntitySystem
         if (!CheckForRadioRig(uid))
             return;
 
-        var query = EntityQueryEnumerator<StationRadioReceiverComponent>();
-        while (query.MoveNext(out var receiver, out _))
-        {
-            RaiseLocalEvent(receiver, new StationRadioMediaStoppedEvent());
-        }
+        StopBroadcast();
     }
 
+    [SubscribeLocalEvent]
     private void OnDestruction(EntityUid uid, VinylPlayerComponent comp, DestructionEventArgs args)
     {
         if (!CheckForRadioRig(uid))
             return;
 
-        var query = EntityQueryEnumerator<StationRadioReceiverComponent>();
-        while (query.MoveNext(out var receiver, out var _))
-        {
-            RaiseLocalEvent(receiver, new StationRadioMediaStoppedEvent());
-        }
+        StopBroadcast();
     }
 
+    [SubscribeLocalEvent]
     private void OnVinylInserted(EntityUid uid, VinylPlayerComponent comp, EntInsertedIntoContainerMessage args)
     {
-        if (!TryComp(args.Entity, out VinylComponent? vinylcomp) || _net.IsClient || vinylcomp.Song == null || !_power.IsPowered(uid))
+        if (!TryComp<VinylComponent>(args.Entity, out var vinylcomp) || !_power.IsPowered(uid))
             return;
 
-        var audio = _audio.PlayPredicted(vinylcomp.Song, uid, uid, AudioParams.Default.WithVolume(3f).WithMaxDistance(4.5f));
+        var audio = _audio.PlayPredicted(vinylcomp.Song, uid, uid, comp.DefaultParams);
         if (audio != null)
             comp.SoundEntity = audio.Value.Entity;
+
+        if (!CheckForRadioRig(uid))
+            return;
 
         // Used by VinylSummonRuleSystem
         var ev = new VinylInsertedEvent(args.Entity);
         RaiseLocalEvent(uid, ref ev);
 
-        if (!CheckForRadioRig(uid))
-            return;
-
-        var query = EntityQueryEnumerator<StationRadioReceiverComponent>();
-        while (query.MoveNext(out var receiver, out var receiverComponent))
-        {
-            if (!receiverComponent.SoundEntity.HasValue)
-                RaiseLocalEvent(receiver, new StationRadioMediaPlayedEvent(vinylcomp.Song));
-        }
+        Broadcast(new StationRadioData(vinylcomp.Song, vinylcomp.Name, vinylcomp.Artist));
     }
 
+    [SubscribeLocalEvent]
     private void OnVinylRemove(EntityUid uid, VinylPlayerComponent comp, EntRemovedFromContainerMessage args)
     {
         if (comp.SoundEntity != null)
             comp.SoundEntity = _audio.Stop(comp.SoundEntity);
 
+        if (!CheckForRadioRig(uid))
+            return;
+
         // Used by VinylSummonRuleSystem
         var ev = new VinylRemovedEvent(args.Entity);
         RaiseLocalEvent(uid, ref ev);
 
-        if (!CheckForRadioRig(uid))
-            return;
+        StopBroadcast();
+    }
 
+    private void Broadcast(StationRadioData data)
+    {
         var query = EntityQueryEnumerator<StationRadioReceiverComponent>();
-        while (query.MoveNext(out var receiver, out var _))
+        while (query.MoveNext(out var uid, out var radioComp))
         {
-            RaiseLocalEvent(receiver, new StationRadioMediaStoppedEvent());
+            if (radioComp.SoundEntity.HasValue)
+                continue;
+
+            var ev = new StationRadioMediaPlayAttemptEvent();
+            RaiseLocalEvent(uid, ref ev);
+
+            PlaySong((uid, radioComp), data, ev.Mute);
+        }
+    }
+
+    private void PlaySong(Entity<StationRadioReceiverComponent> ent, StationRadioData data, bool mute)
+    {
+        ent.Comp.SoundEntity = _audio.PlayPredicted(data.Song, ent, ent, ent.Comp.DefaultParams)?.Entity;
+
+        // Look at StationRadioReceiverSystem for why mute gets set to true.
+        if (mute)
+            _audio.SetGain(ent.Comp.SoundEntity, 0);
+
+        ent.Comp.CurrentSongData = data;
+        Dirty(ent);
+    }
+
+    private void StopBroadcast()
+    {
+        var query = EntityQueryEnumerator<StationRadioReceiverComponent>();
+        while (query.MoveNext(out var uid, out _))
+        {
+            var ev = new StationRadioMediaStoppedEvent();
+            RaiseLocalEvent(uid, ref ev);
         }
     }
 
     private bool CheckForRadioRig(EntityUid uid)
     {
+#if DEBUG
+        // I don't want to make a radio setup every time I test ts
+        return true;
+#endif
+
         if (TryComp<DeviceLinkSourceComponent>(uid, out var source))
         {
             foreach (var linked in source.LinkedPorts.Keys)

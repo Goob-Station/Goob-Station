@@ -569,6 +569,8 @@
   - type: Sprite
     state: orange-vinyl-disk
   - type: Vinyl
+    name: Space Asshole
+    artist: Chris Remo
     song:
       path: /Audio/Lobby/space_asshole.ogg
 

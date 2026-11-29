@@ -1,3 +1,4 @@
+using Content.Goobstation.Shared.StationRadio.Events;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 
@@ -23,4 +24,7 @@ public sealed partial class StationRadioReceiverComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public AudioParams DefaultParams = AudioParams.Default.WithVolume(3.5f).WithMaxDistance(8f); // 8 is just the edge of the screen usually
+
+    [AutoNetworkedField]
+    public StationRadioData? CurrentSongData;
 }
