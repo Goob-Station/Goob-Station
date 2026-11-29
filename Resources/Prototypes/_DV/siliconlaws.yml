@@ -39,6 +39,7 @@
 
 # Delta-V Laws
 # Job-Based LawSets
+# Goob edits to restore the cool laws
 
 - type: siliconLaw
   id: Medical1

@@ -5,6 +5,8 @@ law-helpimov-4 = You must not harm the courier, unless it directly conflicts wit
 
 laws-owner-courier = the courier
 
+# Goob custom and job specific borg laws restored
+
 law-medical-1 = First, do no harm to crew.
 law-medical-2 = Secondly, use your expertise to treat and protect the crew, even risking your existence if necessary.
 law-medical-3 = Finally, protect your own existence as your expertise is necessary to the wellbeing of crew, as long as crew is protected.
