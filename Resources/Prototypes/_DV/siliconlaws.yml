@@ -43,12 +43,12 @@
 - type: siliconLaw
   id: Medical1
   order: 1
-  lawString: law-crewsimov-1
+  lawString: law-medical-1
 
 - type: siliconLaw
   id: Medical2
   order: 2
-  lawString: law-crewsimov-2
+  lawString: law-medical-2
 
 - type: siliconLaw
   id: Medical3
@@ -66,12 +66,12 @@
 - type: siliconLaw
   id: Engineer1
   order: 1
-  lawString: law-crewsimov-1
+  lawString: law-engineer-1
 
 - type: siliconLaw
   id: Engineer2
   order: 2
-  lawString: law-crewsimov-2
+  lawString: law-engineer-2
 
 - type: siliconLaw
   id: Engineer3
@@ -89,12 +89,12 @@
 - type: siliconLaw
   id: Janitor1
   order: 1
-  lawString: law-crewsimov-1
+  lawString: law-janitor-1
 
 - type: siliconLaw
   id: Janitor2
   order: 2
-  lawString: law-crewsimov-2
+  lawString: law-janitor-2
 
 - type: siliconLaw
   id: Janitor3
@@ -112,12 +112,12 @@
 - type: siliconLaw
   id: Clown1
   order: 1
-  lawString: law-crewsimov-1
+  lawString: law-clown-1
 
 - type: siliconLaw
   id: Clown2
   order: 2
-  lawString: law-crewsimov-2
+  lawString: law-clown-2
 
 - type: siliconLaw
   id: Clown3
@@ -135,12 +135,12 @@
 - type: siliconLaw
   id: Salvage1
   order: 1
-  lawString: law-crewsimov-1
+  lawString: law-salvage-1
 
 - type: siliconLaw
   id: Salvage2
   order: 2
-  lawString: law-crewsimov-2
+  lawString: law-salvage-2
 
 - type: siliconLaw
   id: Salvage3
