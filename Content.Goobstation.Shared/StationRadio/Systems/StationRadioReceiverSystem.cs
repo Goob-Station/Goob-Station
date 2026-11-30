@@ -5,13 +5,11 @@ using Content.Shared.Interaction;
 using Content.Shared.Power;
 using Content.Shared.Power.EntitySystems;
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Network;
 
 namespace Content.Goobstation.Shared.StationRadio.Systems;
 
 public sealed partial class StationRadioReceiverSystem : EntitySystem
 {
-    [Dependency] private INetManager _net = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPowerReceiverSystem _power = default!;
 
@@ -27,25 +25,13 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnPowerChanged(EntityUid uid, StationRadioReceiverComponent comp, PowerChangedEvent args)
+    private void OnPowerChanged(Entity<StationRadioReceiverComponent> ent, ref PowerChangedEvent args)
     {
-        ClearStaleSound(comp);
-        if (comp.SoundEntity != null && args.Powered)
-            _audio.SetGain(comp.SoundEntity, comp.Active ? comp.DefaultParams.Volume : 0f);
-        else if(comp.SoundEntity != null)
-            _audio.SetGain(comp.SoundEntity, 0);
-    }
-
-    [SubscribeLocalEvent]
-    private void OnRadioToggle(EntityUid uid, StationRadioReceiverComponent comp, ActivateInWorldEvent args)
-    {
-        if (!_net.IsServer)
-            return;
-
-        comp.Active = !comp.Active;
-        ClearStaleSound(comp);
-        if (comp.SoundEntity != null && _power.IsPowered(uid))
-            _audio.SetGain(comp.SoundEntity, comp.Active ? comp.DefaultParams.Volume : 0f);
+        ClearStaleSound(ent.Comp);
+        if (ent.Comp.SoundEntity != null && args.Powered)
+            _audio.SetGain(ent.Comp.SoundEntity, ent.Comp.Active ? ent.Comp.DefaultParams.Volume : 0f);
+        else if(ent.Comp.SoundEntity != null)
+            _audio.SetGain(ent.Comp.SoundEntity, 0);
     }
 
     [SubscribeLocalEvent]
@@ -60,7 +46,6 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
         args.Mute = !ent.Comp.Active;
     }
 
-
     [SubscribeLocalEvent]
     private void OnMediaStopped(Entity<StationRadioReceiverComponent> ent, ref StationRadioMediaStoppedEvent args)
     {
@@ -74,7 +59,7 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
         Dirty(ent);
     }
 
-    private void ClearStaleSound(StationRadioReceiverComponent comp)
+    public void ClearStaleSound(StationRadioReceiverComponent comp)
     {
         if (comp.SoundEntity is { } sound && TerminatingOrDeleted(sound))
             comp.SoundEntity = null;

@@ -1,0 +1,34 @@
+<ui:FancyWindow xmlns="https://spacestation14.io" xmlns:ui="clr-namespace:Content.Client.UserInterface.Controls"
+                xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                Resizable="False" MinSize="700 400" SetSize="700 400" Title="{Loc 'station-radio-menu-title'}">
+    <BoxContainer Margin="4 0" Orientation="Vertical">
+        <HBox VerticalExpand="True" HorizontalExpand="True">
+            <!-- The left panel (volume + on off) -->
+            <VBox VerticalExpand="True" Margin="12 20">
+                    <ui:StripeBack VerticalExpand="True">
+                        <VBox VerticalAlignment="Bottom" Margin="20 20" SeparationOverride="5">
+                            <Button Name="PowerButton" Access="Public" HorizontalExpand="True" Pressed="True" ToggleMode="True" Text="{Loc 'station-radio-power'}"/>
+                            <Slider MinValue="0" MaxValue="1" Value="50" Access="Public" Name="VolumeSlider" HorizontalExpand="True" />
+                        </VBox>
+                    </ui:StripeBack>
+            </VBox>
+            <!-- The right panel (name of song + time) -->
+            <PanelContainer Margin="0 0" VerticalExpand="True" HorizontalExpand="True">
+                <PanelContainer Margin="1 20 20 20" HorizontalExpand="True" VerticalExpand="True" MinSize="200 200">
+                    <PanelContainer.PanelOverride>
+                        <graphics:StyleBoxFlat BackgroundColor="#121212" />
+                    </PanelContainer.PanelOverride>
+                    <VBox SeparationOverride="10" Margin="0 20">
+                        <RichTextLabel Name="SongNameLabel" Access="Public" Text="{Loc 'station-radio-menu-song-name'}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="20 20"></RichTextLabel>
+                        <RichTextLabel Name="SongArtistLabel" Access="Public" Text="{Loc 'station-radio-menu-song-artist'}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="15 15"></RichTextLabel>
+                    </VBox>
+                    <HBox VerticalAlignment="Bottom" Margin="20 20" SeparationOverride="8">
+                        <RichTextLabel Access="Public" Name="CurrentTimeLabel" Text="{Loc 'station-radio-menu-song-time'}"/>
+                        <Slider Access="Public" Disabled="True" Name="PlaybackSlider" HorizontalExpand="True" />
+                        <RichTextLabel Access="Public" Name="FullTimeLabel" Text="{Loc 'station-radio-menu-song-time'}"/>
+                    </HBox>
+                </PanelContainer>
+            </PanelContainer>
+        </HBox>
+    </BoxContainer>
+</ui:FancyWindow>

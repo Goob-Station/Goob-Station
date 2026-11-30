@@ -16,6 +16,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using System.Linq;
+using Content.Goobstation.Shared.StationRadio.Systems;
 using Content.Shared.Radio.Components;
 using Content.Server.Chat.Systems;
 
@@ -37,6 +38,7 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private SharedPopupSystem _popups = default!;
     [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private VinylPlayerSystem _vinylPlayer = default!;
 
     private record struct TrackingData(EntityUid VinylPlayerUid, TimeSpan EndTime);
     private readonly Dictionary<EntityUid, TrackingData> _trackingVinyls = new();
@@ -82,7 +84,7 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
         }
 
         // Check if vinyl player is connected to the radio system
-        if (!CheckForRadioConnection(playerUid))
+        if (!_vinylPlayer.CheckForRadioConnection(playerUid))
         {
             _popups.PopupPredicted(Loc.GetString("vinyl-popout-no-radio-connection"), playerUid, null, PopupType.Medium);
             QueueSafeEject();
@@ -139,7 +141,7 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
             }
 
             // Check if vinyl player is still connected to the radio system
-            if (!CheckForRadioConnection(data.VinylPlayerUid))
+            if (!_vinylPlayer.CheckForRadioConnection(data.VinylPlayerUid))
             {
                 _trackingVinyls.Remove(vinylUid);
                 _popups.PopupPredicted(Loc.GetString("vinyl-popout-no-radio-connection"), data.VinylPlayerUid, null, PopupType.Medium);
@@ -225,31 +227,5 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
 
         // Assume it's a direct game rule entity ID
         return gameRuleIdentifier;
-    }
-
-    private bool CheckForRadioConnection(EntityUid uid)
-    {
-        if (!TryComp<DeviceLinkSourceComponent>(uid, out var source))
-            return false;
-
-        foreach (var linkedRig in source.LinkedPorts.Keys)
-        {
-            // Check if the radio rig is connected.
-            if (!HasComp<RadioRigComponent>(linkedRig)
-                || !TryComp<DeviceLinkSinkComponent>(linkedRig, out var sink))
-                continue;
-
-            // Check if the radio server is connected.
-            foreach (var linkedServer in sink.LinkedSources)
-            {
-                if (!TryComp<StationRadioServerComponent>(linkedServer, out var _)
-                    || !_power.IsPowered(linkedServer))
-                    continue;
-
-                return true;
-            }
-        }
-
-        return false;
     }
 }

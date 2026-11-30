@@ -17,58 +17,58 @@ public sealed partial class VinylPlayerSystem : EntitySystem
     [Dependency] private SharedPowerReceiverSystem _power = default!;
 
     [SubscribeLocalEvent]
-    private void OnPowerChanged(EntityUid uid, VinylPlayerComponent comp, PowerChangedEvent args)
+    private void OnPowerChanged(Entity<VinylPlayerComponent> ent, ref PowerChangedEvent args)
     {
-        if (comp.SoundEntity != null && !args.Powered)
-            comp.SoundEntity = _audio.Stop(comp.SoundEntity);
+        if (ent.Comp.SoundEntity != null && !args.Powered)
+            ent.Comp.SoundEntity = _audio.Stop(ent.Comp.SoundEntity);
 
-        if (!CheckForRadioRig(uid))
+        if (!CheckForRadioConnection(ent.Owner))
             return;
 
         StopBroadcast();
     }
 
     [SubscribeLocalEvent]
-    private void OnDestruction(EntityUid uid, VinylPlayerComponent comp, DestructionEventArgs args)
+    private void OnDestruction(Entity<VinylPlayerComponent> ent, ref DestructionEventArgs args)
     {
-        if (!CheckForRadioRig(uid))
+        if (!CheckForRadioConnection(ent.Owner))
             return;
 
         StopBroadcast();
     }
 
     [SubscribeLocalEvent]
-    private void OnVinylInserted(EntityUid uid, VinylPlayerComponent comp, EntInsertedIntoContainerMessage args)
+    private void OnVinylInserted(Entity<VinylPlayerComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
-        if (!TryComp<VinylComponent>(args.Entity, out var vinylcomp) || !_power.IsPowered(uid))
+        if (!TryComp<VinylComponent>(args.Entity, out var vinylcomp) || !_power.IsPowered(ent.Owner))
             return;
 
-        var audio = _audio.PlayPredicted(vinylcomp.Song, uid, uid, comp.DefaultParams);
+        var audio = _audio.PlayPredicted(vinylcomp.Song, ent.Owner, ent.Owner, ent.Comp.DefaultParams);
         if (audio != null)
-            comp.SoundEntity = audio.Value.Entity;
+            ent.Comp.SoundEntity = audio.Value.Entity;
 
-        if (!CheckForRadioRig(uid))
+        if (!CheckForRadioConnection(ent.Owner))
             return;
 
         // Used by VinylSummonRuleSystem
         var ev = new VinylInsertedEvent(args.Entity);
-        RaiseLocalEvent(uid, ref ev);
+        RaiseLocalEvent(ent.Owner, ref ev);
 
         Broadcast(new StationRadioData(vinylcomp.Song, vinylcomp.Name, vinylcomp.Artist));
     }
 
     [SubscribeLocalEvent]
-    private void OnVinylRemove(EntityUid uid, VinylPlayerComponent comp, EntRemovedFromContainerMessage args)
+    private void OnVinylRemove(Entity<VinylPlayerComponent> ent, ref EntRemovedFromContainerMessage args)
     {
-        if (comp.SoundEntity != null)
-            comp.SoundEntity = _audio.Stop(comp.SoundEntity);
+        if (ent.Comp.SoundEntity != null)
+            ent.Comp.SoundEntity = _audio.Stop(ent.Comp.SoundEntity);
 
-        if (!CheckForRadioRig(uid))
+        if (!CheckForRadioConnection(ent.Owner))
             return;
 
         // Used by VinylSummonRuleSystem
         var ev = new VinylRemovedEvent(args.Entity);
-        RaiseLocalEvent(uid, ref ev);
+        RaiseLocalEvent(ent.Owner, ref ev);
 
         StopBroadcast();
     }
@@ -110,38 +110,34 @@ public sealed partial class VinylPlayerSystem : EntitySystem
         }
     }
 
-    private bool CheckForRadioRig(EntityUid uid)
+    public bool CheckForRadioConnection(EntityUid uid)
     {
 #if DEBUG
         // I don't want to make a radio setup every time I test ts
         return true;
 #endif
 
-        if (TryComp<DeviceLinkSourceComponent>(uid, out var source))
-        {
-            foreach (var linked in source.LinkedPorts.Keys)
-            {
-                if (HasComp<RadioRigComponent>(linked) && CheckForRadioServer(linked))
-                {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
+        if (!TryComp<DeviceLinkSourceComponent>(uid, out var source))
+            return false;
 
-    private bool CheckForRadioServer(EntityUid uid)
-    {
-        if (TryComp<DeviceLinkSinkComponent>(uid, out var source))
+        foreach (var linkedRig in source.LinkedPorts.Keys)
         {
-            foreach (var linked in source.LinkedSources)
+            // Check if the radio rig is connected.
+            if (!HasComp<RadioRigComponent>(linkedRig)
+                || !TryComp<DeviceLinkSinkComponent>(linkedRig, out var sink))
+                continue;
+
+            // Check if the radio server is connected.
+            foreach (var linkedServer in sink.LinkedSources)
             {
-                if (HasComp<StationRadioServerComponent>(linked))
-                {
-                    return true;
-                }
+                if (!TryComp<StationRadioServerComponent>(linkedServer, out var _)
+                    || !_power.IsPowered(linkedServer))
+                    continue;
+
+                return true;
             }
         }
+
         return false;
     }
 }
