@@ -1,0 +1,81 @@
+- type: entity
+  name: PM-9 Peacemaker Smart Rifle
+  parent: [BaseWeaponRifle, BaseSecurityContraband]
+  id: WeaponEnergyRiflePeacemaker
+  description: A research-grade smart rifle with selectable firing modes. Fires proprietary SR rounds.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Weapons/Guns/Rifles/peacemaker.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _Goobstation/Objects/Weapons/Guns/Rifles/peacemaker.rsi
+  - type: Item
+    size: Huge
+  - type: Gun
+    fireRate: 2
+  - type: GunRequiresWield
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazineSmartRifle
+        insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - MagazineSmartRifle
+      gun_chamber:
+        name: Chamber
+        startingItem: CartridgeSmartRifle
+        priority: 1
+        whitelist:
+          tags:
+          - CartridgeSmartRifle
+  - type: CartridgeProjectileOverride
+  - type: AmmoSelector
+    prototypes:
+    - BulletPeacemakerPenetrator
+    - BulletPeacemakerStun
+    - BulletPeacemakerIncendiary
+  - type: UserInterface
+    interfaces:
+      enum.AmmoSelectorUiKey.Key:
+        type: AmmoSelectorMenuBoundUserInterface
+  - type: ActivatableUI
+    inHandsOnly: true
+    key: enum.AmmoSelectorUiKey.Key
+  - type: Appearance
+  - type: StaticPrice
+    price: 600
+
+- type: selectableAmmo
+  id: BulletPeacemakerPenetrator
+  desc: Armor-piercing round.
+  icon:
+    sprite: Objects/Weapons/Guns/Ammunition/Casings/ammo_casing.rsi
+    state: tip
+  color: "#dbdbdb"
+  protoId: BulletLightRifleArmorPiercing
+
+- type: selectableAmmo
+  id: BulletPeacemakerRubber
+  desc: Non-lethal stun round.
+  icon:
+    sprite: Objects/Weapons/Guns/Ammunition/Casings/ammo_casing.rsi
+    state: tip
+  color: "#4a90e2"
+  protoId: BulletLightRifleStun
+
+- type: selectableAmmo
+  id: BulletPeacemakerIncendiary
+  desc: Incendiary round.
+  icon:
+    sprite: Objects/Weapons/Guns/Ammunition/Casings/ammo_casing.rsi
+    state: tip
+  color: "#ff6e52"
+  protoId: BulletLightRifleIncendiary

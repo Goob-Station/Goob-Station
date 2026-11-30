@@ -1,0 +1,84 @@
+- type: entity
+  parent: BulletLightRifle
+  id: BulletLightRifleArmorPiercing
+  name: bullet (.30 rifle armor piercing)
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 20
+      armorPenetration: 0.4
+
+- type: entity
+  id: BulletLightRifleStun
+  name: stun bullet
+  parent: BaseBullet
+  noSpawn: true
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 3
+    soundHit:
+      path: /Audio/Weapons/Guns/Hits/snap.ogg
+  - type: StaminaDamageOnCollide
+    damage: 15
+
+- type: Tag
+  id: CartridgeSmartRifle
+
+- type: Tag
+  id: MagazineSmartRifle
+
+- type: entity
+  parent: BaseCartridgeLightRifle
+  id: CartridgeSmartRifle
+  name: cartridge (SR smart rifle)
+  description: A proprietary smart cartridge for the PM-9 Peacemaker. Can be converted into different ammo types when fired.
+  components:
+  - type: Tag
+    tags:
+    - CartridgeSmartRifle
+  - type: CartridgeAmmo
+    proto: BulletLightRifle
+  - type: Sprite
+    layers:
+    - state: base
+      map:
+      - enum.AmmoVisualLayers.Base
+    - state: tip
+      map:
+      - enum.AmmoVisualLayers.Tip
+      color: "#7fd1ff"
+
+- type: entity
+  parent: MagazineLightRifle
+  id: MagazineSmartRifle
+  name: magazine (SR smart rifle)
+  description: A magazine of SR smart cartridges for the PM-9 Peacemaker.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Weapons/Guns/Ammunition/Magazine/peacemaker.rsi
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-1
+      map:
+      - enum.GunVisualLayers.Mag
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Tag
+    tags:
+    - MagazineSmartRifle
+  - type: BallisticAmmoProvider
+    capacity: 30
+    proto: CartridgeSmartRifle
+    whitelist:
+      tags:
+      - CartridgeSmartRifle
