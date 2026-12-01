@@ -35,7 +35,7 @@ public sealed class HologramVisualizerSystem : EntitySystem
             });
     }
 
-    private void OnComponentShutdown(EntityUid uid, HologramVisualsComponent component, ComponentShutdown args)
+    private void OnComponentShutdown(EntityUid uid, HologramVisualsComponent component, ref ComponentShutdown args)
     {
         if (TryComp<SpriteComponent>(uid, out var sprite))
             _sprite.RemovePostShader((uid, sprite), PostShaderId);

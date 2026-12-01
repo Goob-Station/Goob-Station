@@ -43,7 +43,7 @@ public sealed class SharedTailLashSystem : EntitySystem
     private void OnTailLashMapInit(EntityUid uid, TailLashComponent component, MapInitEvent args) =>
         _actions.AddAction(uid, ref component.TailLashAction, component.TailLashActionId);
 
-    private void OnTailLashShutdown(EntityUid uid, TailLashComponent component, ComponentShutdown args) =>
+    private void OnTailLashShutdown(EntityUid uid, TailLashComponent component, ref ComponentShutdown args) =>
         _actions.RemoveAction(uid, component.TailLashAction);
 
     private void OnTailLashActionEvent(EntityUid uid, TailLashComponent component, ref TailLashActionEvent args)
