@@ -38,7 +38,7 @@ public sealed partial class WaggingSystem : EntitySystem
         RefreshWaggingAction((uid, component)); // Goob
     }
 
-    private void OnWaggingShutdown(EntityUid uid, WaggingComponent component, ComponentShutdown args)
+    private void OnWaggingShutdown(EntityUid uid, WaggingComponent component, ref ComponentShutdown args)
     {
         _actions.RemoveAction(uid, component.ActionEntity);
     }
