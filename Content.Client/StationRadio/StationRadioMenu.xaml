@@ -18,8 +18,8 @@
                     <PanelContainer.PanelOverride>
                         <graphics:StyleBoxFlat BackgroundColor="#121212" />
                     </PanelContainer.PanelOverride>
-                    <VBox SeparationOverride="10" Margin="0 20">
-                        <RichTextLabel Name="SongNameLabel" Access="Public" Text="{Loc 'station-radio-menu-song-name'}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="3 20"></RichTextLabel>
+                    <VBox SeparationOverride="10" Margin="0 20" Align="Center">
+                        <RichTextLabel Name="SongNameLabel" Access="Public" Text="{Loc 'station-radio-menu-song-name'}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0 20"></RichTextLabel>
                         <RichTextLabel Name="SongArtistLabel" Access="Public" Text="{Loc 'station-radio-menu-song-artist'}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="15 15"></RichTextLabel>
                     </VBox>
                     <HBox VerticalAlignment="Bottom" Margin="20 20" SeparationOverride="8">
