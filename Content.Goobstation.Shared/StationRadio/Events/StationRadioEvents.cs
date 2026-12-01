@@ -9,4 +9,4 @@ public record struct StationRadioMediaPlayAttemptEvent(bool Mute);
 public readonly record struct StationRadioMediaStoppedEvent;
 
 [Serializable]
-public record StationRadioData(SoundSpecifier Song, string SongName, string Artist);
+public record StationRadioData(SoundSpecifier Song, string SongName, string Artist, TimeSpan Time);

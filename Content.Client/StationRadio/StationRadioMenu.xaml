@@ -1,6 +1,6 @@
 <ui:FancyWindow xmlns="https://spacestation14.io" xmlns:ui="clr-namespace:Content.Client.UserInterface.Controls"
                 xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
-                Resizable="False" MinSize="700 400" SetSize="700 400" Title="{Loc 'station-radio-menu-title'}">
+                Resizable="False" MinSize="700 450" SetSize="700 400" Title="{Loc 'station-radio-menu-title'}">
     <BoxContainer Margin="4 0" Orientation="Vertical">
         <HBox VerticalExpand="True" HorizontalExpand="True">
             <!-- The left panel (volume + on off) -->
@@ -30,5 +30,16 @@
                 </PanelContainer>
             </PanelContainer>
         </HBox>
+        <!-- Footer -->
+        <BoxContainer Name="Footer" Orientation="Vertical" VerticalAlignment="Bottom">
+            <PanelContainer StyleClasses="LowDivider" />
+            <BoxContainer Orientation="Horizontal" Margin="10 2 5 0" VerticalAlignment="Bottom">
+                <Label Text="{Loc 'station-radio-menu-footer-left'}" StyleClasses="WindowFooterText" />
+                <Label Text="{Loc 'station-radio-menu-footer-right'}" StyleClasses="WindowFooterText"
+                       HorizontalAlignment="Right" HorizontalExpand="True" Margin="0 0 5 0" />
+                <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered"
+                             VerticalAlignment="Center" HorizontalAlignment="Right" SetSize="19 19" />
+            </BoxContainer>
+        </BoxContainer>
     </BoxContainer>
 </ui:FancyWindow>

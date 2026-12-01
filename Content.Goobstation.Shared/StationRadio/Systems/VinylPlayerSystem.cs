@@ -50,11 +50,14 @@ public sealed partial class VinylPlayerSystem : EntitySystem
         if (!CheckForRadioConnection(ent.Owner))
             return;
 
+        var resolved = _audio.ResolveSound(vinylcomp.Song);
+        var length = _audio.GetAudioLength(resolved);
+
         // Used by VinylSummonRuleSystem
         var ev = new VinylInsertedEvent(args.Entity);
         RaiseLocalEvent(ent.Owner, ref ev);
 
-        Broadcast(new StationRadioData(vinylcomp.Song, vinylcomp.Name, vinylcomp.Artist));
+        Broadcast(new StationRadioData(vinylcomp.Song, vinylcomp.Name, vinylcomp.Artist, length));
     }
 
     [SubscribeLocalEvent]

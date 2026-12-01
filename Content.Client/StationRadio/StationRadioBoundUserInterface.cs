@@ -40,10 +40,13 @@ public sealed class StationRadioBoundUserInterface : BoundUserInterface
 
         _menu.VolumeSlider.Value = radio.CurrentGain;
         _menu.PowerButton.Pressed = radio.Active;
-        _menu.SetAudioStream(radio.SoundEntity);
+        _menu.SetAudioStream(radio.SoundEntity, Owner, radio.CurrentSongData?.Song);
 
         if (radio.CurrentSongData is not null)
+        {
+            _menu.PlaybackSlider.MaxValue = (float)radio.CurrentSongData.Time.TotalSeconds;
             _menu.SetSelectedSongText(radio.CurrentSongData.SongName, radio.CurrentSongData.Artist);
+        }
         else
             _menu.SetSelectedSongText(null, null);
     }

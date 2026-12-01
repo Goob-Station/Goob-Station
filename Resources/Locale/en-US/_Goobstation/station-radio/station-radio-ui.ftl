@@ -11,3 +11,6 @@ station-radio-menu-song-not-playing-artist = [font="Pixellari" size=24][color=wh
 station-radio-menu-song-time = [font="Pixellari" size=12]{$Time}[/font]
 
 station-radio-power = Power
+
+station-radio-menu-footer-left = Please contact your stations radio host for song requests.
+station-radio-menu-footer-right = v1.2 ©Faulcon DeLacy radio division

@@ -58,8 +58,7 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
 
         // Check if the inserted entity has the summon rule component / A song
         if (!TryComp<VinylSummonRuleComponent>(vinylUid, out _)
-            || !TryComp<VinylComponent>(vinylUid, out var vinylComp)
-            || vinylComp.Song == null)
+            || !TryComp<VinylComponent>(vinylUid, out var vinylComp))
             return;
 
         void QueueSafeEject()
@@ -167,11 +166,13 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
 
         // Find the slot containing the vinyl
         foreach (var (_, slot) in itemSlots.Slots)
+        {
             if (slot.Item == vinylUid)
             {
                 _itemSlots.TryEject(playerUid, slot, null, out _);
                 return;
             }
+        }
     }
 
     private void HandleVinylFinished(EntityUid vinylUid)
@@ -202,7 +203,7 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
         _audio.PlayPvs(summonComp.BurnSound, vinylCoords, AudioParams.Default.WithVolume(-5f));
 
         // Spawn ash at the vinyl's location
-        Spawn("Ash", vinylCoords);
+        SpawnAtPosition("Ash", vinylCoords);
 
         // Delete the vinyl
         QueueDel(vinylUid);
@@ -219,7 +220,7 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
             var threatId = weightedPool.Pick(_random);
 
             // Look up the threat prototype to get the actual game rule ID
-            if (_prototypeManager.TryIndex<NinjaHackingThreatPrototype>(threatId, out threat))
+            if (_prototypeManager.TryIndex(threatId, out threat))
                 return threat.Rule;
 
             return null;
