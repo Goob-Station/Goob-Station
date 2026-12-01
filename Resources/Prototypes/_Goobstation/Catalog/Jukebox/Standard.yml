@@ -82,7 +82,7 @@
   id: last_call
   name: Mrjajkes - Last Call
   path:
-    path: /Audio/StationEvents/last_call.ogg
+    path: /Audio/StationEvents/_Goobstation/last_call.ogg
 
 - type: jukebox
   id: running_out
@@ -100,7 +100,7 @@
   id: tansume
   name: Moranbong Band - Tansume
   path:
-    path: /Audio/StationEvents/tansume.ogg
+    path: /Audio/_Goobstation/StationEvents/tansume.ogg
 
 - type: jukebox
   id: absconditus
