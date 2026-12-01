@@ -27316,3 +27316,9 @@ Entries:
       message: no more greenshifts, game director should finally be okayish
   id: 3054
   time: '2026-12-01T03:52:59.0000000+00:00'
+- author: mrs
+  changes:
+    - type: Tweak
+      message: Engi, med, and jani borgs now have laws specialised for their chassis.
+  id: 3055
+  time: '2026-12-01T04:39:47.0000000+00:00'
