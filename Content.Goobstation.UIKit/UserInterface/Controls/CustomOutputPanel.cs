@@ -151,7 +151,7 @@ public sealed partial class CustomOutputPanel : Control
         // A stack for format tags.
         // This stack contains the format tag to RETURN TO when popped off.
         // So when a new color tag gets hit this stack gets the previous color pushed on.
-        var context = new MarkupDrawingContext(2);
+        var context = new MarkupDrawingContext(this, 2);
 
         foreach (ref var entry in _entries)
         {

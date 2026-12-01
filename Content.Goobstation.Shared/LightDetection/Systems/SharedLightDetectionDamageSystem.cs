@@ -22,7 +22,7 @@ public abstract partial class SharedLightDetectionDamageSystem : EntitySystem
         component.DetectionValue = component.DetectionValueMax;
     }
 
-    private void OnShutdown(EntityUid uid, LightDetectionDamageComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, LightDetectionDamageComponent component, ref ComponentShutdown args)
     {
         _alerts.ClearAlert(uid, component.AlertProto);
     }
