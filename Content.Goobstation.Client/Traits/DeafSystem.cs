@@ -9,11 +9,11 @@ using Content.Shared.CCVar;
 
 namespace Content.Goobstation.Client.Traits;
 
-public sealed class DeafnessSystem : EntitySystem
+public sealed partial class DeafnessSystem : EntitySystem
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IAudioManager _audio = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IAudioManager _audio = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
 
     private float _originalVolume;
 
@@ -37,7 +37,7 @@ public sealed class DeafnessSystem : EntitySystem
         }
     }
 
-    private void OnDeafShutdown(EntityUid uid, DeafComponent component, ComponentShutdown args)
+    private void OnDeafShutdown(EntityUid uid, DeafComponent component, ref ComponentShutdown args)
     {
         if (_player.LocalEntity == uid)
             _audio.SetMasterGain(_originalVolume);

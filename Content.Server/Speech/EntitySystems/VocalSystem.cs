@@ -41,7 +41,7 @@ public sealed class VocalSystem : EntitySystem
         LoadSounds(uid, component);
     }
 
-    private void OnShutdown(EntityUid uid, VocalComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, VocalComponent component, ref ComponentShutdown args)
     {
         // remove scream action when component removed
         if (component.ScreamActionEntity != null)
@@ -102,7 +102,7 @@ public sealed class VocalSystem : EntitySystem
         if (args.Handled)
             return;
 
-        _chat.TryEmoteWithChat(uid, component.ScreamId); // Goob - emotespam
+        _chat.TryEmoteWithChat(uid, component.ScreamId);
         args.Handled = true;
     }
 
