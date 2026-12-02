@@ -1,0 +1,40 @@
+- type: gameMapPool
+  id: DefaultMapPoolGoob
+  maps:
+  # Low Pop
+  - Atlas # 0 - 20
+  - Saltern # 0 - 35
+  - Shoukou # 0 - 40
+  - Cluster # 0 - 35
+  # Low-Mid Pop
+  - Omega # 7 - 35
+  - Packed # 7 - 35
+  - Snowball # 15 - 55
+  # Mid-High Pop
+  - Meta # 30 - 85
+  - Oasis # 30 - 85
+  - Bagel # 35 - 80
+  - Box # 35 - 85
+  - Core # 35 - 70
+  - Marathon # 35 - 70
+  - Kettle # 35 - inf
+  - Fland # 40 - 85
+  - Cog # 40 - inf
+  # Mid-High Pop (50+)
+  - Leonid # 50 - inf
+  - Serpentcrest # 50 - inf
+  - Delta # 55 - inf
+  - Origin # 50 - 85
+  - Chloris # 60 - inf
+  # High Pop (80+)
+  - OasisHighPop # 80 - inf
+  - FlandHighPop # 80 - inf
+  ## Disabled, needs goob mapping
+  # - Plasma
+  # - Exo
+  # - Amber # testfails or something
+  ## Disabled for other reasons but used for admeme
+  # - Train
+  # - Reach
+  # - Barratry
+  # - Loop # I love maintenance!!!

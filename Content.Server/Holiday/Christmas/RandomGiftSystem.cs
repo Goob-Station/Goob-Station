@@ -75,7 +75,7 @@ public sealed class RandomGiftSystem : EntitySystem
         _transform.DetachEntity(uid, Transform(uid));
         QueueDel(uid);
 
-        if (HasComp<IllegalItemComponent>(uid)) // Goobmas
+        if (HasComp<IllegalItemComponent>(handsEnt)) // Goobmas
             _audio.PlayGlobal("/Audio/_Goobstation/StationEvents/mariah.ogg", Filter.Broadcast(), true, AudioParams.Default.WithVolume(-2f));
 
         _hands.PickupOrDrop(args.User, handsEnt);
