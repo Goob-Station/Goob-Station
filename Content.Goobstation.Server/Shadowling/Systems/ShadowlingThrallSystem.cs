@@ -46,7 +46,7 @@ public sealed partial class ShadowlingThrallSystem : EntitySystem
         _antag.SendBriefing(uid, Loc.GetString("thrall-role-greeting"), Color.MediumPurple, component.ThrallConverted);
     }
 
-    private void OnRemove(EntityUid uid, ThrallComponent component, ComponentShutdown args)
+    private void OnRemove(EntityUid uid, ThrallComponent component, ref ComponentShutdown args)
     {
         if (_mind.TryGetMind(uid, out var mindId, out _))
             _roles.MindRemoveRole<ShadowlingRoleComponent>(mindId);
