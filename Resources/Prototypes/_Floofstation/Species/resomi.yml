@@ -54,6 +54,15 @@
 - type: markingPoints
   id: MobResomiMarkingLimits
   points:
+    Head:
+      points: 4
+      required: false
+    Legs:
+      points: 4
+      required: false
+    Overlay:
+      points: 2
+      required: false
     Hair:
       points: 1
       required: false

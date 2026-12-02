@@ -49,6 +49,12 @@
     Face:
       points: 1
       required: false
+    Overlay:
+      points: 2
+      required: false
+    Head:
+      points: 4
+      required: false
     Hair:
       points: 1
       required: false
@@ -103,6 +109,9 @@
       required: false
     LeftHand:
       points: 3
+      required: false
+    Legs:
+      points: 4
       required: false
 
 - type: humanoidBaseSprite
