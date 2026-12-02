@@ -63,7 +63,7 @@
   protoId: BulletLightRifleArmorPiercing
 
 - type: selectableAmmo
-  id: BulletPeacemakerRubber
+  id: BulletPeacemakerStun
   desc: Non-lethal stun round.
   icon:
     sprite: Objects/Weapons/Guns/Ammunition/Casings/ammo_casing.rsi

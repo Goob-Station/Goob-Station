@@ -160,3 +160,6 @@
     - type: Tag
       tags:
       - Flash
+    - type: Construction
+      graph: FlashShield
+      node: flashShield

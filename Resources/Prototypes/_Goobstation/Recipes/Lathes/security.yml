@@ -207,6 +207,41 @@
   materials:
     Steel: 550
 
+- type: latheRecipe
+  parent: BaseWeaponRecipe
+  id: WeaponPistolSmart
+  result: WeaponPistolSmart
+  materials:
+    Steel: 1000
+    Plastic: 300
+    Gold: 200
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: MagazineSmartPistol
+  result: MagazineSmartPistol
+  materials:
+    Steel: 300
+    Plastic: 100
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: WeaponEnergyRiflePeacemaker
+  result: WeaponEnergyRiflePeacemaker
+  materials:
+    Steel: 1500
+    Plastic: 500
+    Gold: 300
+    Uranium: 200
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: MagazineSmartRifle
+  result: MagazineSmartRifle
+  materials:
+    Steel: 400
+    Plastic: 150
+
 # Mech Weapons
 - type: latheRecipe
   id: WeaponMechCombatImmolationGun
@@ -747,3 +782,35 @@
     Plastic: 250
     Cloth: 200
 
+- type: latheRecipe
+  parent: BaseWeaponRecipe
+  id: WeaponShockWhip
+  result: WeaponShockWhip
+  materials:
+    Plastic: 600
+    Steel: 100
+
+- type: latheRecipe
+  parent: BaseWeaponRecipe
+  id: WeaponPistolArbitrator
+  result: WeaponPistolArbitrator
+  materials:
+    Steel: 800
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseWeaponRecipe
+  id: BreachingCharge
+  result: BreachingCharge
+  materials:
+    Steel: 300
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: WeaponCatastrophe
+  result: WeaponCatastrophe
+  materials:
+    Steel: 2000
+    Plasma: 400
+    Gold: 300

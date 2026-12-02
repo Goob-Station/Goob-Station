@@ -1,7 +1,7 @@
 - type: entity
   name: catastrophe
   parent: [BaseItem, BaseMajorContraband]
-  id: Catastrophe
+  id: WeaponCatastrophe
   description: Highly advanced greatsword meant for oni hands. Can switch between stun and setting targets on fire.
   components:
   - type: RestrictedMelee

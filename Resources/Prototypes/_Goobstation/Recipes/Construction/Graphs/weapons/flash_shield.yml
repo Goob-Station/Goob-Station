@@ -1,0 +1,34 @@
+
+- type: Tag
+  id: BallisticShield
+
+- type: constructionGraph
+  id: FlashShield
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: flashShield
+      steps:
+      - tag: BallisticShield
+        name: ballistic shield
+        icon:
+          sprite: _Goobstation/Objects/Shields/riotbulletshield.rsi
+          state: ballistic-icon
+        doAfter: 2
+      - tag: Flash
+        name: flash
+        icon:
+          sprite: Objects/Weapons/Melee/flash.rsi
+          state: flash
+        doAfter: 2
+  - node: flashShield
+    entity: FlashShield
+
+- type: construction
+  id: FlashShield
+  graph: FlashShield
+  startNode: start
+  targetNode: flashShield
+  category: construction-category-weapons
+  objectType: Item
