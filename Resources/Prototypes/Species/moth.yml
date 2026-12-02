@@ -65,6 +65,7 @@
     Hair:
       points: 1
       required: false
+      onlyWhitelisted: false
     Arms:
       points: 4
       required: false

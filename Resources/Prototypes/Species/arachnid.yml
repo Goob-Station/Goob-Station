@@ -67,6 +67,7 @@
     Hair:
       points: 1
       required: false
+      onlyWhitelisted: false
     Tail:
       points: 1
       required: true

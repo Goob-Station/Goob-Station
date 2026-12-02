@@ -48,6 +48,7 @@
     Hair:
       points: 1
       required: false
+      onlyWhitelisted: false
     FacialHair:
       points: 1
       required: false
