@@ -11,13 +11,13 @@
     - to: flashShield
       steps:
       - tag: BallisticShield
-        name: ballistic shield
+        name: flash-shield-step-ballistic-shield
         icon:
           sprite: _Goobstation/Objects/Shields/riotbulletshield.rsi
           state: ballistic-icon
         doAfter: 2
       - tag: Flash
-        name: flash
+        name: flash-shield-step-flash
         icon:
           sprite: Objects/Weapons/Melee/flash.rsi
           state: flash
