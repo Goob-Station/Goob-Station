@@ -1,0 +1,21 @@
+using Robust.Shared.Prototypes;
+
+namespace Content.Goobstation.Shared.Lavaland.Audio;
+
+/// <summary>
+/// Plays the boss music on clientside. Use this system on Shared for convenience.
+/// </summary>
+public abstract class SharedBossMusicSystem : EntitySystem
+{
+    public virtual void StartBossMusic(Entity<BossMusicComponent?> source)
+    {
+        if (!Resolve(source.Owner, ref source.Comp, false))
+            return;
+
+        StartBossMusic(source.Comp.SoundId);
+    }
+
+    public virtual void StartBossMusic(ProtoId<BossMusicPrototype> music) { }
+
+    public virtual void EndAllMusic() { }
+}
