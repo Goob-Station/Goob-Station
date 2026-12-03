@@ -25,7 +25,7 @@ public sealed partial class GroupMegafaunaSelector : MegafaunaSelector
         if (children.Count == 0)
             return FailDelay;
 
-        var pick = SharedRandomExtensions.Pick(children, args.Random);
+        var pick = args.Random.Pick(children);
         return pick.Invoke(args);
     }
 }

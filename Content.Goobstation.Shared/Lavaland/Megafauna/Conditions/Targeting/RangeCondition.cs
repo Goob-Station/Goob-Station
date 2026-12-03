@@ -1,5 +1,5 @@
+using Content.Goobstation.Shared.Lavaland.Megafauna.Conditions.Targeting;
 using System.Numerics;
-using Content.Goobstation.Shared.Lavaland.Megafauna.Conditions;
 
 namespace Content.Goobstation.Shared.Lavaland.Megafauna.Conditions;
 

@@ -1,4 +1,4 @@
-using Content.Shared._Lavaland.Megafauna.Selectors;
+using Content.Goobstation.Shared.Lavaland.Megafauna.Selectors;
 using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Shared.Lavaland.Megafauna;

@@ -1,5 +1,5 @@
-using Content.Shared._Lavaland.Megafauna.Conditions;
-using Content.Shared._Lavaland.Megafauna.NumberSelectors;
+using Content.Goobstation.Shared.Lavaland.Megafauna.Conditions;
+using Content.Goobstation.Shared.Lavaland.Megafauna.NumberSelectors;
 using JetBrains.Annotations;
 
 namespace Content.Goobstation.Shared.Lavaland.Megafauna.Selectors;

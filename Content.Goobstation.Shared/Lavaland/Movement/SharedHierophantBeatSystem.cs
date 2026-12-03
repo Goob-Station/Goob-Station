@@ -1,13 +1,12 @@
 using Content.Shared._vg.TileMovement;
 using Content.Shared.Alert;
 using Content.Shared.Movement.Systems;
-using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Shared.Lavaland.Movement;
 
-public sealed class HierophantBeatSystem : EntitySystem
+public sealed partial class HierophantBeatSystem : EntitySystem
 {
-    [Dependency] private readonly AlertsSystem _alertsSystem = default!;
+    [Dependency] private AlertsSystem _alertsSystem = default!;
 
     public override void Initialize()
     {

@@ -1,16 +1,16 @@
-using System.Linq;
-using Content.Shared._Lavaland.EntityShapes;
-using Content.Shared._Lavaland.Megafauna.Components;
-using Content.Shared._Lavaland.Megafauna.Events;
+using Content.Goobstation.Shared.Lavaland.EntityShapes;
+using Content.Goobstation.Shared.Lavaland.Megafauna.Components;
+using Content.Goobstation.Shared.Lavaland.Megafauna.Events;
 using Robust.Shared.Threading;
+using System.Linq;
 
 // ReSharper disable EnforceForeachStatementBraces
 namespace Content.Goobstation.Shared.Lavaland.Megafauna.Systems;
 
-public sealed class MegafaunaFieldSystem : EntitySystem
+public sealed partial class MegafaunaFieldSystem : EntitySystem
 {
-    [Dependency] private readonly EntityShapeSystem _entityShape = default!;
-    [Dependency] private readonly IParallelManager _parallel = default!;
+    [Dependency] private EntityShapeSystem _entityShape = default!;
+    [Dependency] private IParallelManager _parallel = default!;
 
     private MegafaunaSpawnFieldJob _job;
 
@@ -61,7 +61,7 @@ public sealed class MegafaunaFieldSystem : EntitySystem
 
         var walls = ent.Comp.Walls.Where(x => !TerminatingOrDeleted(x));
         foreach (var wall in walls)
-            PredictedQueueDel(wall);
+            QueueDel(wall);
 
         ent.Comp.Enabled = false;
     }

@@ -1,28 +1,25 @@
 using Content.Shared.EntityTable;
+using Content.Shared.Random.Helpers;
 using Robust.Shared.Spawners;
+using Robust.Shared.Timing;
 
 namespace Content.Goobstation.Shared.Lavaland.Spawners;
 
-public sealed class SpawnTableOnDespawnSystem : EntitySystem
+public sealed partial class SpawnTableOnDespawnSystem : EntitySystem
 {
-    [Dependency] private readonly EntityTableSystem _table = default!;
+    [Dependency] private EntityTableSystem _table = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
-    /// <inheritdoc/>
-    public override void Initialize()
+    [SubscribeLocalEvent]
+    private void OnDespawn(Entity<SpawnTableOnDespawnComponent> ent, ref TimedDespawnEvent args)
     {
-        base.Initialize();
-        SubscribeLocalEvent<SpawnTableOnDespawnComponent, TimedDespawnEvent>(OnDespawn);
-    }
+        if (!TryComp(ent, out TransformComponent? xform)) return;
 
-    private void OnDespawn(EntityUid uid, SpawnTableOnDespawnComponent comp, ref TimedDespawnEvent args)
-    {
-        if (!TryComp(uid, out TransformComponent? xform))
-            return;
-
-        var picked = _table.GetSpawns(comp.Table);
+        var random = SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(ent)).GetRandom();
+        var picked = _table.GetSpawns(ent.Comp.Table, random);
         foreach (var pick in picked)
         {
-            Spawn(pick, xform.Coordinates);
+            PredictedSpawnAtPosition(pick, xform.Coordinates);
         }
     }
 }

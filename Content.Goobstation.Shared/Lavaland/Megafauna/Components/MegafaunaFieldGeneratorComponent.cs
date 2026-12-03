@@ -1,4 +1,4 @@
-using Content.Shared._Lavaland.EntityShapes.Shapes;
+using Content.Goobstation.Shared.Lavaland.EntityShapes.Shapes;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 

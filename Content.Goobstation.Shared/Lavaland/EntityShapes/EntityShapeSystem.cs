@@ -1,7 +1,7 @@
-using Content.Shared._Lavaland.Anger.Systems;
-using Content.Shared._Lavaland.EntityShapes.Components;
-using Content.Shared._Lavaland.EntityShapes.Shapes;
-using Content.Shared._Lavaland.Megafauna.Events;
+using Content.Goobstation.Shared.Lavaland.Anger.Systems;
+using Content.Goobstation.Shared.Lavaland.EntityShapes.Components;
+using Content.Goobstation.Shared.Lavaland.EntityShapes.Shapes;
+using Content.Goobstation.Shared.Lavaland.Megafauna.Events;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
@@ -9,13 +9,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Goobstation.Shared.Lavaland.EntityShapes;
 
-public sealed class EntityShapeSystem : EntitySystem
+public sealed partial class EntityShapeSystem : EntitySystem
 {
-    [Dependency] private readonly AngerSystem _anger = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
+    [Dependency] private AngerSystem _anger = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _protoMan = default!;
+    [Dependency] private INetManager _net = default!;
 
     private EntityQuery<ShapeSpawnerComponent> _spawnerQuery;
     private EntityQuery<ShapeSpawnerCounterComponent> _counterQuery;
@@ -46,7 +45,7 @@ public sealed class EntityShapeSystem : EntitySystem
 
             if (counterComp.Counter == counterComp.MaxCounter)
             {
-                PredictedQueueDel(uid);
+                QueueDel(uid);
                 continue;
             }
 

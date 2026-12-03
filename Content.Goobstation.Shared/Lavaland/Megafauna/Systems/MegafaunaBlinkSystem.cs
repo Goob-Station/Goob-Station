@@ -1,5 +1,5 @@
-using Content.Shared._Lavaland.Megafauna.Components;
-using Content.Shared._Lavaland.Megafauna.Events;
+using Content.Goobstation.Shared.Lavaland.Megafauna.Components;
+using Content.Goobstation.Shared.Lavaland.Megafauna.Events;
 using Content.Shared.Coordinates.Helpers;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -11,12 +11,11 @@ namespace Content.Goobstation.Shared.Lavaland.Megafauna.Systems;
 /// <summary>
 /// This handles...
 /// </summary>
-public sealed class MegafaunaBlinkSystem : EntitySystem
+public sealed partial class MegafaunaBlinkSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedTransformSystem _xform = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private EntityQuery<MegafaunaBlinkComponent> _blinkQuery;
 
@@ -114,7 +113,7 @@ public sealed class MegafaunaBlinkSystem : EntitySystem
             return;
 
         Blink(ent.Owner, ent.Comp.Marker.Value, blinkComp.Delay, blinkComp.Sound);
-        PredictedQueueDel(ent.Comp.Marker);
+        QueueDel(ent.Comp.Marker);
         ent.Comp.Marker = null;
     }
 
@@ -123,7 +122,7 @@ public sealed class MegafaunaBlinkSystem : EntitySystem
         if (TerminatingOrDeleted(ent.Comp.Marker))
             return;
 
-        PredictedQueueDel(ent.Comp.Marker);
+        QueueDel(ent.Comp.Marker);
         ent.Comp.Marker = null;
     }
 }

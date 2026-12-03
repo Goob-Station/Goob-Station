@@ -1,12 +1,6 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-
-using Content.Client.Audio;
-using Content.Shared._Lavaland.Audio;
+using Content.Goobstation.Shared.Lavaland.Aggression;
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
-using Content.Shared.Mobs;
-using Robust.Client.Audio;
-using Robust.Client.Player;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Components;
 using Robust.Shared.Audio.Systems;
@@ -15,21 +9,20 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
-namespace Content.Client._Lavaland.Audio;
+namespace Content.Goobstation.Shared.Lavaland.Audio;
 
-// TODO: Port this system to Shared and optimize it.
-public sealed class BossMusicSystem : SharedBossMusicSystem
+public sealed partial class BossMusicSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IConfigurationManager _configManager = default!;
-    [Dependency] private readonly ContentAudioSystem _audioContent = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IConfigurationManager _configManager = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private ISharedPlayerManager _player = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private static float _volumeSlider;
     private Entity<AudioComponent?>? _bossMusicStream;
     private BossMusicPrototype? _musicProto;
+    private TimeSpan _lastFadeUpdate;
 
     // Need how much volume to change per tick and just remove it when it drops below "0"
     private readonly Dictionary<EntityUid, float> _fadingOut = new();
@@ -46,12 +39,10 @@ public sealed class BossMusicSystem : SharedBossMusicSystem
     {
         base.Initialize();
 
-        Subs.CVar(_configManager, CCVars.LobbyMusicVolume, BossVolumeCVarChanged, true);
-
-        SubscribeLocalEvent<LocalPlayerDetachedEvent>(OnMindRemoved);
-        SubscribeLocalEvent<ActorComponent, MobStateChangedEvent>(OnPlayerDeath);
-        SubscribeLocalEvent<ActorComponent, EntParentChangedMessage>(OnPlayerParentChange);
-        SubscribeLocalEvent<RoundEndMessageEvent>(OnRoundEnd);
+        if (_configManager.IsCVarRegistered(CCVars.LobbyMusicVolume.Name))
+        {
+            Subs.CVar(_configManager, CCVars.LobbyMusicVolume, BossVolumeCVarChanged, true);
+        }
     }
 
     public override void Shutdown()
@@ -64,82 +55,101 @@ public sealed class BossMusicSystem : SharedBossMusicSystem
     {
         base.Update(frameTime);
 
-        if (!_timing.IsFirstTimePredicted)
-            return;
+        if (!_timing.IsFirstTimePredicted) return;
 
-        UpdateFade(frameTime);
+        var delta = (float) (_timing.CurTime - _lastFadeUpdate).TotalSeconds;
+        _lastFadeUpdate = _timing.CurTime;
+
+        if (_fadingOut.Count == 0 && _fadingIn.Count == 0) return;
+
+        UpdateFade(delta);
     }
 
     private void BossVolumeCVarChanged(float obj)
     {
         _volumeSlider = SharedAudioSystem.GainToVolume(obj);
 
-        if (_bossMusicStream != null
-            && _musicProto != null)
+        if (_bossMusicStream is not null && _musicProto is not null)
+        {
             _audio.SetVolume(_bossMusicStream, _musicProto.Sound.Params.Volume + _volumeSlider);
+        }
     }
 
-    public override void StartBossMusic(ProtoId<BossMusicPrototype> music)
+    public void StartBossMusic(Entity<BossMusicComponent?> source)
     {
-        if (_musicProto != null || _bossMusicStream != null)
-            return;
+        if (!Resolve(source.Owner, ref source.Comp, false)) return;
 
-        _audioContent.DisableAmbientMusic();
+        StartBossMusic(source.Comp.SoundId);
+    }
+
+    public void StartBossMusic(ProtoId<BossMusicPrototype> music)
+    {
+        if (!_timing.IsFirstTimePredicted || _player.LocalSession is null) return;
+
+        if (_musicProto is not null || _bossMusicStream is not null) return;
+
+        var ev = new BossMusicStartedEvent();
+        RaiseLocalEvent(ref ev);
 
         var sound = _proto.Index(music);
         _musicProto = sound;
 
-        var stream = _audio.PlayGlobal(
-            sound.Sound,
-            Filter.Local(),
-            false,
-            AudioParams.Default.WithVolume(sound.Sound.Params.Volume + _volumeSlider).WithLoop(true));
+        var stream = _audio.PlayGlobal(sound.Sound, Filter.Local(), false, AudioParams.Default.WithVolume(sound.Sound.Params.Volume + _volumeSlider).WithLoop(true));
 
-        if (_musicProto.FadeIn
-            && stream != null)
+        if (stream is null) return;
+
+        _bossMusicStream = (stream.Value.Entity, stream.Value.Component);
+
+        if (_musicProto.FadeIn)
         {
-            _bossMusicStream = (stream.Value.Entity, stream.Value.Component);
             FadeIn(_bossMusicStream, stream.Value.Component, sound.FadeInTime);
         }
     }
 
-    public override void EndAllMusic()
+    public void EndAllMusic()
     {
-        if (_musicProto == null
-            || _bossMusicStream == null)
-            return;
+        if (_musicProto is null || _bossMusicStream is null) return;
 
         if (_musicProto.FadeIn)
+        {
             FadeOut(_bossMusicStream, duration: _musicProto.FadeOutTime);
+        }
         else
+        {
             _audio.Stop(_bossMusicStream);
+        }
 
         _musicProto = null;
         _bossMusicStream = null;
     }
 
+    [SubscribeLocalEvent]
     private void OnMindRemoved(LocalPlayerDetachedEvent args)
     {
         EndAllMusic();
     }
 
-    private void OnPlayerDeath(Entity<ActorComponent> ent, ref MobStateChangedEvent args)
+    [SubscribeLocalEvent]
+    private void OnAggressorShutdown(Entity<AggressorComponent> ent, ref ComponentShutdown args)
     {
-        if (ent.Comp.PlayerSession == _player.LocalSession &&
-            args.NewMobState == MobState.Dead)
-            EndAllMusic();
+        if (ent.Owner != _player.LocalEntity) return;
+
+        EndAllMusic();
     }
 
     /// <summary>
     /// Raised when salvager escapes from lavaland (ohio reference)
     /// </summary>
-    private void OnPlayerParentChange(Entity<ActorComponent> ent, ref EntParentChangedMessage args)
+    [SubscribeLocalEvent]
+    private void OnPlayerParentChange(Entity<AggressorComponent> ent, ref EntParentChangedMessage args)
     {
-        if (ent.Comp.PlayerSession == _player.LocalSession &&
-            args.OldMapId != null)
+        if (ent.Owner == _player.LocalEntity && args.OldMapId is not null)
+        {
             EndAllMusic();
+        }
     }
 
+    [SubscribeLocalEvent]
     private void OnRoundEnd(RoundEndMessageEvent args)
     {
         _bossMusicStream = _audio.Stop(_bossMusicStream);
@@ -149,8 +159,7 @@ public sealed class BossMusicSystem : SharedBossMusicSystem
 
     private void FadeOut(EntityUid? stream, AudioComponent? component = null, float duration = DefaultDuration)
     {
-        if (stream == null || duration <= 0f || !Resolve(stream.Value, ref component))
-            return;
+        if (stream is null || duration <= 0f || !Resolve(stream.Value, ref component)) return;
 
         _fadingIn.Remove(stream.Value);
         var diff = component.Volume - MinVolume;
@@ -159,8 +168,7 @@ public sealed class BossMusicSystem : SharedBossMusicSystem
 
     private void FadeIn(EntityUid? stream, AudioComponent? component = null, float duration = DefaultDuration)
     {
-        if (stream == null || duration <= 0f || !Resolve(stream.Value, ref component) || component.Volume < MinVolume)
-            return;
+        if (stream is null || duration <= 0f || !Resolve(stream.Value, ref component) || component.Volume < MinVolume) return;
 
         _fadingOut.Remove(stream.Value);
         var curVolume = component.Volume;
@@ -169,7 +177,7 @@ public sealed class BossMusicSystem : SharedBossMusicSystem
         component.Volume = MinVolume;
     }
 
-    private void UpdateFade(float frameTime)
+    private void UpdateFade(float delta)
     {
         _fadeToRemove.Clear();
 
@@ -181,7 +189,7 @@ public sealed class BossMusicSystem : SharedBossMusicSystem
                 continue;
             }
 
-            var volume = component.Volume - change * frameTime;
+            var volume = component.Volume - change * delta;
             volume = MathF.Max(MinVolume, volume);
             _audio.SetVolume(stream, volume, component);
 
@@ -208,7 +216,7 @@ public sealed class BossMusicSystem : SharedBossMusicSystem
                 continue;
             }
 
-            var volume = component.Volume - change * frameTime;
+            var volume = component.Volume - change * delta;
             volume = MathF.Min(target, volume);
             _audio.SetVolume(stream, volume, component);
 

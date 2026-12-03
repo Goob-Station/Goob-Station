@@ -1,7 +1,7 @@
-using Content.Shared._Lavaland.Megafauna.Events;
 using Content.Goobstation.Shared.Lavaland.Aggression;
 using Content.Goobstation.Shared.Lavaland.Anger.Components;
-using Content.Shared._Lavaland.MobPhases;
+using Content.Goobstation.Shared.Lavaland.Megafauna.Events;
+using Content.Goobstation.Shared.Lavaland.MobPhases;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Events;
 using Content.Shared.Damage.Components;

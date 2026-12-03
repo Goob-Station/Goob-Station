@@ -1,6 +1,6 @@
 using Robust.Shared.GameStates;
 
-namespace Content.Goobstation.Shared.Lavaland.Mobs;
+namespace Content.Goobstation.Common.Lavaland.Mobs;
 
 /// <summary>
 ///     Marker for whether a mob is fauna.

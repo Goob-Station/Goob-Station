@@ -1,5 +1,5 @@
+using Content.Goobstation.Shared.Lavaland.MobPhases;
 using System.Linq;
-using Content.Shared._Lavaland.MobPhases;
 
 namespace Content.Goobstation.Shared.Lavaland.Megafauna.Conditions;
 

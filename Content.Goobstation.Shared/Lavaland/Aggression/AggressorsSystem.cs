@@ -1,21 +1,20 @@
-using System.Linq;
-using Content.Shared._Lavaland.Audio;
-using Content.Shared.Damage;
+using Content.Goobstation.Shared.Lavaland.Audio;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
+using System.Linq;
 
 namespace Content.Goobstation.Shared.Lavaland.Aggression;
 
-public sealed class AggressorsSystem : EntitySystem
+public sealed partial class AggressorsSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedBossMusicSystem _bossMusic = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private BossMusicSystem _bossMusic = default!;
+    [Dependency] private SharedTransformSystem _xform = default!;
 
     private EntityQuery<TransformComponent> _xformQuery;
 

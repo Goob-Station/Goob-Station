@@ -1,11 +1,11 @@
+using Content.Goobstation.Shared.Lavaland.EntityShapes;
+using Content.Goobstation.Shared.Lavaland.EntityShapes.Shapes;
 using Content.Server.Destructible;
 using Content.Server.Destructible.Thresholds.Behaviors;
-using Content.Shared._Lavaland.EntityShapes;
-using Content.Shared._Lavaland.EntityShapes.Shapes;
 using JetBrains.Annotations;
 using Robust.Shared.Prototypes;
 
-namespace Content.Server._Lavaland.Destructible;
+namespace Content.Goobstation.Server.Lavaland.Destructible;
 
 [UsedImplicitly]
 [DataDefinition]

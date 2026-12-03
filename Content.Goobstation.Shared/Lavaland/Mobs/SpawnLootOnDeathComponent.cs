@@ -1,15 +1,13 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-
 using Content.Shared.EntityTable.EntitySelectors;
 using Content.Shared.Whitelist;
-using Robust.Shared.Prototypes;
+using Robust.Shared.GameStates;
 
-namespace Content.Server._Lavaland.Mobs;
+namespace Content.Goobstation.Shared.Lavaland.Mobs;
 
 /// <summary>
 /// Drops some loot when boss having this component dies.
 /// </summary>
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class SpawnLootOnDeathComponent : Component
 {
     [DataField]
@@ -40,6 +38,6 @@ public sealed partial class SpawnLootOnDeathComponent : Component
     /// Check if the boss got damaged by crusher only.
     /// True by default. Will immediately switch to false if anything else hit it. Even the environmental stuff.
     /// </summary>
-    [ViewVariables]
+    [DataField, AutoNetworkedField]
     public bool DoSpecialLoot = true;
 }

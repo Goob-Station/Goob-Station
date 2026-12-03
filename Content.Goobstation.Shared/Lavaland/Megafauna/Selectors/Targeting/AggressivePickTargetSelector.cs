@@ -1,6 +1,6 @@
-using Content.Shared._Lavaland.Aggression;
-using Content.Shared._Lavaland.Megafauna.Components;
-using Content.Shared._Lavaland.Megafauna.Conditions.Targeting;
+using Content.Goobstation.Shared.Lavaland.Aggression;
+using Content.Goobstation.Shared.Lavaland.Megafauna.Components;
+using Content.Goobstation.Shared.Lavaland.Megafauna.Conditions.Targeting;
 using Content.Shared.Random.Helpers;
 using Robust.Shared.Utility;
 
@@ -59,7 +59,7 @@ public sealed partial class AggressivePickTargetSelector : MegafaunaSelector
 
         EntityUid? picked = null;
         if (WeightedRandom)
-            picked = SharedRandomExtensions.Pick(results, args.Random);
+            picked = args.Random.Pick(results);
         else
         {
             var maxWeight = float.MinValue;

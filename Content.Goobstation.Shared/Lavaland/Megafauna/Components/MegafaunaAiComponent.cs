@@ -1,5 +1,5 @@
-using Content.Shared._Lavaland.Megafauna.NumberSelectors;
-using Content.Shared._Lavaland.Megafauna.Selectors;
+using Content.Goobstation.Shared.Lavaland.Megafauna.NumberSelectors;
+using Content.Goobstation.Shared.Lavaland.Megafauna.Selectors;
 using Robust.Shared.GameStates;
 
 namespace Content.Goobstation.Shared.Lavaland.Megafauna.Components;

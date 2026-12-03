@@ -1,4 +1,4 @@
-using Content.Shared._Lavaland.Megafauna.Systems;
+using Content.Goobstation.Shared.Lavaland.Megafauna.Systems;
 
 // ReSharper disable once CheckNamespace
 namespace Content.Goobstation.Shared.Lavaland.Megafauna.Selectors;

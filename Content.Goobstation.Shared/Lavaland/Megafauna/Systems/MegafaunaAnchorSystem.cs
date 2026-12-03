@@ -1,11 +1,11 @@
-using Content.Shared._Lavaland.Megafauna.Components;
-using Content.Shared._Lavaland.Megafauna.Events;
+using Content.Goobstation.Shared.Lavaland.Megafauna.Components;
+using Content.Goobstation.Shared.Lavaland.Megafauna.Events;
 
 namespace Content.Goobstation.Shared.Lavaland.Megafauna.Systems;
 
-public sealed class MegafaunaAnchorSystem : EntitySystem
+public sealed partial class MegafaunaAnchorSystem : EntitySystem
 {
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
+    [Dependency] private SharedTransformSystem _xform = default!;
 
     public override void Initialize()
     {

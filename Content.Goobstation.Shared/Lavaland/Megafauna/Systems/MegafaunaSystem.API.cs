@@ -1,10 +1,10 @@
-using System.Numerics;
-using Content.Shared._Lavaland.Megafauna.Components;
-using Content.Shared._Lavaland.Megafauna.Events;
+using Content.Goobstation.Shared.Lavaland.Megafauna.Components;
+using Content.Goobstation.Shared.Lavaland.Megafauna.Events;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Random;
+using System.Numerics;
 
 namespace Content.Goobstation.Shared.Lavaland.Megafauna.Systems;
 
@@ -35,13 +35,17 @@ public sealed partial class MegafaunaSystem
     {
         var targetingComp = CompOrNull<MegafaunaAiTargetingComponent>(boss);
 
-        if (targetingComp != null)
+        if (targetingComp is not null)
         {
             if (targetingComp.TargetEnt is { } targetEnt && TerminatingOrDeleted(targetEnt))
+            {
                 targetingComp.TargetEnt = null;
+            }
 
             if (targetingComp.TargetCoords is { } targetCoords && TerminatingOrDeleted(targetCoords.EntityId))
+            {
                 targetingComp.TargetCoords = null;
+            }
         }
 
         var netAction = GetNetEntity(action);

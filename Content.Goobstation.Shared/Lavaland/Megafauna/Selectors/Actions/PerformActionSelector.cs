@@ -1,5 +1,5 @@
 using Content.Goobstation.Shared.Lavaland.Megafauna.Components;
-using Content.Shared._Lavaland.Megafauna.Systems;
+using Content.Goobstation.Shared.Lavaland.Megafauna.Systems;
 using Content.Shared.Actions;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
