@@ -31,7 +31,7 @@ public sealed class AreaSpawnerSystem : EntitySystem
         SubscribeLocalEvent<AreaSpawnerComponent, ComponentShutdown>(OnShutdown);
     }
 
-    private void OnShutdown(EntityUid uid, AreaSpawnerComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, AreaSpawnerComponent component, ref ComponentShutdown args)
     {
         foreach (var spawned in component.Spawneds)
         {
