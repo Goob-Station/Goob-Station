@@ -2181,7 +2181,7 @@
 
 - type: listing
   id: UplinkModsuitModuleNightVisor
-  productEntity: ModsuitModuleNightVisor   
+  productEntity: ModsuitModuleNightVisor
   cost:
     Telecrystal: 5
   categories:
