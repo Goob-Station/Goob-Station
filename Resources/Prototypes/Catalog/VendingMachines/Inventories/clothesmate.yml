@@ -61,16 +61,16 @@
     ClothingUniformJumpskirtCasualRed: 2
     ClothingUniformJumpsuitCasualGreen: 2
     ClothingUniformJumpskirtCasualGreen: 2
-    ClothingUniformJumpskirtBlackElegantDress: 2 #Goobstation
-    ClothingUniformJumpskirtBlueElegantDress: 2 #Goobstation
-    ClothingUniformJumpskirtGreenElegantDress: 2 #Goobstation
-    ClothingUniformJumpskirtPurpleElegantDress: 2 #Goobstation
-    ClothingUniformJumpskirtRedElegantDress: 2 #Goobstation
-    ClothingUniformJumpskirtOrangeStripedDress: 2 #Goobstation
-    ClothingUniformJumpskirtCyanStripedDress: 2 #Goobstation
-    ClothingUniformJumpskirtGreenStripedDress: 2 #Goobstation
-    ClothingUniformJumpskirtPinkStripedDress: 2 #Goobstation
-    ClothingUniformJumpskirtRedStripedDress: 2 #Goobstation
+    ClothingUniformJumpskirtBlackElegantDress: 2 #Goob Start
+    ClothingUniformJumpskirtBlueElegantDress: 2
+    ClothingUniformJumpskirtGreenElegantDress: 2
+    ClothingUniformJumpskirtPurpleElegantDress: 2
+    ClothingUniformJumpskirtRedElegantDress: 2
+    ClothingUniformJumpskirtOrangeStripedDress: 2
+    ClothingUniformJumpskirtCyanStripedDress: 2
+    ClothingUniformJumpskirtGreenStripedDress: 2
+    ClothingUniformJumpskirtPinkStripedDress: 2
+    ClothingUniformJumpskirtRedStripedDress: 2 #Goob End
     # DO NOT ADD MORE, USE UNIFORM DYING
     ClothingShoesColorBlack: 8
     ClothingShoesColorBrown: 4
