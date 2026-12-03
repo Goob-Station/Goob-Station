@@ -4,7 +4,7 @@ meta:
   engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 12/03/2026 11:24:46
+  time: 12/03/2026 12:06:41
   entityCount: 13008
 maps:
 - 1
@@ -60320,22 +60320,6 @@ entities:
       pos: -14.5,-14.5
 - proto: PlasmaReinforcedWindowDirectional
   entities:
-  - uid: 8879
-    components:
-    - type: Transform
-      parent: 2
-      rot: 1.5707963267948966 rad
-      pos: 38.5,10.5
-  - uid: 8881
-    components:
-    - type: Transform
-      parent: 2
-      pos: 37.5,10.5
-  - uid: 8885
-    components:
-    - type: Transform
-      parent: 2
-      pos: 38.5,10.5
   - uid: 12982
     components:
     - type: Transform
@@ -60360,6 +60344,11 @@ entities:
       pos: -10.5,54.5
 - proto: PlasmaWindoorSecureCommandLocked
   entities:
+  - uid: 8879
+    components:
+    - type: Transform
+      parent: 2
+      pos: -9.5,44.5
   - uid: 12986
     components:
     - type: Transform
@@ -60695,6 +60684,15 @@ entities:
     - type: Transform
       parent: 2
       pos: -0.5,22.5
+    - type: Fixtures
+      fixtures: {}
+- proto: PosterLegitNanomichiAd
+  entities:
+  - uid: 8881
+    components:
+    - type: Transform
+      parent: 2
+      pos: 14.5,4.5
     - type: Fixtures
       fixtures: {}
 - proto: PosterLegitReportCrimes
@@ -69743,6 +69741,13 @@ entities:
     - type: Transform
       parent: 2
       pos: -21.5,-0.5
+- proto: SpawnPointRoboticist
+  entities:
+  - uid: 12651
+    components:
+    - type: Transform
+      parent: 2
+      pos: -6.5,-14.5
 - proto: SpawnPointSalvageSpecialist
   entities:
   - uid: 10345
@@ -74244,6 +74249,14 @@ entities:
       pos: -17.5,21.5
 - proto: VendingMachineWallMedical
   entities:
+  - uid: 8885
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 23.5,4.5
+    - type: Fixtures
+      fixtures: {}
   - uid: 10958
     components:
     - type: Transform
@@ -83772,11 +83785,6 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: -4.5,48.5
-  - uid: 12651
-    components:
-    - type: Transform
-      parent: 2
-      pos: -9.5,44.5
   - uid: 12655
     components:
     - type: Transform
