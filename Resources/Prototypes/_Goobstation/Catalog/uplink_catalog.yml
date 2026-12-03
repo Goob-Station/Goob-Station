@@ -2179,7 +2179,7 @@
   categories:
   - UplinkWearables
 
-- type: listing    
+- type: listing
   id: UplinkModsuitModuleNightVisor
   productEntity: ModsuitModuleNightVisor   
   cost:
