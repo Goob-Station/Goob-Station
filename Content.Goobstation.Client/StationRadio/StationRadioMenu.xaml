@@ -1,16 +1,17 @@
-<ui:FancyWindow xmlns="https://spacestation14.io" xmlns:ui="clr-namespace:Content.Client.UserInterface.Controls"
+<controls:FancyWindow xmlns="https://spacestation14.io" xmlns:ui="clr-namespace:Content.Client.UserInterface.Controls"
                 xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
                 Resizable="False" MinSize="700 450" SetSize="700 400" Title="{Loc 'station-radio-menu-title'}">
     <BoxContainer Margin="4 0" Orientation="Vertical">
         <HBox VerticalExpand="True" HorizontalExpand="True">
             <!-- The left panel (volume + on off) -->
             <VBox VerticalExpand="True" Margin="12 20">
-                    <ui:StripeBack VerticalExpand="True">
+                    <controls:StripeBack VerticalExpand="True">
                         <VBox VerticalAlignment="Bottom" Margin="20 20" SeparationOverride="5">
                             <Button Name="PowerButton" Access="Public" HorizontalExpand="True" Pressed="True" ToggleMode="True" Text="{Loc 'station-radio-power'}"/>
                             <Slider MinValue="0" MaxValue="1" Value="50" Access="Public" Name="VolumeSlider" HorizontalExpand="True" />
                         </VBox>
-                    </ui:StripeBack>
+                    </controls:StripeBack>
             </VBox>
             <!-- The right panel (name of song + time) -->
             <PanelContainer Margin="0 0" VerticalExpand="True" HorizontalExpand="True">
@@ -42,4 +43,4 @@
             </BoxContainer>
         </BoxContainer>
     </BoxContainer>
-</ui:FancyWindow>
+</controls:FancyWindow>

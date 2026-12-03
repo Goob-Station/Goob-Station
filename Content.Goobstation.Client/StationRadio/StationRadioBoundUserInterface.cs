@@ -1,8 +1,7 @@
 using Content.Goobstation.Shared.StationRadio.Components;
 using Robust.Client.UserInterface;
-using Robust.Shared.Audio.Components;
 
-namespace Content.Client.StationRadio;
+namespace Content.Goobstation.Client.StationRadio;
 
 public sealed class StationRadioBoundUserInterface : BoundUserInterface
 {

@@ -8,7 +8,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Components;
 using Robust.Shared.Timing;
 
-namespace Content.Client.StationRadio;
+namespace Content.Goobstation.Client.StationRadio;
 
 [GenerateTypedNameReferences]
 public sealed partial class StationRadioMenu : FancyWindow
