@@ -74,7 +74,7 @@ public sealed class TargetingSystem : SharedTargetingSystem
         PartStatusStartup?.Invoke(component);
     }
 
-    private void OnTargetingShutdown(EntityUid uid, TargetingComponent component, ComponentShutdown args)
+    private void OnTargetingShutdown(EntityUid uid, TargetingComponent component, ref ComponentShutdown args)
     {
         if (_playerManager.LocalEntity != uid)
             return;

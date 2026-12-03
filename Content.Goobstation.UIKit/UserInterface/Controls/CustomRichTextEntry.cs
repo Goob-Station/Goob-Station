@@ -35,6 +35,7 @@ public struct CustomRichTextEntry
     private readonly Type[]? _tagsAllowed;
 
     private readonly IEntityManager _entManager;
+    private readonly Control _parent;
 
     public readonly FormattedMessage Message;
 
@@ -81,6 +82,7 @@ public struct CustomRichTextEntry
         LineBreaks = default;
         IsInBox = false;
         _entManager = entManager;
+        _parent = parent;
         _defaultColor = defaultColor ?? new(200, 200, 200);
         _tagsAllowed = tagsAllowed;
         Dictionary<int, Control>? tagControls = null;
@@ -152,7 +154,7 @@ public struct CustomRichTextEntry
 
         int? breakLine;
         var wordWrap = new CustomWordWrap(maxSizeX);
-        var context = new MarkupDrawingContext();
+        var context = new MarkupDrawingContext(_parent);
         context.Font.Push(defaultFont);
         context.Color.Push(_defaultColor);
 
