@@ -50,7 +50,7 @@ public sealed class XenomorphEvolutionSystem : EntitySystem
     private void OnXenomorphEvolutionMapInit(EntityUid uid, XenomorphEvolutionComponent component, MapInitEvent args) =>
         _actions.AddAction(uid, ref component.EvolutionAction, component.EvolutionActionId);
 
-    private void OnXenomorphEvolutionShutdown(EntityUid uid, XenomorphEvolutionComponent component, ComponentShutdown args) =>
+    private void OnXenomorphEvolutionShutdown(EntityUid uid, XenomorphEvolutionComponent component, ref ComponentShutdown args) =>
         _actions.RemoveAction(uid, component.EvolutionAction);
 
     private void OnEvolutionsAction(EntityUid uid, XenomorphEvolutionComponent component, ref EvolutionsActionEvent args)

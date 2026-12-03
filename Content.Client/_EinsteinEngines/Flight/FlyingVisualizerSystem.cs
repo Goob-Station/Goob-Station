@@ -29,7 +29,7 @@ public sealed class FlyingVisualizerSystem : EntitySystem
         SetValues(comp, comp.Speed, comp.Offset, comp.Multiplier);
     }
 
-    private void OnShutdown(EntityUid uid, FlightVisualsComponent comp, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, FlightVisualsComponent comp, ref ComponentShutdown args)
     {
         AddShader(uid, null, comp.AnimateLayer, comp.TargetLayer);
     }
