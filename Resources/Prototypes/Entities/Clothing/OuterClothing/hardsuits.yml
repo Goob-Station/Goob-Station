@@ -1249,16 +1249,8 @@
         Slash: 0.55
         Piercing: 0.55
         Heat: 0.2
-        Radiation: 0.0
+        Radiation: 0.0 # Goobstation
         Caustic: 0.2
-  - type: ClothingGrantComponent # porting from CE's hardsuit cause it's silly for ERT engis to be vulnerable to these
-    component:
-    - type: SupermatterImmune
-    - type: EventHorizonIgnore
-      horizonWhitelist:
-        tags:
-        - Tesla
-    - type: ContainmentFieldIgnore
 
 #ERT Medic Hardsuit
 - type: entity
