@@ -4,8 +4,8 @@ meta:
   engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 12/03/2026 12:06:41
-  entityCount: 13008
+  time: 12/03/2026 12:22:27
+  entityCount: 13011
 maps:
 - 1
 grids:
@@ -28624,7 +28624,7 @@ entities:
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
-      pos: 18.721077,6.735521
+      pos: 18.841522,6.4841146
 - proto: ClothingHandsGlovesLatex
   entities:
   - uid: 4254
@@ -57399,6 +57399,14 @@ entities:
       pos: 6.5,29.5
     - type: Fixtures
       fixtures: {}
+  - uid: 8879
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -7.5,51.5
+    - type: Fixtures
+      fixtures: {}
 - proto: IntercomCommand
   entities:
   - uid: 8406
@@ -60344,7 +60352,7 @@ entities:
       pos: -10.5,54.5
 - proto: PlasmaWindoorSecureCommandLocked
   entities:
-  - uid: 8879
+  - uid: 12651
     components:
     - type: Transform
       parent: 2
@@ -60688,7 +60696,7 @@ entities:
       fixtures: {}
 - proto: PosterLegitNanomichiAd
   entities:
-  - uid: 8881
+  - uid: 13008
     components:
     - type: Transform
       parent: 2
@@ -64913,6 +64921,18 @@ entities:
     - type: Transform
       parent: 2
       pos: -18.5,-14.5
+  - uid: 9890
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -6.5,50.5
+  - uid: 9891
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -6.5,54.5
   - uid: 10010
     components:
     - type: Transform
@@ -66318,18 +66338,6 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: -6.5,43.5
-  - uid: 9890
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: -6.5,54.5
-  - uid: 9891
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: -6.5,50.5
   - uid: 9892
     components:
     - type: Transform
@@ -69743,7 +69751,7 @@ entities:
       pos: -21.5,-0.5
 - proto: SpawnPointRoboticist
   entities:
-  - uid: 12651
+  - uid: 13010
     components:
     - type: Transform
       parent: 2
@@ -69774,18 +69782,28 @@ entities:
       pos: -16.5,-5.5
 - proto: SpawnPointSecurityCadet
   entities:
+  - uid: 8881
+    components:
+    - type: Transform
+      parent: 2
+      pos: 21.5,9.5
+- proto: SpawnPointSecurityOfficer
+  entities:
+  - uid: 8885
+    components:
+    - type: Transform
+      parent: 2
+      pos: 19.5,13.5
   - uid: 10349
     components:
     - type: Transform
       parent: 2
-      pos: 17.5,9.5
-- proto: SpawnPointSecurityOfficer
-  entities:
+      pos: 16.5,6.5
   - uid: 10350
     components:
     - type: Transform
       parent: 2
-      pos: 13.5,9.5
+      pos: 20.5,13.5
 - proto: SpawnPointServiceWorker
   entities:
   - uid: 10351
@@ -74249,20 +74267,20 @@ entities:
       pos: -17.5,21.5
 - proto: VendingMachineWallMedical
   entities:
-  - uid: 8885
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: 23.5,4.5
-    - type: Fixtures
-      fixtures: {}
   - uid: 10958
     components:
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
       pos: -21.5,15.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 13009
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 23.5,4.5
     - type: Fixtures
       fixtures: {}
 - proto: VendingMachineWinter
