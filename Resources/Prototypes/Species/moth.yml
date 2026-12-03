@@ -30,6 +30,7 @@
     TailBehindBackpack: MobHumanoidAnyMarking #imp
     Head: MobMothHead
     Face: MobHumanoidAnyMarking
+    Hair: MobHumanoidAnyMarking
     Snout: MobHumanoidAnyMarking
     UndergarmentTop: MobHumanoidAnyMarking
     UndergarmentBottom: MobHumanoidAnyMarking
@@ -58,8 +59,21 @@
   id: MobMothMarkingLimits
   onlyWhitelisted: true
   points:
+    Face:
+      points: 1
+      required: false
     Hair:
-      points: 0
+      points: 1
+      required: false
+      onlyWhitelisted: false
+    Arms:
+      points: 4
+      required: false
+    Legs:
+      points: 4
+      required: false
+    Overlay:
+      points: 2
       required: false
     FacialHair:
       points: 0

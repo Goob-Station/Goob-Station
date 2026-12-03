@@ -215,7 +215,7 @@
   markingCategory: HeadTop
   speciesRestriction: [Hydrakin, Oni]
   colorLinks:
-    m_ears_cow_ADJ: m_ears_cow_FRONT
+    m_ears_deer_ADJ: m_ears_deer_FRONT
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi
     state: m_ears_deer_ADJ
@@ -228,7 +228,7 @@
   markingCategory: HeadTop
   speciesRestriction: [Hydrakin, Oni]
   colorLinks:
-    m_ears_cow_ADJ: m_ears_cow_FRONT
+    m_ears_deer2_ADJ: m_ears_deer2_FRONT
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi
     state: m_ears_deer2_ADJ
