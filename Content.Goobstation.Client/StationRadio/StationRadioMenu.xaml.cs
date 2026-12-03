@@ -13,7 +13,7 @@ namespace Content.Goobstation.Client.StationRadio;
 [GenerateTypedNameReferences]
 public sealed partial class StationRadioMenu : FancyWindow
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] private IEntityManager _entManager = default!;
     private AudioSystem _audioSystem;
 
     private SoundSpecifier? _sound;
