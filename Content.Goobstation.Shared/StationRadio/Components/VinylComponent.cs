@@ -23,4 +23,7 @@ public sealed partial class VinylComponent : Component
     /// </summary>
     [DataField]
     public string Artist = "Unknown";
+
+    [DataField]
+    public AudioParams DefaultParams = AudioParams.Default.WithVolume(3f).WithMaxDistance(4.5f);
 }

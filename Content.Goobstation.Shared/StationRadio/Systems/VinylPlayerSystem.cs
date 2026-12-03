@@ -43,7 +43,7 @@ public sealed partial class VinylPlayerSystem : EntitySystem
         if (!TryComp<VinylComponent>(args.Entity, out var vinylcomp) || !_power.IsPowered(ent.Owner))
             return;
 
-        var audio = _audio.PlayPredicted(vinylcomp.Song, ent.Owner, ent.Owner, ent.Comp.DefaultParams);
+        var audio = _audio.PlayPredicted(vinylcomp.Song, ent.Owner, ent.Owner, vinylcomp.DefaultParams);
         if (audio != null)
             ent.Comp.SoundEntity = audio.Value.Entity;
 
@@ -57,7 +57,7 @@ public sealed partial class VinylPlayerSystem : EntitySystem
         var ev = new VinylInsertedEvent(args.Entity);
         RaiseLocalEvent(ent.Owner, ref ev);
 
-        Broadcast(new StationRadioData(vinylcomp.Song, vinylcomp.Name, vinylcomp.Artist, length));
+        Broadcast(new StationRadioData(vinylcomp.Song, vinylcomp.Name, vinylcomp.Artist, length, vinylcomp.DefaultParams));
     }
 
     [SubscribeLocalEvent]

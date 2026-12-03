@@ -11,7 +11,4 @@ public sealed partial class VinylPlayerComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public EntityUid? SoundEntity;
-
-    [DataField]
-    public AudioParams DefaultParams = AudioParams.Default.WithVolume(3f).WithMaxDistance(4.5f);
 }
