@@ -127492,8 +127492,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 10829
-      configurators:
-      - invalid
   - uid: 7169
     components:
     - type: Transform
@@ -127502,8 +127500,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 10829
-      configurators:
-      - invalid
   - uid: 7576
     components:
     - type: Transform
