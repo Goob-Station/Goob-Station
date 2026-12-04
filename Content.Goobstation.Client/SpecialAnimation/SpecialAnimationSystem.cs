@@ -58,7 +58,7 @@ public sealed partial class SpecialAnimationSystem : SharedSpecialAnimationSyste
             _overlayMan.AddOverlay(_overlay);
     }
 
-    private void OnActorShutdown(EntityUid uid, SpecialAnimationViewerComponent component, ComponentShutdown args)
+    private void OnActorShutdown(EntityUid uid, SpecialAnimationViewerComponent component, ref ComponentShutdown args)
     {
         if (_player.LocalEntity == uid)
             _overlayMan.RemoveOverlay(_overlay);

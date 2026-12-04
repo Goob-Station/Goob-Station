@@ -16,7 +16,7 @@ public sealed partial class TailedEntitySystem : EntitySystem
     }
 
 
-    private void OnComponentShutdown(EntityUid uid, TailedEntityComponent component, ComponentShutdown args)
+    private void OnComponentShutdown(EntityUid uid, TailedEntityComponent component, ref ComponentShutdown args)
     {
         foreach (var segment in component.TailSegments)
             QueueDel(segment);
