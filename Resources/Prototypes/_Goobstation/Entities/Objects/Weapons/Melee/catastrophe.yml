@@ -1,0 +1,103 @@
+- type: entity
+  name: catastrophe
+  parent: [BaseItem, BaseMajorContraband]
+  id: WeaponCatastrophe
+  description: Highly advanced greatsword meant for oni hands. Can switch between stun and setting targets on fire.
+  components:
+  - type: RestrictedMelee
+    whitelist:
+      tags:
+      - Oni
+  - type: Sprite
+    sprite: _Goobstation/Objects/Weapons/Melee/catastrophe.rsi
+    state: icon
+  - type: Item
+    sprite: _Goobstation/Objects/Weapons/Melee/catastrophe.rsi
+    size: Huge
+    heldPrefix: fire
+    shape:
+    - 0,0,1,3
+  - type: Clothing
+    sprite: _Goobstation/Objects/Weapons/Melee/catastrophe.rsi
+    equippedPrefix: fire
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: Wieldable
+  - type: MeleeRequiresWield
+  - type: Sharp
+  - type: DisarmMalus
+    malus: 0.75
+  - type: Reflect
+    reflectProb: 0.3
+    spread: 90
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    attackRate: 0.75
+    damage:
+      types:
+        Slash: 10
+        Heat: 10
+      woundSeverityMultipliers:
+        Slash: 2.5
+        Heat: 2
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: IgniteOnMeleeHit
+    fireStacks: 3
+  - type: ItemSwitch
+    defaultState: fire
+    state: fire
+    showLabel: true
+    states:
+      fire: !type:ItemSwitchState
+        verb: fire
+        sprite:
+          sprite: _Goobstation/Objects/Weapons/Melee/catastrophe.rsi
+          state: fire-icon
+        components:
+        - type: MeleeWeapon
+          wideAnimationRotation: -135
+          attackRate: 0.75
+          damage:
+            types:
+              Slash: 15
+              Heat: 10
+            woundSeverityMultipliers:
+              Slash: 2.5
+              Heat: 2
+          soundHit:
+            path: /Audio/Weapons/bladeslice.ogg
+        - type: IgniteOnMeleeHit
+          fireStacks: 3
+        soundStateActivate:
+          path: /Audio/Effects/lightburn.ogg
+          params:
+            variation: 0.250
+
+      stun: !type:ItemSwitchState
+        verb: stun
+        sprite:
+          sprite: _Goobstation/Objects/Weapons/Melee/catastrophe.rsi
+          state: stun-icon
+        components:
+        - type: MeleeWeapon
+          wideAnimationRotation: -135
+          attackRate: 0.75
+          damage:
+            types:
+              Slash: 15
+              Shock: 5
+            woundSeverityMultipliers:
+              Slash: 2.5
+          soundHit:
+            path: /Audio/Weapons/bladeslice.ogg
+        - type: StaminaDamageOnHit
+          damage: 25
+          overtime: 15
+          sound: /Audio/Weapons/egloves.ogg
+        soundStateActivate:
+          collection: sparks
+          params:
+            variation: 0.250

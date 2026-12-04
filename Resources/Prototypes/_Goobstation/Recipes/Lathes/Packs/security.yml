@@ -57,6 +57,12 @@
   - WeaponLaserCellSniper
   - ClothingBackpackLMGBattery
   - ClothingEyesGlassesSecurityContraDetect
+  - BreachingCharge
+  - WeaponPistolArbitrator
+  - WeaponPistolSmart
+  - WeaponEnergyRiflePeacemaker
+  - WeaponShockWhip
+  - WeaponCatastrophe
 
 - type: latheRecipePack
   id: SecurityAmmoGoob
@@ -86,6 +92,8 @@
   - PowerCellBluespaceSMG
   - PowerCellBluespaceSniper
   - MilitaryPowerCellBluespaceLMG
+  - MagazineSmartPistol
+  - MagazineSmartRifle
 
 - type: latheRecipePack
   id: SecurityEquipmentDynamicGoob
