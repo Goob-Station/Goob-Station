@@ -30,7 +30,7 @@
   suffix: Robotics, Locked
   components:
   - type: AccessReader
-    access: [["Robotics"], ["Science"]] # currently regular science can access too
+    access: [["Robotics"], ["Research"]] # currently regular science can access too
 
 - type: entity
   parent: DoorElectronics
