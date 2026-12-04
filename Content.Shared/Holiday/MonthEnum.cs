@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-namespace Content.Server.Holiday
+namespace Content.Shared.Holiday
 {
     public enum Month : byte
     {

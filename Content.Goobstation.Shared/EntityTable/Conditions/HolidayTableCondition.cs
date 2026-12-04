@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Server.Holiday;
+using Content.Shared.Holiday;
 using Content.Shared.EntityTable.EntitySelectors;
 using Content.Shared.GameTicking;
 using Robust.Shared.Prototypes;
@@ -19,7 +19,7 @@ public sealed partial class HolidayTableCondition : EntityTableCondition
         IPrototypeManager proto,
         EntityTableContext ctx)
     {
-        var holidaySys = entMan.System<HolidaySystem>();
+        var holidaySys = entMan.System<SharedHolidaySystem>();
 
         foreach (var holiday in Holidays)
         {
