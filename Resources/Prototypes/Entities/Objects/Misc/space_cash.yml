@@ -126,7 +126,6 @@
     state: cash_100
   - type: Stack
     count: 100
-  - type: IllegalItem
 
 - type: entity
   parent: SpaceCash
