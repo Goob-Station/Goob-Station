@@ -966,6 +966,15 @@
   - type: PointLight
     color: "#f4ffad"
   - type: EyeProtection # goob
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+        Heat: 0.5
+        Radiation: 0.0 # Goobstation
+        Caustic: 0.5
 
 #ERT Medical Hardsuit
 - type: entity
