@@ -82,7 +82,7 @@
   id: last_call
   name: Mrjajkes - Last Call
   path:
-    path: /Audio/StationEvents/_Goobstation/StationEvents/last_call.ogg
+    path: /Audio/_Goobstation/StationEvents/last_call.ogg
 
 - type: jukebox
   id: running_out
