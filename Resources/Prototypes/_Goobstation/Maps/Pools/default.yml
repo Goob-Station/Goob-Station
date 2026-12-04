@@ -9,32 +9,31 @@
   # Low-Mid Pop
   - Omega # 7 - 35
   - Packed # 7 - 35
-  - Snowball # 15 - 55
+  - Snowball # 15 - 55 # Goobmas
   # Mid-High Pop
+  - Exo # 25 - 70 # Goobmas
   - Meta # 30 - 85
   - Oasis # 30 - 85
   - Bagel # 35 - 80
-  - Box # 35 - 85
+  - Box # 35 - 85 # Goobmas
   - Core # 35 - 70
   - Marathon # 35 - 70
   - Kettle # 35 - inf
-  - Fland # 40 - 85
+  - Fland # 40 - 80 # Goobmas
   - Cog # 40 - inf
-  # Mid-High Pop (50+)
   - Leonid # 50 - inf
-  - Serpentcrest # 50 - inf
   - Delta # 55 - inf
-  - Origin # 50 - 85
+  - Origin # 50 - 80
   - Chloris # 60 - inf
-  # High Pop (80+)
+  # High Pop
   - OasisHighPop # 80 - inf
   - FlandHighPop # 80 - inf
   ## Disabled, needs goob mapping
   # - Plasma
-  # - Exo
   # - Amber # testfails or something
   ## Disabled for other reasons but used for admeme
   # - Train
   # - Reach
   # - Barratry
   # - Loop # I love maintenance!!!
+  # - Serpentcrest # 50 - inf # this map kind of sucks without it being rare
