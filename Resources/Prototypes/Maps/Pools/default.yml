@@ -1,12 +1,12 @@
 - type: gameMapPool
   id: DefaultMapPool
   maps:
-  - Amber
+  #- Amber # goob we dont have the map definition
   - Bagel
   - Box
   - Cog
   - Core
-  - Elkridge
+  #- Elkridge # goob we dont have the map definition
   - Fland
   #- Gate
   - Loop
@@ -15,6 +15,6 @@
   - Oasis
   - Omega
   - Packed
-  - Plasma
+  #- Plasma # goob we dont have the map definition
   - Reach
   #- Train

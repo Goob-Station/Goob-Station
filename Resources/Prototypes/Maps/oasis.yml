@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: gameMap
-  id: Oasmas
+  id: Oasis
   mapName: 'Oasmas'
   mapPath: /Maps/_Goobstation/oasis.yml # Goobstation - SM
   minPlayers: 30 # Goobstation return minPlayers requirement for maps
