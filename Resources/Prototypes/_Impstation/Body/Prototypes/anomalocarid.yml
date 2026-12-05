@@ -1,22 +1,23 @@
+
 - type: body
   id: Anomalocarid
   name: "anomalocarid"
-  root: torso
+  root: chest
   slots:
     head:
       part: HeadAnomalocarid
       connections:
-      - torso
+      - chest
       organs:
         brain: OrganHumanBrain
         eyes: OrganHumanEyes
-    torso:
-      part: TorsoAnomalocarid
+    chest:
+      part: ChestAnomalocarid
       connections:
-      - head
+      - right arm
+      - left arm
+      - head # Shitmed
       - groin
-      - right_arm
-      - left_arm
       organs:
         heart: OrganHumanHeart
         lungs: OrganHumanLungs
@@ -26,35 +27,35 @@
     groin:
      part: GroinAnomalocarid
      connections:
-     - torso
-     - right_leg
-     - left_leg
+     - chest
+     - right leg
+     - left leg
      organs:
        liver: OrganHumanLiver
        kidneys: OrganHumanKidneys
        stomach: OrganHumanStomach
        butt: Butt # Goob
-    right_arm:
+    right arm:
       part: RightArmAnomalocarid
       connections:
-      - right_hand
-    left_arm:
+      - right hand
+    left arm:
       part: LeftArmAnomalocarid
       connections:
-      - left_hand
-    right_hand:
+      - left hand
+    right hand:
       part: RightHandAnomalocarid
-    left_hand:
+    left hand:
       part: LeftHandAnomalocarid
-    right_leg:
+    right leg:
       part: RightLegAnomalocarid
       connections:
-      - right_foot
-    left_leg:
+      - right foot
+    left leg:
       part: LeftLegAnomalocarid
       connections:
-      - left_foot
-    right_foot:
+      - left foot
+    right foot:
       part: RightFootAnomalocarid
-    left_foot:
+    left foot:
       part: LeftFootAnomalocarid

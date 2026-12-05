@@ -38,8 +38,8 @@
         Quantity: 10
 
 - type: entity
-  id: TorsoAnomalocarid
-  name: "anomalocarid torso"
+  id: ChestAnomalocarid
+  name: "anomalocarid chest"
   parent: [PartAnomalocarid, BaseChest]
   components:
   - type: Sprite
