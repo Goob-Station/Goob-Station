@@ -5,7 +5,6 @@
   id: BaseMobAnomalocarid
   abstract: true
   components:
-  - type: GoobAbsorbable
   - type: Icon
     sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi
     state: full
@@ -94,13 +93,12 @@
     damageModifierSet: Anomalocarid
   - type: Bloodstream
     bloodReagent: AnomalocaridCopperBlood #similar to CopperBlood, just a different color.
-  - type: DamageVisuals
-    damageOverlayGroups:
-      Brute:
-        sprite: _Impstation/Mobs/Effects/anomalocarid_brute_damage.rsi
-        color: "#18d6a7"
-      Burn:
-        sprite: _Impstation/Mobs/Effects/anomalocarid_burn_damage.rsi
+##    damageOverlayGroups:
+#      Brute:
+#        sprite: _Impstation/Mobs/Effects/anomalocarid_brute_damage.rsi
+#        color: "#18d6a7"
+#      Burn:
+#        sprite: _Impstation/Mobs/Effects/anomalocarid_burn_damage.rsi
   - type: FireVisuals
     sprite: _Impstation/Mobs/Effects/anomalocarid_onfire.rsi #too big for normal onfire states, they need their own rsi
     normalState: Generic_mob_burning_anomalocarid #same as the regular sprite, just resized to fit anomalocarids

@@ -4,6 +4,31 @@
   name: "anomalocarid body part"
   abstract: true
   components:
+  - type: BodyPart # Shitmed Change
+    species: Anomalocarid
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Fat
+        Quantity: 3
+      - ReagentId: CopperBlood
+        Quantity: 10
+  - type: WoundableVisuals
+    damageOverlayGroups:
+      Brute:
+        sprite: _Impstation/Mobs/Effects/anomalocarid_brute_damage.rsi
+        color: "#18d6a7"
+      Burn:
+        sprite: _Impstation/Mobs/Effects/anomalocarid_burn_damage.rsi
+
+- type: entity
+  id: PartAnomalocarid2
+  parent: [BaseItem, BasePart]
+  name: "anomalocarid body part"
+  abstract: true
+  components:
+  - type: BodyPart # Shitmed Change
+    species: Anomalocarid
   - type: Extractable
     juiceSolution:
       reagents:
@@ -15,7 +40,7 @@
 - type: entity
   id: TorsoAnomalocarid
   name: "anomalocarid torso"
-  parent: [PartAnomalocarid, BaseTorso]
+  parent: [PartAnomalocarid, BaseChest]
   components:
   - type: Sprite
     sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi
@@ -29,9 +54,25 @@
         Quantity: 20
 
 - type: entity
+  id: GroinAnomalocarid
+  name: "anomalocarid groin"
+  parent: [PartAnomalocarid, BaseGroin]
+  components:
+  - type: Sprite
+    sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi
+    state: "groin"
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Fat
+        Quantity: 10
+      - ReagentId: CopperBlood
+        Quantity: 20
+
+- type: entity
   id: HeadAnomalocarid
   name: "anomalocarid head"
-  parent: [PartAnomalocarid, BaseHead]
+  parent: [PartAnomalocarid2, BaseHead]
   components:
   - type: Sprite
     sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi

@@ -103,7 +103,7 @@
 - type: marking
   id: AnomalocaridEyeshine
   bodyPart: Eyes
-  markingCategory: Eyes
+  markingCategory: Head
   speciesRestriction: [ Anomalocarid ]
   forcedColoring: true
   coloring:

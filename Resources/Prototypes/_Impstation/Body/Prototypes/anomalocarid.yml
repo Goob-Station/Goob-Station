@@ -13,16 +13,26 @@
     torso:
       part: TorsoAnomalocarid
       connections:
+      - groin
       - right_arm
       - left_arm
-      - right_leg
-      - left_leg
       organs:
         heart: OrganHumanHeart
         lungs: OrganHumanLungs
         liver: OrganHumanLiver
         kidneys: OrganHumanKidneys
         stomach: OrganHumanStomach
+    groin:
+     part: GroinAnomalocarid
+     connections:
+     - torso
+     - right_leg
+     - left_leg
+     organs:
+       liver: OrganHumanLiver
+       kidneys: OrganHumanKidneys
+       stomach: OrganHumanStomach
+       butt: Butt # Goob
     right_arm:
       part: RightArmAnomalocarid
       connections:

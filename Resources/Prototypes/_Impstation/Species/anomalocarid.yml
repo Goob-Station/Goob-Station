@@ -1,7 +1,7 @@
 - type: species
   id: Anomalocarid
   name: species-name-anomalocarid
-  roundStart: false
+  roundStart: true
   randomViable: true
   prototype: MobAnomalocarid
   sprites: MobAnomalocaridSprites
@@ -28,6 +28,7 @@
     UndergarmentBottom: MobHumanoidAnyMarking
     UndergarmentTop: MobHumanoidAnyMarking
     Chest: MobAnomalocaridTorso
+    Groin: MobAnomalocaridGroin
     LArm: MobAnomalocaridLArm
     RArm: MobAnomalocaridRArm
     LHand: MobAnomalocaridLHand
@@ -48,7 +49,7 @@
       points: 1
       required: true
       defaultMarkings: [ AnomalocaridGrabbersDefault ]
-    Eyes:
+    Head:
       points: 1
       required: true
       defaultMarkings: [ AnomalocaridEyeshine ]
@@ -109,16 +110,34 @@
     state: torso
 
 - type: humanoidBaseSprite
+  id: MobAnomalocaridGroin
+  baseSprite:
+    sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi
+    state: groin
+
+- type: humanoidBaseSprite
   id: MobAnomalocaridTorsoMale
   baseSprite:
     sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi
     state: torso
 
 - type: humanoidBaseSprite
+  id: MobAnomalocaridGroinMale
+  baseSprite:
+    sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi
+    state: groin
+
+- type: humanoidBaseSprite
   id: MobAnomalocaridTorsoFemale
   baseSprite:
     sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi
     state: torso
+
+- type: humanoidBaseSprite
+  id: MobAnomalocaridGroinFemale
+  baseSprite:
+    sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi
+    state: groin
 
 
 - type: humanoidBaseSprite
