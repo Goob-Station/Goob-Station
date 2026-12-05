@@ -149,7 +149,7 @@
 #        layer:
 #        - MobLayer
   - type: TypingIndicator
-    proto: anomalocarid
+    proto: anom
   - type: Speech
     speechBubbleOffset: 0.35
     speechVerb: Anomalocarid
@@ -253,4 +253,6 @@
           32:
             sprite: _Impstation/Mobs/Species/Anomalocarid/displacement.rsi
             state: back
+
+
 

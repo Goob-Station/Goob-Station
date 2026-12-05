@@ -36,6 +36,13 @@
         Quantity: 3
       - ReagentId: CopperBlood
         Quantity: 10
+  - type: WoundableVisuals
+    damageOverlayGroups:
+      Brute:
+        sprite: _Impstation/Mobs/Effects/anomalocarid_brute_damage.rsi
+        color: "#18d6a7"
+      Burn:
+        sprite: _Impstation/Mobs/Effects/anomalocarid_burn_damage.rsi
 
 - type: entity
   id: ChestAnomalocarid
