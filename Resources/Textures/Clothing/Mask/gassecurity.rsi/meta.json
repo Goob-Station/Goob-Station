@@ -55,6 +55,10 @@
             "directions": 4
         },
         {
+            "name": "equipped-MASK-anomalocarid",
+            "directions": 4
+        },
+        {
             "name": "up-equipped-MASK-anomalocarid",
             "directions": 4
         }
