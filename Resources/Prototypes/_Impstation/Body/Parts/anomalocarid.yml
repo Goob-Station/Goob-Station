@@ -11,8 +11,10 @@
       reagents:
       - ReagentId: Fat
         Quantity: 3
-      - ReagentId: CopperBlood
+      - ReagentId: AnomalocaridCopperBlood
         Quantity: 10
+  - type: Damageable # Shitmed
+    damageModifierSet: Anomalocarid
   - type: WoundableVisuals
     damageOverlayGroups:
       Brute:
@@ -34,8 +36,10 @@
       reagents:
       - ReagentId: Fat
         Quantity: 3
-      - ReagentId: CopperBlood
+      - ReagentId: AnomalocaridCopperBlood
         Quantity: 10
+  - type: Damageable # Shitmed
+    damageModifierSet: Anomalocarid
   - type: WoundableVisuals
     damageOverlayGroups:
       Brute:
