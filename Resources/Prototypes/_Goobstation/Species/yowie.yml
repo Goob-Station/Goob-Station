@@ -56,6 +56,12 @@
 - type: markingPoints
   id: MobYowieMarkingLimits
   points:
+    Face:
+      points: 1
+      required: false
+    Head:
+      points: 4
+      required: false
     Hair:
       points: 1
       required: false
@@ -74,8 +80,14 @@
     HeadSide:
       points: 8
       required: false
+    Overlay:
+      points: 2
+      required: false
     Chest:
       points: 10
+      required: false
+    Groin:
+      points: 1
       required: false
     UndergarmentBottom:
       points: 1
