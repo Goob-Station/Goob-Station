@@ -32,7 +32,7 @@ public sealed partial class DroneVisionSystem : EntitySystem
             _overlayMan.AddOverlay(_overlay);
     }
 
-    private void OnDroneVisionShutdown(EntityUid uid, DroneVisionComponent component, ComponentShutdown args)
+    private void OnDroneVisionShutdown(EntityUid uid, DroneVisionComponent component, ref ComponentShutdown args)
     {
         if (uid == _playerMan.LocalEntity)
             _overlayMan.RemoveOverlay(_overlay);
