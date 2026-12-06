@@ -64,9 +64,9 @@
       - map: [ "gloves" ]
       - map: [ "shoes" ]
       - map: [ "eyes" ]
-      - map: [ "belt" ]
       - map: [ "id" ]
       - map: [ "outerClothing" ]
+      - map: [ "belt" ] # Belt over Outerwear
       - map: [ "enum.HumanoidVisualLayers.TailBehindBackpack" ] # imp
       - map: [ "back" ]
       - map: [ "enum.HumanoidVisualLayers.TailOversuit" ] # Floof
@@ -95,7 +95,10 @@
     damageContainer: Biological
     damageModifierSet: Anomalocarid
   - type: Bloodstream
-    bloodReagent: AnomalocaridCopperBlood #similar to CopperBlood, just a different color.
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: AnomalocaridCopperBlood # Similar to copperblood just different color
+        Quantity: 300
 ##    damageOverlayGroups:
 #      Brute:
 #        sprite: _Impstation/Mobs/Effects/anomalocarid_brute_damage.rsi

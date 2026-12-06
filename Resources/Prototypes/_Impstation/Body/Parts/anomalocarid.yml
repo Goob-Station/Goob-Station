@@ -61,7 +61,7 @@
       reagents:
       - ReagentId: Fat
         Quantity: 10
-      - ReagentId: CopperBlood
+      - ReagentId: AnomalocaridCopperBlood
         Quantity: 20
 
 - type: entity
@@ -77,7 +77,7 @@
       reagents:
       - ReagentId: Fat
         Quantity: 10
-      - ReagentId: CopperBlood
+      - ReagentId: AnomalocaridCopperBlood
         Quantity: 20
 
 - type: entity
@@ -93,7 +93,7 @@
       reagents:
       - ReagentId: Fat
         Quantity: 5
-      - ReagentId: CopperBlood
+      - ReagentId: AnomalocaridCopperBlood
         Quantity: 10
 
 - type: entity

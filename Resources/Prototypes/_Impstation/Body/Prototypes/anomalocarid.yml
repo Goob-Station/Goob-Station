@@ -1,4 +1,3 @@
-
 - type: body
   id: Anomalocarid
   name: "anomalocarid"
@@ -10,29 +9,28 @@
       - chest
       organs:
         brain: OrganAnomalocaridBrain
-        eyes: OrganAnomalocaridEyes
-        tongue: OrganAnomalocaridTongue
+        eyes: OrganArachnidEyes
     chest:
       part: ChestAnomalocarid
+      organs:
+        heart: OrganAnomalocaridHeart
+        lungs: OrganAnomalocaridLungs
+        tongue: OrganAnomalocaridTongue
       connections:
       - right arm
       - left arm
       - head # Shitmed
       - groin
-      organs:
-        heart: OrganAnomalocaridHeart
-        lungs: OrganAnomalocaridLungs
     groin:
-     part: GroinAnomalocarid
-     connections:
-     - chest
-     - right leg
-     - left leg
-     organs:
-       liver: OrganAnomalocaridLiver
-       kidneys: OrganAnomalocaridKidneys
-       stomach: OrganAnomalocaridStomach
-       butt: Butt # Goob
+      part: GroinAnomalocarid
+      connections:
+      - right leg
+      - left leg
+      organs:
+        stomach: OrganAnomalocaridStomach
+        liver: OrganAnomalocaridLiver
+        kidneys: OrganAnomalocaridKidneys
+        butt: Butt # Goob
     right arm:
       part: RightArmAnomalocarid
       connections:
