@@ -134,7 +134,7 @@
   - type: HitscanBasicDamage
     damage:
       types:
-        Heat: 15
+        Heat: 18 # 54 dps - equal to base laser carbine on longer engagements
   - type: HitscanBasicVisuals
     muzzleFlash:
       sprite: _Goobstation/Objects/Weapons/Guns/Projectiles/small_laser.rsi
