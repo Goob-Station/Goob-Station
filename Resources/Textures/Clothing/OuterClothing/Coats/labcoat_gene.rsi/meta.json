@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/4f6190e2895e09116663ef282d3ce1d8b35c032e, equipped and icon remade by 𝚆𝚊𝚛𝚝𝚊𝚐𝚕𝚎𝚡#0912, reptilian made by murouxlul(705433554602950793), equipped-OUTERCLOTHING-resomi made by Pofitlo, reptilian made by kuro(388673708753027083)",
+  "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/4f6190e2895e09116663ef282d3ce1d8b35c032e, equipped and icon remade by 𝚆𝚊𝚛𝚝𝚊𝚐𝚕𝚎𝚡#0912, reptilian made by murouxlul(705433554602950793), equipped-OUTERCLOTHING-resomi made by Pofitlo, reptilian made by kuro(388673708753027083). anom states by atdoop (github) for impstation",
   "size": {
     "x": 32,
     "y": 32
@@ -26,6 +26,10 @@
       "directions": 4
     },
     {
+      "name": "equipped-OUTERCLOTHING-anomalocarid",
+      "directions": 4
+    },
+    {
       "name": "open-equipped-OUTERCLOTHING-vox",
       "directions": 4
     },
@@ -35,6 +39,10 @@
     },
     {
       "name": "open-equipped-OUTERCLOTHING-reptilian",
+      "directions": 4
+    },
+    {
+      "name": "open-equipped-OUTERCLOTHING-anomalocarid",
       "directions": 4
     },
     {

@@ -1,0 +1,169 @@
+- type: entity
+  id: PartAnomalocarid
+  parent: [BaseItem, BasePart]
+  name: "anomalocarid body part"
+  abstract: true
+  components:
+  - type: BodyPart # Shitmed Change
+    species: Anomalocarid
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Fat
+        Quantity: 3
+      - ReagentId: AnomalocaridCopperBlood
+        Quantity: 10
+  - type: Damageable # Shitmed
+    damageModifierSet: Anomalocarid
+  - type: WoundableVisuals
+    damageOverlayGroups:
+      Brute:
+        sprite: _Impstation/Mobs/Effects/anomalocarid_brute_damage.rsi
+        color: "#18d6a7"
+      Burn:
+        sprite: _Impstation/Mobs/Effects/anomalocarid_burn_damage.rsi
+
+- type: entity
+  id: PartAnomalocarid2
+  parent: [BaseItem, BasePart]
+  name: "anomalocarid body part"
+  abstract: true
+  components:
+  - type: BodyPart # Shitmed Change
+    species: Anomalocarid
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Fat
+        Quantity: 3
+      - ReagentId: AnomalocaridCopperBlood
+        Quantity: 10
+  - type: Damageable # Shitmed
+    damageModifierSet: Anomalocarid
+  - type: WoundableVisuals
+    damageOverlayGroups:
+      Brute:
+        sprite: _Impstation/Mobs/Effects/anomalocarid_brute_damage.rsi
+        color: "#18d6a7"
+      Burn:
+        sprite: _Impstation/Mobs/Effects/anomalocarid_burn_damage.rsi
+
+- type: entity
+  id: ChestAnomalocarid
+  name: "anomalocarid chest"
+  parent: [PartAnomalocarid, BaseChest]
+  components:
+  - type: Sprite
+    sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi
+    state: "torso"
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Fat
+        Quantity: 10
+      - ReagentId: CopperBlood
+        Quantity: 20
+
+- type: entity
+  id: GroinAnomalocarid
+  name: "anomalocarid groin"
+  parent: [PartAnomalocarid, BaseGroin]
+  components:
+  - type: Sprite
+    sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi
+    state: "groin"
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Fat
+        Quantity: 10
+      - ReagentId: CopperBlood
+        Quantity: 20
+
+- type: entity
+  id: HeadAnomalocarid
+  name: "anomalocarid head"
+  parent: [PartAnomalocarid2, BaseHead]
+  components:
+  - type: Sprite
+    sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi
+    state: "head"
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Fat
+        Quantity: 5
+      - ReagentId: CopperBlood
+        Quantity: 10
+
+- type: entity
+  id: LeftArmAnomalocarid
+  name: "left anomalocarid arm"
+  parent: [PartAnomalocarid, BaseLeftArm]
+  components:
+  - type: Sprite
+    sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi
+    state: "l_arm"
+
+- type: entity
+  id: RightArmAnomalocarid
+  name: "right anomalocarid arm"
+  parent: [PartAnomalocarid, BaseRightArm]
+  components:
+  - type: Sprite
+    sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi
+    state: "r_arm"
+
+- type: entity
+  id: LeftHandAnomalocarid
+  name: "left anomalocarid hand"
+  parent: [PartAnomalocarid, BaseLeftHand]
+  components:
+  - type: Sprite
+    sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi
+    state: "l_hand"
+
+- type: entity
+  id: RightHandAnomalocarid
+  name: "right anomalocarid hand"
+  parent: [PartAnomalocarid, BaseRightHand]
+  components:
+  - type: Sprite
+    sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi
+    state: "r_hand"
+
+- type: entity
+  id: LeftLegAnomalocarid
+  name: "left anomalocarid leg"
+  parent: [PartAnomalocarid, BaseLeftLeg]
+  components:
+  - type: Sprite
+    sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi
+    state: "l_leg"
+
+- type: entity
+  id: RightLegAnomalocarid
+  name: "right anomalocarid leg"
+  parent: [PartAnomalocarid, BaseRightLeg]
+  components:
+  - type: Sprite
+    sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi
+    state: "r_leg"
+
+- type: entity
+  id: LeftFootAnomalocarid
+  name: "left anomalocarid foot"
+  parent: [PartAnomalocarid, BaseLeftFoot]
+  components:
+  - type: Sprite
+    sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi
+    state: "l_foot"
+
+- type: entity
+  id: RightFootAnomalocarid
+  name: "right anomalocarid foot"
+  parent: [PartAnomalocarid, BaseRightFoot]
+  components:
+  - type: Sprite
+    sprite: _Impstation/Mobs/Species/Anomalocarid/parts.rsi
+    state: "r_foot"
