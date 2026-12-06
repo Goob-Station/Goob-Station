@@ -40,14 +40,6 @@
       path: /Audio/_Impstation/Voice/Anomalocarid/anomalocarid_cry.ogg
     Whistle:
       collection: Whistles
-    Weh:
-      collection: Weh
-    Hew:
-      collection: Hew
-    Wuhey:
-      collection: Wuhey
-    Ungh:
-      collection: Ungh
     Chitter:
       path: /Audio/Voice/Arachnid/arachnid_chitter.ogg
     Click:
