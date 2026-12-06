@@ -23,10 +23,10 @@
     fireRate: 6
     burstFireRate: 12
     availableModes:
-    - Burst
+    - SemiAuto
     shotsPerBurst: 5
     burstCooldown: 0
-    selectedMode: Burst #imp
+    selectedMode: SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/water_spray.ogg
   - type: SolutionContainerManager
@@ -41,16 +41,12 @@
         Quantity: 10
   - type: SolutionAmmoProvider
     solutionId: chamber
-    proto: BulletWaterShot
-  - type: SolutionTransfer
-    transferAmount: 5
-    maxTransferAmount: 50
-    minTransferAmount: 5
-    canChangeTransferAmount: true
-  - type: UserInterface
-    interfaces:
-      enum.TransferAmountUiKey.Key:
-        type: TransferAmountBoundUserInterface
+    proto: BulletAnomalocaridWaterShot
+
+- type: entity
+  id: BulletAnomalocaridWaterShot
+  parent: BulletWaterShot
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   id: ActionAnomalocaridSpit
