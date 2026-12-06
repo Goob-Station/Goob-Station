@@ -17,7 +17,7 @@
     Laugh:
       path: /Audio/_Impstation/Voice/Decapoid/decapoid_laugh.ogg
     Sneeze:
-      collection: UnisexSneezes
+      collection: FemaleSneezes
     Cough:
       path: /Audio/_Impstation/Voice/Decapoid/decapoid_cough.ogg
     CatMeow:
