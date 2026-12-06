@@ -14,8 +14,11 @@ public sealed class MegafaunaGodmodeSystem : EntitySystem
 
     private void OnBeforeDamageChanged(Entity<MegafaunaGodmodeComponent> ent, ref BeforeDamageChangedEvent args)
     {
-        if (args.Origin == null
-            || !HasComp<ActorComponent>(args.Origin))
+        if (!args.CanBeCancelled) return;
+
+        if (args.Origin is null || !HasComp<ActorComponent>(args.Origin))
+        {
             args.Cancelled = true;
+        }
     }
 }

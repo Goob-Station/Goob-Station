@@ -6,6 +6,7 @@ using Content.Shared.Actions;
 using Content.Shared.Actions.Events;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
+using Content.Shared.FixedPoint;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Weapons.Melee.Events;
@@ -79,7 +80,7 @@ public sealed partial class AngerSystem : EntitySystem
         var addedAnger = anger.CurrentAnger - anger.MinAnger;
 
         // Progress between 0 and 1 until reaching death
-        var healthProgress = Math.Max((float) (damage.TotalDamage / (anger.TotalHp * healthMultiplier)), 0f);
+        var healthProgress = Math.Max((float) (damage.TotalDamage / (GetPhaseHp(ent.Owner, anger) * healthMultiplier)), 0f);
 
         // Amount of anger based on progress between Min and Max angers
         var newMinAnger = anger.DefaultMinAnger + (anger.DefaultMaxAnger - anger.DefaultMinAnger) * healthProgress;
@@ -108,11 +109,25 @@ public sealed partial class AngerSystem : EntitySystem
         for (var i = 1; i < playerCount; i++)
             scalingMultiplier *= ent.Comp3.HealthScalingFactor.Value;
 
-        _threshold.SetMobStateThreshold(ent.Owner, ent.Comp1.TotalHp * scalingMultiplier, MobState.Dead);
+        _threshold.SetMobStateThreshold(ent.Owner, GetPhaseHp(ent.Owner, ent.Comp1) * scalingMultiplier, MobState.Dead);
 
         _phases.UnscaleAllPhaseThresholds(ent.Owner);
         _phases.ScaleAllPhaseThresholds(ent.Owner, scalingMultiplier);
     }
+
+    /// <summary>
+    /// Health pool of the current phase, taken from MobPhases if the phase defines one, otherwise TotalHp.
+    /// </summary>
+    private FixedPoint2 GetPhaseHp(EntityUid uid, AngerComponent anger)
+    {
+        if (_phases.TryGetPhaseDeadThreshold(uid, out var dead)) return dead.Value;
+
+        return anger.TotalHp;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnPhaseChanged(Entity<AngerComponent> ent, ref MobPhaseChangedEvent args)
+        => UpdateScaledThresholds(ent.Owner);
 
     /// <summary>
     /// Returns the scaled number that is between min and max based on current anger level.

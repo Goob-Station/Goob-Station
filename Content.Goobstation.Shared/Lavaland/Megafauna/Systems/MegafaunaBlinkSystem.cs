@@ -45,13 +45,13 @@ public sealed partial class MegafaunaBlinkSystem : EntitySystem
 
             if (!blink.Coordinates.IsValid(EntityManager))
             {
-                RemComp(uid, blink);
+                RemCompDeferred(uid, blink);
                 continue;
             }
 
             _xform.SetCoordinates(uid, blink.Coordinates.SnapToGrid(EntityManager));
             _audio.PlayPredicted(blink.Sound, blink.Coordinates, uid);
-            RemComp(uid, blink);
+            RemCompDeferred(uid, blink);
         }
     }
 

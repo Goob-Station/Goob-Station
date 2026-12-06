@@ -1,6 +1,7 @@
 using Content.Goobstation.Shared.Lavaland.Aggression;
 using Content.Goobstation.Shared.Lavaland.Megafauna.Components;
 using Content.Goobstation.Shared.Lavaland.Megafauna.Selectors;
+using Content.Goobstation.Shared.Lavaland.MobPhases;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Random.Helpers;
 using Robust.Shared.Prototypes;
@@ -14,6 +15,7 @@ public sealed partial class MegafaunaSystem : EntitySystem
     [Dependency] private IPrototypeManager _protoMan = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedTransformSystem _xform = default!;
+    [Dependency] private MobPhasesSystem _phases = default!;
 
     protected override string SawmillName => "megafauna";
 
@@ -24,7 +26,7 @@ public sealed partial class MegafaunaSystem : EntitySystem
         var query = EntityQueryEnumerator<MegafaunaAiComponent>();
         while (query.MoveNext(out var uid, out var ai))
         {
-            if (!ai.Active) continue;
+            if (!ai.Active || _phases.IsTransitioning(uid)) continue;
 
             // TODO when there's more than just hierophant make this a CPU job or make it parallel idk whatever is faster
             // Commenting on this TO DO above, that's kinda stupid to do, would break prediction and also would only give a very negligible improvement.
