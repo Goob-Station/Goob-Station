@@ -301,6 +301,7 @@
     staminaDamage: 100 #le funny
     canThrowTrigger: true
     canMoveBreakout: true
+    destroyOnRemove: true
     maxEnsnares: 1
   - type: Tag # goob edit
     tags:
