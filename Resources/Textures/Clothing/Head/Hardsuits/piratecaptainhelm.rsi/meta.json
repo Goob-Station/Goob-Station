@@ -52,6 +52,14 @@
     {
       "name": "equipped-HELMET-anomalocarid",
       "directions": 4
+    },
+    {
+      "name": "equipped-HELMET-light-anomalocarid",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HELMET-unshaded-anomalocarid",
+      "directions": 4
     }
   ]
 }
