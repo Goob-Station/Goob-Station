@@ -9,8 +9,9 @@
       connections:
       - chest
       organs:
-        brain: OrganHumanBrain
-        eyes: OrganHumanEyes
+        brain: OrganAnomalocaridBrain
+        eyes: OrganAnomalocaridEyes
+        tongue: OrganAnomalocaridTongue
     chest:
       part: ChestAnomalocarid
       connections:
@@ -19,11 +20,8 @@
       - head # Shitmed
       - groin
       organs:
-        heart: OrganHumanHeart
-        lungs: OrganHumanLungs
-        liver: OrganHumanLiver
-        kidneys: OrganHumanKidneys
-        stomach: OrganHumanStomach
+        heart: OrganAnomalocaridHeart
+        lungs: OrganAnomalocaridLungs
     groin:
      part: GroinAnomalocarid
      connections:
@@ -31,9 +29,9 @@
      - right leg
      - left leg
      organs:
-       liver: OrganHumanLiver
-       kidneys: OrganHumanKidneys
-       stomach: OrganHumanStomach
+       liver: OrganAnomalocaridLiver
+       kidneys: OrganAnomalocaridKidneys
+       stomach: OrganAnomalocaridStomach
        butt: Butt # Goob
     right arm:
       part: RightArmAnomalocarid
