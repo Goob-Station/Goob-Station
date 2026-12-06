@@ -2,7 +2,7 @@ using Content.Shared.Whitelist;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
 
-namespace Content.Goobstation.Shared.MultiCharger;
+namespace Content.Goobstation.Shared.MultiCharger.Components;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class MultiChargerComponent : Component
@@ -41,7 +41,7 @@ public sealed partial class MultiChargerComponent : Component
 }
 
 [Serializable, NetSerializable]
-public enum CellChargerStatus
+public enum CellMultiChargerStatus
 {
     Off,
     Empty,

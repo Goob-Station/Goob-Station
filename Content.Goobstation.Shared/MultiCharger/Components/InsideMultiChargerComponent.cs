@@ -1,6 +1,6 @@
 using Robust.Shared.GameStates;
 
-namespace Content.Goobstation.Shared.Multicharger;
+namespace Content.Goobstation.Shared.Multicharger.Components;
 
 /// <summary>
 /// This entity is currently inside the charging slot of an entity with <see cref="MultiChargerComponent"/>.

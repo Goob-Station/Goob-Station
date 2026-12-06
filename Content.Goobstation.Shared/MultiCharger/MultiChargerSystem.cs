@@ -9,6 +9,7 @@ using Content.Shared.Storage.Components;
 using Content.Shared.Whitelist;
 using Robust.Shared.Containers;
 using Robust.Shared.Timing;
+using Content.Goobstation.Shared.MultiCharger.Components;
 
 namespace Content.Goobstation.Shared.MultiCharger;
 
@@ -25,26 +26,14 @@ public sealed partial class MultiChargerSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-
-        SubscribeLocalEvent<MultiChargerComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<MultiChargerComponent, PowerChangedEvent>(OnPowerChanged);
-        SubscribeLocalEvent<MultiChargerComponent, EntInsertedIntoContainerMessage>(OnInserted);
-        SubscribeLocalEvent<MultiChargerComponent, EntRemovedFromContainerMessage>(OnRemoved);
-        SubscribeLocalEvent<MultiChargerComponent, ContainerIsInsertingAttemptEvent>(OnInsertAttempt);
-        SubscribeLocalEvent<MultiChargerComponent, InsertIntoEntityStorageAttemptEvent>(OnEntityStorageInsertAttempt);
-        SubscribeLocalEvent<MultiChargerComponent, ExaminedEvent>(OnChargerExamine);
-        SubscribeLocalEvent<MultiChargerComponent, EmpPulseEvent>(OnEmpPulse);
-        SubscribeLocalEvent<MultiChargerComponent, EmpDisabledRemovedEvent>(OnEmpRemoved);
-        SubscribeLocalEvent<InsideChargerComponent, RefreshChargeRateEvent>(OnRefreshChargeRate);
-        SubscribeLocalEvent<InsideChargerComponent, BatteryStateChangedEvent>(OnStatusChanged);
     }
 
-    private void OnStartup(Entity<MultiChargerComponent> ent, ref ComponentStartup args)
+    [SubscribeLocalEvent] private void OnStartup(Entity<MultiChargerComponent> ent, ref ComponentStartup args)
     {
         UpdateStatus(ent);
     }
 
-    private void OnChargerExamine(EntityUid uid, MultiChargerComponent component, ExaminedEvent args)
+    [SubscribeLocalEvent] private void OnChargerExamine(EntityUid uid, MultiChargerComponent component, ExaminedEvent args)
     {
         using (args.PushGroup(nameof(MultiChargerComponent)))
         {
@@ -83,13 +72,13 @@ public sealed partial class MultiChargerSystem : EntitySystem
         }
     }
 
-    private void OnPowerChanged(Entity<MultiChargerComponent> ent, ref PowerChangedEvent args)
+    [SubscribeLocalEvent] private void OnPowerChanged(Entity<MultiChargerComponent> ent, ref PowerChangedEvent args)
     {
         RefreshAllBatteries(ent);
         UpdateStatus(ent);
     }
 
-    private void OnInserted(Entity<MultiChargerComponent> ent, ref EntInsertedIntoContainerMessage args)
+    [SubscribeLocalEvent] private void OnInserted(Entity<MultiChargerComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
         if (_timing.ApplyingState)
             return; // Already networked in the same gamestate
@@ -103,7 +92,7 @@ public sealed partial class MultiChargerSystem : EntitySystem
         UpdateStatus(ent);
     }
 
-    private void OnRemoved(Entity<MultiChargerComponent> ent, ref EntRemovedFromContainerMessage args)
+    [SubscribeLocalEvent] private void OnRemoved(Entity<MultiChargerComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         if (_timing.ApplyingState)
             return; // Already networked in the same gamestate
@@ -120,7 +109,7 @@ public sealed partial class MultiChargerSystem : EntitySystem
     /// <summary>
     /// Verify that the entity being inserted is actually rechargeable.
     /// </summary>
-    private void OnInsertAttempt(EntityUid uid, MultiChargerComponent component, ContainerIsInsertingAttemptEvent args)
+    [SubscribeLocalEvent] private void OnInsertAttempt(EntityUid uid, MultiChargerComponent component, ContainerIsInsertingAttemptEvent args)
     {
         if (!component.Initialized)
             return;
@@ -135,7 +124,7 @@ public sealed partial class MultiChargerSystem : EntitySystem
             args.Cancel();
     }
 
-    private void OnEntityStorageInsertAttempt(EntityUid uid, MultiChargerComponent component, ref InsertIntoEntityStorageAttemptEvent args)
+    [SubscribeLocalEvent] private void OnEntityStorageInsertAttempt(EntityUid uid, MultiChargerComponent component, ref InsertIntoEntityStorageAttemptEvent args)
     {
         if (!component.Initialized || args.Cancelled)
             return;
@@ -149,7 +138,7 @@ public sealed partial class MultiChargerSystem : EntitySystem
         if (!cellSlot.FitsInCharger)
             args.Cancelled = true;
     }
-    private void OnEmpPulse(Entity<MultiChargerComponent> ent, ref EmpPulseEvent args)
+    [SubscribeLocalEvent] private void OnEmpPulse(Entity<MultiChargerComponent> ent, ref EmpPulseEvent args)
     {
         args.Affected = true;
         args.Disabled = true;
@@ -157,13 +146,13 @@ public sealed partial class MultiChargerSystem : EntitySystem
         UpdateStatus(ent);
     }
 
-    private void OnEmpRemoved(Entity<MultiChargerComponent> ent, ref EmpDisabledRemovedEvent args)
+    [SubscribeLocalEvent] private void OnEmpRemoved(Entity<MultiChargerComponent> ent, ref EmpDisabledRemovedEvent args)
     {
         RefreshAllBatteries(ent);
         UpdateStatus(ent);
     }
 
-    private void OnRefreshChargeRate(Entity<InsideChargerComponent> ent, ref RefreshChargeRateEvent args)
+    [SubscribeLocalEvent] private void OnRefreshChargeRate(Entity<InsideChargerComponent> ent, ref RefreshChargeRateEvent args)
     {
         var chargerUid = Transform(ent).ParentUid;
 
@@ -181,7 +170,7 @@ public sealed partial class MultiChargerSystem : EntitySystem
 
         args.NewChargeRate += chargerComp.ChargeRate;
     }
-    private void OnStatusChanged(Entity<InsideChargerComponent> ent, ref BatteryStateChangedEvent args)
+    [SubscribeLocalEvent] private void OnStatusChanged(Entity<InsideChargerComponent> ent, ref BatteryStateChangedEvent args)
     {
         // If the battery is full update the visuals and power draw of the charger.
 
@@ -232,7 +221,7 @@ public sealed partial class MultiChargerSystem : EntitySystem
         var status = GetStatus(ent);
         switch (status)
         {
-            case CellChargerStatus.Charging:
+            case CellMultiChargerStatus.Charging:
                 //Goob TODO: If someone ever adds chargers that can charge multiple batteries at multiple rates, adjust drawcount depending on something that would equate
                 //  to the total power draw of each recharging item
                 _receiver.SetLoad(ent.Owner, ent.Comp.ChargeRate * drawcount);
@@ -246,7 +235,7 @@ public sealed partial class MultiChargerSystem : EntitySystem
         _appearance.SetData(ent.Owner, CellVisual.Light, status, appearance);
     }
 
-    private CellChargerStatus GetStatus(Entity<MultiChargerComponent> ent)
+    private CellMultiChargerStatus GetStatus(Entity<MultiChargerComponent> ent)
     {
         if (!ent.Comp.Portable && !Transform(ent).Anchored)
             return CellChargerStatus.Off;
