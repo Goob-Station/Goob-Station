@@ -1,0 +1,309 @@
+- type: entity
+  id: BaseAnomalocaridOrganUnGibbable
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Impstation/Mobs/Species/Anomalocarid/organs.rsi
+  - type: Organ
+  - type: Edible
+  - type: Extractable
+    grindableSolutionName: organ
+  - type: SolutionContainerManager
+    solutions:
+      organ:
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: Sugar
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - fruity
+  - type: Tag # goob edit
+    tags:
+    - Meat
+    - Organ
+
+- type: entity
+  id: BaseAnomalocaridOrgan
+  parent: BaseAnomalocaridOrganUnGibbable
+  abstract: true
+  components:
+  - type: Gibbable
+
+- type: entity
+  id: OrganAnomalocaridBrain
+  parent: BaseAnomalocaridOrganUnGibbable
+  name: brain
+  description: "This is where cubes get rotated."
+  components:
+  - type: Sprite
+    state: brain
+  - type: Item
+    size: Small
+    heldPrefix: brain
+  - type: Organ
+  - type: Input
+    context: "ghost"
+  - type: Brain
+  - type: InputMover
+  - type: Examiner
+  - type: BlockMovement
+  - type: BadFood
+  - type: Tag # goob edit
+    tags:
+    - Meat
+    - Organ
+    - Brain
+  - type: SolutionContainerManager
+    solutions:
+      organ:
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: GreyMatter
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - fruity
+    - sweet
+  - type: FoodSequenceElement
+    entries:
+      Burger: Brain
+      Taco: Brain
+
+- type: entity
+  id: OrganAnomalocaridEyes
+  parent: BaseAnomalocaridOrgan
+  name: big wet eyes
+  description: "Oh my god there's someone trapped inside!! No wait, that's your reflection."
+  components:
+  - type: Sprite
+    layers:
+    - state: eyeball-l
+    - state: eyeball-r
+  - type: Item
+    size: Small
+    heldPrefix: eyeball
+  - type: Tag # goob edit
+    tags:
+    - Meat
+    - Organ
+    - Eyes
+
+
+- type: entity
+  id: OrganAnomalocaridLungs
+  parent: BaseAnomalocaridOrgan
+  name: book gills
+  description: "The librarian is gonna want to see this."
+  components:
+  - type: Sprite
+    layers:
+    - state: lung-l
+    - state: lung-r
+  - type: Item
+    size: Small
+    heldPrefix: lung
+  - type: Lung
+  - type: FlavorProfile
+    flavors:
+    - fruity
+  - type: Metabolizer
+    removeEmpty: true
+    solutionOnBody: false
+    solution: "Lung"
+    metabolizerTypes: [ Human ]
+    groups:
+    - id: Gas
+      rateModifier: 100.0
+  - type: SolutionContainerManager
+    solutions:
+      organ:
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+      Lung:
+        maxVol: 100.0
+        canReact: false
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: Sugar
+          Quantity: 5
+  - type: Instrument
+    program: 109
+  - type: Tag # goob edit
+    tags:
+    - Meat
+    - Organ
+    - Lungs
+
+- type: entity
+  id: OrganAnomalocaridHeart
+  parent: BaseAnomalocaridOrgan
+  name: heart
+  description: "Surely a single bite couldn't hurt..."
+  components:
+  - type: Sprite
+    state: heart-on
+  - type: Item
+    size: Small
+    heldPrefix: heart
+  # The heart 'metabolizes' medicines and poisons that aren't filtered out by other organs.
+  # This is done because these chemicals need to have some effect even if they aren't being filtered out of your body.
+  # You're technically 'immune to poison' without a heart, but.. uhh, you'll have bigger problems on your hands.
+  - type: FlavorProfile
+    flavors:
+    - sweet
+    - fizzy
+  - type: Metabolizer
+    maxReagents: 2
+    metabolizerTypes: [Human]
+    groups:
+    - id: Medicine
+    - id: Poison
+    - id: Narcotic
+  - type: Tag # goob edit
+    tags:
+    - Meat
+    - Organ
+    - Heart
+
+- type: entity
+  id: OrganAnomalocaridLiver
+  parent: BaseAnomalocaridOrgan
+  name: liver
+  description: "You need this to live."
+  components:
+  - type: Sprite
+    state: liver
+  - type: Item
+    size: Small
+    heldPrefix: liver
+  - type: Metabolizer # The liver metabolizes certain chemicals only, like alcohol.
+    maxReagents: 1
+    metabolizerTypes: [Human]
+    groups:
+    - id: Alcohol
+      rateModifier: 0.1 # removes alcohol very slowly along with the stomach removing it as a drink
+  - type: FlavorProfile
+    flavors:
+    - salty
+  - type: Tag # goob edit
+    tags:
+    - Meat
+    - Organ
+    - Liver
+
+- type: entity
+  id: OrganAnomalocaridTongue
+  parent: BaseAnomalocaridOrgan
+  name: golden ticket
+  description: "A coveted Discount Dan's Factory Tour edible ticket! Sadly, it seems like the offer expired years ago..."
+  components:
+  - type: Sprite
+    state: ticket
+  - type: Item
+    size: Small
+    heldPrefix: ticket
+  - type: FlavorProfile
+    flavors:
+    - salty
+    - paper
+
+- type: entity
+  id: OrganAnomalocaridStomach
+  parent: BaseAnomalocaridOrgan
+  name: stomach
+  description: "Yuck!"
+  components:
+  - type: Sprite
+    state: stomach
+  - type: Item
+    size: Small
+    heldPrefix: stomach
+  - type: SolutionContainerManager
+    solutions:
+      stomach:
+        maxVol: 50
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: Sugar
+          Quantity: 5
+  - type: Stomach
+  # The stomach metabolizes stuff like foods and drinks.
+  # TODO: Have it work off of the ent's solution container, and move this
+  # to intestines instead.
+  - type: FlavorProfile
+    flavors:
+    - salty
+    - meaty
+  - type: Metabolizer
+    # mm yummy
+    maxReagents: 3
+    metabolizerTypes: [Human]
+    groups:
+    - id: Food
+    - id: Drink
+  - type: Tag # goob edit
+    tags:
+    - Meat
+    - Organ
+    - Stomach
+
+- type: entity
+  id: OrganAnomalocaridKidneys
+  parent: BaseAnomalocaridOrgan
+  name: kidneys
+  description: "Eww! They're sticky and stretchy!"
+  components:
+  - type: Sprite
+    layers:
+    - state: kidney-l
+    - state: kidney-r
+  - type: Item
+    size: Small
+    heldPrefix: kidney
+  - type: Clothing
+    quickEquip: false
+    equippedPrefix: kidney
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: kidney-equipped-HELMET
+  # The kidneys just remove anything that doesn't currently have any metabolisms, as a stopgap.
+  - type: Metabolizer
+    maxReagents: 5
+    metabolizerTypes: [Human]
+    removeEmpty: true
+  - type: FlavorProfile
+    flavors:
+    - sweet
+  - type: EmitSoundOnThrow
+    sound: /Audio/Weapons/bolathrow.ogg
+  - type: EmitSoundOnLand
+    sound: /Audio/Effects/snap.ogg
+  - type: Ensnaring #think fast chucklenuts!
+    freeTime: 2.0
+    breakoutTime: 1.5
+    walkSpeed: 0.8
+    sprintSpeed: 0.5
+    staminaDamage: 100 #le funny
+    canThrowTrigger: true
+    canMoveBreakout: true
+    maxEnsnares: 1
+  - type: Tag # goob edit
+    tags:
+    - Meat
+    - Organ
+    - Kidneys
