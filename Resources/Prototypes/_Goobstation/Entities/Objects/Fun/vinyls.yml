@@ -1335,6 +1335,58 @@
       path: /Audio/_Goobstation/RadioStation/music/goonstation/waystations.ogg
 
 - type: entity
+  parent: BaseVinylDisk
+  id: VinylDiskWayStations
+  name: "vinyl disk: flower"
+  components:
+  - type: Sprite
+    state: sidewinder-vinyl-disk
+  - type: Vinyl
+    name: Flower
+    artist: Doxent
+    song:
+      path: /Audio/_Goobstation/RadioStation/music/ccmixter/DoxentFlower.ogg
+
+- type: entity
+  parent: BaseVinylDisk
+  id: VinylDiskWayStations
+  name: "vinyl disk: fallwind"
+  components:
+  - type: Sprite
+    state: sidewinder-vinyl-disk
+  - type: Vinyl
+    name: Fallwind
+    artist: 7OOP3D
+    song:
+      path: /Audio/_Goobstation/RadioStation/music/ccmixter/Fallwind.ogg
+
+- type: entity
+  parent: BaseVinylDisk
+  id: VinylDiskWayStations
+  name: "vinyl disk: intergalactic journey"
+  components:
+  - type: Sprite
+    state: sidewinder-vinyl-disk
+  - type: Vinyl
+    name: Intergalactic Journey
+    artist: spinmeister
+    song:
+      path: /Audio/_Goobstation/RadioStation/music/ccmixter/IntergalacticJourney.ogg
+
+- type: entity
+  parent: BaseVinylDisk
+  id: VinylDiskWayStations
+  name: "vinyl disk: out of touch"
+  components:
+  - type: Sprite
+    state: sidewinder-vinyl-disk
+  - type: Vinyl
+    name: Out of Touch
+    artist: Ass Over Tea Kettle
+    song:
+      path: /Audio/_Goobstation/RadioStation/music/ccmixter/OutofTouch.ogg
+
+- type: entity
   name: broken vinyl disk
   id: VinylDiskBroken
   parent: BaseItem
