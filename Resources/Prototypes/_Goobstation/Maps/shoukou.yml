@@ -1,7 +1,7 @@
 - type: gameMap
   id: Shoukou
   mapName: 'Shōkō'
-  mapPath: /Maps/_DV/shoukou.yml
+  mapPath: /Maps/_Goobstation/shoukou.yml
   minPlayers: 0
   maxPlayers: 40
   stations:
