@@ -64,6 +64,7 @@
   - type: Tag
     tags:
       - Smokable
+      - GroundHerbPackable #goobstation
   - type: Item
     size: Tiny
 
@@ -253,12 +254,21 @@
   - type: Sprite
     sprite: Objects/Misc/reagent_fillings.rsi
     state: powderpile
-    color: brown
+    color: "#8B5A2B" #goobstation. it's a brown, the default brown looks scarlet red
   - type: Construction
     graph: smokeableGroundTobacco
     node: ground
   - type: Tag
     tags:
       - Smokable
+      - GroundHerbPackable
   - type: Item
     size: Tiny
+
+- type: entity  #goobstation
+  parent: GroundTobacco
+  id: GroundTobaccoStack
+  suffix: 5
+  components:
+  - type: Stack
+    count: 5
