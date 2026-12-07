@@ -668,9 +668,6 @@
 - type: Tag # Goobstation?
   id: GrimoireGhost
 
-- type: Tag # Goobstation
-  id: GroundHerbPackable
-
 - type: Tag
   id: GunUpgradeDamage # Used by PKAUpgradeDamage:GunUpgrade to ensure mutually exclusive upgrades.
 
