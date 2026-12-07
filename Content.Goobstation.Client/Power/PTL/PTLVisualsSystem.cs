@@ -2,40 +2,58 @@
 
 using Content.Goobstation.Shared.Power.PTL;
 using Robust.Client.GameObjects;
-using Robust.Shared.Timing;
 
 namespace Content.Goobstation.Client.Power.PTL;
 
 public sealed partial class PTLVisualsSystem : EntitySystem
 {
-    [Dependency] private IGameTiming _time = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
-    public override void Update(float frameTime)
+    public override void Initialize()
     {
-        base.Update(frameTime);
+        base.Initialize();
 
-        var eqe = EntityQueryEnumerator<PTLVisualsComponent>();
-        while (eqe.MoveNext(out var uid, out var ptlv))
-            UpdateVisuals((uid, ptlv));
+        SubscribeLocalEvent<PTLVisualsComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<PTLComponent, AfterAutoHandleStateEvent>(OnHandleState);
     }
 
-    private void UpdateVisuals(Entity<PTLVisualsComponent> ent)
+    private void OnStartup(Entity<PTLVisualsComponent> ent, ref ComponentStartup args)
     {
-        if (!TryComp<SpriteComponent>(ent, out var sprite)
-        || !TryComp<PTLComponent>(ent, out var ptl))
+        if (TryComp<PTLComponent>(ent, out var ptl))
+            UpdateVisuals(ent, ptl);
+    }
+
+    private void OnHandleState(Entity<PTLComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        if (TryComp<PTLVisualsComponent>(ent, out var visuals))
+            UpdateVisuals((ent, visuals), ent.Comp);
+    }
+
+    private void UpdateVisuals(Entity<PTLVisualsComponent> ent, PTLComponent ptl)
+    {
+        if (!TryComp<SpriteComponent>(ent, out var sprite))
             return;
 
-        sprite.LayerSetVisible(PTLVisualLayers.Unpowered, ptl.Active);
+        var spriteEnt = (ent.Owner, sprite);
+        var level = Math.Clamp(ptl.ChargeLevel, 0, ent.Comp.MaxChargeStates);
 
-        var delta = (ptl.NextShotAt - _time.CurTime).Seconds;
-        var norm = Math.Clamp(delta / ptl.ShootDelay * ent.Comp.MaxChargeStates, 1, ent.Comp.MaxChargeStates);
-        sprite.LayerSetState(PTLVisualLayers.Charge, $"{ent.Comp.ChargePrefix}{(int) norm}");
+        _sprite.LayerSetVisible(spriteEnt, PTLVisualLayers.Unpowered, level == 0);
+        _sprite.LayerSetVisible(spriteEnt, PTLVisualLayers.DrawLight, level > 0 && ptl.InputActive);
+        _sprite.LayerSetVisible(spriteEnt, PTLVisualLayers.EnabledLight, level > 0 && ptl.InputEnabled);
+        _sprite.LayerSetVisible(spriteEnt, PTLVisualLayers.Firing, ptl.Firing);
+        _sprite.LayerSetVisible(spriteEnt, PTLVisualLayers.Charge, level > 0);
+
+        if (level > 0)
+            _sprite.LayerSetRsiState(spriteEnt, PTLVisualLayers.Charge, $"{ent.Comp.ChargePrefix}{level}");
     }
 }
 
-enum PTLVisualLayers : byte
+public enum PTLVisualLayers : byte
 {
     Base,
     Unpowered,
-    Charge
+    DrawLight,
+    EnabledLight,
+    Firing,
+    Charge,
 }
