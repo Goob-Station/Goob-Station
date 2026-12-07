@@ -20,13 +20,14 @@
       types:
         Heat: 1.3 #takes just a little bit more to light them on fire
   - type: Temperature # anomalocarids are benthic hydrothermal vent dwellers, they love high pressure and high heat
+    currentTemperature: 310.15
+    specificHeat: 42
+  - type: TemperatureDamage
     heatDamageThreshold: 4000
     coldDamageThreshold: 260
-    currentTemperature: 310.15
     coldDamage:
       types:
         Cold : 1 #per second, scales with temperature & other constants
-    specificHeat: 42
     heatDamage:
       types:
         Heat : 1 #per second, scales with temperature & other constants
@@ -118,6 +119,7 @@
     damage:
       types:
         Blunt: 8
+        Structural: 15 #this was subplanted into my conscious
   - type: Tag
     tags:
     - AnomalocaridClaw #this exists so they can dig through rocks
