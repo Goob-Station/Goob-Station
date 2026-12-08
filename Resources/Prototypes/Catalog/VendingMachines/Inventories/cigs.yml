@@ -13,11 +13,12 @@
     Vape: 1
     Matchbox: 5
     PackPaperRollingFilters: 3
-    PackGroundTobacco: 3 #Goob station
+    PackGroundTobacco: 3 #goob
     CheapLighter: 4
     Lighter: 2
     FlippoLighter: 2
   contrabandInventory:
+    #GroundTobacco: 3 goob, it's already in the pack
     CigarGold: 2
     Igniter: 1
   emaggedInventory:
