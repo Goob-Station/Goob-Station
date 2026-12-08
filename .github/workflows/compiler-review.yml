@@ -1,0 +1,362 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+name: "PR: Compiler Review"
+
+# Builds the PR and posts the compiler errors back to the PR as a review:
+#   - errors on lines added by the PR  -> inline review comments
+#   - errors elsewhere / build errors  -> summary comment
+# On PRs from forks the GITHUB_TOKEN is read-only (no secrets, no write
+# access), so we fall back to workflow annotations visible on the run page.
+
+on:
+  pull_request:
+    types: [ opened, reopened, synchronize, ready_for_review ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write # post reviews and PR comments
+  issues: write        # delete the bot's previous summary comments
+
+jobs:
+  compiler-review:
+    name: Compiler Review
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: github.event.pull_request.draft == false
+
+    steps:
+    - name: Enlarge swap
+      run: |
+        sudo swapoff -a
+        sudo rm -f /mnt/swapfile
+        sudo fallocate -l 12G /mnt/swapfile
+        sudo chmod 600 /mnt/swapfile
+        sudo mkswap /mnt/swapfile
+        sudo swapon /mnt/swapfile
+        free -h
+
+    - name: Checkout
+      uses: actions/checkout@v4.2.2
+
+    - name: Setup Submodule
+      run: git submodule update --init --recursive
+
+    - name: Pull engine updates
+      uses: space-wizards/submodule-dependency@v0.1.5
+
+    - name: Update Engine Submodules
+      run: |
+        cd RobustToolbox/
+        git submodule update --init --recursive
+
+    - name: Setup .NET Core
+      uses: actions/setup-dotnet@v6.0.0
+      with:
+        dotnet-version: 10.0.403
+
+    - name: Restore
+      run: dotnet restore Content.IntegrationTests/Content.IntegrationTests.csproj
+
+    - name: Build (capture errors)
+      id: build
+      continue-on-error: true # we WANT the errors, not a failed job
+      run: |
+        set -o pipefail
+        dotnet build Content.IntegrationTests/Content.IntegrationTests.csproj \
+          --configuration DebugOpt --no-restore /m -clp:ErrorsOnly \
+          2>&1 | tee build-output.log || true
+
+    - name: Parse and post review
+      if: always()
+      uses: actions/github-script@v7
+      with:
+        script: |
+          const fs = require('fs');
+
+          // Fingerprint used to find (and clean up) our own previous posts.
+          const MARKER = '<!-- compiler-review -->';
+
+          // ------------------------------------------------------------------
+          // 1. Read the build log
+          // ------------------------------------------------------------------
+          let log = '';
+          try {
+            log = fs.readFileSync('build-output.log', 'utf8');
+          } catch (e) {
+            core.warning('Could not read build-output.log');
+            return;
+          }
+
+          const lines = log.split('\n');
+
+          // ------------------------------------------------------------------
+          // 2. Parse compiler diagnostics
+          //    Roslyn format: path/to/File.cs(12,3): error CS0103: message [Project]
+          // ------------------------------------------------------------------
+          const fileErrRe = /^(.+?)\((\d+)(?:,(\d+))?\):\s*error\s+([A-Za-z]+\d+):\s*(.*?)(?:\s*\[[^\]]*\])?\s*$/;
+
+          const errors = [];      // { path, line, col, code, message }
+          const otherErrors = []; // build-level errors not tied to a file (MSB, NU, ...)
+          const seen = new Set();
+          const seenOther = new Set();
+
+          for (const raw of lines) {
+            const line = raw.replace(/\s+$/, '');
+
+            const m = line.match(fileErrRe);
+            if (m) {
+              const [, path, lineStr, colStr, code, message] = m;
+              const key = `${path}:${lineStr}:${colStr}:${code}:${message}`;
+              if (seen.has(key)) continue;
+              seen.add(key);
+
+              const entry = {
+                path: path.replace(/^\.\//, '').replace(/\\/g, '/'),
+                line: parseInt(lineStr, 10),
+                col: colStr ? parseInt(colStr, 10) : 1,
+                code,
+                message: message.trim(),
+              };
+
+              if (code.startsWith('CS') || code.startsWith('BC')) {
+                errors.push(entry);
+              } else {
+                otherErrors.push(entry);
+              }
+              continue;
+            }
+
+            // Capture non-file errors (MSB, NU, etc.)
+            const anyErr = line.match(/(?:^|[\s:])error\s+([A-Za-z]+\d+):\s*(.*)$/);
+            if (anyErr && !line.includes('warning')) {
+              const msg = anyErr[2].trim();
+              const key = `${anyErr[1]}:${msg}`;
+              if (!seenOther.has(key)) {
+                seenOther.add(key);
+                otherErrors.push({ code: anyErr[1], message: msg });
+              }
+            }
+          }
+
+          // ------------------------------------------------------------------
+          // 3. Fork PRs: GITHUB_TOKEN is read-only and no secrets are passed,
+          //    so we cannot post reviews/comments. Fall back to workflow
+          //    annotations, which are visible on the run's Checks page.
+          // ------------------------------------------------------------------
+          const headRepo = context.payload.pull_request.head.repo;
+          const isFork = !headRepo || headRepo.full_name !== `${context.repo.owner}/${context.repo.repo}`;
+
+          if (isFork) {
+            const MAX_ANNOTATIONS = 50;
+            let count = 0;
+            for (const err of errors) {
+              if (count++ >= MAX_ANNOTATIONS) {
+                core.warning('Too many errors to annotate — truncated.');
+                break;
+              }
+              core.error(`${err.code}: ${err.message}`, {
+                title: `Compiler error (${err.code})`,
+                file: err.path,
+                startLine: err.line,
+                endLine: err.line,
+              });
+            }
+            for (const e of otherErrors) {
+              core.error(`${e.code}: ${e.message}`, { title: `Build error (${e.code})` });
+            }
+            if (errors.length === 0 && otherErrors.length === 0) {
+              core.info('No compiler errors found.');
+            } else {
+              core.notice(
+                `${errors.length} compiler error(s), ${otherErrors.length} build error(s) — ` +
+                'see annotations on this run (reviews cannot be posted on fork PRs).');
+            }
+            return;
+          }
+
+          const prNumber = context.issue.number;
+
+          // ------------------------------------------------------------------
+          // 4. Get the PR diff: which file:line pairs were added in this PR?
+          //    Only lines on the "new" side of the diff can receive inline
+          //    review comments via the API.
+          // ------------------------------------------------------------------
+          const diffLines = new Set(); // "path:line" for lines added in this PR
+
+          try {
+            // github.paginate fetches every page automatically (PRs can touch >100 files)
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: prNumber,
+              per_page: 100,
+            });
+
+            for (const f of files) {
+              if (!f.patch) continue; // binary or too-large files have no patch
+              let newLineNo = 0;
+              let inHunk = false;
+              for (const pl of f.patch.split('\n')) {
+                if (pl.startsWith('@@')) {
+                  // hunk header: @@ -oldStart,oldLen +newStart,newLen @@
+                  const match = pl.match(/\+(\d+)/);
+                  if (match) newLineNo = parseInt(match[1], 10);
+                  inHunk = true;
+                } else if (!inHunk) {
+                  continue; // skip diff/file metadata before the first hunk
+                } else if (pl.startsWith('+')) {
+                  diffLines.add(`${f.filename}:${newLineNo}`);
+                  newLineNo++;
+                } else if (pl.startsWith('-')) {
+                  // deleted line — does not consume a new-file line number
+                } else {
+                  newLineNo++; // context line
+                }
+              }
+            }
+          } catch (e) {
+            core.warning(`Could not fetch PR diff: ${e.message}`);
+          }
+
+          // ------------------------------------------------------------------
+          // 5. Split errors:
+          //    - on lines added by the PR -> inline review comments
+          //    - everywhere else          -> summary text
+          // ------------------------------------------------------------------
+          const inlineComments = [];
+          const summaryErrors = [];
+
+          for (const err of errors) {
+            const key = `${err.path}:${err.line}`;
+            if (diffLines.has(key)) {
+              inlineComments.push({
+                path: err.path,
+                line: err.line,
+                body: `**${err.code}**: ${err.message}`,
+              });
+            } else {
+              summaryErrors.push(`- \`${err.path}:${err.line}\` **${err.code}**: ${err.message}`);
+            }
+          }
+
+          // Merge multiple errors on the same file:line into one inline comment
+          const inlineMap = new Map();
+          for (const c of inlineComments) {
+            const k = `${c.path}:${c.line}`;
+            if (inlineMap.has(k)) {
+              inlineMap.get(k).body += `\n${c.body}`;
+            } else {
+              inlineMap.set(k, { ...c });
+            }
+          }
+          const finalInline = [...inlineMap.values()];
+
+          // ------------------------------------------------------------------
+          // 6. Compose the report body
+          // ------------------------------------------------------------------
+          const hasErrors = errors.length > 0 || otherErrors.length > 0;
+
+          let reviewBody = `${MARKER}\n## :wrench: Compiler Review\n\n`;
+
+          if (!hasErrors) {
+            reviewBody += ':white_check_mark: **No compiler errors found.**\n';
+          } else {
+            reviewBody += `Found **${errors.length}** compiler error(s)`;
+            if (otherErrors.length > 0) reviewBody += ` and **${otherErrors.length}** build error(s)`;
+            reviewBody += '.\n\n';
+
+            if (finalInline.length > 0) {
+              reviewBody += `### Errors on lines added by this PR (${finalInline.length} location(s), see inline comments)\n`;
+              for (const c of finalInline) {
+                reviewBody += `- \`${c.path}:${c.line}\`\n`;
+              }
+              reviewBody += '\n';
+            }
+
+            if (summaryErrors.length > 0) {
+              reviewBody += '### Other errors (not on lines added by this PR)\n';
+              reviewBody += summaryErrors.join('\n') + '\n\n';
+            }
+
+            if (otherErrors.length > 0) {
+              reviewBody += '### Build-level errors\n';
+              for (const e of otherErrors) {
+                reviewBody += `- **${e.code}**: ${e.message}\n`;
+              }
+              reviewBody += '\n';
+            }
+
+            reviewBody += '> To reproduce locally: `dotnet build Content.IntegrationTests/Content.IntegrationTests.csproj --configuration DebugOpt`\n';
+          }
+
+          // GitHub body limit is 65536 chars
+          if (reviewBody.length > 60000) {
+            reviewBody = reviewBody.slice(0, 59000) + '\n\n... (truncated)\n';
+          }
+
+          // ------------------------------------------------------------------
+          // 7. Clean up the bot's previous summary comment(s), if any.
+          //    Issue comments can be deleted (we are the author); submitted
+          //    reviews CANNOT (GitHub API restriction), so old reviews stay in
+          //    the timeline — their inline threads collapse as "Outdated" once
+          //    the underlying lines change. A clean build also removes a stale
+          //    "errors found" comment automatically.
+          // ------------------------------------------------------------------
+          try {
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: prNumber,
+              per_page: 100,
+            });
+            for (const c of comments) {
+              if (c.body && c.body.includes(MARKER)) {
+                await github.rest.issues.deleteComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  comment_id: c.id,
+                });
+                core.info(`Deleted previous bot comment ${c.id}.`);
+              }
+            }
+          } catch (e) {
+            core.warning(`Could not clean up previous comments: ${e.message}`);
+          }
+
+          // ------------------------------------------------------------------
+          // 8. Post
+          // ------------------------------------------------------------------
+          if (!hasErrors) {
+            core.info('No compiler errors — nothing to post.');
+            return;
+          }
+
+          if (finalInline.length > 0) {
+            // Inline review comments
+            await github.rest.pulls.createReview({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: prNumber,
+              event: 'COMMENT',
+              body: reviewBody,
+              comments: finalInline.map(c => ({
+                path: c.path,
+                line: c.line,
+                body: c.body,
+              })),
+            });
+            core.info(`Posted review with ${finalInline.length} inline comment(s).`);
+          } else {
+            // No inline-able errors — just a summary comment
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: prNumber,
+              body: reviewBody,
+            });
+            core.info('Posted summary comment (no inline comments).');
+          }
