@@ -33,7 +33,7 @@
     doAfterDuration: 4.0
   - type: MeleeWeapon
     wideAnimationRotation: -135
-    attackRate: 1.5
+    attackRate: 1.6
     damage:
       types:
         Slash: 12
