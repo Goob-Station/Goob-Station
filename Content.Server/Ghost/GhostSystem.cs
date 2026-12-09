@@ -17,7 +17,7 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
 using Content.Shared.Examine;
 using Content.Shared.Eye;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Follower;
 using Content.Shared.Ghost;
 using Content.Shared.Mind;
@@ -224,7 +224,7 @@ namespace Content.Server.Ghost
             component.TimeOfDeath = time;
         }
 
-        private void OnGhostShutdown(EntityUid uid, GhostComponent component, ComponentShutdown args)
+        private void OnGhostShutdown(EntityUid uid, GhostComponent component, ref ComponentShutdown args)
         {
             // Perf: If the entity is deleting itself, no reason to change these back.
             if (Terminating(uid))
