@@ -8,8 +8,8 @@
   - type: Projectile
     damage:
       types:
-        Piercing: 20
-      armorPenetration: 0.4
+        Piercing: 26
+      armorPenetration: 0.6
 
 - type: entity
   id: BulletLightRifleStun
