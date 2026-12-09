@@ -125,7 +125,7 @@
   recipeUnlocks:
   - WeaponPistolArbitrator
   - WeaponCatastrophe
-  position: 3,4
+  position: 4,4
   technologyPrerequisites:
   - AdvancedRiotControl
 
