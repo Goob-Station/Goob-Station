@@ -21,7 +21,7 @@ namespace Content.Shared._DV.Harpy
             _actionsSystem.AddAction(uid, ref component.MidiAction, component.MidiActionId);
         }
 
-        private void OnShutdown(EntityUid uid, HarpySingerComponent component, ComponentShutdown args)
+        private void OnShutdown(EntityUid uid, HarpySingerComponent component, ref ComponentShutdown args)
         {
             _actionsSystem.RemoveAction(uid, component.MidiAction);
         }
