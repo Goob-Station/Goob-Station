@@ -252,11 +252,10 @@
           damage:
           # todo scale with temp like SS13
           # Goob - Cryo buff till temp scaling is implemented
-            Airloss: -9 # Goob - Cryobuff
-            Brute: -9 # Goob - Cryobuff
-            Burn: -9 # Goob - Cryobuff
-            Toxin: -6 # Goob - Cryobuff
-          # Omu Start -- add bloddloss back to cryox
+            Airloss: -2 # Goob - Cryobuff
+            Brute: -4 # Goob - Cryobuff
+            Burn: -4 # Goob - Cryobuff
+            Toxin: -2 # Goob - Cryobuff
         - !type:ModifyBloodLevel
           conditions:
           - !type:TemperatureCondition
@@ -1641,15 +1640,24 @@
   metabolisms:
     Medicine:
       effects:
+      # Goob - start slown healing whit no damage limit-
       - !type:EvenHealthChange
         conditions:
         - !type:TemperatureCondition
           max: 213.0
+        damage:
+          Brute: -3
+          Burn: -3
+      - !type:EvenHealthChange
+        conditions:
+        - !type:TemperatureCondition
+          max: 213.0
+        #goob end
         - !type:TotalDamageCondition
           min: 199.9
         damage:
-          Brute: -2
-          Burn: -2
+          Brute: -6 #Goob - balance
+          Burn: -6 #Goob - balance
       - !type:EvenHealthChange
         conditions:
         - !type:TemperatureCondition
@@ -1657,8 +1665,8 @@
         - !type:TotalDamageCondition
           min: 500
         damage:
-          Brute: -4
-          Burn: -4
+          Brute: -9 #Goob - balance
+          Burn: -9 #Goob - balance
 
 - type: reagent
   id: Necrosol
