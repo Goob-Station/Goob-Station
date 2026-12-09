@@ -485,6 +485,8 @@
       - state: equipped-HEAD-feroxi
       head-hydrakin:
       - state: equipped-HEAD-hydrakin
+      head-anomalocarid:
+      - state: equipped-HEAD-anomalocarid
   - type: ContainerContainer
     containers:
       mod-part-stored: !type:ContainerSlot
@@ -506,6 +508,8 @@
       - state: equipped-HEAD-sealed-feroxi
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
+      head-anomalocarid:
+      - state: equipped-HEAD-sealed-anomalocarid
   - type: Armor
     modifiers:
       coefficients:
@@ -632,6 +636,8 @@
       - state: equipped-HEAD-vox
       head-hydrakin:
       - state: equipped-HEAD-hydrakin
+      head-anomalocarid:
+      - state: equipped-HEAD-anomalocarid
   - type: Sprite
     sprite: _Goobstation/Clothing/Head/Modsuits/captain.rsi
     layers:
@@ -663,6 +669,8 @@
       - state: equipped-HEAD-sealed-feroxi
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
+      head-anomalocarid:
+      - state: equipped-HEAD-sealed-anomalocarid
   - type: Armor
     traumaDeductions:
       Dismemberment: 0.3
@@ -723,6 +731,8 @@
       - state: equipped-HEAD-feroxi
       head-hydrakin:
       - state: equipped-HEAD-hydrakin
+      head-anomalocarid:
+      - state: equipped-HEAD-anomalocarid
   - type: Sprite
     sprite: _Goobstation/Clothing/Head/Modsuits/brigmed.rsi
     layers:
@@ -754,6 +764,8 @@
       - state: equipped-HEAD-sealed-feroxi
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
+      head-anomalocarid:
+      - state: equipped-HEAD-sealed-anomalocarid
   - type: Armor
     traumaDeductions:
       Dismemberment: 0.3
