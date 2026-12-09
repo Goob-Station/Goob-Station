@@ -376,3 +376,30 @@
     damageCoefficient: 0.75
   - type: FlashSoundSuppression
   - type: FaceHuggerBlocker
+
+- type: entity
+  parent: ClothingHeadHelmetWizardHelm # Goob edit
+  id: ClothingHeadHelmetWizardHelmCC
+  name: CC wizard helm
+  description: Strange-looking helmet that most certainly belongs to a real magic user. Doesn't count as wizard hat. Now CC approved! # Goob edit
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Head/Helmets/ccwizardhelm.rsi
+  - type: Clothing
+    sprite: _Goobstation/Clothing/Head/Helmets/ccwizardhelm.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 0.3
+    coolingCoefficient: 0.8
+  - type: FireProtection
+    reduction: 0.2
+  - type: Armor # Goobstation
+    coverage:
+    - Head
+    modifiers:
+      coefficients:
+        Blunt: 0.2
+        Slash: 0.2
+        Piercing: 0.2
+        Heat: 0.2
+  #     Radiation: 0.1
+  #     Caustic: 0.1
