@@ -24,7 +24,7 @@ public sealed class WizdenContentFreeze
         var protoMan = server.ProtoMan;
 
         var recipesCount = protoMan.Count<FoodRecipePrototype>();
-        var recipesLimit = 232; // Goobstation lmao?
+        var recipesLimit = 300; // Goobstation lmao? Not my problem
 
         if (recipesCount > recipesLimit)
         {

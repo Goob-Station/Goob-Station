@@ -30,7 +30,7 @@
   components:
   - type: StationEvent
     earliestStart: 50
-    weight: 3
+    weight: 2.2
     duration: 50
     minimumPlayers: 50
     chaos:
@@ -52,7 +52,7 @@
   components:
   - type: StationEvent
     earliestStart: 50
-    weight: 2.5
+    weight: 1.8
     duration: 50
     minimumPlayers: 50
     chaos:
