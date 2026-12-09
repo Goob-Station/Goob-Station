@@ -19,6 +19,6 @@
     requirement:
       !type:DepartmentTimeRequirement
       department: Security
-      time: 40h
+      time: 30h 
   equipment:
     belt: ClothingBeltSheathStunswordFilled
