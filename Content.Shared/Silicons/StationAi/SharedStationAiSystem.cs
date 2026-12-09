@@ -25,7 +25,7 @@ using Content.Shared.Power.EntitySystems;
 using Content.Shared.Repairable;
 using Content.Shared.StationAi;
 using Content.Shared.Verbs;
-using Content.Shared.Wall; 
+using Content.Shared.Wall;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
@@ -38,6 +38,7 @@ using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Content.Shared._CorvaxNext.Silicons.Borgs;
 using System.Diagnostics.CodeAnalysis;
+using Content.Goobstation.Common.Silicons.Components;
 
 namespace Content.Shared.Silicons.StationAi;
 
@@ -199,12 +200,14 @@ public abstract partial class SharedStationAiSystem : EntitySystem
             return;
         }
 
-        // goobstation - AI machine vision
-        if (ent.Comp.Enabled && (targetXform.Anchored || HasComp<WallMountComponent>(args.Target)) && PowerReceiver.IsPowered(args.Target))
+        // <Goob> - AI machine vision
+        if (ent.Comp.Enabled && (targetXform.Anchored || HasComp<WallMountComponent>(args.Target))
+            && (PowerReceiver.IsPowered(args.Target) || HasComp<AiDigitalWiresComponent>(args.Target))) // AI can undo its own power cuts
         {
             args.Result = BoundUserInterfaceRangeResult.Pass;
             return;
         }
+        // </Goob>
 
         var targetTile = Maps.LocalToTile(targetXform.GridUid.Value, grid, targetXform.Coordinates);
 
@@ -235,15 +238,16 @@ public abstract partial class SharedStationAiSystem : EntitySystem
             return;
         }
 
-        // goobstation - AI machine vision
+        // <Goob> - AI machine vision
         if (TryComp<StationAiWhitelistComponent>(target, out var whitelist)
             && whitelist.Enabled
             && (targetXform.Anchored || HasComp<WallMountComponent>(target))
-            && PowerReceiver.IsPowered(target))
+            && (PowerReceiver.IsPowered(target) || HasComp<AiDigitalWiresComponent>(target))) // Goob - AI can undo its own power cuts
         {
             args.InRange = true;
             return;
         }
+        // </Goob>
 
         // Validate it's in camera range yes this is expensive.
         // Yes it needs optimising
