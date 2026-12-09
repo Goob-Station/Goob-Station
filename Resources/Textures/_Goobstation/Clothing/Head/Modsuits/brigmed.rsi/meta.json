@@ -52,6 +52,14 @@
     {
       "name": "equipped-HEAD-sealed-hydrakin",
       "directions": 4
+    },
+    {
+      "name": "equipped-HEAD-anomalocarid",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HEAD-sealed-anomalocarid",
+      "directions": 4
     }
   ]
 }
