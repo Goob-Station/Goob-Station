@@ -12,6 +12,7 @@
   - type: Icon
     sprite: Mobs/Species/Gingerbread/parts.rsi
     state: full
+  - type: MomentumSteering # Goobstation - No steer
   - type: Body
     prototype: Gingerbread
     requiredLegs: 2

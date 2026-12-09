@@ -7,6 +7,7 @@
   id: BaseMobVulpkanin
   abstract: true
   components:
+  - type: MomentumSteering # Goobstation - No steer
   - type: HumanoidAppearance
     species: Vulpkanin
   - type: Hunger

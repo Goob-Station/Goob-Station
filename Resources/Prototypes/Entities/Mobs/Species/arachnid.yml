@@ -82,6 +82,7 @@
     understands:
     - TauCetiBasic
     - Chittin # Until they have a species-specific
+  - type: MomentumSteering # Goobstation - No steer
   - type: Sprite # I'd prefer if these maps were better. Insert map pun here.
     layers:
       - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # Floof

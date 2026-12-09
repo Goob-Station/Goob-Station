@@ -9,6 +9,7 @@
   id: BaseMobSkeletonPerson
   abstract: true
   components:
+  - type: MomentumSteering # Goobstation - No steer
   - type: Carriable # Goobstation
   - type: HumanoidAppearance
     species: Skeleton

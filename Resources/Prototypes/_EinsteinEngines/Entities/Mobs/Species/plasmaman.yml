@@ -4,6 +4,7 @@
   name: Urist McPlasma
   abstract: true
   components:
+  - type: MomentumSteering # Goobstation - No steer
   - type: Barotrauma # Goob
     protectionSlots:
     - head

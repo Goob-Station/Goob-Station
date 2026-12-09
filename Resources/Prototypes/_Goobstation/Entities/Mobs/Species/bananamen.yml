@@ -6,6 +6,7 @@
   name: Urist McPotassium
   abstract: true
   components:
+  - type: MomentumSteering # Goobstation - No steer
   - type: Hunger
   - type: Icon
     sprite: _Goobstation/Mobs/Species/BananaMen/parts.rsi
