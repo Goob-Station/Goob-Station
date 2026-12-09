@@ -50,11 +50,11 @@
       required: true
       defaultMarkings: [ AnomalocaridGrabbersDefault ]
     Head:
-      points: 1
+      points: 2
       required: true
       defaultMarkings: [ AnomalocaridEyeshine ]
     Chest:
-      points: 1
+      points: 2
       required: false
     Tail:
       points: 1
@@ -70,7 +70,7 @@
       points: 4
       required: false
     Overlay:
-      points: 3
+      points: 5
       required: false
     Snout:
       points: 1

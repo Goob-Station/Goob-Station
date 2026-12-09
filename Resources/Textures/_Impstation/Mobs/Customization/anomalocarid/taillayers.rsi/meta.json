@@ -54,6 +54,30 @@
         {
             "name": "wings4_secondary_behind",
             "directions": 4
+        },
+        {
+            "name": "tentacles_primary_front",
+            "directions": 4
+        },
+        {
+            "name": "tentacles_primary_behind",
+            "directions": 4
+        },
+        {
+            "name": "tentacles_secondary_front",
+            "directions": 4
+        },
+        {
+            "name": "tentacles_secondary_behind",
+            "directions": 4
+        },
+        {
+            "name": "tentacles_tertiary_front",
+            "directions": 4
+        },
+        {
+            "name": "tentacles_tertiary_behind",
+            "directions": 4
         }
     ]
 }
