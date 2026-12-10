@@ -10,19 +10,30 @@ using Content.Shared.Wires;
 
 namespace Content.Server.Wires;
 
+/// <summary>
+/// Whether the station AI disabled a wire, and whether crew also cut it by hand.
+/// </summary>
+public enum DigitalWireState : byte
+{
+    None,
+    AiDisabled,
+    AiDisabledHandCut,
+}
+
 public sealed partial class Wire
 {
+    [ViewVariables]
+    public DigitalWireState DigitalState { get; set; }
+
     /// <summary>
     /// Whether the station AI disabled this wire.
     /// </summary>
-    [ViewVariables]
-    public bool IsDigital { get; set; }
+    public bool IsDigital => DigitalState != DigitalWireState.None;
 
     /// <summary>
     /// Whether crew cut a wire that the AI had disabled.
     /// </summary>
-    [ViewVariables]
-    public bool IsHandCut { get; set; }
+    public bool IsHandCut => DigitalState == DigitalWireState.AiDisabledHandCut;
 
     /// <summary>
     /// What the wire looks like: AI disables are invisible.
@@ -65,13 +76,12 @@ public sealed partial class WiresSystem
         if (disable && _aiPower.IsPowered(uid) && (wire.Action == null || wire.Action.Cut(user, wire)))
         {
             wire.IsCut = true;
-            wire.IsDigital = true;
+            wire.DigitalState = DigitalWireState.AiDisabled;
         }
         else if (enable && (wire.IsHandCut || wire.Action == null || wire.Action.Mend(user, wire)))
         {
             wire.IsCut = wire.IsHandCut;
-            wire.IsDigital = false;
-            wire.IsHandCut = false;
+            wire.DigitalState = DigitalWireState.None;
         }
         else
         {
@@ -108,11 +118,11 @@ public sealed partial class WiresSystem
         {
             case WiresAction.Cut when !wire.IsHandCut:
                 Tool.PlayToolSound(toolEntity, tool, null);
-                wire.IsHandCut = true;
+                wire.DigitalState = DigitalWireState.AiDisabledHandCut;
                 break;
             case WiresAction.Mend when wire.IsHandCut:
                 Tool.PlayToolSound(toolEntity, tool, null);
-                wire.IsHandCut = false;
+                wire.DigitalState = DigitalWireState.AiDisabled;
                 break;
             case WiresAction.Pulse when !wire.IsHandCut:
                 Audio.PlayPvs(wires.PulseSound, uid);
@@ -149,8 +159,7 @@ public sealed partial class WiresSystem
                 wire.IsCut = false;
             }
 
-            wire.IsDigital = false;
-            wire.IsHandCut = false;
+            wire.DigitalState = DigitalWireState.None;
             wire.Action?.Update(wire);
         }
     }
