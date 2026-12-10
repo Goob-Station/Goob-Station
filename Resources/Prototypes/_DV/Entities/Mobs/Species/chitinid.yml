@@ -5,6 +5,7 @@
   id: BaseMobChitinid
   abstract: true
   components:
+  - type: MomentumSteering # Goobstation - No steer
   - type: HumanoidAppearance
     species: Chitinid
     hideLayersOnEquip:

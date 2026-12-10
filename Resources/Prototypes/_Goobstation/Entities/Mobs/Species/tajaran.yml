@@ -6,6 +6,7 @@
   id: BaseMobTajaran
   abstract: true
   components:
+  - type: MomentumSteering # Goobstation - No steer
   - type: Hunger
   - type: Thirst
   - type: Sprite # smaller size

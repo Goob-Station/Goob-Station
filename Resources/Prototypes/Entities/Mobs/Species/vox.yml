@@ -5,6 +5,7 @@
   id: BaseMobVox
   abstract: true
   components:
+  - type: MomentumSteering # Goobstation - No steer
   - type: Disgust # Vox are better at handling disgust
     accumulationMultiplier: 0.75
     reductionRate: 3

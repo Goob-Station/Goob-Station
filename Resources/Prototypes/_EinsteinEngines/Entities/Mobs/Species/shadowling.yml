@@ -6,6 +6,7 @@
   categories: [HideSpawnMenu]
   abstract: true
   components:
+  - type: MomentumSteering # Goobstation - No steer
   - type: Absorbable # idk why
   - type: HumanoidAppearance
     species: Shadowling

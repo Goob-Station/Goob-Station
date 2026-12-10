@@ -28,6 +28,7 @@
     hideLayersOnEquip:
     - Hair
     - Snout
+  - type: MomentumSteering # Goobstation - No steer
   - type: Inventory
     femaleDisplacements:
       jumpsuit:

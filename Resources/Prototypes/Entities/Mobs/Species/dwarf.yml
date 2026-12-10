@@ -12,6 +12,7 @@
   - type: Icon
     sprite: Mobs/Species/Human/parts.rsi
     state: full
+  - type: MomentumSteering # Goobstation - No steer
   - type: Respirator
     damage:
       types:

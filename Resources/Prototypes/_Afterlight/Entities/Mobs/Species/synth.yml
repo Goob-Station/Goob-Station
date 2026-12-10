@@ -5,6 +5,7 @@
   id: BaseMobSynth
   name: Urist McBeeper
   components:
+  - type: MomentumSteering # Goobstation - No steer
   - type: LanguageKnowledge
     speaks:
     - TauCetiBasic

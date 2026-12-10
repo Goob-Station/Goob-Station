@@ -23,6 +23,7 @@
   - type: Body
     prototype: Diona
     requiredLegs: 2
+  - type: MomentumSteering # Goobstation - No steer
   - type: Damageable
     damageContainer: Biological
     damageModifierSet: Diona
