@@ -1,12 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Silicons.StationAi;
 using Content.Shared.Wires;
+using Robust.Client.Player;
 using Robust.Client.UserInterface;
 
 namespace Content.Client.Wires.UI
 {
     public sealed class WiresBoundUserInterface : BoundUserInterface
     {
+        [Dependency] private IPlayerManager _player = default!; // Goob
+
         [ViewVariables]
         private WiresMenu? _menu;
 
@@ -24,7 +28,20 @@ namespace Content.Client.Wires.UI
         protected override void UpdateState(BoundUserInterfaceState state)
         {
             base.UpdateState(state);
-            _menu?.Populate((WiresBoundUserInterfaceState) state);
+
+            // <Goob>
+            var wiresState = (WiresBoundUserInterfaceState) state;
+
+            if (_player.LocalEntity is { } local && EntMan.HasComponent<StationAiHeldComponent>(local))
+            {
+                foreach (var wire in wiresState.WiresList)
+                {
+                    wire.IsCut |= wire.IsDigital;
+                }
+            }
+
+            _menu?.Populate(wiresState);
+            // </Goob>
         }
 
         public void PerformAction(int id, WiresAction action)
