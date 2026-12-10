@@ -1,10 +1,9 @@
-using System.Numerics;
+using Content.Goobstation.Common.Lavaland.Mobs;
 using Content.Goobstation.Common.Stunnable;
 using Content.Goobstation.Shared.ModSuits.Components;
 using Content.Goobstation.Shared.ModSuits.Systems;
 using Content.Shared._Goobstation.Wizard.Projectiles;
 using Content.Shared._Lavaland.Atmos;
-using Content.Shared._Lavaland.Mobs;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Buckle.Components;
@@ -30,6 +29,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Timing;
+using System.Numerics;
 
 namespace Content.Goobstation.Shared.ModSuits.Modules;
 
