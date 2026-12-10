@@ -1,7 +1,7 @@
 - type: gameMap
   id: Exo
   mapName: 'Exo'
-  mapPath: /Maps/exo.yml
+  mapPath: /Maps/_Goobstation/exo.yml
   minPlayers: 25
   maxPlayers: 70
   stations:
