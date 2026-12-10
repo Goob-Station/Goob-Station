@@ -3,6 +3,7 @@ using Content.Goobstation.Common.Silicons.Components;
 using Content.Server.Power.Components;
 using Content.Server.Silicons.StationAi;
 using Content.Shared.Database;
+using Content.Shared.Popups;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.Tools.Components;
@@ -101,7 +102,7 @@ public sealed partial class WiresSystem
 
     private void RefuseAiWireAction(EntityUid uid, EntityUid user)
     {
-        _popupSystem.PopupEntity(Loc.GetString("station-ai-digital-wire-refused"), uid, user);
+        _popupSystem.PopupEntity(Loc.GetString("station-ai-digital-wire-refused"), uid, user, PopupType.MediumCaution);
     }
 
     /// <summary>
