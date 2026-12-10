@@ -63,9 +63,10 @@
     containers:
       board: [ DoorElectronicsRobotics ]
   - type: Sprite
-    sprite: _Goobstation/Structures/Doors/Airlocks/Glass/robotics.rsi
+    sprite: Structures/Doors/Airlocks/Glass/science.rsi
+    #sprite: _Goobstation/Structures/Doors/Airlocks/Glass/robotics.rsi # literally violates palette??
   - type: PaintableAirlock
     department: Science
     group: Glass
   - type: Wires
-    layoutId: AirlockScience
+    layoutId: AirlockRobotics
