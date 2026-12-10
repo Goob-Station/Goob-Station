@@ -205,10 +205,10 @@
   name: NTR handheld fax
   parent: HandheldFax
   id: HandheldFaxNTR
-  suffix: CentComm Official
+  suffix: NTR
   components:
   - type: FaxMachine
-    name: "CentComm Official"
+    name: "NTR"
   - type: Item
     size: Normal
     sprite: _Goobstation/Objects/Tools/official_fax.rsi
