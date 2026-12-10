@@ -24,7 +24,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Wires;
 
-public sealed class WiresSystem : SharedWiresSystem
+public sealed partial class WiresSystem : SharedWiresSystem // Goob - made partial
 {
     [Dependency] private readonly IPrototypeManager _protoMan = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
@@ -399,6 +399,11 @@ public sealed class WiresSystem : SharedWiresSystem
     {
         var player = args.Actor;
 
+        // <Goob> - Station AI digital wires
+        if (TryAiWireAction(uid, component, args))
+            return;
+        // </Goob>
+
         if (!TryComp(player, out HandsComponent? handsComponent))
         {
             _popupSystem.PopupEntity(Loc.GetString("wires-component-ui-on-receive-message-no-hands"), uid, player);
@@ -477,6 +482,8 @@ public sealed class WiresSystem : SharedWiresSystem
 
     private void OnMapInit(EntityUid uid, WiresComponent component, MapInitEvent args)
     {
+        EnsureAiWhitelist(uid); // Goob - AI access to powered devices
+
         if (!string.IsNullOrEmpty(component.LayoutId))
             SetOrCreateWireLayout(uid, component);
 
@@ -542,8 +549,8 @@ public sealed class WiresSystem : SharedWiresSystem
         var clientList = new List<ClientWire>();
         foreach (var entry in wires.WiresList)
         {
-            clientList.Add(new ClientWire(entry.Id, entry.IsCut, entry.Color,
-                entry.Letter));
+            clientList.Add(new ClientWire(entry.Id, entry.ShownCut, entry.Color, // Goob - was IsCut
+                entry.Letter, entry.IsDigital)); // Goob - IsDigital
 
             var statusData = entry.Action?.GetStatusLightData(entry);
             if (statusData != null && entry.Action?.StatusKey != null)
@@ -660,7 +667,7 @@ public sealed class WiresSystem : SharedWiresSystem
                     return;
                 }
 
-                if (wire.IsCut)
+                if (wire.ShownCut) // Goob - was IsCut
                 {
                     _popupSystem.PopupCursor(Loc.GetString("wires-component-ui-on-receive-message-cannot-cut-cut-wire"), user);
                     return;
@@ -674,7 +681,7 @@ public sealed class WiresSystem : SharedWiresSystem
                     return;
                 }
 
-                if (!wire.IsCut)
+                if (!wire.ShownCut) // Goob - was IsCut
                 {
                     _popupSystem.PopupCursor(Loc.GetString("wires-component-ui-on-receive-message-cannot-mend-uncut-wire"), user);
                     return;
@@ -688,7 +695,7 @@ public sealed class WiresSystem : SharedWiresSystem
                     return;
                 }
 
-                if (wire.IsCut)
+                if (wire.ShownCut) // Goob - was IsCut
                 {
                     _popupSystem.PopupCursor(Loc.GetString("wires-component-ui-on-receive-message-cannot-pulse-cut-wire"), user);
                     return;
@@ -737,6 +744,16 @@ public sealed class WiresSystem : SharedWiresSystem
             wires.WiresQueue.Remove(id);
             return;
         }
+
+        // <Goob>
+        if (wire.IsDigital)
+        {
+            HandleDigitalWire(used, toolEntity, tool, wire, action, wires);
+            AfterPhysicalWireAction(used, wire, wires);
+            wires.WiresQueue.Remove(id);
+            return;
+        }
+        // </Goob>
 
         switch (action)
         {
@@ -803,6 +820,7 @@ public sealed class WiresSystem : SharedWiresSystem
         }
 
         wire.Action?.Update(wire);
+        AfterPhysicalWireAction(used, wire, wires); // Goob - Station AI digital wires
         wires.WiresQueue.Remove(id);
     }
 
@@ -892,7 +910,7 @@ public sealed class WiresSystem : SharedWiresSystem
     #endregion
 }
 
-public sealed class Wire
+public sealed partial class Wire // Goob - made partial
 {
     /// <summary>
     /// The entity that registered the wire.
