@@ -80,6 +80,10 @@
         {
             "name": "up-equipped-MASK-synth",
             "directions": 4
+        },
+        {
+            "name": "equipped-MASK-anomalocarid",
+            "directions": 4
         }
     ]
 }

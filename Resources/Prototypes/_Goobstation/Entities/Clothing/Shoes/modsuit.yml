@@ -273,6 +273,8 @@
       - state: equipped-FEET-sealed-vox
       shoes-hydrakin:
       - state: equipped-FEET-sealed-hydrakin
+      shoes-anomalocarid:
+      - state: equipped-FEET-sealed-anomalocarid
   - type: FireProtection # lmao
     reduction: 0.25
 
@@ -348,7 +350,9 @@
       - state: equipped-FEET-sealed-vox
       shoes-hydrakin:
       - state: equipped-FEET-sealed-hydrakin
-  
+      shoes-anomalocarid:
+      - state: equipped-FEET-sealed-anomalocarid
+
 - type: entity
   parent: ClothingShoesBase
   id: ClothingModsuitBootsBrigMed
@@ -387,6 +391,8 @@
       - state: equipped-FEET-sealed-feroxi
       shoes-reptilian:
       - state: equipped-FEET-sealed-reptilian
+      shoes-anomalocarid:
+      - state: equipped-FEET-sealed-anomalocarid
   - type: ClothingSlowOnDamageModifier
     modifier: 0.5
   - type: ModifyStandingUpTime

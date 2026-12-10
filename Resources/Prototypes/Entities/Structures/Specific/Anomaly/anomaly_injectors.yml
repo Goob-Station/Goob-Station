@@ -67,6 +67,9 @@
           Moth:
             sprite: Structures/Specific/Anomalies/inner_anom_layer.rsi
             state: fire_MOTH
+          Anomalocarid: #imp edit
+            sprite: _Impstation/Structures/Specific/Anomalies/anomalocarid_inner_anom_layer.rsi
+            state: fire_ANOMALOCARID
 
 - type: entity
   parent: BaseAnomalyInjector
@@ -105,6 +108,9 @@
           Moth:
             sprite: Structures/Specific/Anomalies/inner_anom_layer.rsi
             state: shock_MOTH
+          Anomalocarid: #imp edit
+            sprite: _Impstation/Structures/Specific/Anomalies/anomalocarid_inner_anom_layer.rsi
+            state: shock_ANOMALOCARID
 
 - type: entity
   parent: BaseAnomalyInjector
@@ -143,6 +149,9 @@
           Moth:
             sprite: Structures/Specific/Anomalies/inner_anom_layer.rsi
             state: shadow_MOTH
+          Anomalocarid: #imp edit
+            sprite: _Impstation/Structures/Specific/Anomalies/anomalocarid_inner_anom_layer.rsi
+            state: shadow_ANOMALOCARID
 
 - type: entity
   parent: BaseAnomalyInjector
@@ -181,6 +190,9 @@
           Moth:
             sprite: Structures/Specific/Anomalies/inner_anom_layer.rsi
             state: frost_MOTH
+          Anomalocarid: #imp edit
+            sprite: _Impstation/Structures/Specific/Anomalies/anomalocarid_inner_anom_layer.rsi
+            state: frost_ANOMALOCARID
 
 - type: entity
   parent: BaseAnomalyInjector
@@ -219,6 +231,9 @@
           Moth:
             sprite: Structures/Specific/Anomalies/inner_anom_layer.rsi
             state: flora_MOTH
+          Anomalocarid: #imp edit
+            sprite: _Impstation/Structures/Specific/Anomalies/anomalocarid_inner_anom_layer.rsi
+            state: flora_ANOMALOCARID
 
 - type: entity
   parent: BaseAnomalyInjector
@@ -257,6 +272,9 @@
           Moth:
             sprite: Structures/Specific/Anomalies/inner_anom_layer.rsi
             state: bluespace_MOTH
+          Anomalocarid: #imp edit
+            sprite: _Impstation/Structures/Specific/Anomalies/anomalocarid_inner_anom_layer.rsi
+            state: bluespace_ANOMALOCARID
 
 - type: entity
   parent: BaseAnomalyInjector
@@ -295,6 +313,9 @@
           Moth:
             sprite: Structures/Specific/Anomalies/inner_anom_layer.rsi
             state: flesh_MOTH
+          Anomalocarid: #imp edit
+            sprite: _Impstation/Structures/Specific/Anomalies/anomalocarid_inner_anom_layer.rsi
+            state: flesh_ANOMALOCARID
 
 - type: entity
   parent: BaseAnomalyInjector
@@ -334,6 +355,9 @@
           Moth:
             sprite: Structures/Specific/Anomalies/inner_anom_layer.rsi
             state: grav_MOTH
+          Anomalocarid: #imp edit
+            sprite: _Impstation/Structures/Specific/Anomalies/anomalocarid_inner_anom_layer.rsi
+            state: grav_ANOMALOCARID
 
 - type: entity
   parent: BaseAnomalyInjector
@@ -372,6 +396,9 @@
           Moth:
             sprite: Structures/Specific/Anomalies/inner_anom_layer.rsi
             state: tech_MOTH
+          Anomalocarid: #imp edit
+            sprite: _Impstation/Structures/Specific/Anomalies/anomalocarid_inner_anom_layer.rsi
+            state: tech_ANOMALOCARID
 
 - type: entity
   parent: BaseAnomalyInjector
@@ -411,6 +438,9 @@
           Moth:
             sprite: Structures/Specific/Anomalies/inner_anom_layer.rsi
             state: rock_MOTH
+          Anomalocarid: #imp edit
+            sprite: _Impstation/Structures/Specific/Anomalies/anomalocarid_inner_anom_layer.rsi
+            state: rock_ANOMALOCARID
 
 - type: entity
   parent: BaseAnomalyInjector

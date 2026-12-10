@@ -1,0 +1,400 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  id: BaseAnomalocaridOrganUnGibbable
+  parent: BaseItem
+  abstract: true
+  components:
+  # Goobstation edit start
+  - type: EmitSoundOnPickup
+    sound:
+      collection: OrganInteraction
+  - type: EmitSoundOnDrop
+    sound:
+      collection: OrganInteraction
+  - type: EmitSoundOnLand
+    sound:
+      collection: OrganInteraction
+  # Goobstation edit end
+  - type: Sprite
+    sprite: _Impstation/Mobs/Species/Anomalocarid/organs.rsi
+  - type: Organ
+    intCap: 120
+    integrity: 120
+    integrityThresholds:
+      Normal: 120
+      Damaged: 60
+      Destroyed: 0
+  - type: Edible
+  - type: Extractable
+    grindableSolutionName: organ
+  - type: SolutionContainerManager
+    solutions:
+      organ:
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: Sugar
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+      - fruity
+  - type: Tag # goob edit
+    tags:
+    - Meat
+    - Organ
+
+- type: entity
+  id: BaseAnomalocaridOrgan
+  parent: BaseAnomalocaridOrganUnGibbable
+  abstract: true
+  components:
+  - type: Gibbable
+  - type: PhysicalComposition #Goobstation - Recycle update
+    materialComposition:
+      Biomass: 5
+
+- type: entity
+  id: OrganAnomalocaridBrain
+  parent: BaseAnomalocaridOrganUnGibbable
+  name: brain
+  description: "This is where cubes get rotated."
+  components:
+  - type: MindContainer # Goob start
+  - type: MindExaminable
+    state: Catatonic # modified component on spawn otherwise
+  - type: Speech
+    enabled: false
+  - type: TypingIndicator
+    proto: empty
+  - type: Emoting
+    enabled: false # Goob end
+  - type: Sprite
+    state: brain
+  - type: Organ
+    slotId: brain # Shitmed Change
+    intCap: 200
+    integrity: 200
+    integrityThresholds:
+      Normal: 200
+      Damaged: 100
+      Destroyed: 0
+    indestructible: true # A dead brain stays in the skull so it can be surgically repaired.
+  - type: OrganDeathTrauma
+    trauma: Braindeath # Reaching 0 integrity inflicts brain death rather than deleting the organ.
+  - type: Input
+    context: "ghost"
+  - type: Brain
+  - type: InputMover
+  - type: Examiner
+  - type: BlockMovement
+  - type: BadFood
+  - type: Tag # goob edit
+    tags:
+    - Meat
+    - Organ
+    - Brain
+  - type: SolutionContainerManager
+    solutions:
+      organ:
+        reagents:
+        - ReagentId: UncookedAnimalProteins #Goob
+          Quantity: 10
+        - ReagentId: Cognizine # goob edit
+          Quantity: 5 # goob edit
+        - ReagentId: GreyMatter # goob edit
+          Quantity: 5 # goob edit
+      food:
+        maxVol: 15 # goob edit
+        reagents:
+        - ReagentId: UncookedAnimalProteins #Goob
+          Quantity: 5 #Goob
+        - ReagentId: GreyMatter
+          Quantity: 5
+        - ReagentId: Cognizine # goob edit
+          Quantity: 5 # goob edit
+  - type: FlavorProfile
+    flavors:
+    - people
+  - type: FoodSequenceElement
+    entries:
+      Burger: Brain
+      Taco: Brain
+  - type: Item
+    size: Small
+    heldPrefix: brain
+  - type: NerveSystem # Goobstation
+  - type: ConsciousnessRequired # Goobstation
+    identifier: "nerveSystem"
+
+- type: entity
+  id: OrganAnomalocaridEyes
+  parent: BaseAnomalocaridOrgan
+  name: big wet eyes
+  description: "Oh my god there's someone trapped inside!! No wait, that's your reflection."
+  components:
+  - type: Organ # Shitmed Change
+    intCap: 60
+    integrity: 60
+    integrityThresholds:
+      Normal: 60
+      Damaged: 30
+      Destroyed: 0
+    slotId: eyes # Shitmed Change
+  - type: Eyes # Shitmed Change
+  - type: Sprite
+    layers:
+    - state: eyeball-l
+    - state: eyeball-r
+  - type: Tag # goob edit
+    tags:
+    - Meat
+    - Organ
+    - Eyes
+  - type: Item
+    size: Small
+    heldPrefix: eyeball
+
+
+- type: entity
+  id: OrganAnomalocaridLungs
+  parent: BaseAnomalocaridOrgan
+  name: book gills
+  description: "The librarian is gonna want to see this."
+  components:
+  - type: Organ # Shitmed Change
+    intCap: 120
+    integrity: 120
+    integrityThresholds:
+      Normal: 120
+      Damaged: 60
+      Destroyed: 0
+    slotId: lungs # Shitmed Change
+  - type: Sprite
+    layers:
+    - state: lung-l
+    - state: lung-r
+  - type: Item
+    size: Small
+    heldPrefix: lung
+  - type: Lung
+  - type: FlavorProfile
+    flavors:
+    - fruity
+  - type: Metabolizer
+    removeEmpty: true
+    solutionOnBody: false
+    solution: "Lung"
+    metabolizerTypes: [ Human ]
+    groups:
+    - id: Gas
+      rateModifier: 100.0
+  - type: SolutionContainerManager
+    solutions:
+      organ:
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+      Lung:
+        maxVol: 100.0
+        canReact: false
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: Sugar
+          Quantity: 5
+  - type: Instrument
+    program: 109
+  - type: Tag # goob edit
+    tags:
+    - Meat
+    - Organ
+    - Lungs
+
+- type: entity
+  id: OrganAnomalocaridHeart
+  parent: BaseAnomalocaridOrgan
+  name: heart
+  description: "Surely a single bite couldn't hurt..."
+  components:
+  - type: Heart # Shitmed Change
+  - type: Organ # Shitmed Change
+    intCap: 120
+    integrity: 120
+    integrityThresholds:
+      Normal: 120
+      Damaged: 60
+      Destroyed: 0
+    slotId: heart # Shitmed Change
+  - type: Sprite
+    state: heart-on
+  # The heart 'metabolizes' medicines and poisons that aren't filtered out by other organs.
+  # This is done because these chemicals need to have some effect even if they aren't being filtered out of your body.
+  # You're technically 'immune to poison' without a heart, but.. uhh, you'll have bigger problems on your hands.
+  - type: Metabolizer
+    maxPoisonsProcessable: 2
+    metabolizerTypes: [Human]
+    groups:
+    - id: Medicine
+    - id: Poison
+    - id: Narcotic
+  - type: Tag # goob edit
+    tags:
+    - Meat
+    - Organ
+    - Heart
+  - type: Item
+    size: Small
+    heldPrefix: heart
+
+- type: entity
+  id: OrganAnomalocaridLiver
+  parent: BaseAnomalocaridOrgan
+  name: liver
+  description: "You need this to live."
+  components:
+  - type: Liver # Shitmed Change
+  - type: Organ # Shitmed Change
+    intCap: 120
+    integrity: 120
+    integrityThresholds:
+      Normal: 120
+      Damaged: 60
+      Destroyed: 0
+    slotId: liver # Shitmed Change
+  - type: Sprite
+    state: liver
+  - type: Item
+    size: Small
+    heldPrefix: liver
+  - type: Metabolizer # The liver metabolizes certain chemicals only, like alcohol.
+    maxPoisonsProcessable: 1
+    metabolizerTypes: [Human]
+    groups:
+    - id: Alcohol
+  - type: Tag # goob edit
+    tags:
+    - Meat
+    - Organ
+    - Liver
+
+- type: entity
+  id: OrganAnomalocaridTongue
+  parent: BaseAnomalocaridOrgan
+  name: golden ticket
+  description: "A coveted Discount Dan's Factory Tour edible ticket! Sadly, it seems like the offer expired years ago..."
+  components:
+  - type: Sprite
+    state: ticket
+  - type: Item
+    size: Small
+    heldPrefix: ticket
+  - type: FlavorProfile
+    flavors:
+    - salty
+    - paper
+
+- type: entity
+  id: OrganAnomalocaridStomach
+  parent: BaseAnomalocaridOrgan
+  name: stomach
+  description: "Yuck!"
+  components:
+  - type: Organ # Shitmed Change
+    intCap: 140 # consists of a lot of pieces, thus is incredibly hard to easily destroy
+    integrity: 140
+    integrityThresholds:
+      Normal: 140
+      Damaged: 70
+      Destroyed: 0
+    slotId: stomach # Shitmed Change
+  - type: Sprite
+    state: stomach
+  - type: Item
+    size: Small
+    heldPrefix: stomach
+  - type: SolutionContainerManager
+    solutions:
+      stomach:
+        maxVol: 50
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: UncookedAnimalProteins
+          Quantity: 5
+  - type: Stomach
+  # The stomach metabolizes stuff like foods and drinks.
+  # TODO: Have it work off of the ent's solution container, and move this
+  # to intestines instead.
+  - type: Metabolizer
+    # mm yummy
+    maxPoisonsProcessable: 3
+    metabolizerTypes: [Human]
+    groups:
+    - id: Food
+    - id: Drink
+  - type: Tag # goob edit
+    tags:
+    - Meat
+    - Organ
+    - Stomach
+
+- type: entity
+  id: OrganAnomalocaridKidneys
+  parent: BaseAnomalocaridOrgan
+  name: kidneys
+  description: "Eww! They're sticky and stretchy!"
+  components:
+  - type: Organ # Shitmed
+    intCap: 120
+    integrity: 120
+    integrityThresholds:
+      Normal: 120
+      Damaged: 60
+      Destroyed: 0
+    slotId: kidneys
+  - type: Sprite
+    layers:
+    - state: kidney-l
+    - state: kidney-r
+  - type: Item
+    size: Small
+    heldPrefix: kidney
+  - type: Clothing
+    quickEquip: false
+    equippedPrefix: kidney
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: kidney-equipped-HELMET
+  # The kidneys just remove anything that doesn't currently have any metabolisms, as a stopgap.
+  - type: Metabolizer
+    maxPoisonsProcessable: 5
+    metabolizerTypes: [Human]
+    removeEmpty: true
+  - type: FlavorProfile
+    flavors:
+    - sweet
+  - type: EmitSoundOnThrow
+    sound: /Audio/Weapons/bolathrow.ogg
+  - type: EmitSoundOnLand
+    sound: /Audio/Effects/snap.ogg
+  - type: Ensnaring #think fast chucklenuts!
+    freeTime: 2.0
+    breakoutTime: 1.5
+    walkSpeed: 0.8
+    sprintSpeed: 0.5
+    staminaDamage: 100 #le funny
+    canThrowTrigger: true
+    canMoveBreakout: true
+    destroyOnRemove: true
+    maxEnsnares: 1
+  - type: Tag # goob edit
+    tags:
+    - Meat
+    - Organ
+    - Kidneys
