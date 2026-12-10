@@ -275,6 +275,12 @@
             max: 213.0
           effectProto: StatusEffectForcedSleeping
           type: Add
+        - !type:MovementSpeedModifier # Goob cryo gives slow
+          conditions:
+          - !type:TemperatureCondition
+            max: 273.15 # 0 C
+          walkSpeedModifier: 0.5
+          sprintSpeedModifier: 0.5
 
 - type: reagent
   id: Doxarubixadone
@@ -309,6 +315,12 @@
             max: 213.0
           effectProto: StatusEffectForcedSleeping
           type: Add
+        - !type:MovementSpeedModifier # Goob cryo gives slow
+          conditions:
+          - !type:TemperatureCondition
+            max: 273.15 # 0 C
+          walkSpeedModifier: 0.5
+          sprintSpeedModifier: 0.5
 
 - type: reagent
   id: Dermaline
@@ -1667,6 +1679,12 @@
         damage:
           Brute: -9 #Goob - balance
           Burn: -9 #Goob - balance
+      - !type:MovementSpeedModifier # Goob cryo gives slow
+        conditions:
+        - !type:TemperatureCondition
+          max: 273.15 # 0 C
+        walkSpeedModifier: 0.5
+        sprintSpeedModifier: 0.5
 
 - type: reagent
   id: Necrosol
@@ -1720,7 +1738,12 @@
             max: 213.0
           effectProto: StatusEffectForcedSleeping
           type: Add
-
+        - !type:MovementSpeedModifier # Goob cryo gives slow
+          conditions:
+          - !type:TemperatureCondition
+            max: 273.15 # 0 C
+          walkSpeedModifier: 0.5
+          sprintSpeedModifier: 0.5
 
 - type: reagent
   id : Aloxadone
@@ -1758,6 +1781,12 @@
           max: 213.0
         effectProto: StatusEffectForcedSleeping
         type: Add
+      - !type:MovementSpeedModifier # Goob cryo gives slow
+        conditions:
+        - !type:TemperatureCondition
+          max: 273.15 # 0 C
+        walkSpeedModifier: 0.5
+        sprintSpeedModifier: 0.5
 
 - type: reagent
   id : Mannitol # currently this is just a way to create psicodine
