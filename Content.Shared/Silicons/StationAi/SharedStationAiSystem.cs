@@ -242,7 +242,7 @@ public abstract partial class SharedStationAiSystem : EntitySystem
         if (TryComp<StationAiWhitelistComponent>(target, out var whitelist)
             && whitelist.Enabled
             && (targetXform.Anchored || HasComp<WallMountComponent>(target))
-            && (PowerReceiver.IsPowered(target) || HasComp<AiDigitalWiresComponent>(target))) // Goob - AI can undo its own power cuts
+            && (PowerReceiver.IsPowered(target) || HasComp<AiDigitalWiresComponent>(target))) // AI can undo its own power cuts
         {
             args.InRange = true;
             return;
