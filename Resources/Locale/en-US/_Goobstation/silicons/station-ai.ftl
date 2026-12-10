@@ -16,3 +16,6 @@ station-ai-earlyleave-menu-confirm = Confirm
 station-ai-earlyleave-menu-deny = Deny
 station-ai-earlyleave-announcement = {$character} (Station AI) has entered hibernation!
 station-ai-earlyleave-announcement-sender = AI Core
+
+station-ai-digital-wires-verb = Digital wires
+station-ai-digital-wire-refused = The wire does not respond.
