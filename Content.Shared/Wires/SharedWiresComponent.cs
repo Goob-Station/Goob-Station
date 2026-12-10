@@ -175,7 +175,7 @@ namespace Content.Shared.Wires
     ///     what wires there are on an entity.
     /// </summary>
     [Serializable, NetSerializable]
-    public sealed class ClientWire
+    public sealed partial class ClientWire // Goob - made partial
     {
         /// <summary>
         ///     ID of this wire, which corresponds to
