@@ -33,7 +33,7 @@
     doAfterDuration: 4.0
   - type: MeleeWeapon
     wideAnimationRotation: -135
-    attackRate: 1.5
+    attackRate: 1.6
     damage:
       types:
         Slash: 12
@@ -80,7 +80,7 @@
         components:
         - type: MeleeWeapon
           wideAnimationRotation: -135
-          attackRate: 1.5
+          attackRate: 1.6
           damage:
             types:
               Slash: 12
@@ -100,7 +100,7 @@
         components:
         - type: MeleeWeapon
           wideAnimationRotation: -135
-          attackRate: 1.5
+          attackRate: 1.6
           damage:
             types:
               Shock: 0
@@ -125,7 +125,7 @@
         components:
         - type: MeleeWeapon
           wideAnimationRotation: -135
-          attackRate: 1.5
+          attackRate: 1.6
           damage:
             types:
               Ion: 24
@@ -148,7 +148,7 @@
         components:
         - type: MeleeWeapon
           wideAnimationRotation: -135
-          attackRate: 1.5
+          attackRate: 1.6
           damage:
             types:
               Slash: 6
