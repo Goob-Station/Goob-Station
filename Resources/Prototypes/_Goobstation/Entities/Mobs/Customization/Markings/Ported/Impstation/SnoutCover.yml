@@ -3,7 +3,7 @@
 - type: marking
   id: VulpSnoutTop
   bodyPart: Snout
-  markingCategory: SnoutCover
+  markingCategory: Snout
   speciesRestriction: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/Vulpkanin/snout_markings.rsi
@@ -12,7 +12,7 @@
 - type: marking
   id: VulpSnoutVulpineLines
   bodyPart: Snout
-  markingCategory: SnoutCover
+  markingCategory: Snout
   speciesRestriction: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/Vulpkanin/snout_markings.rsi

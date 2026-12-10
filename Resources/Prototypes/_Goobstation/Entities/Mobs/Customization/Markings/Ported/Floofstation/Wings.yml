@@ -11,8 +11,8 @@
 
 - type: marking
   id: WingsHarpyBionic
-  bodyPart: Wings
-  markingCategory: Wings
+  bodyPart: RArm
+  markingCategory: RightArm
   speciesRestriction: [Harpy]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/wings64-32.rsi

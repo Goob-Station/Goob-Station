@@ -73,7 +73,7 @@ namespace Content.Shared.Humanoid.Markings
                 if (!markingPoints.Points.ContainsKey(category))
                     continue;
 
-                if ((markingPoints.OnlyWhitelisted || markingPoints.Points[category].OnlyWhitelisted) && marking.SpeciesRestrictions == null)
+                if (markingPoints.IsOnlyWhitelisted(category) && marking.SpeciesRestrictions == null)
                 {
                     continue;
                 }
@@ -131,12 +131,15 @@ namespace Content.Shared.Humanoid.Markings
             string species, Sex sex)
         {
             var speciesProto = _prototypeManager.Index<SpeciesPrototype>(species);
-            var onlyWhitelisted = _prototypeManager.Index(speciesProto.MarkingPoints).OnlyWhitelisted;
+            var markingPoints = _prototypeManager.Index(speciesProto.MarkingPoints);
             var res = new Dictionary<string, MarkingPrototype>();
 
             foreach (var (key, marking) in MarkingsByCategory(category))
             {
-                if (onlyWhitelisted && marking.SpeciesRestrictions == null)
+                if (!markingPoints.Points.ContainsKey(category))
+                    continue;
+
+                if (markingPoints.IsOnlyWhitelisted(category) && marking.SpeciesRestrictions == null)
                 {
                     continue;
                 }
@@ -202,31 +205,12 @@ namespace Content.Shared.Humanoid.Markings
         {
             IoCManager.Resolve(ref prototypeManager);
 
-            var speciesProto = prototypeManager.Index<SpeciesPrototype>(species);
-            var onlyWhitelisted = prototypeManager.Index(speciesProto.MarkingPoints).OnlyWhitelisted;
-
             if (!TryGetMarking(marking, out var prototype))
             {
                 return false;
             }
 
-            if (onlyWhitelisted && prototype.SpeciesRestrictions == null)
-            {
-                return false;
-            }
-
-            if (prototype.SpeciesRestrictions != null
-                && !prototype.SpeciesRestrictions.Contains(species))
-            {
-                return false;
-            }
-
-            if (prototype.SexRestriction != null && prototype.SexRestriction != sex)
-            {
-                return false;
-            }
-
-            return true;
+            return CanBeApplied(species, sex, prototype, prototypeManager);
         }
 
         public bool CanBeApplied(string species, Sex sex, MarkingPrototype prototype, IPrototypeManager? prototypeManager = null)
@@ -234,9 +218,14 @@ namespace Content.Shared.Humanoid.Markings
             IoCManager.Resolve(ref prototypeManager);
 
             var speciesProto = prototypeManager.Index<SpeciesPrototype>(species);
-            var onlyWhitelisted = prototypeManager.Index(speciesProto.MarkingPoints).OnlyWhitelisted;
+            var markingPoints = prototypeManager.Index(speciesProto.MarkingPoints);
 
-            if (onlyWhitelisted && prototype.SpeciesRestrictions == null)
+            if (!markingPoints.Points.ContainsKey(prototype.MarkingCategory))
+            {
+                return false;
+            }
+
+            if (markingPoints.IsOnlyWhitelisted(prototype.MarkingCategory) && prototype.SpeciesRestrictions == null)
             {
                 return false;
             }
