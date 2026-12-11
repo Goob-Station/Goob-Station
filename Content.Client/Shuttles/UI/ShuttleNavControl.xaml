@@ -1,5 +1,0 @@
-<!--
-SPDX-License-Identifier: MIT
--->
-
-<ui:BaseShuttleControl xmlns:ui="clr-namespace:Content.Client.Shuttles.UI" />

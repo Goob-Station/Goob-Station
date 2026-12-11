@@ -1,6 +1,0 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
-- type: sinkPort
-  id: OperatingTableReceiver
-  name: signal-port-name-operating-table
-  description: signal-port-description-operating-table-receiver

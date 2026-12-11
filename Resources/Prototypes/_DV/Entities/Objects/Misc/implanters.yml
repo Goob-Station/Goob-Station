@@ -1,8 +1,0 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-#- type: entity
-#  id: BionicSyrinxImplanter
-#  name: bionic syrinx implanter
-#  parent: BaseImplantOnlyImplanterSyndi
-#  components:
-#    - type: Implanter
-#      implant: BionicSyrinxImplant

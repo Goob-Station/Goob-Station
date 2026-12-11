@@ -1,7 +1,0 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-
-using Content.Shared._DV.Silicons.Laws;
-
-namespace Content.Client._DV.Silicons.Laws;
-
-public sealed class SlavedBorgSystem : SharedSlavedBorgSystem;

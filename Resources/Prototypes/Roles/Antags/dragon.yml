@@ -1,7 +1,0 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
-- type: antag
-  id: Dragon
-  name: roles-antag-dragon-name
-  antagonist: true
-  objective: roles-antag-dragon-objective

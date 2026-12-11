@@ -1,9 +1,0 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
-- type: entity
-  id: SpeedLoaderMatebaAP
-  name: "centcomm speed loader (.45 magnum armor-piercing)"
-  parent: [SpeedLoaderMagnumAP, BaseCentcommContraband]
-  components:
-  - type: BallisticAmmoProvider
-    capacity: 7

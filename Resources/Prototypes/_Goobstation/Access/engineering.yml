@@ -1,8 +1,0 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
-  - type: accessGroup 
-    id: FireFight
-    tags:
-      - Engineering
-      - Atmospherics
-      - Maintenance # Because maintenance doors often don't have firelocks in them
