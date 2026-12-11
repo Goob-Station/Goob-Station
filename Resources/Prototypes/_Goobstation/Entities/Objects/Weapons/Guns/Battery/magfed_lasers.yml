@@ -142,7 +142,7 @@
     - Sidearm
   - type: Gun
     selectedMode: SemiAuto
-    fireRate: 1.5 # Goobstation
+    fireRate: 2 # Goobstation
     availableModes:
     - SemiAuto
     soundGunshot:
