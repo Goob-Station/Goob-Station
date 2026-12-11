@@ -1,9 +1,0 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
-- type: construction
-  id: portableChemicalMixerConstruction
-  graph: portableChemicalMixerGraph
-  startNode: start
-  targetNode: end
-  category: construction-category-misc
-  objectType: Item

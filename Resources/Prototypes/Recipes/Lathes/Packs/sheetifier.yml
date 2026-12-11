@@ -1,9 +1,0 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-## Static
-
-- type: latheRecipePack
-  id: SheetifierStatic
-  recipes:
-  - MaterialSheetMeat
-  - SheetPaper
-  - MaterialClothCotton

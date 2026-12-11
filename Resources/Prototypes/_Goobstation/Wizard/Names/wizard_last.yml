@@ -1,7 +1,0 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
-- type: localizedDataset
-  id: WizardLast
-  values:
-    prefix: wizard-last-dataset-
-    count: 99

@@ -1,7 +1,0 @@
-- type: codewordGenerator
-  id: TraitorCodewordGenerator
-  words:
-  - Adjectives
-  - Verbs
-  - Jobs # goob edit - more codewords
-  amount: 4

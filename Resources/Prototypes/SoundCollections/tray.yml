@@ -1,7 +1,0 @@
-# SPDX-License-Identifier: MIT
-
-- type: soundCollection
-  id: TrayHit
-  files:
-  - /Audio/Items/trayhit1.ogg
-  - /Audio/Items/trayhit2.ogg

@@ -1,9 +1,0 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
-- type: wireLayout
-  id: ShopVendor
-  wires:
-  - !type:AiInteractWireAction
-  - !type:PowerWireAction
-  - !type:AccessWireAction
-  - !type:LogWireAction

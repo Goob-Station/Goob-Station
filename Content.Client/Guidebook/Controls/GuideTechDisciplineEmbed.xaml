@@ -1,8 +1,0 @@
-<!--
-SPDX-License-Identifier: MIT
--->
-
-<BoxContainer xmlns="https://spacestation14.io"
-              Orientation="Vertical">
-    <BoxContainer Name="DisciplineContainer" Orientation="Vertical"/>
-</BoxContainer>

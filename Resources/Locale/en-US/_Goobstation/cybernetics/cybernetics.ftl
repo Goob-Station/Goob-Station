@@ -1,7 +1,0 @@
-mantis-blade-disabled-emp = Your mantis blades are disabled by an EMP and are not responding.
-mantis-blade-arm-examine = [color=red]This arm contains an illegal cyberware that allows the user to extend a mantis blade from it.[/color]
-
-sandevistan-overload-0 = Your heart pounds on your chest.
-sandevistan-overload-1 = Your body struggles to keep up.
-sandevistan-overload-2 = Your body begins to fail.
-sandevistan-overload-3 = Your body is failing.
