@@ -1,7 +1,7 @@
 using System.Linq;
 using Content.Server.Store.Components;
 using Content.Shared.UserInterface;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Implants.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
@@ -62,7 +62,7 @@ public sealed partial class StoreSystem : EntitySystem
         RaiseLocalEvent(uid, ref ev, true);
     }
 
-    private void OnShutdown(EntityUid uid, StoreComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, StoreComponent component, ref ComponentShutdown args)
     {
         var ev = new StoreRemovedEvent();
         RaiseLocalEvent(uid, ref ev, true);

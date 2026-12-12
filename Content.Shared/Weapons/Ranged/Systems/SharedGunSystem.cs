@@ -15,6 +15,7 @@ using Content.Shared.Examine;
 using Content.Shared.Hands;
 using Content.Shared.Hands.Components;
 using Content.Shared.Mech.Components; // Goobstation
+using Content.Shared._Goobstation.Weapons.Ranged; // Goob
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
@@ -472,6 +473,12 @@ public abstract partial class SharedGunSystem : EntitySystem
                 gun.Comp.BurstShotsCount = 0;
             }
         }
+
+        // Goob
+        var overrideEv = new GunShootOverrideEvent(user, ev.Ammo, fromCoordinates, toCoordinates.Value);
+        RaiseLocalEvent(gun, ref overrideEv);
+        if (overrideEv.Handled)
+            return true;
 
         // Shoot confirmed - sounds also played here in case it's invalid (e.g. cartridge already spent).
         Shoot(gun, ev.Ammo, fromCoordinates, toCoordinates.Value, out var userImpulse, user, throwItems: attemptEv.ThrowItems);

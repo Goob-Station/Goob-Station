@@ -18,6 +18,7 @@
   - type: Item
     size: Tiny
     sprite: Objects/Weapons/Melee/debug.rsi
+  - type: IllegalItem # Goob
 
 - type: entity
   name: bang severer 100dmg
@@ -57,6 +58,7 @@
   - type: Item
     size: Tiny
     sprite: Objects/Weapons/Melee/debug.rsi
+  - type: IllegalItem # Goob
 
 - type: entity
   name: bang burner 200dmg

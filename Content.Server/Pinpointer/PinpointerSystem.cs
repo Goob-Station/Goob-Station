@@ -39,7 +39,7 @@ public sealed class PinpointerSystem : SharedPinpointerSystem
             _alerts.ShowAlert(uid, component.Alert.Value);
     }
 
-    private void OnShutdown(EntityUid uid, PinpointerComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, PinpointerComponent component, ref ComponentShutdown args)
     {
         if (component.Alert.HasValue)
             _alerts.ClearAlert(uid, component.Alert.Value);

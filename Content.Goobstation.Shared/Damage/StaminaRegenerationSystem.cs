@@ -19,7 +19,7 @@ public sealed partial class StaminaRegenerationSystem : EntitySystem
     private void OnStaminaRegenerationStartup(EntityUid uid, StaminaRegenerationComponent component, ComponentStartup args) =>
       _staminaSystem.ToggleStaminaDrain(uid, component.RegenerationRate, true, false, component.RegenerationKey, uid);
 
-    private void OnStaminaRegenerationShutdown(EntityUid uid, StaminaRegenerationComponent component, ComponentShutdown args) =>
+    private void OnStaminaRegenerationShutdown(EntityUid uid, StaminaRegenerationComponent component, ref ComponentShutdown args) =>
       _staminaSystem.ToggleStaminaDrain(uid, component.RegenerationRate, false, false, component.RegenerationKey, uid);
 
 }

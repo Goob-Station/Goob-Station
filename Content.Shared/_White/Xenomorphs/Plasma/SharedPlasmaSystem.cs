@@ -1,4 +1,4 @@
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared._White.Xenomorphs.Plasma.Components;
 using Content.Shared.Alert;
 
@@ -14,7 +14,7 @@ public abstract class SharedPlasmaSystem : EntitySystem
         SubscribeLocalEvent<PlasmaVesselComponent, TransferPlasmaActionEvent>(OnPlasmaTransfer);
     }
 
-    private void OnPlasmaVesselShutdown(EntityUid uid, PlasmaVesselComponent component, ComponentShutdown args) =>
+    private void OnPlasmaVesselShutdown(EntityUid uid, PlasmaVesselComponent component, ref ComponentShutdown args) =>
         _alerts.ClearAlert(uid, component.PlasmaAlert);
 
     private void OnPlasmaTransfer(EntityUid uid, PlasmaVesselComponent component, TransferPlasmaActionEvent args)

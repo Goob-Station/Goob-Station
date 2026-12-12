@@ -108,7 +108,7 @@ public sealed class VentCrawlerTubeSystem : EntitySystem
     private void OnComponentRemove(EntityUid uid, VentCrawlerTubeComponent tube, ComponentRemove args)
         => DisconnectTube(uid, tube);
 
-    private void OnShutdown(EntityUid uid, VentCrawlerTubeComponent tube, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, VentCrawlerTubeComponent tube, ref ComponentShutdown args)
         => DisconnectTube(uid, tube);
 
     private void OnGetBendConnectableDirections(EntityUid uid, VentCrawlerBendComponent component, ref GetVentCrawlingsConnectableDirectionsEvent args)
