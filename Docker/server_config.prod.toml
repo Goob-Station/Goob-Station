@@ -27,7 +27,8 @@ round_end_pvs_overrides = false
 desc = """¡Bienvenido a Estacion Capibara 14! Servidor de habla hispana basado en Goob Station, \
 con contenido personalizado incluyendo reactor nuclear y características de otros servidores. \
 ¡Únete a nuestra comunidad hispanohablante y disfruta de SS14 en español!"""
-# map comes from the map pool (AtlasUpgraded)
+# map comes from the map pool (AtlasUpgraded). Goob changed the default pool to DefaultMapPoolGoob, pin ours.
+map_pool = "DefaultMapPool"
 
 [console]
 # SECURITY: behind a reverse proxy, loopback == the proxy. Never grant loopback admin.
