@@ -4,8 +4,8 @@ meta:
   engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 12/12/2026 00:09:02
-  entityCount: 40609
+  time: 12/12/2026 00:22:16
+  entityCount: 40610
 maps:
 - 18185
 grids:
@@ -101522,7 +101522,7 @@ entities:
       pos: -9.5,13.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3749.7803
+      secondsUntilStateChange: -4057.898
   - uid: 18051
     components:
     - type: Transform
@@ -192182,6 +192182,11 @@ entities:
     - type: Transform
       parent: 2
       pos: -43.5,79.5
+  - uid: 29884
+    components:
+    - type: Transform
+      parent: 2
+      pos: -63.5,36.5
   - uid: 33520
     components:
     - type: Transform
@@ -192214,6 +192219,11 @@ entities:
     - type: Transform
       parent: 2
       pos: -56.5,29.5
+  - uid: 29883
+    components:
+    - type: Transform
+      parent: 2
+      pos: -63.5,32.5
   - uid: 39260
     components:
     - type: Transform
@@ -192231,11 +192241,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -57.5,32.5
-  - uid: 36344
-    components:
-    - type: Transform
-      parent: 2
-      pos: -63.5,32.5
 - proto: PortableScrubber
   entities:
   - uid: 3670
