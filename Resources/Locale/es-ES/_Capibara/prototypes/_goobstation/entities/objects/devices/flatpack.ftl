@@ -75,3 +75,6 @@ ent-ResearchComputerFlatpack = paquete plano de computadora de I+D
 
 ent-MaterialSiloFlatpack = paquete plano de silo de materiales
     .desc = Un paquete plano para construir un silo de materiales.
+
+ent-ShredderFlatpack = paquete plano de trituradora
+    .desc = Un paquete plano usado para construir una trituradora.

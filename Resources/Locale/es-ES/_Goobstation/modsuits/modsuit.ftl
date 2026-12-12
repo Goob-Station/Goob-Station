@@ -265,3 +265,5 @@ modsuit-shooting-mode-off = Asistente de disparo desactivado.
 modsuit-shooting-mode-stormtrooper = Modo Stormtrooper activado.
 
 modsuit-shooting-mode-sharpshooter = Modo francotirador activado.
+modsuit-wearer-incompatible = ¡El traje no se ajusta a tu cuerpo!
+modsuit-sphere-ensnared = ¡No puedes hacerte un ovillo mientras estás atrapado!

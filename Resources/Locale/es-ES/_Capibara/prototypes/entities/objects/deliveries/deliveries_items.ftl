@@ -33,3 +33,6 @@ ent-MailEvilLizardSpam = NO ABRAS ESTE CORREO
 
 ent-MailParentsNeedMoneySpam = ¡Ayuda a mamá y a papá!
     .desc = Padres que necesitan apoyo económico.
+
+ent-MailSpamLetter = carta de spam
+    .desc = Ni siquiera el espacio está a salvo del correo basura.

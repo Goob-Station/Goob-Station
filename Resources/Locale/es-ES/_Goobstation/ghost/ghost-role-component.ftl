@@ -206,3 +206,6 @@ ghost-role-information-contractor-name = Contratista Sindical
 ghost-role-information-contractor-token = Contratista Sindical (Token)
 ghost-role-information-contractor-description = ATRAPA AL... ¿tider..?
 contractor-role-greeting = Eres un [color=#611b2b]Contratista Sindical[/color], un cazarrecompensas, tienes la tarea de recuperar objetivos de la estación, vivos o muertos.
+
+ghost-role-information-annoying-duckbot-name = Pato Molesto
+ghost-role-information-annoying-duckbot-description = Eres un pato de verdad. Eres feliz. Haz cuac a todo el mundo. Molesta a todos.

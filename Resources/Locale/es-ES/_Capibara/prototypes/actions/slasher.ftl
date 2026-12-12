@@ -27,3 +27,6 @@ ent-ActionSlasherMassacre = Masacre
 
 ent-ActionSlasherSoulSteal = Robo de Alma
     .desc = Extrae el alma de una víctima. Debe usarse sobre un objetivo vivo incapacitado (o cadáver) para robar su alma, potenciando tu machete y aumentando tu salud.
+
+ent-ActionSlasherRelentlessGrab = Agarre Implacable
+    .desc = Agarra a la fuerza a tu objetivo o fuerza una puerta para abrirla.

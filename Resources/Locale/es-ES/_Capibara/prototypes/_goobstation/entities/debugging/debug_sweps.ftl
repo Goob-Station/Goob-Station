@@ -6,3 +6,6 @@ ent-MeleeDebugGibHoly200 = palo de explosión sagrada 200dmg
 
 ent-MeleeDebugGibHoly200000 = palo de castigo divino
         .desc = FUERA PECADOR
+
+ent-WeaponContinuousBeamDebug = láser explosivo
+    .desc = MATA MATA MATA

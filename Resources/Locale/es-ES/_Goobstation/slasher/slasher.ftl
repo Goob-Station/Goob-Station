@@ -109,3 +109,9 @@ slasher-fear-music-unmuted = Tu tema suena de nuevo.
 alerts-slasher-fear-victim-name = Miedo
 
 alerts-slasher-fear-victim-desc = El terror que te araña la mente mientras el asesino te caza. Cuanto más sube, más te ralentiza y te hiere. Rompe su línea de visión para que se desvanezca.
+
+slasher-relentless-grab-fail = No puedes agarrar eso.
+slasher-relentless-grab-door-welded = La puerta está soldada.
+
+alerts-slasher-soul-bonus-name = Bonificación de Almas
+alerts-slasher-soul-bonus-desc = Bonificaciones obtenidas al cosechar almas. La fila superior es tu daño extra; la inferior, tu defensa extra.

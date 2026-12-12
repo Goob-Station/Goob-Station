@@ -128,8 +128,10 @@
     <GuideEntityEmbed Entity="XenoborgModuleSuperCloakDevice" Caption="módulo de dispositivo de camuflaje de xenoborg"/>
   </Box>
 
-  ## Preparación
-  Antes de lanzar un ataque, cada xenoborg tendrá que ayudar a la nave nodriza a recoger materiales para crear xenoborgs vacíos. Antes de saltar en FTL cerca de la estación, asegúrate de que el IFF esté desactivado. Esto puede hacerse de cualquier forma, pero requerirá trabajo en equipo para garantizar la rapidez. La forma más segura de recoger materiales es de los restos espaciales, donde se puede obtener chatarra y materiales refinados para entregarlos al Núcleo de la Nave Nodriza. Una vez recogidos suficientes materiales, los Xenoborgs deben intentar recoger cerebros sintientes sin ser detectados. Cuanto más tiempo pase desconocida la amenaza, más peligrosos se vuelven los xenoborgs.
+  ## Preparación y Tácticas
+  Antes de saltar en FTL cerca de la estación, asegúrate de que el IFF esté desactivado.
+  Antes de lanzar un ataque, los xenoborgs deben discutir su estrategia y decidir qué objetivos atacar primero.
+  Los xenoborgs deben intentar recoger cerebros sintientes sin ser detectados. Cuanto más tiempo pase desconocida la amenaza, más peligrosos se vuelven los xenoborgs.
 
   ## Conjuntos de leyes de la Nave Nodriza y los Xenoborgs
   La Nave Nodriza y los Xenoborgs tienen leyes únicas que definen su propósito de autorreplicarse y proteger la Nave Nodriza.

@@ -21,3 +21,5 @@ ent-RPDRecharging = RPD experimental
 
 ent-RCDRechargingCE = RCD experimental
     .desc = Dispositivo de construcción rápida que crea materia comprimida al instante usando un fabricador interno.
+
+ent-HandheldFaxNTR = fax portátil de NTR

@@ -4,4 +4,4 @@ tempest-description = Un director implacable que prepara grandes ataques y jode 
 
 watcher-title = El Vigilante
 
-watcher-description = Un director paciente con un único antagonista y problemas pequeños y frecuentes.
+watcher-description = Un director paciente con unos pocos antagonistas y problemas pequeños y frecuentes.

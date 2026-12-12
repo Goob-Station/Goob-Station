@@ -1,2 +1,2 @@
 ent-MachinePowerTransmissionLaser = láser de transmisión de energía
-    .desc = Envía energía a través de un gigantesco rayo láser a una instalación procesadora de energía de NT. Simplemente enchúfalo y regresa mañana para una gran cantidad de créditos (siempre que tengas energía funcionando). Además, por favor no te pongas delante de la línea de disparo.
+    .desc = Almacena el excedente de energía de la red y se lo vende al Comando Central mediante un rayo láser continuo de alta energía. No entres en el haz y no mires fijamente al cañón.

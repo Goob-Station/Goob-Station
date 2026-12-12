@@ -5,30 +5,32 @@
     <GuideEntityEmbed Entity="MobPlasmaman" Caption=""/>
   </Box>
 
-  Los Plasmamen son una especie que se distingue por su apariencia esquelética. Respiran plasma, y el oxígeno es altamente tóxico para ellos cuando es inhalado.
+  Los Plasmamen son una especie de apariencia esquelética y origen misterioso. Respiran plasma para sobrevivir y el oxígeno les resulta extremadamente tóxico.
   Estar expuestos al oxígeno los prende fuego.
 
 
   ## Habilidades Únicas
 
   ### Caparazón de Traje Ambiental
-  
-  - Para prevenir la ignición, usan trajes sellados compuestos por un traje ambiental (en la ranura de uniforme) y un casco de traje ambiental [bold]apto para el espacio[/bold].
+
+  - Para prevenir la ignición, usan trajes sellados compuestos por un traje ambiental, un casco de traje ambiental y envirguantes de varios tipos.
+  - Los trajes ambientales son aptos para el espacio, lo que significa que los plasmamen no necesitan trajes EVA para sobrevivir en el espacio.
   - Otros trajes como trajes EVA, trajes de vacío y trajes reforzados también los sellan de la exposición al oxígeno.
-  
+
   <Box>
     <GuideEntityEmbed Entity="ClothingUniformEnvirosuit" Caption="traje ambiental"/>
     <GuideEntityEmbed Entity="ClothingHeadEnvirohelm" Caption="casco de traje ambiental"/>
     <GuideEntityEmbed Entity="DoubleEmergencyPlasmaTankFilled" />
   </Box>
 
-  - Todos los Plasmamen empiezan con un traje ambiental, un casco de traje ambiental y un tanque de internos de plasma.
+  - Todos los Plasmamen empiezan con un traje ambiental, un casco de traje ambiental, envirguantes y un tanque de internos de plasma.
 
   - Sus trajes ambientales contienen un [color=#1e90ff]autoextintor[/color] con cargas limitadas, que pueden activar cuando están en llamas
   y llevando su casco de traje ambiental. El autoextintor necesita recargarse entre usos.
 
-  - Sus cascos de traje ambiental son [bold]aptos para el espacio[/bold] y proporcionan protección para soldadura. La visera del casco puede iluminarse como una linterna, usando la celda de energía insertada como batería.
+  - Sus cascos de traje ambiental proporcionan protección para soldadura y su visera puede volverse transparente para que el brillo natural de los plasmamen funcione como una linterna.
   - No pueden comer ni beber sin quitarse el casco del traje ambiental.
+  - Su cuerpo brilla de forma natural con el color del plasmaman.
 
   - El tanque de internos de plasma dura aproximadamente una hora antes de necesitar ser reemplazado o rellenado.
 
@@ -51,7 +53,7 @@
 
   ### ¡Todo Huesos!
   - No experimentan hambre ni sed.
-  - No tienen sangre y no pueden desangrarse.
+  - No tienen sangre y no pueden desangrarse; el plasma líquido de su organismo es un subproducto de sus funciones respiratorias.
 
   - Gracias a su cuerpo esquelético, pueden consumir Leche para obtener un efecto positivo de ánimo y curar lentamente daño Contundente, por Calor, por Descarga y Cáustico.
   - También pueden consumir Plasma para obtener un efecto positivo de ánimo mayor y curar todo tipo de daño más rápido, excepto daño Celular.
@@ -72,6 +74,7 @@
   - Cada golpe exitoso inflige [color=orange]2 de daño por Calor[/color] a sus manos.
   - Reciben [color=#ffa500]un 50% más de daño Contundente y un 50% más de daño por Calor[/color].
   - Tienen una densidad ligeramente menor que la especie promedio. Esto resulta en debilidades tales como, pero no limitadas a: ser ligeramente más vulnerables a ser empujados, levantados y lanzados por el Viento Espacial, y tener más dificultad para arrastrar objetos pesados.
+  - La exposición al oxígeno los envenena y quema extremadamente rápido.
 
 
 </Document>

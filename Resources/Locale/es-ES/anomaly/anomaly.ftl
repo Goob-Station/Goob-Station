@@ -90,7 +90,7 @@ anomaly-generator-flavor-right = v1.1
 
 anomaly-behavior-unknown = [color=red]ERROR. No se puede leer.[/color]
 
-anomaly-behavior-title = análisis de desviación de comportamiento:
+anomaly-behavior-title = Análisis de desviación de comportamiento:
 anomaly-behavior-point = [color=gold]La anomalía produce el {$mod}% de los puntos[/color]
 
 anomaly-behavior-safe = [color=forestgreen]La anomalía es extremadamente estable. Pulsaciones muy raras.[/color]
@@ -108,3 +108,4 @@ anomaly-behavior-inconstancy = [color=crimson]Se detectó impermanencia. Los tip
 anomaly-behavior-fast = [color=crimson]La frecuencia de pulsación está fuertemente incrementada.[/color]
 anomaly-behavior-strenght = [color=crimson]La potencia de pulsación está significativamente incrementada.[/color]
 anomaly-behavior-moving = [color=crimson]Se detectó inestabilidad de coordenadas.[/color]
+anomaly-secret-admin = [color=red](ERROR)[/color]

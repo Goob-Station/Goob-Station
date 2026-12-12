@@ -87,3 +87,6 @@ ent-ClothingUniformJumpsuitMonk = pantalones de monje
 
 ent-ClothingUniformJumpsuitHawaiGreen = camisa hawaiana verde
     .desc = Verde Comando Central™.
+
+ent-ClothingUniformJumpsuitHawaiFire = camisa hawaiana en llamas
+    .desc = Un recuerdo de Flavour Town

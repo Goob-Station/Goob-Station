@@ -75,3 +75,12 @@ ent-ClothingHandsGlovesEnviroglovesGladiator = envirguantes de gladiador
 
 ent-ClothingHandsGlovesEnviroglovesReporter = envirguantes de reportero
     .desc = Cubre esas escandalosas manos huesudas.
+
+ent-ClothingHandsGlovesEnviroglovesColorYellow = envirguantes aislantes
+    .desc = Estos guantes protegerán al portador de las descargas eléctricas. Cubre esas escandalosas manos huesudas.
+
+ent-ClothingHandsGlovesEnviroglovesSurgical = envirguantes quirúrgicos de bluespace
+    .desc = Estos guantes experimentales utilizan tecnología bluespace para permitir a su usuario realizar cirugías a través de la ropa. Cubre esas escandalosas manos huesudas.
+
+ent-ClothingHandsGlovesEnviroglovesKravMaga = envirguantes de Krav Maga
+    .desc = Estos guantes pueden enseñarte a realizar Krav Maga usando nanochips mientras los llevas puestos. Cubre esas escandalosas manos huesudas.

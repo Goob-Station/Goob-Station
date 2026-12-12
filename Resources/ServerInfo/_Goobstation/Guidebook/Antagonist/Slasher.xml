@@ -29,9 +29,11 @@ El Miedo es el medidor de poder del Asesino en Serie, indicado por la alerta de 
   - [bold]Cómo aumentarlo.[/bold] Tu miedo sube mientras los vivos te tienen a la vista, y da un salto cada vez que asustas de golpe a una víctima nueva. Decae lentamente cuando nadie te ha visto durante un tiempo.
   - [bold]Velocidad.[/bold] Con el miedo al máximo te mueves más rápido: un pánico creciente que hace más difícil escapar de ti.
   - [bold]Presencia.[/bold] Al acumular miedo empieza a sonar tu tema musical y, a partir de cierto punto, empiezas a dejar un rastro de sangre. Haz clic en la alerta de [bold]Miedo[/bold] para desactivar o reactivar el tema para ti; tus víctimas lo seguirán oyendo.
-  - [bold]Pavor.[/bold] Cualquiera a quien estés cazando activamente acumula su propio miedo. Con un miedo alto quedan (45)ralentizados y empiezan a recibir (90)daño.
+  - [bold]Pavor.[/bold] Cualquiera a quien estés cazando activamente acumula su propio miedo. Cuanto más asustados están, más débiles son sus golpes contra ti, hasta un 30% menos de daño con el miedo al máximo. Con un miedo alto (90) empiezan a recibir daño.
+  - [bold]Remendar.[/bold] Mientras eres corpóreo te curas lentamente, desde 0.2 de daño por segundo con el medidor vacío hasta 4 por segundo con el miedo al máximo. Intenta no esconderte demasiado tiempo en tu forma incorpórea.
+  - [bold]Ascensión.[/bold] Una vez que asciendes, tu medidor siempre está al máximo y tus sustos dan a las víctimas 40+ más de miedo de lo habitual.
 
-Déjate ver para aumentar tu poder y el terror.
+Déjate ver para aumentar tu poder y el terror. Varias habilidades se vuelven más fuertes con tu medidor de miedo.
 
   ## Habilidades
 
@@ -58,6 +60,7 @@ Solo puede usarse a corta distancia sobre un objetivo incapacitado o inmovilizad
   - Almas vivas: +1.5 de daño Cortante, +5% de armadura por alma
   - Almas muertas: +0.75 de daño Cortante, +2.5% de armadura por alma
   - Armadura máxima: 70% de reducción de daño
+  - La alerta [bold]Bonificación de Almas[/bold] muestra tu daño Cortante extra (arriba) y tu armadura extra (abajo)
   - Desbloquea [bold]Posesión[/bold] tras robar 10 almas
   - Activa la [bold]Ascensión[/bold] al llegar a 15 almas en total (anuncio en toda la estación)
   - Tras ascender, las luces parpadean y se rompen periódicamente a tu alrededor
@@ -69,7 +72,13 @@ Solo puede usarse a corta distancia sobre un objetivo incapacitado o inmovilizad
   <Box Orientation="Vertical">
     ## Agarre Implacable
 
-Al activarlo, tu siguiente puñetazo agarrará con fuerza a tu objetivo al instante. Perfecto para sujetar a tus objetivos en tus púas de carne.
+Golpea a alguien con esto para agarrarlo al instante. La fuerza del agarre depende de tu medidor de miedo. Perfecto para sujetar a tus objetivos en tus púas de carne.
+
+  - Menos de 20 de miedo: agarre suave
+  - De 20 a 40 de miedo: agarre fuerte
+  - 41 de miedo o más: agarre fuerte y un breve aturdimiento (1.5 segundos)
+
+Si se usa sobre una puerta, la fuerza a abrirse al instante y evita que se cierre durante 5 segundos. Las puertas soldadas no pueden forzarse.
 
 [italic]Tiempo de espera: 15 segundos.[/italic]
   </Box>
@@ -88,7 +97,7 @@ Un modo de ataque increíblemente poderoso ligado a tu machete. Al activarlo, lo
   - El 13.º golpe consecutivo decapita a tu víctima
   - Fallar o cambiar de objetivo reinicia el combo
   - Matar a una víctima con Masacre otorga un aumento temporal de velocidad y curación (según el número de golpes)
-  - La cadena termina automáticamente si pasan 10 segundos sin acertar un golpe
+  - La cadena termina automáticamente si pasan 10 segundos sin acertar un golpe. Una cuenta atrás junto a tu cursor muestra el tiempo restante
 
 [italic]Tiempo de espera: 20 segundos.[/italic]
   </Box>
@@ -154,7 +163,7 @@ Invoca al instante una Púa de Carne Ominosa en tu posición actual. Las víctim
   <Box Orientation="Vertical">
     ## Área de Aturdimiento
 
-Libera una oleada de terror en un radio de 3.5 casillas a tu alrededor, ralentizando un 50% a todos los enemigos cercanos durante 8 segundos. Muy útil para atrapar a víctimas que huyen.
+Libera una oleada de terror a tu alrededor, ralentizando un 50% a todos los enemigos cercanos durante 8 segundos. El radio crece con tu medidor de miedo actual, desde 3.5 casillas con el medidor vacío hasta 10 casillas con el miedo al máximo. Muy útil para atrapar a víctimas que huyen.
 
 [italic]Tiempo de espera: 20 segundos.[/italic]
   </Box>
@@ -191,6 +200,9 @@ Algunos kits cambian tu forma de jugar. Están marcados con un botón [bold]?[/b
   - Sus tiempos de espera se congelan mientras está incorpóreo.
   - Agrúpate y viaja con otros: el Asesino en Serie destaca eliminando objetivos aislados.
   - Si te agarra con fuerza e intenta colocarte en una púa de carne, puedes cancelarlo empujándolo.
+  - Puede forzar puertas aunque tengan los pernos echados. Solo las puertas soldadas lo detendrán.
+  - Cuanto más miedo tengas, menos daño le infliges. Con un máximo de 30% menos de daño.
+  - Puedes seguir a un Asesino en Serie a través de su teletransporte de reanimación si te aferras a él.
   - No puede usar armas de fuego.
   - No tiene estado crítico. O está vivo o está muerto.
 
