@@ -79,7 +79,7 @@ public sealed class SeedExtractorSystem : EntitySystem
                 targetGenome.Epigenetics.Clear();
                 targetGenome.BaseStatSnapshot = new Dictionary<string, float>(produceGenome.BaseStatSnapshot);
                 targetGenome.BaseBoolSnapshot = new Dictionary<string, bool>(produceGenome.BaseBoolSnapshot);
-                targetGenome.BaseChemSnapshot = new Dictionary<string, (Content.Goobstation.Maths.FixedPoint.FixedPoint2, Content.Goobstation.Maths.FixedPoint.FixedPoint2, float)>(produceGenome.BaseChemSnapshot);
+                targetGenome.BaseChemSnapshot = new Dictionary<string, (Content.Shared.FixedPoint.FixedPoint2, Content.Shared.FixedPoint.FixedPoint2, float)>(produceGenome.BaseChemSnapshot);
                 targetGenome.BaseHarvestType = produceGenome.BaseHarvestType;
                 Dirty(seedPacket, targetGenome);
             }

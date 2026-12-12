@@ -2,7 +2,7 @@
 
 using Content.Shared.Damage;
 using Content.Shared.EntityConditions;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Systems;
 using Robust.Shared.Prototypes;
 using Content.Shared.Damage.Components;

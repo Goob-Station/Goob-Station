@@ -9,7 +9,7 @@ using Content.Shared._Capibara.Botany.Genes;
 using Content.Shared.EntityEffects;
 using Content.Shared.EntityEffects.Effects;
 using Robust.Shared.Random;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 
 namespace Content.Server._Capibara.Botany;
 

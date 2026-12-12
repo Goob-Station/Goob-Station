@@ -5,7 +5,7 @@ using Content.Shared._Capibara.Botany.Genes;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 
 namespace Content.Shared._Capibara.Botany.Components;
 
