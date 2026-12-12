@@ -1,0 +1,44 @@
+{
+    "version": 1,
+    "copyright": "Sprited by OnsenCapy, inhand sprites are resprites of the resprite by RedTerror from Taro Varne's original sprites.",
+    "license": "CC-BY-SA-3.0",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "icon"
+        },
+		{
+            "name": "off-inhand-left",
+			"directions": 4
+        },
+		{
+            "name": "off-inhand-right",
+			"directions": 4
+        },
+        {
+            "name": "stun-icon"
+        },
+		{
+            "name": "stun-inhand-left",
+			"directions": 4
+        },
+		{
+            "name": "stun-inhand-right",
+			"directions": 4
+        },
+        {
+            "name": "fire-icon"
+        },
+		{
+            "name": "fire-inhand-left",
+			"directions": 4
+        },
+		{
+            "name": "fire-inhand-right",
+			"directions": 4
+        }
+    ]
+}

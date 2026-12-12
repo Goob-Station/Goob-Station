@@ -113,6 +113,22 @@
   - WaveParticleHarnessing
   position: 6,1
 
+- type: technology
+  id: HeavySidearms
+  name: research-technology-heavy-sidearms
+  icon:
+    sprite: _Goobstation/Objects/Weapons/Guns/Pistols/arbitrator.rsi
+    state: icon
+  discipline: Arsenal
+  tier: 2
+  cost: 15000
+  recipeUnlocks:
+  - WeaponPistolArbitrator
+  - WeaponCatastrophe
+  position: 4,4
+  technologyPrerequisites:
+  - AdvancedRiotControl
+
 # Tier 3
 
 - type: technology
@@ -197,10 +213,14 @@
     state: icon
   discipline: Arsenal
   tier: 3
-  cost: 15000
+  cost: 25000
   recipeUnlocks:
   - WeaponSubMachineSmart
   - MagazineSmart
+  - WeaponPistolSmart
+  - MagazineSmartPistol
+  - WeaponEnergyRiflePeacemaker
+  - MagazineSmartRifle
   technologyPrerequisites:
   - UraniumMunitions
   position: 4,2
