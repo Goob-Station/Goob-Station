@@ -29,6 +29,7 @@ public sealed partial class GameDirectorSystem
         "okay",
         "bad",
         "awful",
+        "unsure",
     };
 
     private static readonly string[] AntagOptions =
@@ -37,6 +38,7 @@ public sealed partial class GameDirectorSystem
         "right",
         "too-few",
         "wrong-kind",
+        "unsure",
     };
 
     private void OnRunLevelChanged(GameRunLevelChangedEvent args)
