@@ -61,6 +61,16 @@
     ClothingUniformJumpskirtCasualRed: 2
     ClothingUniformJumpsuitCasualGreen: 2
     ClothingUniformJumpskirtCasualGreen: 2
+    ClothingUniformJumpskirtBlackElegantDress: 2 #Goob Start
+    ClothingUniformJumpskirtBlueElegantDress: 2
+    ClothingUniformJumpskirtGreenElegantDress: 2
+    ClothingUniformJumpskirtPurpleElegantDress: 2
+    ClothingUniformJumpskirtRedElegantDress: 2
+    ClothingUniformJumpskirtOrangeStripedDress: 2
+    ClothingUniformJumpskirtCyanStripedDress: 2
+    ClothingUniformJumpskirtGreenStripedDress: 2
+    ClothingUniformJumpskirtPinkStripedDress: 2
+    ClothingUniformJumpskirtRedStripedDress: 2 #Goob End
     # DO NOT ADD MORE, USE UNIFORM DYING
     ClothingShoesColorBlack: 8
     ClothingShoesColorBrown: 4
@@ -128,12 +138,14 @@
     ClothingUniformJumpsuitCasualSyndicate: 2 # Goobstation
     ClothingUniformJumpsuitMercer: 1 # Goobstation
     ClothingOuterCoatZeusJacket: 1 # Goobstation
+    ClothingUniformJumpskirtYellowOldDress: 2 #Goobstation
     ClothingShoesRealJordans: 1 #IF YOU WANT TO REMOVE THIS, DO. I THINK ITS FUNNY AND ILYA DOES TOO SO ITS GOING IN
     ToyFigurinePassenger: 1
     ToyFigurineGreytider: 1
     ClothingBackpackSatchelSmugglerUnanchored: 1
     ClothingHeadHatSolidHeadband: 2
     ClothingNeckFellForItAward: 1 # Goobstation
+
   # DO NOT ADD MORE, USE UNIFORM DYING
   emaggedInventory: #Goobstation
     ClothingOuterCoatSyndieCapArmored: 1

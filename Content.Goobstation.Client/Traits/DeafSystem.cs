@@ -37,7 +37,7 @@ public sealed partial class DeafnessSystem : EntitySystem
         }
     }
 
-    private void OnDeafShutdown(EntityUid uid, DeafComponent component, ComponentShutdown args)
+    private void OnDeafShutdown(EntityUid uid, DeafComponent component, ref ComponentShutdown args)
     {
         if (_player.LocalEntity == uid)
             _audio.SetMasterGain(_originalVolume);

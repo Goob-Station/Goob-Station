@@ -1,9 +1,9 @@
 - type: gameMap
   id: Snowball
   mapName: 'Snowball Station'
-  mapPath: /Maps/snowball.yml
-  minPlayers: 15
-  maxPlayers: 50
+  mapPath: /Maps/_Goobstation/snowball.yml # Goobstation new map path
+  minPlayers: 20
+  maxPlayers: 65
   stations:
     Snowball:
       stationProto: StandardNanotrasenStation
@@ -62,3 +62,10 @@
             #silicon (3)
             StationAi: [ 1, 1 ]
             Borg: [ 2, 2 ]
+
+        # Goobstation blob-config-start SMALL+
+        - type: StationBlobConfig
+          stageBegin: 25
+          stageCritical: 350
+          stageTheEnd: 700
+        # Goobstation blob-config-end

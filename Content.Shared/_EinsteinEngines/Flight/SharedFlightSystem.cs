@@ -93,7 +93,7 @@ public abstract class SharedFlightSystem : EntitySystem
         _actionsSystem.AddAction(uid, ref component.ToggleActionEntity, component.ToggleAction);
     }
 
-    private void OnShutdown(EntityUid uid, FlightComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, FlightComponent component, ref ComponentShutdown args)
     {
         _actionsSystem.RemoveAction(uid, component.ToggleActionEntity);
         if (!TerminatingOrDeleted(uid))

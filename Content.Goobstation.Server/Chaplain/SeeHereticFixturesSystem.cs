@@ -26,7 +26,7 @@ public sealed partial class SeeHereticFixturesSystem : EntitySystem
             _eye.SetVisibilityMask(uid, eye.VisibilityMask | ChaplainVisFlags, eye);
     }
 
-    private void OnShutdown(EntityUid uid, SeeHereticFixturesComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, SeeHereticFixturesComponent component, ref ComponentShutdown args)
     {
         if (TryComp<EyeComponent>(uid, out var eye))
             _eye.SetVisibilityMask(uid, eye.VisibilityMask & ~ChaplainVisFlags, eye);
