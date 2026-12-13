@@ -27,17 +27,19 @@
     energy: 2
     color: Orange
     castShadows: false
+  - type: FloatingVisuals
+    floatRegardlessOfGravity: true
   - type: DamageOnCollide
     ignoreWhitelist:
       components:
-        - ChildishOni
+        - Fauna
     inverted: true
     damage:
       types:
         Heat: 2
 
 - type: entity
-  id: FlamingOniSkullTemporary
+  id: FlamingOniSkullTemporary8
   parent: FlamingOniSkull
   suffix: Temporary, 8 seconds
   components:
@@ -46,7 +48,7 @@
     fadeOutTime: 2
 
 - type: entity
-  id: FlamingOniSkullTemporary
+  id: FlamingOniSkullTemporary16
   parent: FlamingOniSkull
   suffix: Temporary, 16 seconds
   components:
