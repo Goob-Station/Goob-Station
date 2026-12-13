@@ -49,6 +49,11 @@ public enum StationEventMusicType : byte
     CosmicCult, // DeltaV - Cosmic Cult
     VoidAscended, // GoobStation - Heretics
     ShadowLing, // goob - shadowlings
+    Blob, // Goob
+    Xenomorph, // Goob
+    XenomorphTakeover, // Goob
+    WarOps, // Goob
+    SlasherAscendance, // Goob
 }
 
 /// <summary>
