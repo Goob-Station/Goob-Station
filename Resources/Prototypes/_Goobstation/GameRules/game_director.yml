@@ -23,6 +23,8 @@
   components:
   - type: GameDirector
     threatPerPlayer: 0.45
+    storyThreat:
+      MajorCombat: 1
     stories:
       RelaxedAttack: 3
       ScienceAttack: 2
