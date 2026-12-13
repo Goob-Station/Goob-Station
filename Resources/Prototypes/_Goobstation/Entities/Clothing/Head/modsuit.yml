@@ -427,6 +427,8 @@
       - state: equipped-HEAD-sealed-feroxi
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
+      head-anomalocarid:
+      - state: equipped-HEAD-sealed-anomalocarid
   - type: Armor
     modifiers:
       coefficients:

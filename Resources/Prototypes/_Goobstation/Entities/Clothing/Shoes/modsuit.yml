@@ -233,6 +233,8 @@
       - state: equipped-FEET-sealed-vox
       shoes-hydrakin:
       - state: equipped-FEET-sealed-hydrakin
+      shoes-anomalocarid:
+      - state: equipped-FEET-sealed-anomalocarid
   - type: ClothingSpeedModifier
     walkModifier: 0.9
     sprintModifier: 0.9
