@@ -32,3 +32,16 @@
     contents:
       - id: ClothingOuterHardsuitCombatRiot
         amount: 1
+
+- type: entity
+  id: CrateArmoryCombatSLARArmor
+  parent: [ CrateWeaponSecure, BaseSecurityContraband ]
+  name: S.L.A.R. armor kit crate
+  description: Contains the S.L.A.R. armor kit, a fashionable bulletproof armor set. Requires Armory access to open.
+  components:
+  - type: StorageFill
+    contents:
+      - id: ClothingOuterArmorSLAR
+        amount: 1
+      - id: ClothingHeadHelmetSLAR
+        amount: 1

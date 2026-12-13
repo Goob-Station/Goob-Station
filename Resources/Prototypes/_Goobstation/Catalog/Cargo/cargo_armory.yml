@@ -29,3 +29,13 @@
   cost: 30000
   category: cargoproduct-category-name-armory
   group: market
+
+- type: cargoProduct
+  id: CrateArmoryCombatSLARArmor
+  icon:
+    sprite: _DV/Clothing/Head/Hardsuits/Combat/riot.rsi
+    state: icon
+  product: CrateArmoryCombatSLARArmor
+  cost: 40000 # I'm aware it's the same stats as the bulletproof hardsuit, it's meant to be a waste of spesos.
+  category: cargoproduct-category-name-armory
+  group: market
