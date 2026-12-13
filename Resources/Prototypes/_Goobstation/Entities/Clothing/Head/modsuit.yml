@@ -454,8 +454,8 @@
       highPressureMultiplier: 0.3
       lowPressureMultiplier: 1000
     - type: TemperatureProtection
-      heatingCoefficient: 0.005
-      coolingCoefficient: 0.005
+      heatingCoefficient: 0.01
+      coolingCoefficient: 0.01
     - type: IdentityBlocker
     - type: HideLayerClothing
       slots:
