@@ -25,7 +25,12 @@
     ClothingOuterWinterColorBrown: 2
     ClothingOuterWinterColorBlack: 2
     ClothingOuterWinterColorGray: 2
-    ClothingOuterWinterColorWhite: 2 #goob end
+    ClothingOuterWinterColorWhite: 2
+    ClothingUniformJumpskirtYellowTurtleneckDress: 2
+    ClothingUniformJumpskirtBlueTurtleneckDress: 2
+    ClothingUniformJumpskirtGreenTurtleneckDress: 2
+    ClothingUniformJumpskirtPurpleTurtleneckDress: 2
+    ClothingUniformJumpskirtRedTurtleneckDress: 2  #goob end
     ClothingShoesBootsWinter: 6
     ClothingOuterFlannelRed: 2
     ClothingOuterFlannelBlue: 2
