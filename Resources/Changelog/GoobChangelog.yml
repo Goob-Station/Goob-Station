@@ -27513,3 +27513,17 @@ Entries:
       message: 'Slime extract now grindable into 5u of slime. '
   id: 3075
   time: '2026-12-14T16:56:49.0000000+00:00'
+- author: Super7522
+  changes:
+    - type: Tweak
+      message: >-
+        Magfed laser sniper has its base damage increased (15 to 18) , its now
+        on par with the other Magfed lasers
+    - type: Tweak
+      message: Cr-2 Hera Research has been moved together with the other laser weapons
+    - type: Fix
+      message: Fixed laser weapon's incorrect fire rate caused by the burst fire
+    - type: Tweak
+      message: Fixed Taro Revolver lower fire rate than intended
+  id: 3076
+  time: '2026-12-14T16:57:36.0000000+00:00'
