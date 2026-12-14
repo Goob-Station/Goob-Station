@@ -4,8 +4,8 @@ meta:
   engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 12/14/2026 16:09:37
-  entityCount: 18615
+  time: 12/14/2026 16:20:17
+  entityCount: 18617
 maps:
 - 1793
 grids:
@@ -9581,6 +9581,8 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 86.5,104.5
+    - type: AccessReader
+      accessListsOriginal: []
 - proto: AirlockExternalLocked
   entities:
   - uid: 9741
@@ -25034,6 +25036,16 @@ entities:
     - type: Transform
       parent: 1
       pos: 37.5,18.5
+  - uid: 18616
+    components:
+    - type: Transform
+      parent: 1
+      pos: 86.5,104.5
+  - uid: 18617
+    components:
+    - type: Transform
+      parent: 1
+      pos: 85.5,104.5
 - proto: CableApcStack
   entities:
   - uid: 7281
