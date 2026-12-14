@@ -101809,8 +101809,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 15473
-      configurators:
-      - invalid
 - proto: WeaponEnergyTurretCommandControlPanel
   entities:
   - uid: 15473

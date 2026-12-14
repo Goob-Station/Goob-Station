@@ -179102,8 +179102,6 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 4.5,37.5
     - type: DeviceNetwork
-      configurators:
-      - invalid
 - proto: WeaponEnergyTurretSecurityControlPanel
   entities:
   - uid: 27274

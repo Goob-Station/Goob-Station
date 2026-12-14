@@ -77006,8 +77006,6 @@ entities:
       deviceLists:
       - 12107
       - 11959
-      configurators:
-      - invalid
 - proto: WeaponEnergyTurretCommandControlPanel
   entities:
   - uid: 11959

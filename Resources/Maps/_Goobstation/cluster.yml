@@ -37515,8 +37515,6 @@ entities:
       - 9
       - 4
       - 10023
-      configurators:
-      - invalid
 - proto: Fireplace
   entities:
   - uid: 5580
