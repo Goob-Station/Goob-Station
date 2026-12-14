@@ -27585,3 +27585,21 @@ Entries:
       message: Fixed packed maints being too boring (hopefully)
   id: 3083
   time: '2026-12-14T17:23:25.0000000+00:00'
+- author: EldritchPineapple
+  changes:
+    - type: Add
+      message: Added mat silos to saltern in r&d and cargo and med
+    - type: Add
+      message: Added det harsuit locker to saltern
+    - type: Add
+      message: >-
+        added a wee bit of solar panels near engi NE beause there was an airlock
+        going to nowhere and it was sadge
+    - type: Tweak
+      message: moved the sec fab from its horrible horrible windoor cage to armory
+    - type: Fix
+      message: >-
+        Fixed saltern's power grid being utterly incomprehensible for mortal
+        minds
+  id: 3084
+  time: '2026-12-14T17:24:00.0000000+00:00'
