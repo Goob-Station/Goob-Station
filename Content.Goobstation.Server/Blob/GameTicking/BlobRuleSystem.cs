@@ -7,6 +7,7 @@ using Content.Goobstation.Server.Blob.Components;
 using Content.Goobstation.Shared.Blob.Components;
 using Content.Server.AlertLevel;
 using Content.Server.Antag;
+using Content.Server.Audio;
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
 using Content.Server.GameTicking;
@@ -17,9 +18,11 @@ using Content.Server.Objectives;
 using Content.Server.RoundEnd;
 using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
+using Content.Shared.Audio;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Objectives.Components;
 using Robust.Server.Player;
+using Robust.Shared.Audio;
 using Robust.Shared.Player;
 
 namespace Content.Goobstation.Server.Blob.GameTicking;
@@ -29,6 +32,7 @@ public sealed partial class BlobRuleSystem : GameRuleSystem<BlobRuleComponent>
     [Dependency] private MindSystem _mindSystem = default!;
     [Dependency] private RoundEndSystem _roundEndSystem = default!;
     [Dependency] private ChatSystem _chatSystem = default!;
+    [Dependency] private ServerGlobalSoundSystem _globalSound = default!;
     [Dependency] private NukeCodePaperSystem _nukeCode = default!;
     [Dependency] private StationSystem _stationSystem = default!;
     [Dependency] private ObjectivesSystem _objectivesSystem = default!;
@@ -153,9 +157,8 @@ public sealed partial class BlobRuleSystem : GameRuleSystem<BlobRuleComponent>
                     _chatSystem.DispatchGlobalAnnouncement(
                     Loc.GetString("blob-alert-critical"),
                     stationName,
-                    true,
-                    blobRuleComp.CriticalAudio,
-                    Color.Red);
+                    false,
+                    colorOverride: Color.Red);
                 }
                 else
                 {
@@ -163,10 +166,12 @@ public sealed partial class BlobRuleSystem : GameRuleSystem<BlobRuleComponent>
                     _chatSystem.DispatchGlobalAnnouncement(
                     Loc.GetString("blob-alert-critical-NoNukeCode"),
                     stationName,
-                    true,
-                    blobRuleComp.CriticalAudio,
-                    Color.Red);
+                    false,
+                    colorOverride: Color.Red);
                 }
+
+                if (blobRuleComp.CriticalAudio != null)
+                    _globalSound.DispatchEventMusic(Filter.Broadcast(), blobRuleComp.CriticalAudio, StationEventMusicType.Blob, AudioParams.Default.WithVolume(-2f));
 
                 _alertLevelSystem.SetLevel(stationUid, StationAlertCritical, true, true, true, true);
 
