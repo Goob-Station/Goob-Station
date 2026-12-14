@@ -269,8 +269,6 @@
           #Omu End
         - !type:ModifyStatusEffect # goob
           conditions:
-          - !type:MetabolizerTypeCondition # Fuck you
-            type: [Hydrakin]
           - !type:TemperatureCondition
             max: 213.0
           effectProto: StatusEffectForcedSleeping
@@ -303,8 +301,6 @@
                 Brute: 1 # Frontier
         - !type:ModifyStatusEffect # goob
           conditions:
-          - !type:MetabolizerTypeCondition # Fuck you
-            type: [Hydrakin]
           - !type:TemperatureCondition
             max: 213.0
           effectProto: StatusEffectForcedSleeping
@@ -1667,6 +1663,12 @@
         damage:
           Brute: -9 #Goob - balance
           Burn: -9 #Goob - balance
+      - !type:ModifyStatusEffect # goob
+        conditions:
+        - !type:TemperatureCondition
+          max: 213.0
+        effectProto: StatusEffectForcedSleeping
+        type: Add
 
 - type: reagent
   id: Necrosol
@@ -1714,8 +1716,6 @@
               Toxin: -5.0
         - !type:ModifyStatusEffect # goob
           conditions:
-          - !type:MetabolizerTypeCondition # Fuck you
-            type: [Hydrakin]
           - !type:TemperatureCondition
             max: 213.0
           effectProto: StatusEffectForcedSleeping
@@ -1752,8 +1752,6 @@
             Caustic: -10.0 # Goob end
       - !type:ModifyStatusEffect # goob
         conditions:
-        - !type:MetabolizerTypeCondition # Fuck you
-          type: [Hydrakin]
         - !type:TemperatureCondition
           max: 213.0
         effectProto: StatusEffectForcedSleeping
