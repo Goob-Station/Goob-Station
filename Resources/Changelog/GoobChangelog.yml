@@ -27637,3 +27637,9 @@ Entries:
       message: '*Slightly* buffed HoS weapons, :smile: '
   id: 3088
   time: '2026-12-14T18:03:20.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: Readded heavy attacks to spears.
+  id: 3089
+  time: '2026-12-14T19:48:45.0000000+00:00'
