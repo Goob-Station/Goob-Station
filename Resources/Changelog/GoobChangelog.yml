@@ -27619,3 +27619,9 @@ Entries:
         heavy on the power front for engi
   id: 3085
   time: '2026-12-14T17:25:01.0000000+00:00'
+- author: JoeAverage
+  changes:
+    - type: Tweak
+      message: Mods and Modsuits are cheaper in the uplink
+  id: 3086
+  time: '2026-12-14T17:26:37.0000000+00:00'
