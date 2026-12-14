@@ -27573,3 +27573,15 @@ Entries:
       message: Adds tongue surgery
   id: 3082
   time: '2026-12-14T17:23:00.0000000+00:00'
+- author: EldritchPineapple
+  changes:
+    - type: Add
+      message: Added a det hardsuit on packed
+    - type: Tweak
+      message: >-
+        Changed packed to have a bit more friendly departments (mainly atmos and
+        a wee bit of sec)
+    - type: Fix
+      message: Fixed packed maints being too boring (hopefully)
+  id: 3083
+  time: '2026-12-14T17:23:25.0000000+00:00'
