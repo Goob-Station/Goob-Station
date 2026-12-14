@@ -27561,3 +27561,9 @@ Entries:
         contain some amount of space glue.
   id: 3080
   time: '2026-12-14T17:13:46.0000000+00:00'
+- author: EldritchPineapple
+  changes:
+    - type: Tweak
+      message: CMO's hardsuit now acts as a biosuit so you cant' die by walking in viro
+  id: 3081
+  time: '2026-12-14T17:20:33.0000000+00:00'
