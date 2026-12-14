@@ -27545,3 +27545,11 @@ Entries:
       message: 12-gauge magazines are now printable from the security fabricator.
   id: 3078
   time: '2026-12-14T17:02:00.0000000+00:00'
+- author: autum
+  changes:
+    - type: Fix
+      message: >-
+        Fixed several envirohelmets not having the armor values that they
+        should, mainly security.
+  id: 3079
+  time: '2026-12-14T17:02:15.0000000+00:00'
