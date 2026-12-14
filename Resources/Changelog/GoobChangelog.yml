@@ -27491,3 +27491,11 @@ Entries:
       message: Cyborgs now have bug chassis sprites and shi.
   id: 3072
   time: '2026-12-14T16:45:50.0000000+00:00'
+- author: bobbble
+  changes:
+    - type: Add
+      message: Plasmaman markings
+    - type: Tweak
+      message: Plasmaman visors are now see-through.
+  id: 3073
+  time: '2026-12-14T16:49:47.0000000+00:00'
