@@ -4,6 +4,7 @@ using Content.Goobstation.Server.StationEvents.Components;
 using Content.Goobstation.Server.StationEvents.Metric;
 using Content.Goobstation.Shared.StationEvents;
 using Content.Server.Antag.Components;
+using Content.Server.Polymorph.Components;
 using Content.Server.StationEvents.Components;
 using Content.Shared.Antag;
 using Content.Shared.GameTicking.Components;
@@ -60,7 +61,7 @@ public sealed partial class GameDirectorSystem
 
         if (beat.Threat > 0 && !beat.HelpOnly && TryGetCurrentStory(scheduler, out var story))
         {
-            target = scheduler.ThreatPerPlayer * story.Threat * beat.Threat * count.Players;
+            target = scheduler.ThreatPerPlayer * StoryThreat(scheduler, story) * beat.Threat * count.Players;
             target = MathF.Min(target, scheduler.BaseThreatCap + scheduler.ThreatCapPerSecurity * count.Staff(SecurityDepartment));
         }
 
@@ -94,11 +95,28 @@ public sealed partial class GameDirectorSystem
         return threat;
     }
 
+    private float StoryThreat(GameDirectorComponent scheduler, StoryPrototype story)
+    {
+        return scheduler.StoryThreat.TryGetValue(story.ID, out var threat) ? threat : story.Threat;
+    }
+
+    private bool IsAliveOrPolymorphed(EntityUid body)
+    {
+        if (_mobState.IsAlive(body))
+            return true;
+
+        return TryComp<PolymorphedEntityComponent>(body, out var polymorph)
+               && !polymorph.Reverted
+               && polymorph.Parent is { } parent
+               && !TerminatingOrDeleted(parent)
+               && !_mobState.IsDead(parent);
+    }
+
     private bool IsActiveAntag(EntityUid mindId)
     {
         return TryComp<MindComponent>(mindId, out var mind)
                && mind.OwnedEntity is { } body
-               && _mobState.IsAlive(body)
+               && IsAliveOrPolymorphed(body)
                && mind.UserId is { } user
                && _playerManager.TryGetSessionById(user, out var session)
                && session.Status == SessionStatus.InGame;
@@ -224,6 +242,14 @@ public sealed partial class GameDirectorSystem
 
         var range = CountRange(scheduler, proto, entry, midround);
         var hardMax = range.GhostRole ? Math.Min(range.HardMax, ghosts) : range.HardMax;
+        if (midround)
+        {
+            if (range.HardMin * threat > scheduler.MaxThreatPerPurchase)
+                return null;
+
+            hardMax = Math.Min(hardMax, (int) MathF.Floor(scheduler.MaxThreatPerPurchase / threat));
+        }
+
         if (hardMax < range.HardMin)
             return null;
 

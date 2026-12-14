@@ -34,6 +34,7 @@ public sealed class ChameleonProjectorSystem : SharedChameleonProjectorSystem
     private void OnHandleState(Entity<ChameleonDisguiseComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         CopyComp<SpriteComponent>(ent);
+        _sprite.ClearPostShaders(ent.Owner); // Goob
         CopyComp<GenericVisualizerComponent>(ent);
         CopyComp<SolutionContainerVisualsComponent>(ent);
         CopyComp<BurnStateVisualsComponent>(ent);
