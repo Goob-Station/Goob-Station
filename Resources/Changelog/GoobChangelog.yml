@@ -27479,3 +27479,9 @@ Entries:
       message: On Submarine, added some generators to Engineering
   id: 3070
   time: '2026-12-14T16:42:09.0000000+00:00'
+- author: TimurSikorskiy
+  changes:
+    - type: Tweak
+      message: Removed plague mice from spawning roundstart, and made them a midround.
+  id: 3071
+  time: '2026-12-14T16:45:11.0000000+00:00'
