@@ -27485,3 +27485,9 @@ Entries:
       message: Removed plague mice from spawning roundstart, and made them a midround.
   id: 3071
   time: '2026-12-14T16:45:11.0000000+00:00'
+- author: bobbble
+  changes:
+    - type: Add
+      message: Cyborgs now have bug chassis sprites and shi.
+  id: 3072
+  time: '2026-12-14T16:45:50.0000000+00:00'
