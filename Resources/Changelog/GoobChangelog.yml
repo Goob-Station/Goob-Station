@@ -27625,3 +27625,9 @@ Entries:
       message: Mods and Modsuits are cheaper in the uplink
   id: 3086
   time: '2026-12-14T17:26:37.0000000+00:00'
+- author: verygeneric
+  changes:
+    - type: Tweak
+      message: ERT Engineer hardsuits are now immune to radiation.
+  id: 3087
+  time: '2026-12-14T17:26:58.0000000+00:00'
