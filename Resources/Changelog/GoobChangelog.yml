@@ -27527,3 +27527,13 @@ Entries:
       message: Fixed Taro Revolver lower fire rate than intended
   id: 3076
   time: '2026-12-14T16:57:36.0000000+00:00'
+- author: mrs
+  changes:
+    - type: Tweak
+      message: >-
+        Frezon has been watered down and no longer makes people turbo-drunk.
+        (500s/u --> 30s/u)
+    - type: Tweak
+      message: Air alarms' danger threshold for BZ is now 0.1%.
+  id: 3077
+  time: '2026-12-14T16:59:06.0000000+00:00'
