@@ -27499,3 +27499,11 @@ Entries:
       message: Plasmaman visors are now see-through.
   id: 3073
   time: '2026-12-14T16:49:47.0000000+00:00'
+- author: 'Fishbait '
+  changes:
+    - type: Tweak
+      message: Cryoxadone now less effective. Arcryox now more effective
+    - type: Tweak
+      message: Cryo chems now makes you fall asleep
+  id: 3074
+  time: '2026-12-14T16:54:25.0000000+00:00'
