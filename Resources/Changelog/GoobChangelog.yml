@@ -27537,3 +27537,11 @@ Entries:
       message: Air alarms' danger threshold for BZ is now 0.1%.
   id: 3077
   time: '2026-12-14T16:59:06.0000000+00:00'
+- author: acatrw
+  changes:
+    - type: Add
+      message: Added the antelope as a purchasable item.
+    - type: Tweak
+      message: 12-gauge magazines are now printable from the security fabricator.
+  id: 3078
+  time: '2026-12-14T17:02:00.0000000+00:00'
