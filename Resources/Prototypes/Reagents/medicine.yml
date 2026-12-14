@@ -252,10 +252,10 @@
           damage:
           # todo scale with temp like SS13
           # Goob - Cryo buff till temp scaling is implemented
-            Airloss: -2 # Goob - Cryobuff
-            Brute: -4 # Goob - Cryobuff
-            Burn: -4 # Goob - Cryobuff
-            Toxin: -2 # Goob - Cryobuff
+            Airloss: -3 # Goob - Cryobuff
+            Brute: -6 # Goob - Cryobuff
+            Burn: -6 # Goob - Cryobuff
+            Toxin: -3 # Goob - Cryobuff
         - !type:ModifyBloodLevel
           conditions:
           - !type:TemperatureCondition
