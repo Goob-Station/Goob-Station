@@ -27603,3 +27603,19 @@ Entries:
         minds
   id: 3084
   time: '2026-12-14T17:24:00.0000000+00:00'
+- author: EldritchPineapple
+  changes:
+    - type: Add
+      message: Added a genpop to cluster station!
+    - type: Add
+      message: Added material silos to cluster in sci, med and cargo
+    - type: Add
+      message: >-
+        Added a TEG crate to atmos on cluster station in case they really want
+        to make exquisite spaghetti
+    - type: Tweak
+      message: >-
+        Changed some solar panels for cluster to be a TINY bit less maintenance
+        heavy on the power front for engi
+  id: 3085
+  time: '2026-12-14T17:25:01.0000000+00:00'
