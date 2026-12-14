@@ -1,0 +1,13 @@
+- type: entity
+  parent: BaseAction
+  id: ActionRemoteControlReturn
+  name: Back to body
+  description: Stop remotely controlling this.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon:
+      sprite: Mobs/Silicon/drone.rsi
+      state: drone
+  - type: InstantAction
+    event: !type:RemoteControlReturnEvent
