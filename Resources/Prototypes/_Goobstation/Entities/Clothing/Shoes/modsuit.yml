@@ -144,6 +144,8 @@
       - state: equipped-FEET-sealed-vox
       shoes-hydrakin:
       - state: equipped-FEET-sealed-hydrakin
+      shoes-anomalocarid:
+      - state: equipped-FEET-sealed-anomalocarid
   - type: ClothingSlowOnDamageModifier
     modifier: 0.5
   - type: ModifyStandingUpTime

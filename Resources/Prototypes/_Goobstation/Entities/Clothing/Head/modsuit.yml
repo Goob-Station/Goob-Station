@@ -261,6 +261,8 @@
       - state: equipped-HEAD-feroxi
       head-hydrakin:
       - state: equipped-HEAD-hydrakin
+      head-anomalocarid:
+      - state: equipped-HEAD-anomalocarid
   - type: Sprite
     sprite: _Goobstation/Clothing/Head/Modsuits/headofsecurity.rsi
     layers:
@@ -291,6 +293,8 @@
       - state: equipped-HEAD-sealed-feroxi
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
+      head-anomalocarid:
+      - state: equipped-HEAD-sealed-anomalocarid
   - type: Armor
     traumaDeductions:
       Dismemberment: 0.3

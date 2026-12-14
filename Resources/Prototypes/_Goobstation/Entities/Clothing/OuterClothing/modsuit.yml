@@ -217,6 +217,8 @@
       - state: equipped-OUTERCLOTHING-sealed-vox
       outerClothing-hydrakin:
       - state: equipped-OUTERCLOTHING-sealed-hydrakin
+      outerClothing-anomalocarid:
+      - state: equipped-OUTERCLOTHING-sealed-anomalocarid
   - type: ExplosionResistance
     damageCoefficient: 0.4
   - type: ModifyDelayedKnockdown
