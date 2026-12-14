@@ -27507,3 +27507,9 @@ Entries:
       message: Cryo chems now makes you fall asleep
   id: 3074
   time: '2026-12-14T16:54:25.0000000+00:00'
+- author: Sarahon
+  changes:
+    - type: Tweak
+      message: 'Slime extract now grindable into 5u of slime. '
+  id: 3075
+  time: '2026-12-14T16:56:49.0000000+00:00'
