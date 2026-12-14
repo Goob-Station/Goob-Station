@@ -27332,3 +27332,126 @@ Entries:
       message: Fixed a bug with firelocks causing movement mispredicts
   id: 3056
   time: '2026-12-02T01:17:09.0000000+00:00'
+- author: TechnicFighter
+  changes:
+    - type: Fix
+      message: Fixed some envirogloves not being equippable by plasmamen
+  id: 3057
+  time: '2026-12-03T21:32:59.0000000+00:00'
+- author: HarelNo
+  changes:
+    - type: Add
+      message: Submarine
+    - type: Tweak
+      message: Genpop to submarine
+    - type: Tweak
+      message: Atmos rework to submarine
+    - type: Tweak
+      message: Public lavaland to submarine
+    - type: Tweak
+      message: Xenobio rework to submarine
+    - type: Tweak
+      message: Med dorms replaced with new bar in submarine
+    - type: Remove
+      message: Massive caves in submarine
+    - type: Remove
+      message: Massive meteor in submarine
+  id: 3058
+  time: '2026-12-06T16:45:03.0000000+00:00'
+- author: rivermyth
+  changes:
+    - type: Add
+      message: Goobmas!
+    - type: Add
+      message: Added Snowball and Exo to the map rotation.
+    - type: Tweak
+      message: Presents now make non-items into items again.
+    - type: Tweak
+      message: Goobmas for Snowball, Exo, Oasis, Fland, Metastation, and Box
+    - type: Fix
+      message: >-
+        Fixed the round immediately ending when all alive players boarded the
+        emergency shuttle or otherwise all left the station during Zombies.
+    - type: Fix
+      message: Fixed Christmas Day lasting the entire Festive Season (no effect).
+    - type: Remove
+      message: Removed Serpentcrest from the map rotation.
+  id: 3059
+  time: '2026-12-09T16:40:45.0000000+00:00'
+- author: Jvne
+  changes:
+    - type: Add
+      message: Added Dresses to ClothesMate and WinterDrobe
+  id: 3060
+  time: '2026-12-09T17:12:28.0000000+00:00'
+- author: Sup
+  changes:
+    - type: Tweak
+      message: Makes jaws if life engineering/science contra.
+  id: 3061
+  time: '2026-12-09T17:13:23.0000000+00:00'
+- author: OnsenCapy
+  changes:
+    - type: Tweak
+      message: >-
+        Mostly for admins. Changed the mob ID for all Megafauna to match usual
+        naming conventions. Megafauna are now spawned through
+        "MobMegafauna(name)". If you see some new prototypes, do not be alarmed.
+  id: 3062
+  time: '2026-12-09T17:17:54.0000000+00:00'
+- author: mrs
+  changes:
+    - type: Add
+      message: 'Atlas: Welding fuel.'
+    - type: Add
+      message: 'Atlas: Some missing firelocks.'
+    - type: Add
+      message: 'Atlas: Sink and electrolyzer to chem.'
+    - type: Remove
+      message: 'Atlas: The red pulsating mass growing between Atmos & TEG.'
+    - type: Fix
+      message: 'Atlas: Atmos and engineers now have their hardsuits in their lockers.'
+  id: 3063
+  time: '2026-12-09T17:18:24.0000000+00:00'
+- author: EldritchPineapple
+  changes:
+    - type: Fix
+      message: Fixed the ripley harness costing litterally Nothing to print.
+  id: 3064
+  time: '2026-12-09T17:23:39.0000000+00:00'
+- author: Muppet
+  changes:
+    - type: Fix
+      message: Rodentia ears overlapping.
+  id: 3065
+  time: '2026-12-09T17:26:25.0000000+00:00'
+- author: loksill
+  changes:
+    - type: Add
+      message: Added an application with a janitor's map on PDA
+    - type: Add
+      message: The janitor's call button notifies in the service radio chat
+  id: 3066
+  time: '2026-12-09T17:26:56.0000000+00:00'
+- author: BrightSheepie
+  changes:
+    - type: Fix
+      message: NTR handheld fax name is now NTR
+  id: 3067
+  time: '2026-12-10T15:10:55.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Add
+      message: Added a volume slider for antag events (nuke, blob, etc)
+    - type: Tweak
+      message: >-
+        Changed up game director again, notably roundstarts are now decided by
+        total player count instead of readied players, because none of you
+        losers would ready up so youd get half as many roundstart antags as
+        intended and then complain.
+    - type: Tweak
+      message: Changed evac announcement color so it stands out against common radio.
+    - type: Fix
+      message: Fixed all ghost roles having tau ceti.
+  id: 3068
+  time: '2026-12-13T21:07:12.0000000+00:00'
