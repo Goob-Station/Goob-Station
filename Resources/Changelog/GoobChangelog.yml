@@ -27553,3 +27553,11 @@ Entries:
         should, mainly security.
   id: 3079
   time: '2026-12-14T17:02:15.0000000+00:00'
+- author: verygeneric
+  changes:
+    - type: Tweak
+      message: >-
+        Space glue bottles can now be used as bone gel in surgery, provided they
+        contain some amount of space glue.
+  id: 3080
+  time: '2026-12-14T17:13:46.0000000+00:00'
