@@ -27455,3 +27455,11 @@ Entries:
       message: Fixed all ghost roles having tau ceti.
   id: 3068
   time: '2026-12-13T21:07:12.0000000+00:00'
+- author: OnsenCapy
+  changes:
+    - type: Add
+      message: >-
+        Added the E.YE. drone and remote controller to warden's locker. Lets
+        warden spy on the station through a remote controlled drone.
+  id: 3069
+  time: '2026-12-14T16:41:44.0000000+00:00'
