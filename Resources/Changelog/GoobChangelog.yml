@@ -27463,3 +27463,19 @@ Entries:
         warden spy on the station through a remote controlled drone.
   id: 3069
   time: '2026-12-14T16:41:44.0000000+00:00'
+- author: HarelNo
+  changes:
+    - type: Fix
+      message: On Submarine, moved closet in kitchen to not block passage
+    - type: Fix
+      message: On Submarine, re-added the missing wall in chem
+    - type: Fix
+      message: On Submarine, fixed various problems with Atmos.
+    - type: Fix
+      message: On Submarine, fixed various problems with AI Core.
+    - type: Fix
+      message: On Submarine, assassinated that one plant (he deserved it)
+    - type: Fix
+      message: On Submarine, added some generators to Engineering
+  id: 3070
+  time: '2026-12-14T16:42:09.0000000+00:00'
