@@ -27631,3 +27631,9 @@ Entries:
       message: ERT Engineer hardsuits are now immune to radiation.
   id: 3087
   time: '2026-12-14T17:26:58.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: '*Slightly* buffed HoS weapons, :smile: '
+  id: 3088
+  time: '2026-12-14T18:03:20.0000000+00:00'
