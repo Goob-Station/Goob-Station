@@ -27104,3 +27104,542 @@ Entries:
         is over, not where you initially clicked.
   id: 3034
   time: '2026-11-03T23:43:00.0000000+00:00'
+- author: IvanKuvalda
+  changes:
+    - type: Add
+      message: Added secmask hail actions to secborg
+    - type: Add
+      message: Added new recharging stunbaton to secborg
+    - type: Add
+      message: Added secborg resprite
+    - type: Remove
+      message: martyr has removed, no fun at this server
+    - type: Tweak
+      message: tweaked some laws in secborg
+    - type: Fix
+      message: Fixed security borgs not having access to the Security radio channel
+  id: 3035
+  time: '2026-11-06T20:06:51.0000000+00:00'
+- author: rivermyth
+  changes:
+    - type: Tweak
+      message: Reverted PTL nerfs
+  id: 3036
+  time: '2026-11-06T20:08:25.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: Drop pods now have a global cooldown and should spam less.
+    - type: Tweak
+      message: >-
+        Tempest now chooses between having several roundstart antags, or
+        building up to lots of midrounds.
+    - type: Fix
+      message: Gamemodes should no longer cancel for having too few players ready.
+  id: 3037
+  time: '2026-11-07T02:26:41.0000000+00:00'
+- author: bobbble
+  changes:
+    - type: Tweak
+      message: updated NTR handheld fax sprites.
+  id: 3038
+  time: '2026-11-10T19:34:13.0000000+00:00'
+- author: Dummy
+  changes:
+    - type: Tweak
+      message: Buffed security's Taro to have the performance of a weaker revolver.
+  id: 3039
+  time: '2026-11-11T00:51:55.0000000+00:00'
+- author: Aidenkrz
+  changes:
+    - type: Tweak
+      message: >-
+        Sphere module now kicks you out of sphere mode if you are bolad or
+        stamcrit, running people over deals stamina to you
+    - type: Tweak
+      message: >-
+        Diona and harpies can now use modsuits, yowie can no longer use
+        modsuits.
+    - type: Fix
+      message: Fixed new vend UI not showing reagent colors (i.e., chemvend jugs)
+  id: 3040
+  time: '2026-11-13T00:28:43.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: >-
+        Massive changes to game director once again, im too lazy to type it all
+        out but antag spawning should be better as well as several other event
+        related shits, still getting metrics once again (kill
+        me)...................................... 
+  id: 3041
+  time: '2026-11-17T01:57:42.0000000+00:00'
+- author: charcuteriesampler
+  changes:
+    - type: Tweak
+      message: >-
+        The handheld mass scanner will now rotate with the camera, instead of
+        being fixed to the cardinal directions.
+  id: 3042
+  time: '2026-11-17T02:25:42.0000000+00:00'
+- author: clinux
+  changes:
+    - type: Tweak
+      message: guns now fire slightly farther from your character's center
+  id: 3043
+  time: '2026-11-17T02:30:22.0000000+00:00'
+- author: TechnicFighter
+  changes:
+    - type: Add
+      message: Added Plasmaman insuls
+    - type: Add
+      message: Added Plasmaman bluespace gloves
+    - type: Add
+      message: Added Plasmaman Krav Maga gloves
+    - type: Tweak
+      message: The Engivend now has plasmamen envirogloves insuls
+    - type: Fix
+      message: Plasmamen are no longer unable to put weapons in their suitStorage
+  id: 3044
+  time: '2026-11-17T02:40:57.0000000+00:00'
+- author: Them
+  changes:
+    - type: Add
+      message: Added a Black Hawaiian Shirt with Flames
+  id: 3045
+  time: '2026-11-17T02:41:33.0000000+00:00'
+- author: rivermyth
+  changes:
+    - type: Add
+      message: Micro upstream merge
+  id: 3046
+  time: '2026-11-17T02:45:24.0000000+00:00'
+- author: JohnJJohn
+  changes:
+    - type: Add
+      message: >-
+        Added a shredder for the hop to use, it can shred: Paper, ID cards and
+        hammy...
+  id: 3047
+  time: '2026-11-17T02:47:51.0000000+00:00'
+- author: loltart
+  changes:
+    - type: Add
+      message: New soulsteal bonus alert for slashers.
+    - type: Remove
+      message: Slasher fear buildup no longer slows down victims.
+    - type: Remove
+      message: Removed slashers agent IDs
+    - type: Remove
+      message: Removed slashers utility inventory slots (bags, pockets, etc).
+    - type: Tweak
+      message: Updated the guidebook to reflect all these changes.
+    - type: Tweak
+      message: >-
+        Slashers massacre action now gets a timer next to the users cursor to
+        show when it ends.
+    - type: Tweak
+      message: >-
+        Slashers now get max fear on ascension permanently along with increased
+        jumpscare fear.
+    - type: Tweak
+      message: >-
+        Nerfed slashers soulsteal damage bonus for alive victims 1.5 slash to 1
+        slash.
+    - type: Tweak
+      message: Nerfed relentless grab so it depends on fear.
+    - type: Tweak
+      message: Relentless grab can now be used to instantly pry open any doors.
+    - type: Tweak
+      message: Slashers now get passive healing that scales with fear while corporeal.
+    - type: Tweak
+      message: Nerfed slashers machete thrown damage, 30 slash to 15 slash 15 struct.
+    - type: Tweak
+      message: Slashers stagger area now scales with their fear.
+    - type: Tweak
+      message: >-
+        Victims now deal less damage to slashers depending on how much fear they
+        have.
+    - type: Fix
+      message: Fixed minor mispredicts with slashers soulsteal bonuses.
+  id: 3048
+  time: '2026-11-17T02:49:33.0000000+00:00'
+- author: Miruneko72
+  changes:
+    - type: Fix
+      message: Fixed spam mail appearing as generic text.
+  id: 3049
+  time: '2026-11-17T03:01:46.0000000+00:00'
+- author: TechnicFighter
+  changes:
+    - type: Add
+      message: >-
+        Added the Annoying Duckbot! You can craft it with a robot arm and a bike
+        horn.
+  id: 3050
+  time: '2026-11-17T17:24:40.0000000+00:00'
+- author: Super7522
+  changes:
+    - type: Tweak
+      message: >-
+        All Magazine-fed Laser weapons had their damage numbers reworked ( apart
+        from the LMG and Overclocked SMG bullets)
+    - type: Tweak
+      message: >-
+        Overclocked ammo had their lower ammo downside removed, in exchange for
+        worse recharging and worse recipes overall
+    - type: Tweak
+      message: >-
+        CR-2 Hera has been fully reworked into a Slow firing Semi-Auto
+        Multipurpose Rifle 
+    - type: Tweak
+      message: >-
+        All (with the exception of the LMG) Magazine-fed Laser Weapons had their
+        Ammo Economy increased.
+  id: 3051
+  time: '2026-11-25T00:00:57.0000000+00:00'
+- author: JohnOakman
+  changes:
+    - type: Fix
+      message: Blood Demon no longer one taps you by throwing a body
+  id: 3052
+  time: '2026-11-26T17:21:27.0000000+00:00'
+- author: nlaky
+  changes:
+    - type: Tweak
+      message: Your ass now obeys Newton's Third Law of Motion
+  id: 3053
+  time: '2026-11-26T17:37:14.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: no more greenshifts, game director should finally be okayish
+  id: 3054
+  time: '2026-12-01T03:52:59.0000000+00:00'
+- author: mrs
+  changes:
+    - type: Tweak
+      message: Engi, med, and jani borgs now have laws specialised for their chassis.
+  id: 3055
+  time: '2026-12-01T04:39:47.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: >-
+        PTL has been heavily reworked to have parity with it's 13 counterpart.
+        Tuning on the spesos rate is not final.
+    - type: Fix
+      message: Fixed a bug with firelocks causing movement mispredicts
+  id: 3056
+  time: '2026-12-02T01:17:09.0000000+00:00'
+- author: TechnicFighter
+  changes:
+    - type: Fix
+      message: Fixed some envirogloves not being equippable by plasmamen
+  id: 3057
+  time: '2026-12-03T21:32:59.0000000+00:00'
+- author: HarelNo
+  changes:
+    - type: Add
+      message: Submarine
+    - type: Tweak
+      message: Genpop to submarine
+    - type: Tweak
+      message: Atmos rework to submarine
+    - type: Tweak
+      message: Public lavaland to submarine
+    - type: Tweak
+      message: Xenobio rework to submarine
+    - type: Tweak
+      message: Med dorms replaced with new bar in submarine
+    - type: Remove
+      message: Massive caves in submarine
+    - type: Remove
+      message: Massive meteor in submarine
+  id: 3058
+  time: '2026-12-06T16:45:03.0000000+00:00'
+- author: rivermyth
+  changes:
+    - type: Add
+      message: Goobmas!
+    - type: Add
+      message: Added Snowball and Exo to the map rotation.
+    - type: Tweak
+      message: Presents now make non-items into items again.
+    - type: Tweak
+      message: Goobmas for Snowball, Exo, Oasis, Fland, Metastation, and Box
+    - type: Fix
+      message: >-
+        Fixed the round immediately ending when all alive players boarded the
+        emergency shuttle or otherwise all left the station during Zombies.
+    - type: Fix
+      message: Fixed Christmas Day lasting the entire Festive Season (no effect).
+    - type: Remove
+      message: Removed Serpentcrest from the map rotation.
+  id: 3059
+  time: '2026-12-09T16:40:45.0000000+00:00'
+- author: Jvne
+  changes:
+    - type: Add
+      message: Added Dresses to ClothesMate and WinterDrobe
+  id: 3060
+  time: '2026-12-09T17:12:28.0000000+00:00'
+- author: Sup
+  changes:
+    - type: Tweak
+      message: Makes jaws if life engineering/science contra.
+  id: 3061
+  time: '2026-12-09T17:13:23.0000000+00:00'
+- author: OnsenCapy
+  changes:
+    - type: Tweak
+      message: >-
+        Mostly for admins. Changed the mob ID for all Megafauna to match usual
+        naming conventions. Megafauna are now spawned through
+        "MobMegafauna(name)". If you see some new prototypes, do not be alarmed.
+  id: 3062
+  time: '2026-12-09T17:17:54.0000000+00:00'
+- author: mrs
+  changes:
+    - type: Add
+      message: 'Atlas: Welding fuel.'
+    - type: Add
+      message: 'Atlas: Some missing firelocks.'
+    - type: Add
+      message: 'Atlas: Sink and electrolyzer to chem.'
+    - type: Remove
+      message: 'Atlas: The red pulsating mass growing between Atmos & TEG.'
+    - type: Fix
+      message: 'Atlas: Atmos and engineers now have their hardsuits in their lockers.'
+  id: 3063
+  time: '2026-12-09T17:18:24.0000000+00:00'
+- author: EldritchPineapple
+  changes:
+    - type: Fix
+      message: Fixed the ripley harness costing litterally Nothing to print.
+  id: 3064
+  time: '2026-12-09T17:23:39.0000000+00:00'
+- author: Muppet
+  changes:
+    - type: Fix
+      message: Rodentia ears overlapping.
+  id: 3065
+  time: '2026-12-09T17:26:25.0000000+00:00'
+- author: loksill
+  changes:
+    - type: Add
+      message: Added an application with a janitor's map on PDA
+    - type: Add
+      message: The janitor's call button notifies in the service radio chat
+  id: 3066
+  time: '2026-12-09T17:26:56.0000000+00:00'
+- author: BrightSheepie
+  changes:
+    - type: Fix
+      message: NTR handheld fax name is now NTR
+  id: 3067
+  time: '2026-12-10T15:10:55.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Add
+      message: Added a volume slider for antag events (nuke, blob, etc)
+    - type: Tweak
+      message: >-
+        Changed up game director again, notably roundstarts are now decided by
+        total player count instead of readied players, because none of you
+        losers would ready up so youd get half as many roundstart antags as
+        intended and then complain.
+    - type: Tweak
+      message: Changed evac announcement color so it stands out against common radio.
+    - type: Fix
+      message: Fixed all ghost roles having tau ceti.
+  id: 3068
+  time: '2026-12-13T21:07:12.0000000+00:00'
+- author: OnsenCapy
+  changes:
+    - type: Add
+      message: >-
+        Added the E.YE. drone and remote controller to warden's locker. Lets
+        warden spy on the station through a remote controlled drone.
+  id: 3069
+  time: '2026-12-14T16:41:44.0000000+00:00'
+- author: HarelNo
+  changes:
+    - type: Fix
+      message: On Submarine, moved closet in kitchen to not block passage
+    - type: Fix
+      message: On Submarine, re-added the missing wall in chem
+    - type: Fix
+      message: On Submarine, fixed various problems with Atmos.
+    - type: Fix
+      message: On Submarine, fixed various problems with AI Core.
+    - type: Fix
+      message: On Submarine, assassinated that one plant (he deserved it)
+    - type: Fix
+      message: On Submarine, added some generators to Engineering
+  id: 3070
+  time: '2026-12-14T16:42:09.0000000+00:00'
+- author: TimurSikorskiy
+  changes:
+    - type: Tweak
+      message: Removed plague mice from spawning roundstart, and made them a midround.
+  id: 3071
+  time: '2026-12-14T16:45:11.0000000+00:00'
+- author: bobbble
+  changes:
+    - type: Add
+      message: Cyborgs now have bug chassis sprites and shi.
+  id: 3072
+  time: '2026-12-14T16:45:50.0000000+00:00'
+- author: bobbble
+  changes:
+    - type: Add
+      message: Plasmaman markings
+    - type: Tweak
+      message: Plasmaman visors are now see-through.
+  id: 3073
+  time: '2026-12-14T16:49:47.0000000+00:00'
+- author: 'Fishbait '
+  changes:
+    - type: Tweak
+      message: Cryoxadone now less effective. Arcryox now more effective
+    - type: Tweak
+      message: Cryo chems now makes you fall asleep
+  id: 3074
+  time: '2026-12-14T16:54:25.0000000+00:00'
+- author: Sarahon
+  changes:
+    - type: Tweak
+      message: 'Slime extract now grindable into 5u of slime. '
+  id: 3075
+  time: '2026-12-14T16:56:49.0000000+00:00'
+- author: Super7522
+  changes:
+    - type: Tweak
+      message: >-
+        Magfed laser sniper has its base damage increased (15 to 18) , its now
+        on par with the other Magfed lasers
+    - type: Tweak
+      message: Cr-2 Hera Research has been moved together with the other laser weapons
+    - type: Fix
+      message: Fixed laser weapon's incorrect fire rate caused by the burst fire
+    - type: Tweak
+      message: Fixed Taro Revolver lower fire rate than intended
+  id: 3076
+  time: '2026-12-14T16:57:36.0000000+00:00'
+- author: mrs
+  changes:
+    - type: Tweak
+      message: >-
+        Frezon has been watered down and no longer makes people turbo-drunk.
+        (500s/u --> 30s/u)
+    - type: Tweak
+      message: Air alarms' danger threshold for BZ is now 0.1%.
+  id: 3077
+  time: '2026-12-14T16:59:06.0000000+00:00'
+- author: acatrw
+  changes:
+    - type: Add
+      message: Added the antelope as a purchasable item.
+    - type: Tweak
+      message: 12-gauge magazines are now printable from the security fabricator.
+  id: 3078
+  time: '2026-12-14T17:02:00.0000000+00:00'
+- author: autum
+  changes:
+    - type: Fix
+      message: >-
+        Fixed several envirohelmets not having the armor values that they
+        should, mainly security.
+  id: 3079
+  time: '2026-12-14T17:02:15.0000000+00:00'
+- author: verygeneric
+  changes:
+    - type: Tweak
+      message: >-
+        Space glue bottles can now be used as bone gel in surgery, provided they
+        contain some amount of space glue.
+  id: 3080
+  time: '2026-12-14T17:13:46.0000000+00:00'
+- author: EldritchPineapple
+  changes:
+    - type: Tweak
+      message: CMO's hardsuit now acts as a biosuit so you cant' die by walking in viro
+  id: 3081
+  time: '2026-12-14T17:20:33.0000000+00:00'
+- author: tzTZtzTZqwq
+  changes:
+    - type: Add
+      message: Adds tongue surgery
+  id: 3082
+  time: '2026-12-14T17:23:00.0000000+00:00'
+- author: EldritchPineapple
+  changes:
+    - type: Add
+      message: Added a det hardsuit on packed
+    - type: Tweak
+      message: >-
+        Changed packed to have a bit more friendly departments (mainly atmos and
+        a wee bit of sec)
+    - type: Fix
+      message: Fixed packed maints being too boring (hopefully)
+  id: 3083
+  time: '2026-12-14T17:23:25.0000000+00:00'
+- author: EldritchPineapple
+  changes:
+    - type: Add
+      message: Added mat silos to saltern in r&d and cargo and med
+    - type: Add
+      message: Added det harsuit locker to saltern
+    - type: Add
+      message: >-
+        added a wee bit of solar panels near engi NE beause there was an airlock
+        going to nowhere and it was sadge
+    - type: Tweak
+      message: moved the sec fab from its horrible horrible windoor cage to armory
+    - type: Fix
+      message: >-
+        Fixed saltern's power grid being utterly incomprehensible for mortal
+        minds
+  id: 3084
+  time: '2026-12-14T17:24:00.0000000+00:00'
+- author: EldritchPineapple
+  changes:
+    - type: Add
+      message: Added a genpop to cluster station!
+    - type: Add
+      message: Added material silos to cluster in sci, med and cargo
+    - type: Add
+      message: >-
+        Added a TEG crate to atmos on cluster station in case they really want
+        to make exquisite spaghetti
+    - type: Tweak
+      message: >-
+        Changed some solar panels for cluster to be a TINY bit less maintenance
+        heavy on the power front for engi
+  id: 3085
+  time: '2026-12-14T17:25:01.0000000+00:00'
+- author: JoeAverage
+  changes:
+    - type: Tweak
+      message: Mods and Modsuits are cheaper in the uplink
+  id: 3086
+  time: '2026-12-14T17:26:37.0000000+00:00'
+- author: verygeneric
+  changes:
+    - type: Tweak
+      message: ERT Engineer hardsuits are now immune to radiation.
+  id: 3087
+  time: '2026-12-14T17:26:58.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: '*Slightly* buffed HoS weapons, :smile: '
+  id: 3088
+  time: '2026-12-14T18:03:20.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: Readded heavy attacks to spears.
+  id: 3089
+  time: '2026-12-14T19:48:45.0000000+00:00'

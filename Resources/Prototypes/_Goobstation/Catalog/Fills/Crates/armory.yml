@@ -34,6 +34,7 @@
         amount: 1
 
 - type: entity
+<<<<<<< HEAD
   id: CrateSpearBundle
   parent: CrateGenericSteel
   name: bundle of spears crate
@@ -68,3 +69,16 @@
     contents:
       - id: CombatKnife
         amount: 6
+=======
+  id: CrateArmoryCombatShotgunAntelope
+  parent: [ CrateWeaponSecure, BaseSecurityContraband ]
+  name: Antelope crate
+  description: Contains two Antelope magfed Shotguns and 4 Shotgun magazines. Requires Armory access to open.
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponShotgunAntelope
+      amount: 2
+    - id: MagazineShotgun
+      amount: 4
+>>>>>>> master

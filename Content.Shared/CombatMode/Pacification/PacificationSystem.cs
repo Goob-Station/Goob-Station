@@ -3,7 +3,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Actions;
 using Content.Shared.Alert;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Popups;
@@ -126,7 +126,7 @@ public sealed class PacificationSystem : EntitySystem
         _alertsSystem.ShowAlert(uid, component.PacifiedAlert);
     }
 
-    private void OnShutdown(EntityUid uid, PacifiedComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, PacifiedComponent component, ref ComponentShutdown args)
     {
         if (!TryComp<CombatModeComponent>(uid, out var combatMode))
             return;

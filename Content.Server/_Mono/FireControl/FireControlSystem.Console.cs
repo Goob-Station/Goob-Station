@@ -32,7 +32,7 @@ public sealed partial class FireControlSystem : EntitySystem
             UnregisterConsole(uid, component);
     }
 
-    private void OnComponentShutdown(EntityUid uid, FireControlConsoleComponent component, ComponentShutdown args)
+    private void OnComponentShutdown(EntityUid uid, FireControlConsoleComponent component, ref ComponentShutdown args)
     {
         UnregisterConsole(uid, component);
     }

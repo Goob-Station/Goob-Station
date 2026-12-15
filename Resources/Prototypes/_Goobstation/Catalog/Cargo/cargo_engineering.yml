@@ -21,12 +21,12 @@
   group: market
 
 - type: cargoProduct
-  id: CargoAtmosAxeKit
+  id: CargoAtmosBackupKit
   icon:
-    sprite: _Goobstation/Objects/Weapons/Melee/fireaxe.rsi
+    sprite: Clothing/Back/Backpacks/atmosbackpacktank.rsi
     state: icon
-  product: CrateAtmosFireaxe
-  cost: 10000
+  product: CrateAtmosBackup
+  cost: 8000
   category: cargoproduct-category-name-engineering
   group: market
 
@@ -36,6 +36,6 @@
     sprite: Objects/Weapons/Melee/sledgehammer.rsi
     state: icon
   product: CrateConstructionEquipment
-  cost: 2000
+  cost: 2200
   category: cargoproduct-category-name-armory
   group: market
