@@ -31,11 +31,11 @@
   group: market
 
 - type: cargoProduct
-  id: CrateArmoryCombatSLARArmor
+  id: CrateArmoryShotgunAntelope
   icon:
-    sprite: _DV/Clothing/Head/Hardsuits/Combat/riot.rsi
+    sprite: _Goobstation/Objects/Weapons/Guns/Shotguns/antelope.rsi
     state: icon
-  product: CrateArmoryCombatSLARArmor
-  cost: 40000 # I'm aware it's the same stats as the bulletproof hardsuit, it's meant to be a waste of spesos.
+  product: CrateArmoryCombatShotgunAntelope
+  cost: 8000
   category: cargoproduct-category-name-armory
   group: market

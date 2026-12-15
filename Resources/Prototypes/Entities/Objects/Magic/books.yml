@@ -117,6 +117,7 @@
       ownerOnly: false # For ease of debugging.
       balance:
         WizCoin: 99999
+    - type: IllegalItem # Goob
 
 - type: entity
   parent: BaseSpellbook

@@ -1,0 +1,20 @@
+- type: entity
+  parent: BaseItem
+  id: EyeDroneRemote
+  name: E.Y.E. drone remote
+  description: Use it on a drone to link them, then use it in hand to take control.
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/door_remote.rsi
+    layers:
+    - state: door_remotebase
+    - state: door_remotelightscolour
+      color: "#d9372b"
+    - state: door_remotescreencolour
+      color: "#9ad4e8"
+  - type: Item
+    sprite: Objects/Devices/door_remote.rsi
+    size: Small
+  - type: UseDelay
+    delay: 0.5
+  - type: RemoteControlDevice

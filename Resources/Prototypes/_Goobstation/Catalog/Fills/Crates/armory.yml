@@ -34,14 +34,14 @@
         amount: 1
 
 - type: entity
-  id: CrateArmoryCombatSLARArmor
+  id: CrateArmoryCombatShotgunAntelope
   parent: [ CrateWeaponSecure, BaseSecurityContraband ]
-  name: S.L.A.R. armor kit crate
-  description: Contains the S.L.A.R. armor kit, a fashionable bulletproof armor set. Requires Armory access to open.
+  name: Antelope crate
+  description: Contains two Antelope magfed Shotguns and 4 Shotgun magazines. Requires Armory access to open.
   components:
   - type: StorageFill
     contents:
-      - id: ClothingOuterArmorSLAR
-        amount: 1
-      - id: ClothingHeadHelmetSLAR
-        amount: 1
+    - id: WeaponShotgunAntelope
+      amount: 2
+    - id: MagazineShotgun
+      amount: 4

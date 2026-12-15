@@ -14,11 +14,11 @@
     sprite: _Goobstation/Objects/Weapons/Melee/justice.rsi
     state: icon
   - type: Battery
-    maxCharge: 1000
-    startingCharge: 1000
+    maxCharge: 1500
+    startingCharge: 1500
   - type: BatterySelfRecharger
-    autoRechargeRate: 50
-    autoRechargePauseTime: 40
+    autoRechargeRate: 100
+    autoRechargePauseTime: 3
   - type: DisarmMalus
   - type: Tag
     tags:
@@ -33,10 +33,10 @@
     doAfterDuration: 4.0
   - type: MeleeWeapon
     wideAnimationRotation: -135
-    attackRate: 1.5
+    attackRate: 1.2
     damage:
       types:
-        Slash: 12
+        Slash: 15
       woundSeverityMultipliers:
         Slash: 2
     soundHit:
@@ -80,10 +80,10 @@
         components:
         - type: MeleeWeapon
           wideAnimationRotation: -135
-          attackRate: 1.5
+          attackRate: 1.2
           damage:
             types:
-              Slash: 12
+              Slash: 15
             woundSeverityMultipliers:
               Slash: 2
           soundHit:
@@ -100,7 +100,7 @@
         components:
         - type: MeleeWeapon
           wideAnimationRotation: -135
-          attackRate: 1.5
+          attackRate: 1.2
           damage:
             types:
               Shock: 0
@@ -109,7 +109,7 @@
           soundHit:
             path: /Audio/_Goobstation/Weapons/Effects/energy-short-sword-swing.ogg
         - type: StaminaDamageOnHit
-          damage: 20
+          damage: 25
           overtime: 15
         soundStateActivate:
           collection: sparks
@@ -125,7 +125,7 @@
         components:
         - type: MeleeWeapon
           wideAnimationRotation: -135
-          attackRate: 1.5
+          attackRate: 1.2
           damage:
             types:
               Ion: 24
@@ -148,11 +148,11 @@
         components:
         - type: MeleeWeapon
           wideAnimationRotation: -135
-          attackRate: 1.5
+          attackRate: 1.2
           damage:
             types:
-              Slash: 6
-              Heat: 12
+              Slash: 15
+              Heat: 8
             woundSeverityMultipliers:
               Slash: 2
           angle: 60
