@@ -44,7 +44,7 @@ public sealed partial class MindcontrolSystem : EntitySystem
     {
         _stun.TryUpdateParalyzeDuration(uid, TimeSpan.FromSeconds(5f)); //dont need this but, but its a still a good indicator from how Revulution and subverted silicone does it
     }
-    public void OnShutdown(EntityUid uid, MindcontrolledComponent component, ComponentShutdown arg)
+    public void OnShutdown(EntityUid uid, MindcontrolledComponent component, ref ComponentShutdown arg)
     {
         _stun.TryUpdateParalyzeDuration(uid, TimeSpan.FromSeconds(5f));
         if (_mindSystem.TryGetMind(uid, out var mindId, out _))
