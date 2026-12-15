@@ -376,15 +376,3 @@
     damageCoefficient: 0.75
   - type: FlashSoundSuppression
   - type: FaceHuggerBlocker
-
-# SLAR
-- type: entity
-  parent: ClothingHeadHelmetBasic
-  id: ClothingHeadHelmetSLAR
-  name: S.L.A.R. helmet
-  description: Cutting edge technology in making you look cooler whilst providing absolutely no benefits to the standard counterpart.
-  components:
-  - type: Sprite
-    sprite: _Goobstation/Clothing/Head/Helmets/SLAR.rsi
-  - type: Clothing
-    sprite: _Goobstation/Clothing/Head/Helmets/SLAR.rsi

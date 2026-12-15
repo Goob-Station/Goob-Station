@@ -539,15 +539,3 @@
     sprite: _Goobstation/Clothing/Armor/veteran_security.rsi
   - type: Clothing
     sprite: _Goobstation/Clothing/Armor/veteran_security.rsi
-
-# SLAR
-- type: entity
-  parent: ClothingOuterArmorBulletproof
-  id: ClothingOuterArmorSLAR
-  name: S.L.A.R vest
-  description: A bulletproof vest that has been fitted to look extra fashionable. Provides no edge in protection beyond intimidation factors.
-  components:
-  - type: Sprite
-    sprite: _Goobstation/Clothing/OuterClothing/Armor/SLAR.rsi
-  - type: Clothing
-    sprite: _Goobstation/Clothing/OuterClothing/Armor/SLAR.rsi
