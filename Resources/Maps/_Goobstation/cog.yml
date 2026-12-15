@@ -101924,7 +101924,7 @@ entities:
     - type: Transform
       pos: -7.8905973,-55.743637
       parent: 2
-- proto: FloraTreeChristmas02
+- proto: FloraTreeChristmas03
   entities:
   - uid: 16070
     components:

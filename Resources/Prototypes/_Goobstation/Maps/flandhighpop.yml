@@ -2,9 +2,9 @@
 
 - type: gameMap
   id: FlandHighPop
-  mapName: 'Fland Installation'
+  mapName: 'Tinsel Installation'
   mapPath: /Maps/_Goobstation/fland.yml
-  minPlayers: 85
+  minPlayers: 80
   stations:
     Fland:
       stationProto: StandardNanotrasenStation
