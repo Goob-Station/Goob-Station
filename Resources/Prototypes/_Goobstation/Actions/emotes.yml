@@ -70,3 +70,19 @@
   - jumps.
   - jumps!
   event: !type:AnimationJumpEmoteEvent
+
+- type: emote
+  id: Sixseven
+  name: chat-emote-name-sixseven
+  icon: _Goobstation/Interface/Emotes/sixseven.png
+  chatMessages: ["chat-emote-msg-sixseven"]
+  category: Hands
+  whitelist:
+    components:
+    - Hands
+  chatTriggers:
+  - six seven
+  - hits the six seven
+  - hits the six seven.
+  - hits the six seven!
+  event: !type:AnimationSixsevenEmoteEvent
