@@ -1,0 +1,14 @@
+- type: entity
+  id: KabukiInstrument
+  parent: BasePlaceableInstrumentRotatable
+  name: kabuki
+  description: Festival drums. Just like my Japanese animay.
+  components:
+  - type: Instrument
+    program: 116
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _Lavaland/Structures/Specific/kabukidrums.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: kabukidrum
