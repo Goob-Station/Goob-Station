@@ -461,3 +461,26 @@
       amount: 1
   products:
     Devirate: 2
+
+- type: reaction
+  id: Frcryox
+  reactants:
+    Cryoxadone:
+      amount: 2
+    Oxandrolone:
+      amount: 1
+    PentenicAcid:
+      amount: 1
+    SalicylicAcid:
+      amount: 1
+    Omnizine:
+      amount: 1
+    Frezon:
+      amount: 1
+    CarpoToxin:
+      amount: 1
+    Genecide:
+      amount: 1
+      catalyst: true
+  products:
+    Frcryox: 9
