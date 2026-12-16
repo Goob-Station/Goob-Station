@@ -8,3 +8,17 @@
     back:
     - MagazinePistol
   groupBy: "Main weapon"
+
+#Belt
+- type: loadout
+  id: SecuritySwordBelt
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SeniorOfficer
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:DepartmentTimeRequirement
+      department: Security
+      time: 30h 
+  equipment:
+    belt: ClothingBeltSheathStunswordFilled

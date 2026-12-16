@@ -1411,6 +1411,7 @@
   - SecurityBelt
   - SecurityWebbing
   - SecurityJudoBelt # Goobstation - Martial Arts
+  - SecuritySwordBelt # Goobstation - ported from Omu
 
 - type: loadoutGroup
   id: SecurityOuterClothing
