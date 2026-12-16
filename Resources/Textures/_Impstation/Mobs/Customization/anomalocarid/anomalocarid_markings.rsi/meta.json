@@ -1,0 +1,546 @@
+{
+    "version": 1,
+    "copyright": "By atdoop (github) for Impstation",
+    "license": "CC-BY-SA-3.0",
+    "size": {
+        "x": 32,
+        "y": 64
+    },
+    "states": [
+        {
+            "name": "grabbers1",
+            "directions": 4
+        },
+        {
+            "name": "grabbers2",
+            "directions": 4
+        },
+        {
+            "name": "grabbers3",
+            "directions": 4
+        },
+        {
+            "name": "grabbers4",
+            "directions": 4
+        },
+        {
+            "name": "grabbers5",
+            "directions": 4
+        },
+        {
+            "name": "grabbers6_primary",
+            "directions": 4
+        },
+        {
+            "name": "grabbers6_secondary",
+            "directions": 4
+        },
+        {
+            "name": "grabbers7",
+            "directions": 4
+        },
+
+
+
+        {
+            "name": "seaweedhair",
+            "directions": 4
+        },
+
+
+
+        {
+            "name": "antennae1",
+            "directions": 4
+        },
+        {
+            "name": "antennae2",
+            "directions": 4
+        },
+        {
+            "name": "antennae3_primary",
+            "directions": 4
+        },
+        {
+            "name": "antennae3_secondary",
+            "directions": 4
+        },
+        {
+            "name": "antennae4_primary",
+            "directions": 4
+        },
+        {
+            "name": "antennae4_secondary",
+            "directions": 4
+        },
+        {
+            "name": "antennae5_primary",
+            "directions": 4
+        },
+        {
+            "name": "antennae5_secondary",
+            "directions": 4
+        },
+        {
+            "name": "antennae6_primary",
+            "directions": 4
+        },
+        {
+            "name": "antennae6_secondary",
+            "directions": 4
+        },
+        {
+            "name": "antennae7_primary",
+            "directions": 4
+        },
+        {
+            "name": "antennae7_secondary",
+            "directions": 4
+        },
+        {
+            "name": "antennae8_primary",
+            "directions": 4
+        },
+        {
+            "name": "antennae8_secondary",
+            "directions": 4
+        },
+        {
+            "name": "antennae9",
+            "directions": 4
+        },
+        {
+            "name": "antennae10",
+            "directions": 4
+        },
+        {
+            "name": "antennae11",
+            "directions": 4
+        },
+        {
+            "name": "antennae12",
+            "directions": 4
+        },
+        {
+            "name": "antennae13",
+            "directions": 4
+        },
+        {
+            "name": "antennae14",
+            "directions": 4
+        },
+        {
+            "name": "antennae15_primary",
+            "directions": 4
+        },
+        {
+            "name": "antennae15_secondary",
+            "directions": 4
+        },
+        {
+            "name": "antennae16",
+            "directions": 4
+        },
+        {
+            "name": "antennae16_arc",
+            "directions": 4,
+            "delays": [
+            [
+            0.1,
+            0.1,
+            0.1,
+            0.1
+            ],
+            [
+            0.1,
+            0.1,
+            0.1,
+            0.1
+            ],
+            [
+            0.1,
+            0.1,
+            0.1,
+            0.1
+            ],
+            [
+            0.1,
+            0.1,
+            0.1,
+            0.1
+            ]
+        ]
+        },
+        {
+            "name": "antennae17_primary",
+            "directions": 4
+        },
+        {
+            "name": "antennae17_secondary",
+            "directions": 4
+        },
+
+
+        {
+            "name": "tat_anchor",
+            "directions": 4
+        },
+        {
+            "name": "algae",
+            "directions": 4
+        },
+        {
+            "name": "chestscars",
+            "directions": 4
+        },
+        {
+            "name": "tat_skull",
+            "directions": 4
+        },
+        {
+            "name": "fishnettop",
+            "directions": 4
+        },
+
+
+
+        {
+            "name": "armstripes_thick_left_primary",
+            "directions": 4
+        },
+        {
+            "name": "armstripes_thick_left_secondary",
+            "directions": 4
+        },
+        {
+            "name": "armstripes_thick_right_primary",
+            "directions": 4
+        },
+        {
+            "name": "armstripes_thick_right_secondary",
+            "directions": 4
+        },
+        {
+            "name": "armstripes_thin_left_primary",
+            "directions": 4
+        },
+        {
+            "name": "armstripes_thin_left_secondary",
+            "directions": 4
+        },
+        {
+            "name": "armstripes_thin_right_primary",
+            "directions": 4
+        },
+        {
+            "name": "armstripes_thin_right_secondary",
+            "directions": 4
+        },
+        {
+            "name": "tat_heart_l",
+            "directions": 4
+        },
+        {
+            "name": "tat_heart_r",
+            "directions": 4
+        },
+        {
+            "name": "armscars_left",
+            "directions": 4
+        },
+        {
+            "name": "armscars_right",
+            "directions": 4
+        },
+
+
+
+        {
+            "name": "legstripes_primary",
+            "directions": 4
+        },
+        {
+            "name": "legstripes_secondary",
+            "directions": 4
+        },
+        {
+            "name": "fishnets",
+            "directions": 4
+        },
+
+
+
+        {
+            "name": "necklace1_primary",
+            "directions": 4
+        },
+        {
+            "name": "necklace1_secondary",
+            "directions": 4
+        },
+
+
+
+        {
+            "name": "glasseye_l",
+            "directions": 4
+        },
+        {
+            "name": "glasseye_r",
+            "directions": 4
+        },
+        {
+            "name": "thirdeye_primary",
+            "directions": 4
+        },
+        {
+            "name": "thirdeye_secondary",
+            "directions": 4
+        },
+        {
+            "name": "eyeshine",
+            "directions": 4
+        },
+        {
+            "name": "opabinia_primary",
+            "directions": 4
+        },
+        {
+            "name": "opabinia_secondary",
+            "directions": 4
+        },
+        {
+            "name": "mantis",
+            "directions": 4
+        },
+        {
+            "name": "eyelashes",
+            "directions": 4
+        },
+
+
+
+        {
+            "name": "wings3_primary",
+            "directions": 4
+        },
+        {
+            "name": "wings3_glass1",
+            "directions": 4
+        },
+        {
+            "name": "wings3_glass2",
+            "directions": 4
+        },
+        {
+            "name": "wings3_glass3",
+            "directions": 4
+        },
+        {
+            "name": "wings3_glass4",
+            "directions": 4
+        },
+
+
+
+        {
+            "name": "tail1",
+            "directions": 4
+        },
+
+
+
+        {
+            "name": "angryeyebrows",
+            "directions": 4
+        },
+        {
+            "name": "spikedcollars_primary",
+            "directions": 4
+        },
+        {
+            "name": "spikedcollars_secondary",
+            "directions": 4
+        },
+        {
+            "name": "roboeye_l_primary",
+            "directions": 4,
+            "delays": [
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ],
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ],
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ],
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ]
+        ]
+        },
+        {
+            "name": "roboeye_l_secondary",
+            "directions": 4,
+            "delays": [
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ],
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ],
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ],
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ]
+        ]
+        },
+        {
+            "name": "roboeye_l_unshaded",
+            "directions": 4,
+            "delays": [
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ],
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ],
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ],
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ]
+        ]
+        },
+        {
+            "name": "roboeye_r_primary",
+            "directions": 4,
+            "delays": [
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ],
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ],
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ],
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ]
+        ]
+        },
+        {
+            "name": "roboeye_r_secondary",
+            "directions": 4,
+            "delays": [
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ],
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ],
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ],
+            [
+            3.3,
+            0.1,
+            5.6,
+            0.1
+            ]
+        ]
+        },
+        {
+            "name": "roboeye_r_unshaded",
+            "directions": 4,
+            "delays": [
+                [
+                    3.3,
+                    0.1,
+                    5.6,
+                    0.1
+                ],
+                [
+                    3.3,
+                    0.1,
+                    5.6,
+                    0.1
+                ],
+                [
+                    3.3,
+                    0.1,
+                    5.6,
+                    0.1
+                ],
+                [
+                    3.3,
+                    0.1,
+                    5.6,
+                    0.1
+                ]
+            ]
+        }
+    ]
+}

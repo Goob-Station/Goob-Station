@@ -261,6 +261,8 @@
       - state: equipped-HEAD-feroxi
       head-hydrakin:
       - state: equipped-HEAD-hydrakin
+      head-anomalocarid:
+      - state: equipped-HEAD-anomalocarid
   - type: Sprite
     sprite: _Goobstation/Clothing/Head/Modsuits/headofsecurity.rsi
     layers:
@@ -291,6 +293,8 @@
       - state: equipped-HEAD-sealed-feroxi
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
+      head-anomalocarid:
+      - state: equipped-HEAD-sealed-anomalocarid
   - type: Armor
     traumaDeductions:
       Dismemberment: 0.3
@@ -388,10 +392,10 @@
     netsync: true
 
 - type: entity
-  parent: [BaseClothingModsuitHelmet, BaseClothingModsuitHelmetHideIdentity]
+  parent: BaseClothingModsuitHelmet
   id: ClothingModsuitHelmetEngineer
   name: sapper modsuit helmet
-  description: A flat plate with cameras allowing your vision. turns you into an aero-cuck, but not like that matters in space.
+  description: A flat plate with cameras allowing your vision. Turns you into an aero-cuck, but not like that matters in space.
   categories: [ HideSpawnMenu ]
   components:
   - type: Appearance
@@ -403,9 +407,21 @@
       visible: false
       map: [ "sealed" ]
   - type: HideLayerClothing
-    hideOnToggle: true
-  - type: IdentityBlocker
+    slots:
+    - Snout
   - type: IngestionBlocker
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HEAD
+      head-vox:
+      - state: equipped-HEAD-vox
+      head-feroxi:
+      - state: equipped-HEAD-feroxi
+      head-hydrakin:
+      - state: equipped-HEAD-hydrakin
+      head-anomalocarid:
+      - state: equipped-HEAD-anomalocarid
   - type: ContainerContainer
     containers:
       mod-part-stored: !type:ContainerSlot
@@ -417,16 +433,14 @@
     clothingVisuals:
       head:
       - state: equipped-HEAD-sealed
-      head-resomi:
-      - state: equipped-HEAD-sealed
       head-vox:
       - state: equipped-HEAD-sealed-vox
-      head-vulpkanin:
-      - state: equipped-HEAD-sealed-vulpkanin
       head-feroxi:
       - state: equipped-HEAD-sealed-feroxi
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
+      head-anomalocarid:
+      - state: equipped-HEAD-sealed-anomalocarid
   - type: Armor
     modifiers:
       coefficients:
@@ -446,6 +460,13 @@
     - type: TemperatureProtection
       heatingCoefficient: 0.01
       coolingCoefficient: 0.01
+    - type: IdentityBlocker
+    - type: HideLayerClothing
+      slots:
+      - Hair
+      - Snout
+      - HeadTop
+      - HeadSide
   - type: PointLight
     enabled: false
     radius: 5
@@ -485,6 +506,8 @@
       - state: equipped-HEAD-feroxi
       head-hydrakin:
       - state: equipped-HEAD-hydrakin
+      head-anomalocarid:
+      - state: equipped-HEAD-anomalocarid
   - type: ContainerContainer
     containers:
       mod-part-stored: !type:ContainerSlot
@@ -506,6 +529,8 @@
       - state: equipped-HEAD-sealed-feroxi
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
+      head-anomalocarid:
+      - state: equipped-HEAD-sealed-anomalocarid
   - type: Armor
     modifiers:
       coefficients:
@@ -632,6 +657,8 @@
       - state: equipped-HEAD-vox
       head-hydrakin:
       - state: equipped-HEAD-hydrakin
+      head-anomalocarid:
+      - state: equipped-HEAD-anomalocarid
   - type: Sprite
     sprite: _Goobstation/Clothing/Head/Modsuits/captain.rsi
     layers:
@@ -663,6 +690,8 @@
       - state: equipped-HEAD-sealed-feroxi
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
+      head-anomalocarid:
+      - state: equipped-HEAD-sealed-anomalocarid
   - type: Armor
     traumaDeductions:
       Dismemberment: 0.3
@@ -723,6 +752,8 @@
       - state: equipped-HEAD-feroxi
       head-hydrakin:
       - state: equipped-HEAD-hydrakin
+      head-anomalocarid:
+      - state: equipped-HEAD-anomalocarid
   - type: Sprite
     sprite: _Goobstation/Clothing/Head/Modsuits/brigmed.rsi
     layers:
@@ -754,6 +785,8 @@
       - state: equipped-HEAD-sealed-feroxi
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
+      head-anomalocarid:
+      - state: equipped-HEAD-sealed-anomalocarid
   - type: Armor
     traumaDeductions:
       Dismemberment: 0.3

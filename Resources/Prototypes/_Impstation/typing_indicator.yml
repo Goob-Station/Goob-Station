@@ -1,0 +1,6 @@
+- type: typingIndicator
+  id: anom
+  spritePath: /Textures/_Impstation/Effects/speech.rsi
+  typingState: anom0
+  idleState: anom1
+  offset: -0.3, 0.6

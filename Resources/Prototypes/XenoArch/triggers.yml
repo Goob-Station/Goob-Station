@@ -251,6 +251,7 @@
     - BlackBlood
     - Sap
     - BloodChangeling # Goobstation
+    - AnomalocaridCopperBlood #Imp edit
 
 - type: xenoArchTrigger
   id: TriggerThrow

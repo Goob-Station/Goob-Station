@@ -44,6 +44,14 @@
 		{
 		  "name": "equipped-HAND-hydrakin",
 		  "directions": 4
+		},
+		{
+		  "name": "equipped-HAND-sealed-anomalocarid",
+		  "directions": 4
+		},
+		{
+		  "name": "equipped-HAND-anomalocarid",
+		  "directions": 4
 		}
   ]
 }

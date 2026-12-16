@@ -44,6 +44,14 @@
 		{
 		  "name": "equipped-OUTERCLOTHING-hydrakin",
 		  "directions": 4
+		},
+		{
+		  "name": "equipped-OUTERCLOTHING-sealed-anomalocarid",
+		  "directions": 4
+		},
+		{
+		  "name": "equipped-OUTERCLOTHING-anomalocarid",
+		  "directions": 4
 		}
   ]
 }
