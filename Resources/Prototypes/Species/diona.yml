@@ -21,6 +21,7 @@
     TailBehind: MobHumanoidAnyMarking # floof
     TailOversuit: MobHumanoidAnyMarking # floof
     Head: MobDionaHead
+    Tail: MobHumanoidAnyMarking
     HeadTop: MobHumanoidAnyMarking
     HeadSide: MobHumanoidAnyMarking
     UndergarmentTop: MobHumanoidAnyMarking
@@ -49,6 +50,9 @@
       required: false
     HeadSide:
       points: 4 # Goob
+      required: false
+    Tail:
+      points: 1
       required: false
     UndergarmentTop:
       points: 1

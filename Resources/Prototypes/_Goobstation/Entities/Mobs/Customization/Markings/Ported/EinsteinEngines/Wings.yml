@@ -3,7 +3,7 @@
 - type: marking
   id: HarpyColorableAsymagicalZetawing
   bodyPart: RArm
-  markingCategory: Wings
+  markingCategory: RightArm
   speciesRestriction: [Harpy]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_EE/Mobs/Customization/Harpy/harpy_wings.rsi
@@ -14,7 +14,7 @@
 - type: marking
   id: HarpyColorableDragobatZetawing
   bodyPart: RArm
-  markingCategory: Wings
+  markingCategory: RightArm
   speciesRestriction: [Harpy]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_EE/Mobs/Customization/Harpy/harpy_wings.rsi
@@ -25,7 +25,7 @@
 - type: marking
   id: HarpyColorlessZetawing
   bodyPart: RArm
-  markingCategory: Wings
+  markingCategory: RightArm
   speciesRestriction: [Harpy]
   coloring:
     default:
@@ -42,7 +42,7 @@
 - type: marking
   id: HarpyDownwardZetawing
   bodyPart: RArm
-  markingCategory: Wings
+  markingCategory: RightArm
   speciesRestriction: [Harpy]
   coloring:
     default:
@@ -59,7 +59,7 @@
 - type: marking
   id: HarpyQuintetZetawing
   bodyPart: RArm
-  markingCategory: Wings
+  markingCategory: RightArm
   speciesRestriction: [Harpy]
   coloring:
     default:
@@ -76,7 +76,7 @@
 - type: marking
   id: HarpySmallZetawing
   bodyPart: RArm
-  markingCategory: Wings
+  markingCategory: RightArm
   speciesRestriction: [Harpy]
   coloring:
     default:
@@ -93,7 +93,7 @@
 - type: marking
   id: HarpyTricolorParrotZetawing
   bodyPart: RArm
-  markingCategory: Wings
+  markingCategory: RightArm
   speciesRestriction: [Harpy]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_EE/Mobs/Customization/Harpy/harpy_wings.rsi

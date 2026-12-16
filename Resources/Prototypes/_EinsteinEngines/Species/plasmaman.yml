@@ -22,6 +22,7 @@
   sprites:
     Head: MobPlasmamanHead
     Face: MobHumanoidAnyMarking
+    Wings: MobHumanoidAnyMarking
     Chest: MobPlasmamanChest
     Groin: MobPlasmamanGroin
     Eyes: MobPlasmamanEyes
@@ -53,6 +54,9 @@
     HeadTop:
       points: 1
       required: false
+    Head:
+      points: 1
+      required: false
     Chest:
       points: 1
       required: false
@@ -61,6 +65,9 @@
       required: false
     Arms:
       points: 2
+      required: false
+    Wings:
+      points: 1
       required: false
 
 - type: humanoidBaseSprite

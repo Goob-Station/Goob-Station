@@ -16,6 +16,7 @@
   sprites:
     Special: MobKoboldAnyMarking
     Head: MobKoboldHead
+    HeadSide: MobKoboldAnyMarking
     Chest: MobKoboldChest
     Groin: MobKoboldGroin
     Tail: MobKoboldTail
@@ -161,6 +162,12 @@
 - type: markingPoints
   id: MobKoboldMarkingLimits
   points:
+    HeadSide:
+      points: 2
+      required: false
+    HeadTop:
+      points: 3
+      required: false
     Special: # the cat ear joke
       points: 1
       required: false

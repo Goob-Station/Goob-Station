@@ -27,6 +27,7 @@
     Chest: MobHydrakinTorso
     HeadTop: MobHumanoidAnyMarking
     HeadSide: MobHumanoidAnyMarking
+    Eyes: MobHydrakinEyes
     UndergarmentBottom: MobHumanoidAnyMarking
     UndergarmentTop: MobHumanoidAnyMarking
     Tail: MobHumanoidAnyMarking
@@ -56,6 +57,24 @@
       points: 1
       required: true
       defaultMarkings: [ HydrakinEyesDefault]
+    LeftHand:
+      points: 3
+      required: false
+    LeftLeg:
+      points: 2
+      required: false
+    RightArm:
+      points: 2
+      required: false
+    RightHand:
+      points: 3
+      required: false
+    RightLeg:
+      points: 2
+      required: false
+    UndergarmentTop:
+      points: 1
+      required: false
     Tail:
       points: 1
       required: true

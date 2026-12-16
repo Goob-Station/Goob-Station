@@ -300,12 +300,9 @@
   speciesRestriction: [IPC, Synth]
   layering:
     m_tail_cable_BEHIND_primary: TailBehind
-    m_tail_cable_BEHIND_secondary: TailBehind
     m_tail_cable_FRONT_primary: TailOversuit
-    m_tail_cable_FRONT_secondary: TailOversuit
   colorLinks:
     m_tail_cable_BEHIND_primary: m_tail_cable_FRONT_primary
-    m_tail_cable_BEHIND_secondary: m_tail_cable_FRONT_secondary
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi
     state: m_tail_cable_FRONT_primary
@@ -687,16 +684,16 @@
   markingCategory: Tail
   speciesRestriction: [Arachnid, Chitinid]
   layering:
-    m_tail_leopard_BEHIND_primary: TailBehind
-    m_tail_leopard_BEHIND_secondary: TailBehind
-    m_tail_leopard_BEHIND_tertiary: TailBehind
-    m_tail_leopard_FRONT_primary: Tail
-    m_tail_leopard_FRONT_secondary: Tail
-    m_tail_leopard_FRONT_tertiary: Tail
+    m_tail_pede_BEHIND_primary: TailBehind
+    m_tail_pede_BEHIND_secondary: TailBehind
+    m_tail_pede_BEHIND_tertiary: TailBehind
+    m_tail_pede_FRONT_primary: Tail
+    m_tail_pede_FRONT_secondary: Tail
+    m_tail_pede_FRONT_tertiary: Tail
   colorLinks:
-    m_tail_leopard_BEHIND_primary: m_tail_leopard_FRONT_primary
-    m_tail_leopard_BEHIND_secondary: m_tail_leopard_FRONT_secondary
-    m_tail_leopard_BEHIND_tertiary: m_tail_leopard_FRONT_tertiary
+    m_tail_pede_BEHIND_primary: m_tail_pede_FRONT_primary
+    m_tail_pede_BEHIND_secondary: m_tail_pede_FRONT_secondary
+    m_tail_pede_BEHIND_tertiary: m_tail_pede_FRONT_tertiary
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi
     state: m_tail_pede_FRONT_primary
