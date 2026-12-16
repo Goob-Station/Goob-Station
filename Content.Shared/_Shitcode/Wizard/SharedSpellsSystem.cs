@@ -32,7 +32,6 @@ using Content.Shared.Damage;
 using Content.Shared.Examine;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.FixedPoint;
-using Content.Shared._Lavaland.Movement;
 using Content.Shared.Ghost;
 using Content.Shared.Gibbing.Events;
 using Content.Shared.Hands.Components;
@@ -89,6 +88,7 @@ using Content.Shared.Charges.Components;
 using Content.Shared.Charges.Systems;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
+using Content.Goobstation.Common.Lavaland.Mobs;
 
 namespace Content.Shared._Goobstation.Wizard;
 
@@ -177,7 +177,6 @@ public abstract class SharedSpellsSystem : EntitySystem
         SubscribeLocalEvent<ThrownLightningEvent>(OnThrownLightning);
         SubscribeLocalEvent<ChargeMagicEvent>(OnCharge);
         SubscribeLocalEvent<BlinkSpellEvent>(OnBlink);
-        SubscribeLocalEvent<TileToggleSpellEvent>(OnTileToggle);
         SubscribeLocalEvent<PredictionToggleSpellEvent>(OnPredictionToggle);
         SubscribeLocalEvent<RathenEvent>(OnRathen);
         SubscribeAllEvent<SetSwapSecondaryTarget>(OnSwapSecondaryTarget);
@@ -1193,25 +1192,6 @@ public abstract class SharedSpellsSystem : EntitySystem
             return;
 
         Blink(ev);
-        ev.Handled = true;
-    }
-
-    private void OnTileToggle(TileToggleSpellEvent ev)
-    {
-        if (ev.Handled || !_magic.PassesSpellPrerequisites(ev.Action, ev.Performer))
-            return;
-
-        if (IsTouchSpellDenied(ev.Target))
-        {
-            ev.Handled = true;
-            return;
-        }
-
-        if (HasComp<HierophantBeatComponent>(ev.Target))
-            RemComp<HierophantBeatComponent>(ev.Target);
-        else
-            EnsureComp<HierophantBeatComponent>(ev.Target);
-
         ev.Handled = true;
     }
 

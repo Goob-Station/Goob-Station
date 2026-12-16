@@ -1,0 +1,268 @@
+# Delete this once more Megafauna are added as this will become possibly pointless.
+# Or maybe keep it and just use HideSpawnMenu, so it can be used as reference.
+
+- type: entity
+  id: MobPhaseShowcase
+  name: Megafauna showcase
+  description: HONK HONK
+  components:
+  - type: Physics
+    bodyType: KinematicController
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35 # This doesn't change per phase just fyi
+        density: 1000
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _Goobstation/Mobs/Animals/clown_goblin.rsi
+    state: goblin
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Examiner
+  - type: Actions
+  - type: Appearance
+  - type: MobState
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: Glass
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 3
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepClown
+  - type: Speech
+    speechSounds: BikeHorn
+  - type: Tag
+    tags:
+    - CannotSuicide
+  # Phase 1 health
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Dead
+  # Hierophant attacks cause ya know, we don't have anything else to use rn
+  - type: ActionGrant
+    actions:
+    - ActionHierophantBox
+    - ActionHierophantCrosses
+    - ActionHierophantChasers
+    - ActionHierophantBlink
+  - type: Fauna
+  - type: Aggressive
+    forgiveRange: 25
+  - type: Anger
+    totalHp: 150 # The other phases have their own health pool so we use the health from phase 1.
+  - type: AngerPlayerScaling
+    angerScale: 1.1
+    hpScale: 1.2
+  - type: TileMovement
+  - type: DamageSquareImmunity
+  - type: MegafaunaBlink
+    spawnOnTarget: HierophantShapeBlink
+    spawnOnUsed: HierophantShapeBlink
+  - type: MegafaunaBlinkInactive
+  - type: MegafaunaAi
+    actionDelay: 0.5
+    selector: !type:NestedMegafaunaSelector
+      id: Hierophant
+  - type: MegafaunaFieldGenerator
+    wallId: WallHierophantArenaTemporary
+    wallShape: !type:NestedEntityShape
+      id: BoxHollow
+      size: 9 # Radius of the arena
+  - type: MegafaunaAnchor
+  - type: MegafaunaRejuvenate # Heals the boss and puts it back in phase 1 when the fight ends
+  - type: MegafaunaGodmode # Ignores damage that doesn't come from players
+  - type: SpawnLootOnDeath # Loot only drops when the final phase dies
+    table: !type:AllSelector
+      children:
+      - id: ClothingMaskClown
+      - id: ClothingShoesClown
+    deleteOnDeath: true
+  # How to basic on phases, modifiers, etc
+  - type: MobPhases
+    phases:
+      1:
+        nextPhase: 2
+        modifiers:
+        - !type:MovementSpeedPhaseModifier
+          walkSpeed: 2
+          sprintSpeed: 3
+        - !type:DamageablePhaseModifier
+          damageModifierSet: Glass
+        - !type:SpeechSoundsPhaseModifier
+          speechSounds: BikeHorn
+        - !type:FootstepsPhaseModifier
+          sound:
+            collection: FootstepClown
+      2:
+        nextPhase: 3
+        thresholds:
+          Dead: 400
+        transition:
+          duration: 6
+          invulnerable: true
+          freeze: true
+          restoreHealthTo: 1
+        modifiers:
+        - !type:MovementSpeedPhaseModifier
+          walkSpeed: 3
+          sprintSpeed: 4.5
+        - !type:DamageablePhaseModifier
+          damageModifierSet: Metallic
+        - !type:SpeechSoundsPhaseModifier
+          speechSounds: Lizard
+        - !type:FootstepsPhaseModifier
+          sound:
+            collection: FootstepThud
+      3:
+        thresholds:
+          Dead: 600
+        transition:
+          duration: 4 # Short, can be hit, only heals to half. Just as an example
+          restoreHealthTo: 0.5
+        modifiers:
+        - !type:MovementSpeedPhaseModifier
+          walkSpeed: 4
+          sprintSpeed: 6
+        - !type:DamageablePhaseModifier
+          damageModifierSet: Glass
+  # The sprites and such
+  - type: MobPhaseSprite
+    transitions:
+      2:
+      - layer: 0
+        rsi: /Textures/_Goobstation/Mobs/Demons/glutton.rsi
+        state: glutton_dead
+      3:
+      - layer: 0
+        color: "#ffff99" # Flashes yellow while turning into phase 3
+    phases:
+      1:
+      - layer: 0
+        rsi: /Textures/_Goobstation/Mobs/Animals/clown_goblin.rsi
+        state: goblin
+        offset: 0, 0
+        scale: 1, 1
+        color: "#ffffff"
+      2:
+      - layer: 0
+        rsi: /Textures/_Goobstation/Mobs/Demons/glutton.rsi
+        state: glutton
+        offset: 0, 0
+        scale: 1, 1
+        color: "#ffffff"
+      3:
+      - layer: 0
+        state: glutton
+        offset: 0, 0.15 # Tune these two for your sprite sizes cause offset is a bit finicky
+        scale: 1.4, 1.4
+        color: "#ff7777"
+  # Then the music
+  - type: BossMusic
+    soundId: Hierophant
+  - type: MobPhaseMusic
+    phases:
+      2:
+        pauseOnTransition: true
+        pauseFadeTime: 1
+        resumeDelay: 3 # Back 3 seconds into the 6 second transition
+        resumeFadeTime: 4
+        # resumePosition: 30 # Optional. resume the song from 30 seconds in.
+        # music: SomeOtherBossMusic # Play a different song instead of resuming
+      3:
+        pauseOnTransition: true
+        pauseFadeTime: 0.5 # A quick dip for the short transition
+        resumeDelay: 2.5
+        resumeFadeTime: 2
+  # Speech
+  - type: MobSpeech
+    idleTopic: MobSpeechIdle
+    phaseChangeTopic: MobSpeechPhaseChange
+    minIdleDelay: 30
+    maxIdleDelay: 60
+    minSpeechGap: 3
+    witnessRange: 10
+    topics:
+      MobSpeechIdle:
+      - phases:
+        - 1
+        lines:
+        - showcase-goblin-idle-1
+        - showcase-goblin-idle-2
+      - phases:
+        - 2
+        lines:
+        - showcase-glutton-idle-1
+        - showcase-glutton-idle-2
+      - phases:
+        - 3
+        lines:
+        - showcase-berserk-idle-1
+        - showcase-berserk-idle-2
+      MobSpeechPhaseChange:
+      - phases:
+        - 2
+        lines:
+        - showcase-phase-two
+      - phases:
+        - 3
+        lines:
+        - showcase-phase-three
+      MobSpeechWitnessCrit:
+      - cooldown: 20
+        chance: 0.7
+        lines:
+        - showcase-witness-crit
+      MobSpeechWitnessDeath:
+      - cooldown: 20
+        phases:
+        - 1
+        - 2
+        lines:
+        - showcase-witness-death
+      - cooldown: 20
+        phases:
+        - 3
+        lines:
+        - showcase-witness-death-berserk
+    sequences:
+    - range: 6
+      phases:
+      - 1
+      lines:
+      - showcase-intro-1
+      - showcase-intro-2
+      - showcase-intro-3
+      resumeLines:
+      - showcase-intro-resume
+    - range: 8
+      lineDelay: 5
+      phases:
+      - 2
+      lines:
+      - showcase-story-1
+      - showcase-story-2
+      - showcase-story-3
+      resumeLines:
+      - showcase-story-resume
+    - range: 10
+      lineDelay: 8
+      repeat: true # Loops while a player stays close
+      phases:
+      - 3
+      lines:
+      - showcase-taunt-1
+      - showcase-taunt-2
+      - showcase-taunt-3
+      resumeLines:
+      - showcase-taunt-resume

@@ -1,4 +1,4 @@
-using Content.Shared._Lavaland.Aggression;
+using Content.Goobstation.Shared.Lavaland.Aggression;
 using Content.Shared.Whitelist;
 using Robust.Shared.Prototypes;
 
