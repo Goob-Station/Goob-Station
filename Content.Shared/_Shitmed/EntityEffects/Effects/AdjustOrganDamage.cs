@@ -19,10 +19,10 @@ public sealed partial class AdjustOrganDamage : EntityEffectBase<AdjustOrganDama
     /// if null effects all organs
     /// </summary>
     [DataField]
-    public EntityWhitelist Whitelist;
+    public EntityWhitelist? Whitelist;
 
     [DataField]
-    public EntityWhitelist Blacklist;
+    public EntityWhitelist? Blacklist;
     /// <summary>
     ///  if integrity is below this value adjustment will not be done
     /// </summary>
