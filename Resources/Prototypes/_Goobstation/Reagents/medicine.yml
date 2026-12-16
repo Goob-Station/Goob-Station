@@ -1540,3 +1540,80 @@
           types:
             Poison: 0.5
 # </Viro>
+
+
+- type: reagent
+  id: Frcryox
+  name: reagent-name-frcryox
+  group: Medicine
+  desc: reagent-desc-frcryox
+  physicalDesc: reagent-physical-desc-bubbling
+  flavor: medicine
+  color: "#00b1ff"
+  puddleSpriteSet: Acid # Goob
+  puddleColor: "#0091ffCC" # Goob
+  plantMetabolism:
+  - !type:PlantAdjustToxins
+    amount: -5
+  - !type:PlantAdjustHealth
+    amount: 5
+  - !type:PlantCryoxadone {}
+  worksOnTheDead: true
+  metabolisms:
+    Medicine:
+      effects:
+      - !type:EyeDamage # heals eye damage not needed as it stacks whit AdjdustOrganDamage but will heal eyes faster
+        conditions:
+        - !type:TemperatureCondition
+          max: 213.0
+      - !type:EvenHealthChange
+        conditions:
+        - !type:TemperatureCondition
+          max: 213.0
+        damage:
+          Brute: -9
+          Burn: -9
+          Toxin: -9
+      - !type:ModifyBloodLevel
+        conditions:
+        - !type:TemperatureCondition
+          max: 213.0
+        amount: 8
+      - !type:ModifyBleed
+        conditions:
+        - !type:TemperatureCondition
+          max: 213.0
+        amount: -1
+      - !type:ModifyStatusEffect
+        conditions:
+        - !type:TemperatureCondition
+          max: 213.0
+        effectProto: StatusEffectForcedSleeping
+        type: Add
+      - !type:AdjustBoneDamage
+        conditions:
+        - !type:TemperatureCondition
+          max: 213.0
+        amount: -10
+      - !type:AdjustOrganDamage
+        conditions:
+        - !type:TemperatureCondition
+          max: 213.0
+        amount: -5
+      - !type:RegrowLimb
+        conditions:
+        - !type:TemperatureCondition
+          max: 213.0
+        - !type:ReagentCondition
+          reagent: Frcryox
+          min: 10
+        damage:
+          types:
+            Blunt: 50
+      - !type:AdjustReagent
+        reagent: Frcryox # removes 10 units if 10 units are present preventing limbregrowth from triggering fast.
+        amount: -10
+        conditions:
+        - !type:ReagentCondition
+          reagent: Frcryox
+          min: 10

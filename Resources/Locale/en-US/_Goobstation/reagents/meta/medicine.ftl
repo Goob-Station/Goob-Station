@@ -105,3 +105,6 @@ reagent-desc-spaceacilin = Commonly used and effective anti-bacterial medicine. 
 
 reagent-name-devirate = devirate
 reagent-desc-devirate = Anti-viral medicine. Slightly toxic.
+
+reagent-name-frcryox = Frcryox
+reagent-desc-frcryox = Advanced chemical for curing bone and organ damage.
