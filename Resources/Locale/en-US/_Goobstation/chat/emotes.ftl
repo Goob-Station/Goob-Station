@@ -33,6 +33,7 @@ chat-emote-name-multichirp = Chirp Chorus
 chat-emote-name-synth-laugh = Synthetic Laugh
 chat-emote-name-hum = Hum
 chat-emote-name-sniff = Sniff
+chat-emote-name-sixseven = Six Seven
 
 # Message
 chat-emote-msg-fart = farts.
@@ -61,6 +62,7 @@ chat-emote-msg-snicker = snickers.
 chat-emote-msg-multichirp = chirps in a chorus!
 chat-emote-msg-hum = hums.
 chat-emote-msg-sniff = sniffs.
+chat-emote-msg-sixseven = hits the six-seven!
 
 
 # Misc

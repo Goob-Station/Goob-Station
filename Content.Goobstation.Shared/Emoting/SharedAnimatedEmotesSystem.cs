@@ -3,7 +3,9 @@
 using Content.Goobstation.Shared.Projectiles;
 using Content.Shared.Chat;
 using Content.Shared.Chat.Prototypes;
+using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Emoting;
 using Content.Shared.Mobs;
@@ -20,10 +22,14 @@ namespace Content.Goobstation.Shared.Emoting;
 public abstract partial class SharedAnimatedEmotesSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private readonly DamageableSystem _damageable = default!;
 
     private const float DodgeStaminaCost = 20f;
     private const float BorgDodgeBatteryCost = 20f;
     private const string FlipDodgeEffect = "EffectParry";
+    private const float SixsevenDamage = 6.70f;
+    private const string SixsevenDamageType = "Cellular"; // genetic
 
     public static readonly TimeSpan FlipDuration = TimeSpan.FromMilliseconds(500);
 
@@ -122,5 +128,16 @@ public abstract partial class SharedAnimatedEmotesSystem : EntitySystem
             immunity.StaminaCostPerDodge = DodgeStaminaCost;
 
         Dirty(uid, immunity);
+    }
+
+    public void ApplySixsevenEffects(EntityUid uid)
+    {
+        if (!TryComp<DamageableComponent>(uid, out var damageableComponent))
+            return;
+
+        DamageSpecifier damage = new DamageSpecifier(_prototypeManager.Index<DamageTypePrototype>(SixsevenDamageType), SixsevenDamage);
+
+        _damageable.TryChangeDamage(uid, damage);
+
     }
 }

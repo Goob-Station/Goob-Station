@@ -41,5 +41,8 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
 
         if ((prot == "Flip") && _flipDodgeEnabled)
             ApplyFlipEffects(ent);
+
+        if (prot == "Sixseven")
+            ApplySixsevenEffects(ent);
     }
 }

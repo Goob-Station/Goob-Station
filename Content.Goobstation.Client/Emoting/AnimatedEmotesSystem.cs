@@ -41,6 +41,7 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
         SubscribeLocalEvent<AnimatedEmotesComponent, AnimationJumpEmoteEvent>(OnJump);
         SubscribeLocalEvent<AnimatedEmotesComponent, AnimationTweakEmoteEvent>(OnTweak);
         SubscribeLocalEvent<AnimatedEmotesComponent, AnimationFlexEmoteEvent>(OnFlex);
+        SubscribeLocalEvent<AnimatedEmotesComponent, AnimationSixsevenEmoteEvent>(OnSixseven);
         SubscribeNetworkEvent<BibleFartSmiteEvent>(OnBibleSmite);
         SubscribeLocalEvent<AnimatedEmotesComponent, SpriteOverrideEvent>(OnSpriteOverride);
     }
@@ -255,6 +256,34 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
         };
         PlayEmote(ent, a);
     }
+
+    private void OnSixseven(Entity<AnimatedEmotesComponent> ent, ref AnimationSixsevenEmoteEvent args)
+    {
+        var a = new Animation
+        {
+            Length = TimeSpan.FromMilliseconds(600),
+            AnimationTracks =
+            {
+                new AnimationTrackComponentProperty
+                {
+                    ComponentType = typeof(SpriteComponent),
+                    Property = nameof(SpriteComponent.Rotation),
+                    InterpolationMode = AnimationInterpolationMode.Linear,
+                    KeyFrames =
+                    {
+                        new AnimationTrackProperty.KeyFrame(Angle.Zero, 0f),
+                        new AnimationTrackProperty.KeyFrame(Angle.FromDegrees(15), 0.075f),
+                        new AnimationTrackProperty.KeyFrame(Angle.FromDegrees(-15), 0.15f),
+                        new AnimationTrackProperty.KeyFrame(Angle.FromDegrees(15), 0.15f),
+                        new AnimationTrackProperty.KeyFrame(Angle.FromDegrees(-15), 0.15f),
+                        new AnimationTrackProperty.KeyFrame(Angle.Zero, 0.075f),
+                    }
+                }
+            }
+        };
+        PlayEmote(ent, a);
+    }
+    // end Omustation
 
     // Hardcoded cause i can't be bothered to put up with this.
     private void OnSpriteOverride(EntityUid ent, AnimatedEmotesComponent _, ref SpriteOverrideEvent args)
