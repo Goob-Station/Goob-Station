@@ -149,7 +149,7 @@
     state: payload-explosive-armed
   discipline: Arsenal
   tier: 1
-  cost: 10000
+  cost: 12000 # Goob - changed from 10000 for breaching charge
   recipeUnlocks:
   - SignallerAdvanced
   #- SignalTrigger # Goob roundstart
@@ -157,6 +157,7 @@
   #- TimerTrigger
   #- FlashPayload
   - ShrapnelPayload # Goob
+  - BreachingCharge # Goob
   #- ExplosivePayload # Goob if you uncomment this its the syndie exploding version
   #- ChemicalPayload # Goobstation roundstart?
   - CableDetStack1
@@ -178,6 +179,7 @@
   cost: 5000
   recipeUnlocks:
   - ClothingBackpackElectropack
+  - WeaponShockWhip
   # Goobstation R&D Console rework start
   position: 5,3
   technologyPrerequisites:

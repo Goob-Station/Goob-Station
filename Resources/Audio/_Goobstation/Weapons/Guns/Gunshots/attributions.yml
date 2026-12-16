@@ -29,3 +29,8 @@
   license: "CC-BY-4.0"
   copyright: "made by john john"
   source: "https://github.com/JohnJJohn"
+
+- files: ["smartpistol.ogg"]
+  license: "Custom"
+  copyright: "made by morganpurkis"
+  source: "https://pixabay.com/sound-effects/film-special-effects-single-pistol-gunshot-42-40781/"

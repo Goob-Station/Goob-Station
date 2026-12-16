@@ -1,0 +1,49 @@
+- type: entity
+  name: breaching charge
+  description: A precision explosive designed to breach a structure with minor damage to the surrounding area.
+  parent: [BasePlasticExplosive, BaseSecurityCargoContraband]
+  id: BreachingCharge
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Weapons/Bombs/breaching.rsi
+    state: icon
+    layers:
+    - state: icon
+      map: ["base"]
+  - type: TriggerOnActivate
+  - type: TriggerOnSignal
+  - type: TriggerOnStuck
+    keyOut: stuck
+  - type: ToggleTriggerCondition
+    keys:
+    - stuck
+    toggleVerb: toggle-trigger-condition-stick-verb
+    toggleOn: toggle-trigger-condition-stick-on
+    toggleOff: toggle-trigger-condition-stick-off
+  - type: TimerTrigger
+    keysIn:
+    - trigger
+    - stuck
+    delay: 3
+    delayOptions: [3, 5, 10]
+    initialBeepDelay: 0
+    beepSound:
+      path: /Audio/Effects/Cargo/buzz_two.ogg
+      params:
+        volume: -6
+  - type: DeviceLinkSink
+    ports:
+    - Trigger
+  - type: ExplosionEffect
+  - type: Explosive
+    explosionType: DemolitionCharge
+    totalIntensity: 6
+    intensitySlope: 6
+    maxIntensity: 6
+    canCreateVacuum: false
+    maxTileBreak: 1
+  - type: ExplodeOnTrigger
+    keysIn:
+    - timer
+  - type: StaticPrice
+    price: 300

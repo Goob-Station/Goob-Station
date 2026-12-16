@@ -1,0 +1,27 @@
+- type: entity
+  name: polymer whip
+  parent: [BaseItem, BaseSecurityContraband]
+  id: WeaponShockWhip
+  description: A special carbon fiber composite whip that stuns the target without causing much damage at all.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Weapons/Melee/shock_whip.rsi
+    layers:
+    - state: icon
+  - type: Item
+    size: Normal
+  - type: MeleeWeapon
+    range: 2.5
+    attackRate: 1
+    damage:
+      types:
+        Shock: 0.1
+    soundHit:
+      path: /Audio/_Goobstation/Weapons/Effects/whip.ogg
+      params:
+        variation: 0.125
+        volume: -0.5
+  - type: StaminaDamageOnHit
+    damage: 15
+  - type: StaticPrice
+    price: 300

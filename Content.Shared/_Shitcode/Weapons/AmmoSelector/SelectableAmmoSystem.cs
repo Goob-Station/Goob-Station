@@ -7,10 +7,10 @@ using Content.Shared.Examine;
 using Content.Shared.Popups;
 using Content.Shared.Toggleable;
 using Content.Shared.Weapons.Ranged.Components;
-using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
+using Content.Goobstation.Common.AmmoSelector;
 
 namespace Content.Shared._Goobstation.Weapons.AmmoSelector;
 
@@ -101,6 +101,9 @@ public sealed class SelectableAmmoSystem : EntitySystem
         if (TryComp(uid, out ChangelingChemicalsAmmoProviderComponent? chemicals))
             return _protoManager.TryIndex(chemicals.Proto, out var index) ? index.Name : null;
 
+        if (TryComp(uid, out CartridgeProjectileOverrideComponent? cartridgeOverride) && cartridgeOverride.Proto is not null)
+            return _protoManager.TryIndex(cartridgeOverride.Proto.Value, out var index) ? index.Name : null;
+
         // Add more providers if needed
 
         return null;
@@ -136,6 +139,13 @@ public sealed class SelectableAmmoSystem : EntitySystem
             if (!ShouldSetFireCost(proto))
                 return true;
             chemicals.FireCost = proto.FireCost;
+            return true;
+        }
+
+        if (TryComp(uid, out CartridgeProjectileOverrideComponent? cartridgeOverride))
+        {
+            cartridgeOverride.Proto = new EntProtoId(proto.ProtoId);
+            Dirty(uid, cartridgeOverride);
             return true;
         }
 
