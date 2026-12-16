@@ -19,14 +19,15 @@ public sealed partial class AdjustOrganDamage : EntityEffectBase<AdjustOrganDama
     /// if null effects all organs
     /// </summary>
     [DataField]
-    public EntityWhitelist Organs;
+    public EntityWhitelist Whitelist;
 
+    [DataField]
+    public EntityWhitelist Blacklist;
     /// <summary>
     ///  if integrity is below this value adjustment will not be done
     /// </summary>
     [DataField]
     public FixedPoint2 MinIntegrity = FixedPoint2.Zero;
-
 
     public override string? EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
         => Loc.GetString("reagent-effect-guidebook-adjust-organ-damage", ("amount", Amount));
@@ -41,11 +42,12 @@ public sealed class AdjustOrganDamageSystem : EntityEffectSystem<BodyComponent, 
     protected override void Effect(Entity<BodyComponent> ent, ref EntityEffectEvent<AdjustOrganDamage> args)
     {
         var organs = _body.GetBodyOrgans(ent);
-        var amount = args.Effect.Amount * args.Scale / organs.Count();
+        var amount = args.Effect.Amount * args.Scale;
 
         foreach (var organ in organs)
         {
-            if (!_whitelist.IsWhitelistPassOrNull( args.Effect.Organs, organ.Id))
+            if (!_whitelist.IsWhitelistPassOrNull( args.Effect.Whitelist, organ.Id) ||
+                _whitelist.IsWhitelistPass(args.Effect.Blacklist, organ.Id))
                 continue;
 
             if (args.Effect.MinIntegrity > organ.Component.OrganIntegrity)
