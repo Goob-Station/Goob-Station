@@ -1600,4 +1600,20 @@
         - !type:TemperatureCondition
           max: 213.0
         amount: -5
-      # TODO add Organ and Limb regrow
+      - !type:RegrowLimb
+        conditions:
+        - !type:TemperatureCondition
+          max: 213.0
+        - !type:ReagentCondition
+          reagent: Frcryox
+          min: 10
+        damage:
+          types:
+            Blunt: 50
+      - !type:AdjustReagent
+        reagent: Frcryox # removes 10 units if 10 units are present preventing limbregrowth from triggering fast.
+        amount: -10
+        conditions:
+        - !type:ReagentCondition
+          reagent: Frcryox
+          min: 10
