@@ -27643,3 +27643,11 @@ Entries:
       message: Readded heavy attacks to spears.
   id: 3089
   time: '2026-12-14T19:48:45.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: Buffed some of the arrows on the hardlight bow.
+    - type: Fix
+      message: Fixed projectiles that were supposed to penetrate not doing as such.
+  id: 3090
+  time: '2026-12-16T19:35:42.0000000+00:00'
