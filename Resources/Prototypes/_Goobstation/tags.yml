@@ -239,6 +239,9 @@
   id: GygaxTargetingControlModule
 
 - type: Tag
+  id: GroundHerbPackable
+
+- type: Tag
   id: GunCanAimShooter
 
 - type: Tag

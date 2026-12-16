@@ -1,0 +1,7 @@
+- type: entity  #goobstation
+  parent: GroundTobacco
+  id: GroundTobaccoStack
+  suffix: 5
+  components:
+  - type: Stack
+    count: 5
