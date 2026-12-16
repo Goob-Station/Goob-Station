@@ -37,7 +37,15 @@
         acts: [ "Destruction" ]
   - type: Machine
     board: StationRadioCircuitboard
+  - type: ActivatableUI
+    key: enum.StationRadioUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.StationRadioUiKey.Key:
+        type: StationRadioBoundUserInterface
   - type: RadioSpeaker
+    toggleOnInteract: false
     powerRequired: true
     speakNormally: true
     enabled: true

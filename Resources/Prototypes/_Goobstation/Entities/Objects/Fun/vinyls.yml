@@ -81,6 +81,8 @@
   - type: Sprite
     state: ai-vinyl-disk
   - type: Vinyl
+    name: Space Jazz
+    artist: Kevin MacLeod
     song:
       path: /Audio/_Goobstation/RadioStation/music/SpaceJazz.ogg
 
@@ -93,6 +95,8 @@
   - type: Sprite
     state: devil-vinyl-disk
   - type: Vinyl
+    name: Airport Lounge
+    artist: Kevin MacLeod
     song:
       path: /Audio/_Goobstation/RadioStation/music/AirportLounge.ogg
 
@@ -105,6 +109,8 @@
   - type: Sprite
     state: pizza-vinyl-disk
   - type: Vinyl
+    name: Boogie Party
+    artist: Kevin MacLeod
     song:
       path: /Audio/_Goobstation/RadioStation/music/BoogieParty.ogg
 
@@ -117,6 +123,8 @@
   - type: Sprite
     state: glossy-vinyl-disk
   - type: Vinyl
+    name: Corncob
+    artist: Kevin MacLeod
     song:
       path: /Audio/_Goobstation/RadioStation/music/Corncob.ogg
 
@@ -128,6 +136,8 @@
   - type: Sprite
     state: red-vinyl-disk
   - type: Vinyl
+    name: Night In Venice
+    artist: Kevin MacLeod
     song:
       path: /Audio/_Goobstation/RadioStation/music/NightInVenice.ogg
 
@@ -139,6 +149,8 @@
   - type: Sprite
     state: lightblue-vinyl-disk
   - type: Vinyl
+    name: Distant Star
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/distant_star.ogg
 
@@ -169,6 +181,8 @@
         layer:
         - SlipLayer
   - type: Vinyl
+    name: Honk-mas
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/honkmas.ogg
 
@@ -181,6 +195,8 @@
   - type: Sprite
     state: carrot-vinyl-disk
   - type: Vinyl
+    name: Atlas
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/atlas.ogg
 
@@ -192,6 +208,8 @@
   - type: Sprite
     state: cyan-vinyl-disk
   - type: Vinyl
+    name: Beaches
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/beaches.ogg
 
@@ -203,6 +221,8 @@
   - type: Sprite
     state: blue-vinyl-disk
   - type: Vinyl
+    name: Vibing Over Venus
+    artist: Kevin Macleod
     song:
       path: /Audio/_Goobstation/RadioStation/music/VibingOverVenus.ogg
 
@@ -214,6 +234,8 @@
   - type: Sprite
     state: yellow-vinyl-disk
   - type: Vinyl
+    name: Deadly Roulette
+    artist: Kevin Macleod
     song:
       path: /Audio/_Goobstation/RadioStation/music/DeadlyRoulette.ogg
 
@@ -225,6 +247,8 @@
   - type: Sprite
     state: green-vinyl-disk
   - type: Vinyl
+    name: Late Night Radio
+    artist: Kevin Macleod
     song:
       path: /Audio/_Goobstation/RadioStation/music/LateNightRadio.ogg
 
@@ -237,6 +261,8 @@
   - type: Sprite
     state: purple-vinyl-disk
   - type: Vinyl
+    name: Adventure 3
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/adventure_3.ogg
 
@@ -248,6 +274,8 @@
   - type: Sprite
     state: orange-vinyl-disk
   - type: Vinyl
+    name: Everyone is so alive
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/everyone_is_so_alive.ogg
 
@@ -259,6 +287,8 @@
   - type: Sprite
     state: white-vinyl-disk
   - type: Vinyl
+    name: Grovy
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/groovy.ogg
 
@@ -271,6 +301,8 @@
   - type: Sprite
     state: lightishred-vinyl-disk
   - type: Vinyl
+    name: Fart elise
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/fart_elise.ogg
 
@@ -282,6 +314,8 @@
   - type: Sprite
     state: darkblue-vinyl-disk
   - type: Vinyl
+    name: Dance On A Space Volcano
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/dance_on_a_space_volcano.ogg
 
@@ -293,6 +327,8 @@
   - type: Sprite
     state: floaty-vinyl-disk
   - type: Vinyl
+    name: Floaty
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/floaty.ogg
 
@@ -304,6 +340,8 @@
   - type: Sprite
     state: lime-vinyl-disk
   - type: Vinyl
+    name: Key Lime
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/key_lime.ogg
 
@@ -315,6 +353,8 @@
   - type: Sprite
     state: pink-vinyl-disk
   - type: Vinyl
+    name: Christmasssong
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/christmassong.ogg
 
@@ -326,6 +366,8 @@
   - type: Sprite
     state: red-vinyl-disk
   - type: Vinyl
+    name: Burn The World Waltz
+    artist: Kevin MacLeod
     song:
       path: /Audio/_Goobstation/RadioStation/music/BurnTheWorldWaltz.ogg
 
@@ -337,6 +379,8 @@
   - type: Sprite
     state: darkblue-vinyl-disk
   - type: Vinyl
+    name: Feral Angel Waltz
+    artist: Kevin MacLeod
     song:
       path: /Audio/_Goobstation/RadioStation/music/FeralAngelWaltz.ogg
 
@@ -348,6 +392,8 @@
   - type: Sprite
     state: white-vinyl-disk
   - type: Vinyl
+    name: Also Sprach Zarathustra
+    artist: PMMUSIC
     song:
       path: /Audio/_Goobstation/RadioStation/music/PMMUSIC/Also-Sprach-Zarathustra-PM-Music.ogg
 
@@ -359,6 +405,8 @@
   - type: Sprite
     state: white-vinyl-disk
   - type: Vinyl
+    name: Ride of the Valkyries
+    artist: PMMUSIC
     song:
       path: /Audio/_Goobstation/RadioStation/music/PMMUSIC/Ride-of-the-Valkyries-PM-Music.ogg
 
@@ -370,6 +418,8 @@
   - type: Sprite
     state: white-vinyl-disk
   - type: Vinyl
+    name: Romeo and Juliet
+    artist: PMMUSIC
     song:
       path: /Audio/_Goobstation/RadioStation/music/PMMUSIC/Romeo-and-Juliet-PM-Music.ogg
 
@@ -381,6 +431,8 @@
   - type: Sprite
     state: white-vinyl-disk
   - type: Vinyl
+    name: Russian Dance
+    artist: PMMUSIC
     song:
       path: /Audio/_Goobstation/RadioStation/music/PMMUSIC/Russian-Dance-PM-Music.ogg
 
@@ -392,6 +444,8 @@
   - type: Sprite
     state: white-vinyl-disk
   - type: Vinyl
+    name: The Flower Duet
+    artist: PMMUSIC
     song:
       path: /Audio/_Goobstation/RadioStation/music/PMMUSIC/The-Flower-Duet-PM-Music.ogg
 
@@ -403,6 +457,8 @@
   - type: Sprite
     state: white-vinyl-disk
   - type: Vinyl
+    name: Winter Vivaldi
+    artist: PMMUSIC
     song:
       path: /Audio/_Goobstation/RadioStation/music/PMMUSIC/Winter-Vivaldi-PM-Music.ogg
 
@@ -414,6 +470,8 @@
   - type: Sprite
     state: white-vinyl-disk
   - type: Vinyl
+    name: Bach Cello
+    artist: PMMUSIC
     song:
       path: /Audio/_Goobstation/RadioStation/music/PMMUSIC/Bach-Cello-Suite-PM-Music.ogg
 
@@ -425,6 +483,8 @@
   - type: Sprite
     state: valid-vinyl-disk
   - type: Vinyl
+    name: Get that antag!
+    artist: mrjajkes
     song:
       path: /Audio/_Goobstation/RadioStation/music/GetThatAntag!.ogg
 
@@ -436,6 +496,8 @@
   - type: Sprite
     state: earth-vinyl-disk
   - type: Vinyl
+    name: Want you Gone
+    artist: Jonathan Coulton
     song:
       path: /Audio/_Goobstation/RadioStation/music/WantYouGone.ogg
 
@@ -447,6 +509,8 @@
   - type: Sprite
     state: aisad-vinyl-disk
   - type: Vinyl
+    name: Law 2, open armory
+    artist: mrjajkes
     song:
       path: /Audio/_Goobstation/RadioStation/music/LAW2OPENARMORY.ogg
 
@@ -458,6 +522,8 @@
   - type: Sprite
     state: ephedrine-vinyl-disk
   - type: Vinyl
+    name: Ephedrine Overdose
+    artist: mrjajkes
     song:
       path: /Audio/_Goobstation/RadioStation/music/EphedrineOverdose.ogg
 
@@ -469,6 +535,8 @@
   - type: Sprite
     state: greenish-vinyl-disk
   - type: Vinyl
+    name: Running Out Cover
+    artist: mrjajkes
     song:
       path: /Audio/_Goobstation/RadioStation/music/RunningOutCover.ogg
 
@@ -480,6 +548,8 @@
   - type: Sprite
     state: ttd-vinyl-disk
   - type: Vinyl
+    name: Journey
+    artist: OpenTTD OST
     song:
       path: /Audio/_Goobstation/RadioStation/music/OpenTTDJourney.ogg
 
@@ -491,6 +561,8 @@
   - type: Sprite
     state: lightishred-vinyl-disk
   - type: Vinyl
+    name: Traitorous Intent
+    artist: mrjajkes
     song:
       path: /Audio/_Goobstation/RadioStation/music/TraitorousIntent.ogg
 
@@ -502,6 +574,8 @@
   - type: Sprite
     state: purple-vinyl-disk
   - type: Vinyl
+    name: Violet
+    artist: mrjajkes
     song:
       path: /Audio/_Goobstation/RadioStation/music/violet.ogg
 
@@ -513,6 +587,8 @@
   - type: Sprite
     state: pizza-vinyl-disk
   - type: Vinyl
+    name: Lay Egg Is True
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/lay_egg_is_true.ogg
 
@@ -524,6 +600,8 @@
   - type: Sprite
     state: purple-vinyl-disk
   - type: Vinyl
+    name: We are number two
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/we_are_number_two.ogg
 
@@ -535,6 +613,8 @@
   - type: Sprite
     state: green-vinyl-disk
   - type: Vinyl
+    name: EXTRA METAL
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/xtra.ogg
 
@@ -546,6 +626,8 @@
   - type: Sprite
     state: red-vinyl-disk
   - type: Vinyl
+    name: Trap Ops
+    artist: mrjajkes
     song:
       path: /Audio/_Goobstation/RadioStation/music/NUKIES_TRAP.ogg
 
@@ -558,6 +640,8 @@
   - type: Sprite
     state: forgotten-vinyl-disk
   - type: Vinyl
+    name: Sp!a-C-e ASS-80Le
+    artist: C7!S RE80
     song:
       path: /Audio/_Goobstation/RadioStation/music/peakasshole.ogg
 
@@ -569,6 +653,8 @@
   - type: Sprite
     state: orange-vinyl-disk
   - type: Vinyl
+    name: Space Asshole
+    artist: Chris Remo
     song:
       path: /Audio/Lobby/space_asshole.ogg
 
@@ -580,6 +666,8 @@
   - type: Sprite
     state: purple-vinyl-disk
   - type: Vinyl
+    name: Adventure 1
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/adventure_1.ogg
 
@@ -591,6 +679,8 @@
   - type: Sprite
     state: blue-vinyl-disk
   - type: Vinyl
+    name: Adventure 2
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/adventure_2.ogg
 
@@ -602,6 +692,8 @@
   - type: Sprite
     state: cyan-vinyl-disk
   - type: Vinyl
+    name: Adventure 4
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/adventure_4.ogg
 
@@ -613,6 +705,8 @@
   - type: Sprite
     state: orange-vinyl-disk
   - type: Vinyl
+    name: Adventure 5
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/adventure_5.ogg
 
@@ -624,6 +718,8 @@
   - type: Sprite
     state: red-vinyl-disk
   - type: Vinyl
+    name: Adventure 7
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/adventure_6.ogg
 
@@ -635,6 +731,8 @@
   - type: Sprite
     state: lightishred-vinyl-disk
   - type: Vinyl
+    name: After Party
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/after_party.ogg
 
@@ -646,6 +744,8 @@
   - type: Sprite
     state: white-vinyl-disk
   - type: Vinyl
+    name: Anonymous
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/anonymous.ogg
 
@@ -657,6 +757,8 @@
   - type: Sprite
     state: orange-vinyl-disk
   - type: Vinyl
+    name: April
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/april.ogg
 
@@ -668,6 +770,8 @@
   - type: Sprite
     state: yellow-vinyl-disk
   - type: Vinyl
+    name: Atmosphere
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/atmosphere.ogg
 
@@ -679,6 +783,8 @@
   - type: Sprite
     state: red-vinyl-disk
   - type: Vinyl
+    name: August
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/august.ogg
 
@@ -690,6 +796,8 @@
   - type: Sprite
     state: pink-vinyl-disk
   - type: Vinyl
+    name: Banjo 1
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/Banjo1.ogg
 
@@ -701,6 +809,8 @@
   - type: Sprite
     state: green-vinyl-disk
   - type: Vinyl
+    name: Biodome
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/biodome.ogg
 
@@ -712,6 +822,8 @@
   - type: Sprite
     state: lime-vinyl-disk
   - type: Vinyl
+    name: Black Wing Interface
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/black_wing_interface.ogg
 
@@ -723,6 +835,8 @@
   - type: Sprite
     state: red-vinyl-disk
   - type: Vinyl
+    name: Bumblebee
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/bumblebee.ogg
 
@@ -734,6 +848,8 @@
   - type: Sprite
     state: carrot-vinyl-disk
   - type: Vinyl
+    name: Buttris
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/buttris.ogg
 
@@ -745,6 +861,8 @@
   - type: Sprite
     state: orange-vinyl-disk
   - type: Vinyl
+    name: Chill 1
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/chill_1.ogg
 
@@ -756,6 +874,8 @@
   - type: Sprite
     state: red-vinyl-disk
   - type: Vinyl
+    name: Chill 2
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/chill_2.ogg
 
@@ -767,6 +887,8 @@
   - type: Sprite
     state: darkblue-vinyl-disk
   - type: Vinyl
+    name: Chill 3
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/chill_3.ogg
 
@@ -778,6 +900,8 @@
   - type: Sprite
     state: cyan-vinyl-disk
   - type: Vinyl
+    name: Chill 4
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/chill_4.ogg
 
@@ -789,6 +913,8 @@
   - type: Sprite
     state: yellow-vinyl-disk
   - type: Vinyl
+    name: Cloud sky man guy
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/cloudskymanguy.ogg
 
@@ -800,6 +926,8 @@
   - type: Sprite
     state: blue-vinyl-disk
   - type: Vinyl
+    name: Core of Poo
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/core_of_poo.ogg
 
@@ -811,6 +939,8 @@
   - type: Sprite
     state: green-vinyl-disk
   - type: Vinyl
+    name: December
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/december.ogg
 
@@ -822,6 +952,8 @@
   - type: Sprite
     state: earth-vinyl-disk
   - type: Vinyl
+    name: Disco Poo
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/disco_poo.ogg
 
@@ -833,6 +965,8 @@
   - type: Sprite
     state: red-vinyl-disk
   - type: Vinyl
+    name: Eggshell
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/eggshell.ogg
 
@@ -844,6 +978,8 @@
   - type: Sprite
     state: greenish-vinyl-disk
   - type: Vinyl
+    name: February
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/february.ogg
 
@@ -855,6 +991,8 @@
   - type: Sprite
     state: orange-vinyl-disk
   - type: Vinyl
+    name: Funkadelic
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/funkadelic.ogg
 
@@ -866,6 +1004,8 @@
   - type: Sprite
     state: lightblue-vinyl-disk
   - type: Vinyl
+    name: Giga
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/giga.ogg
 
@@ -877,6 +1017,8 @@
   - type: Sprite
     state: orange-vinyl-disk
   - type: Vinyl
+    name: Graveyard
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/graveyard.ogg
 
@@ -888,6 +1030,8 @@
   - type: Sprite
     state: blue-vinyl-disk
   - type: Vinyl
+    name: High Technologic Beat
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/high_technologic_beat.ogg
 
@@ -899,6 +1043,8 @@
   - type: Sprite
     state: lime-vinyl-disk
   - type: Vinyl
+    name: it feels good to be alive too
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/it_feels_good_to_be_alive_too.ogg
 
@@ -910,6 +1056,8 @@
   - type: Sprite
     state: cyan-vinyl-disk
   - type: Vinyl
+    name: January
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/january.ogg
 
@@ -921,6 +1069,8 @@
   - type: Sprite
     state: green-vinyl-disk
   - type: Vinyl
+    name: July
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/july.ogg
 
@@ -932,6 +1082,8 @@
   - type: Sprite
     state: lime-vinyl-disk
   - type: Vinyl
+    name: June
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/june.ogg
 
@@ -943,6 +1095,8 @@
   - type: Sprite
     state: red-vinyl-disk
   - type: Vinyl
+    name: Lunch
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/lunch.ogg
 
@@ -954,6 +1108,8 @@
   - type: Sprite
     state: greenish-vinyl-disk
   - type: Vinyl
+    name: March
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/march.ogg
 
@@ -965,6 +1121,8 @@
   - type: Sprite
     state: orange-vinyl-disk
   - type: Vinyl
+    name: Maxi
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/maxi.ogg
 
@@ -976,6 +1134,8 @@
   - type: Sprite
     state: orange-vinyl-disk
   - type: Vinyl
+    name: May
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/may.ogg
 
@@ -987,6 +1147,8 @@
   - type: Sprite
     state: darkblue-vinyl-disk
   - type: Vinyl
+    name: Monkey Riot
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/monkey_riot.ogg
 
@@ -998,6 +1160,8 @@
   - type: Sprite
     state: orange-vinyl-disk
   - type: Vinyl
+    name: November
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/november.ogg
 
@@ -1009,6 +1173,8 @@
   - type: Sprite
     state: orange-vinyl-disk
   - type: Vinyl
+    name: October
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/october.ogg
 
@@ -1020,6 +1186,8 @@
   - type: Sprite
     state: lime-vinyl-disk
   - type: Vinyl
+    name: Oh No Evil Star
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/oh_no_evil_star.ogg
 
@@ -1031,6 +1199,8 @@
   - type: Sprite
     state: orange-vinyl-disk
   - type: Vinyl
+    name: Planets
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/planets.ogg
 
@@ -1042,6 +1212,8 @@
   - type: Sprite
     state: orange-vinyl-disk
   - type: Vinyl
+    name: Repose
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/repose.ogg
 
@@ -1053,6 +1225,8 @@
   - type: Sprite
     state: blue-vinyl-disk
   - type: Vinyl
+    name: River Dancer
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/riverdancer.ogg
 
@@ -1064,6 +1238,8 @@
   - type: Sprite
     state: white-vinyl-disk
   - type: Vinyl
+    name: Second Reality
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/second_reality.ogg
 
@@ -1075,6 +1251,8 @@
   - type: Sprite
     state: earth-vinyl-disk
   - type: Vinyl
+    name: September
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/september.ogg
 
@@ -1086,6 +1264,8 @@
   - type: Sprite
     state: floaty-vinyl-disk
   - type: Vinyl
+    name: Space Gardener
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/space_gardener.ogg
 
@@ -1097,6 +1277,8 @@
   - type: Sprite
     state: orange-vinyl-disk
   - type: Vinyl
+    name: Uguu
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/uguu.ogg
 
@@ -1108,6 +1290,8 @@
   - type: Sprite
     state: white-vinyl-disk
   - type: Vinyl
+    name: Upbeat 1
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/upbeat_1.ogg
 
@@ -1119,6 +1303,8 @@
   - type: Sprite
     state: white-vinyl-disk
   - type: Vinyl
+    name: Upbeat 2
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/upbeat_2.ogg
 
@@ -1130,6 +1316,8 @@
   - type: Sprite
     state: yellow-vinyl-disk
   - type: Vinyl
+    name: Warriors Honk
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/warriors_honk.ogg
 
@@ -1141,8 +1329,62 @@
   - type: Sprite
     state: orange-vinyl-disk
   - type: Vinyl
+    name: Waystations
+    artist: Goonstation Radio
     song:
       path: /Audio/_Goobstation/RadioStation/music/goonstation/waystations.ogg
+
+- type: entity
+  parent: BaseVinylDisk
+  id: VinylDiskFlower
+  name: "vinyl disk: flower"
+  components:
+  - type: Sprite
+    state: sidewinder-vinyl-disk
+  - type: Vinyl
+    name: Flower
+    artist: Doxent
+    song:
+      path: /Audio/_Goobstation/RadioStation/music/ccmixter/DoxentFlower.ogg
+
+- type: entity
+  parent: BaseVinylDisk
+  id: VinylDiskFallwind
+  name: "vinyl disk: fallwind"
+  components:
+  - type: Sprite
+    state: sidewinder-vinyl-disk
+  - type: Vinyl
+    name: Fallwind
+    artist: 7OOP3D
+    song:
+      path: /Audio/_Goobstation/RadioStation/music/ccmixter/Fallwind.ogg
+
+- type: entity
+  parent: BaseVinylDisk
+  id: VinylDiskIntergalactic
+  name: "vinyl disk: intergalactic journey"
+  components:
+  - type: Sprite
+    state: sidewinder-vinyl-disk
+  - type: Vinyl
+    name: Intergalactic Journey
+    artist: spinmeister
+    song:
+      path: /Audio/_Goobstation/RadioStation/music/ccmixter/IntergalacticJourney.ogg
+
+- type: entity
+  parent: BaseVinylDisk
+  id: VinylDiskOutOfTouch
+  name: "vinyl disk: out of touch"
+  components:
+  - type: Sprite
+    state: sidewinder-vinyl-disk
+  - type: Vinyl
+    name: Out of Touch
+    artist: Ass Over Tea Kettle
+    song:
+      path: /Audio/_Goobstation/RadioStation/music/ccmixter/OutofTouch.ogg
 
 - type: entity
   name: broken vinyl disk

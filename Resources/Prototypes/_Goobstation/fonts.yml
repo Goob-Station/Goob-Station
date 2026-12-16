@@ -60,3 +60,7 @@
 - type: font
   id: HullBoldItalic
   path: /Fonts/_Goobstation/Bekoha/Freezeframe-Cond-BoldItalic.ttf
+
+- type: font
+  id: Pixellari
+  path: /Fonts/_Goobstation/Pixellari/Pixellari.ttf
