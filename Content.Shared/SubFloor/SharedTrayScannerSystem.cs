@@ -7,6 +7,7 @@ using Content.Shared.Inventory.Events;
 using Robust.Shared.GameStates;
 using Robust.Shared.Network;
 using Robust.Shared.Serialization;
+using Robust.Shared.Player; // goobstation - drones use tray
 
 namespace Content.Shared.SubFloor;
 
@@ -34,6 +35,7 @@ public abstract partial class SharedTrayScannerSystem : EntitySystem // Goob
         SubscribeLocalEvent<TrayScannerComponent, GotUnequippedEvent>(OnTrayUnequipped);
 
         SubscribeLocalEvent<TrayScannerUserComponent, GetVisMaskEvent>(OnUserGetVis);
+        SubscribeLocalEvent<TrayScannerUserComponent, PlayerAttachedEvent>(OnPlayerAttached); // Goobstation-Fixes
     }
 
     private void OnUserGetVis(Entity<TrayScannerUserComponent> ent, ref GetVisMaskEvent args)
@@ -131,6 +133,10 @@ public abstract partial class SharedTrayScannerSystem : EntitySystem // Goob
 
         scanner.Range = state.Range;
         SetScannerEnabled(uid, state.Enabled, scanner);
+    }
+    private void OnPlayerAttached(Entity<TrayScannerUserComponent> ent, ref PlayerAttachedEvent args) // Goobstation-Fixes
+    {
+        _eye.RefreshVisibilityMask(ent.Owner);
     }
 }
 
