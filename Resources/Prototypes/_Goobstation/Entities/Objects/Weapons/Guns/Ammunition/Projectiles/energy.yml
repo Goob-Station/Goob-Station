@@ -194,6 +194,5 @@
     damage:
       types:
         Heat: 30
-      armorPenetration: -0.2
     soundHit:
       collection: MeatLaserImpact
