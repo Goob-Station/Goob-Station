@@ -70,7 +70,7 @@
     damage:
       types:
         Heat: 15
-      armorPenetration: -0.2
+      armorPenetration: -0.3
   - type: IgniteOnCollide
     fireStacks: 0.4
   - type: HitscanBasicVisuals
@@ -193,7 +193,7 @@
     damage:
       types:
         Heat: 21
-      armorPenetration: -0.2
+      armorPenetration: -0.3
   - type: IgniteOnCollide
     fireStacks: 0.7
   - type: HitscanBasicVisuals
