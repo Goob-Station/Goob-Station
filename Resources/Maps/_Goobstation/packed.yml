@@ -4,7 +4,7 @@ meta:
   engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 12/03/2026 12:28:30
+  time: 12/18/2026 08:18:18
   entityCount: 15990
 maps:
 - 1
@@ -85,7 +85,7 @@ entities:
           version: 7
         -1,0:
           ind: -1,0
-          tiles: WwAAAAAAAFsAAAAAAABbAAAAAAAAWwAAAAAAAHsAAAAAAABbAAAAAAAAWwAAAAAAAFsAAAAAAABbAAAAAAAAWwAAAAADAFsAAAAAAwBbAAAAAAIAewAAAAAAAFsAAAAAAgBbAAAAAAEAWwAAAAADAHsAAAAAAAB7AAAAAAAAewAAAAAAAFsAAAAAAAB7AAAAAAAAWwAAAAAAAHsAAAAAAAB7AAAAAAAAewAAAAAAAHsAAAAAAAB7AAAAAAAAWwAAAAAAAHsAAAAAAABbAAAAAAIAewAAAAAAAHsAAAAAAAB6AAAAAAAAegAAAAAAAHsAAAAAAABqAAAAAAAAewAAAAAAAGoAAAAAAAB7AAAAAAAAegAAAAAAAHoAAAAAAAB6AAAAAAAAewAAAAAAAGoAAAAAAAB7AAAAAAAAagAAAAAAAHsAAAAAAAB6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB7AAAAAAAAewAAAAAAAHsAAAAAAAB7AAAAAAAAegAAAAAAAHoAAAAAAAB7AAAAAAAAewAAAAAAAHoAAAAAAAB6AAAAAAAAewAAAAAAAHsAAAAAAAB7AAAAAAAAegAAAAAAAHoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAegAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHoAAAAAAAAAAAAAAAAAAAAAAAAAAHoAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+          tiles: WwAAAAAAAFsAAAAAAABbAAAAAAAAWwAAAAAAAHsAAAAAAABbAAAAAAAAWwAAAAAAAFsAAAAAAABbAAAAAAAAWwAAAAADAFsAAAAAAwBbAAAAAAIAewAAAAAAAFsAAAAAAgBbAAAAAAEAWwAAAAADAHsAAAAAAAB7AAAAAAAAewAAAAAAAFsAAAAAAAB7AAAAAAAAWwAAAAAAAHsAAAAAAAB7AAAAAAAAewAAAAAAAHsAAAAAAAB7AAAAAAAAWwAAAAAAAHsAAAAAAABbAAAAAAIAewAAAAAAAHsAAAAAAAB6AAAAAAAAegAAAAAAAHsAAAAAAABqAAAAAAAAewAAAAAAAGoAAAAAAAB7AAAAAAAAegAAAAAAAHoAAAAAAAB6AAAAAAAAewAAAAAAAGoAAAAAAAB7AAAAAAAAagAAAAAAAHsAAAAAAAB6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB7AAAAAAAAewAAAAAAAHsAAAAAAAB7AAAAAAAAegAAAAAAAHoAAAAAAAB7AAAAAAAAewAAAAAAAHoAAAAAAAB6AAAAAAAAewAAAAAAAHsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAegAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
           version: 7
         0,0:
           ind: 0,0
@@ -345,6 +345,11 @@ entities:
         - volume: 2500
           moles: {}
           immutable: True
+        - temperature: 293.14975
+          volume: 2500
+          moles:
+            Oxygen: 20.078888
+            Nitrogen: 75.53487
         - temperature: 293.15
           volume: 2500
           moles: {}
@@ -473,7 +478,8 @@ entities:
           2,-1:
             0: 65467
           2,4:
-            0: 15247
+            0: 14991
+            2: 256
           3,0:
             0: 45311
           3,1:
@@ -528,7 +534,7 @@ entities:
             0: 61919
           -4,-8:
             1: 61624
-            2: 1092
+            3: 1092
           -5,-8:
             1: 34952
           -4,-7:
@@ -539,10 +545,10 @@ entities:
           -5,-6:
             0: 240
           -4,-9:
-            2: 17408
+            3: 17408
             1: 35727
           -3,-8:
-            2: 1365
+            3: 1365
             1: 61608
           -3,-7:
             1: 3840
@@ -550,26 +556,26 @@ entities:
             0: 255
             1: 32768
           -3,-9:
-            2: 21760
+            3: 21760
             1: 43151
           -2,-8:
-            2: 1365
+            3: 1365
             1: 61608
           -2,-7:
             1: 768
           -2,-6:
             0: 20215
           -2,-9:
-            2: 21760
+            3: 21760
             1: 35471
           -1,-8:
-            2: 273
+            3: 273
             1: 12320
             0: 34952
           -1,-6:
             0: 4080
           -1,-9:
-            2: 4352
+            3: 4352
             0: 8
             1: 71
           -1,-7:
@@ -713,10 +719,10 @@ entities:
             0: 61422
           7,-4:
             0: 239
-            3: 57344
+            4: 57344
           7,-3:
             0: 16
-            3: 3822
+            4: 3822
           7,-2:
             0: 61422
           7,-5:
@@ -768,7 +774,7 @@ entities:
             1: 12032
           -1,-11:
             1: 11824
-            2: 4352
+            3: 4352
           0,-10:
             1: 482
             0: 49152
@@ -901,13 +907,13 @@ entities:
           11,-4:
             0: 63692
           12,-8:
-            4: 7
-            2: 1792
+            5: 7
+            3: 1792
           12,-7:
-            2: 7
-            5: 1792
+            3: 7
+            6: 1792
           12,-6:
-            6: 7
+            7: 7
             1: 256
             0: 49152
           12,-5:
@@ -951,7 +957,7 @@ entities:
             1: 4369
           12,-9:
             1: 15
-            2: 1792
+            3: 1792
           4,7:
             0: 61152
           4,8:
@@ -1135,30 +1141,30 @@ entities:
             1: 24023
           -4,-11:
             1: 41200
-            2: 17408
+            3: 17408
           -5,-11:
             1: 34944
           -4,-10:
             1: 39816
-            2: 1092
+            3: 1092
           -5,-10:
             1: 12000
           -5,-9:
             1: 59938
           -3,-11:
             1: 41200
-            2: 21760
+            3: 21760
           -3,-10:
-            2: 1365
+            3: 1365
             1: 35496
           -2,-11:
             1: 41200
-            2: 21760
+            3: 21760
           -2,-10:
-            2: 1365
+            3: 1365
             1: 35464
           -1,-10:
-            2: 273
+            3: 273
             1: 24576
           12,-3:
             0: 58470
@@ -1389,7 +1395,7 @@ entities:
           12,12:
             0: 15
             1: 12800
-            2: 16
+            3: 16
           16,-3:
             0: 28398
           16,0:
@@ -1613,7 +1619,7 @@ entities:
             1: 769
           16,12:
             0: 1
-            2: 24
+            3: 24
           13,9:
             0: 61167
           13,10:
@@ -1695,12 +1701,12 @@ entities:
             1: 3852
           19,10:
             1: 17477
-            2: 43690
+            3: 43690
           19,11:
             1: 17652
-            2: 40960
+            3: 40960
           19,12:
-            2: 2730
+            3: 2730
             1: 62532
           20,8:
             0: 1906
@@ -1709,10 +1715,10 @@ entities:
             1: 3854
           20,11:
             1: 19708
-            2: 40960
+            3: 40960
           20,12:
             1: 62789
-            2: 2730
+            3: 2730
           21,-4:
             0: 54767
           21,-3:
@@ -1755,7 +1761,7 @@ entities:
             0: 127
             1: 2048
           20,10:
-            2: 43690
+            3: 43690
             1: 17476
           21,8:
             0: 87
@@ -1764,14 +1770,14 @@ entities:
             1: 3843
           21,10:
             1: 21829
-            2: 43690
+            3: 43690
           21,11:
             1: 18429
-            2: 40960
+            3: 40960
           21,7:
             0: 30583
           21,12:
-            2: 2730
+            3: 2730
             1: 61765
           22,9:
             1: 22280
@@ -1816,19 +1822,19 @@ entities:
           27,-4:
             0: 13
             1: 17408
-            2: 34816
+            3: 34816
           27,-7:
             1: 19456
-            2: 32768
+            3: 32768
           27,-6:
             1: 1092
-            2: 2184
+            3: 2184
           28,-7:
             1: 3840
-            2: 40960
+            3: 40960
           28,-6:
             1: 1280
-            2: 2730
+            3: 2730
           28,-5:
             0: 65535
           25,-3:
@@ -1837,32 +1843,32 @@ entities:
             0: 238
           27,-3:
             1: 3140
-            2: 136
+            3: 136
           28,-4:
             0: 15
             1: 1280
-            2: 43520
+            3: 43520
           28,-3:
             1: 3840
-            2: 170
+            3: 170
           29,-7:
             1: 4352
           29,-6:
             1: 57617
           29,-5:
-            2: 3598
+            3: 3598
             1: 8224
           29,-4:
-            2: 14
+            3: 14
             1: 4576
           30,-6:
             1: 12288
           30,-5:
-            2: 257
+            3: 257
             1: 8738
           30,-4:
             1: 50
-            2: 1
+            3: 1
           29,-3:
             1: 273
           21,6:
@@ -4459,8 +4465,6 @@ entities:
             1108: -6,0
             1109: -2,0
             1110: -1,0
-            1111: 0,0
-            1112: 1,0
             1113: 2,0
             2780: 39,36
             2781: 40,36
@@ -5211,8 +5215,6 @@ entities:
             1101: -6,0
             1102: -2,0
             1103: -1,0
-            1104: 0,0
-            1105: 1,0
             1106: 2,0
             2724: -8,-12
         - node:
@@ -6502,6 +6504,7 @@ entities:
     - type: TileHistory
       chunkHistory: {}
     - type: ExplosionAirtightGrid
+    - type: GridSplitNode
 - proto: AccordionInstrument
   entities:
   - uid: 3
@@ -6509,6 +6512,26 @@ entities:
     - type: Transform
       parent: 2
       pos: 48.345963,-21.521229
+- proto: ActionToggleInternals
+  entities:
+  - uid: 13626
+    mapInit: true
+    paused: true
+    components:
+    - type: Transform
+      parent: 10956
+    - type: Action
+      originalIconColor: '#FFFFFFFF'
+      container: 10956
+  - uid: 15275
+    mapInit: true
+    paused: true
+    components:
+    - type: Transform
+      parent: 15313
+    - type: Action
+      originalIconColor: '#FFFFFFFF'
+      container: 15313
 - proto: AirAlarm
   entities:
   - uid: 10
@@ -9124,7 +9147,7 @@ entities:
       pos: 28.5,-21.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -51392.305
+      secondsUntilStateChange: -51564.367
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -12937,7 +12960,7 @@ entities:
     components:
     - type: Transform
       parent: 2
-      pos: 6.4221363,21.164082
+      pos: 6.179896,21.016901
 - proto: BoxFlashbang
   entities:
   - uid: 728
@@ -41604,12 +41627,6 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 3.5,19.5
-  - uid: 15300
-    components:
-    - type: Transform
-      parent: 2
-      rot: 1.5707963267948966 rad
-      pos: 3.5,19.5
 - proto: ComputerSolarControl
   entities:
   - uid: 5975
@@ -46172,12 +46189,28 @@ entities:
     components:
     - type: Transform
       parent: 2
-      pos: 6.443413,21.66953
+      pos: 6.663254,21.016901
+    - type: GasTank
+      toggleActionEntity: 13626
+    - type: ActionsContainer
+    - type: ContainerContainer
+      containers:
+        actions: !type:Container
+          ents:
+          - 13626
   - uid: 15313
     components:
     - type: Transform
       parent: 2
-      pos: 6.6561794,21.648254
+      pos: 6.7632294,20.833551
+    - type: GasTank
+      toggleActionEntity: 15275
+    - type: ActionsContainer
+    - type: ContainerContainer
+      containers:
+        actions: !type:Container
+          ents:
+          - 15275
 - proto: DresserBlueshieldOfficerFilled
   entities:
   - uid: 5667
@@ -70014,12 +70047,12 @@ entities:
     components:
     - type: Transform
       parent: 2
-      pos: 6.315753,20.61089
+      pos: 6.6132455,21.650242
   - uid: 15316
     components:
     - type: Transform
       parent: 2
-      pos: 6.592349,20.589611
+      pos: 6.5799203,21.808567
 - proto: HandheldHealthAnalyzer
   entities:
   - uid: 10010
@@ -71483,18 +71516,18 @@ entities:
           Oxygen: 1.7459903
           Nitrogen: 6.568249
         immutable: False
-- proto: LockerSalvageSpecialistFilled
+- proto: LockerSalvageSpecialistFilledHardsuit
   entities:
-  - uid: 15275
-    components:
-    - type: Transform
-      parent: 2
-      pos: 9.5,18.5
   - uid: 15292
     components:
     - type: Transform
       parent: 2
       pos: 8.5,18.5
+  - uid: 15300
+    components:
+    - type: Transform
+      parent: 2
+      pos: 9.5,18.5
 - proto: LockerScienceFilled
   entities:
   - uid: 10163
@@ -95167,11 +95200,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -15.5,14.5
-  - uid: 13626
-    components:
-    - type: Transform
-      parent: 2
-      pos: -3.5,14.5
   - uid: 13629
     components:
     - type: Transform
