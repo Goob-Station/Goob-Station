@@ -3,13 +3,13 @@ using Robust.Shared.GameStates;
 namespace Content.Goobstation.Shared.Orbiting;
 
 /// <summary>
-/// Makes this entity orbit around a target entity, optionally growing outwards up to a maximum radius.
+/// Makes this entity orbit around a parent entity, optionally growing outwards up to a maximum radius.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class OrbitingComponent : Component
 {
     /// <summary>
-    /// The entity to orbit around.
+    /// This is just to handle edge cases in which if it ever gets reparented it stops orbiting.
     /// </summary>
     [AutoNetworkedField]
     public EntityUid Target;
