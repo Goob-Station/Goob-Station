@@ -41,12 +41,6 @@ public sealed partial class OrbitingRingComponent : Component
     public int Count = 7;
 
     /// <summary>
-    /// If not null, what to say when the ring spawns in.
-    /// </summary>
-    [DataField]
-    public LocId? Speech;
-
-    /// <summary>
     /// Sound played when the ring is spawned.
     /// </summary>
     [DataField]

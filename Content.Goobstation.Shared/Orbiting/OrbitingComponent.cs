@@ -11,19 +11,19 @@ public sealed partial class OrbitingComponent : Component
     /// <summary>
     /// This is just to handle edge cases in which if it ever gets reparented it stops orbiting.
     /// </summary>
-    [AutoNetworkedField]
+    [AutoNetworkedField, ViewVariables(VVAccess.ReadOnly)]
     public EntityUid Target;
 
     /// <summary>
     /// The angle at which the orbit started.
     /// </summary>
-    [AutoNetworkedField]
+    [AutoNetworkedField, ViewVariables(VVAccess.ReadOnly)]
     public float StartAngle;
 
     /// <summary>
     /// When the orbit started.
     /// </summary>
-    [AutoNetworkedField]
+    [AutoNetworkedField, ViewVariables(VVAccess.ReadOnly)]
     public TimeSpan StartTime;
 
     /// <summary>

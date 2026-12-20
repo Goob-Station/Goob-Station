@@ -39,12 +39,5 @@ public sealed partial class OrbitingRingSystem : EntitySystem
         }
 
         _audio.PlayPredicted(ent.Comp.Sound, ent, ent);
-
-        // You'd understand if you knew the situations this will be used in.
-        // Heretic and wizard get to use cool LARP lines when using actions so this is fine.
-        if (ent.Comp.Speech is { } speech && _net.IsServer)
-        {
-            _chat.TrySendInGameICMessage(ent, Loc.GetString(speech), InGameICChatType.Speak, false);
-        }
     }
 }

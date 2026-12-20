@@ -1,6 +1,5 @@
 using Robust.Shared.Timing;
 using System.Numerics;
-using System.Runtime.CompilerServices;
 using Robust.Shared.Containers;
 
 namespace Content.Goobstation.Shared.Orbiting;
