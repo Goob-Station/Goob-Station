@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "license": null,
+  "copyright": null,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "rail_1"
+    },
+    {
+      "name": "rail_2"
+    },
+    {
+      "name": "rail_3"
+    },
+    {
+      "name": "rail_4"
+    },
+    {
+      "name": "rail_5"
+    },
+    {
+      "name": "rail_6"
+    },
+    {
+      "name": "rail_7"
+    },
+    {
+      "name": "rail_8"
+    },
+    {
+      "name": "rail_9"
+    },
+    {
+      "name": "rail_10"
+    },
+    {
+      "name": "rail_11"
+    }
+  ]
+}
