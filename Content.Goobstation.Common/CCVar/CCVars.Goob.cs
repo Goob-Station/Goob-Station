@@ -460,6 +460,9 @@ public sealed partial class GoobCVars
     public static readonly CVarDef<float> BarksVolume =
         CVarDef.Create("voice.barks_volume", 1f, CVar.CLIENTONLY | CVar.ARCHIVE);
 
+    public static readonly CVarDef<float> EventMusicVolume =
+        CVarDef.Create("audio.event_music_volume", 1f, CVar.CLIENTONLY | CVar.ARCHIVE);
+
     #endregion
 
     #region Voicechat

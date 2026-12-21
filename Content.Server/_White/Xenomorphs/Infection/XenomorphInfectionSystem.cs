@@ -28,7 +28,7 @@ public sealed class XenomorphInfectionSystem : EntitySystem
         SubscribeLocalEvent<XenomorphInfectionComponent, OrganRemovedFromBodyEvent>(OnOrganRemovedFromBody);
     }
 
-    private void OnShutdown(EntityUid uid, XenomorphInfectionComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, XenomorphInfectionComponent component, ref ComponentShutdown args)
     {
         if (component.Infected.HasValue)
             RemComp<XenomorphInfectedComponent>(component.Infected.Value);

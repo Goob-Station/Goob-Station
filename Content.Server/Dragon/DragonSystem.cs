@@ -118,7 +118,7 @@ public sealed partial class DragonSystem : EntitySystem
         GoobOnInit(uid, component, args); // Goob - new actions. TODO move
     }
 
-    private void OnShutdown(EntityUid uid, DragonComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, DragonComponent component, ref ComponentShutdown args)
     {
         DeleteRifts(uid, false, component);
     }

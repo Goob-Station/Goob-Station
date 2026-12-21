@@ -33,7 +33,7 @@ public sealed class XenomorphQueenSystem : EntitySystem
     private void OnMapInit(EntityUid uid, XenomorphQueenComponent component, MapInitEvent args) =>
         _actions.AddAction(uid, ref component.PromotionAction, component.PromotionActionId);
 
-    private void OnShutdown(EntityUid uid, XenomorphQueenComponent component, ComponentShutdown args) =>
+    private void OnShutdown(EntityUid uid, XenomorphQueenComponent component, ref ComponentShutdown args) =>
         _actions.RemoveAction(uid, component.PromotionAction);
 
     private void OnPromotionAction(EntityUid uid, XenomorphQueenComponent component, PromotionActionEvent args)

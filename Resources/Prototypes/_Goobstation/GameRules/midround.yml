@@ -673,6 +673,23 @@
     table:
       id: SantaClaus
 
+- type: entity
+  id: SantaClausSpawnChristmasDay # for higher chance during christmas day
+  parent: BaseGameRule
+  components:
+  - type: StationEvent
+    weight: 25
+    earliestStart: 3
+    minimumPlayers: 10
+    maxOccurrences: 1
+    eventType: Neutral
+  - type: GameRule
+    chaosScore: 100
+  - type: VentCrittersRule # like a chimney
+    max: 1
+    table:
+      id: SantaClaus
+
 #Contractor
 - type: entity
   parent: ContractorSpawn

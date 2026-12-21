@@ -33,8 +33,10 @@ public sealed class StationPowerTests
         "Marathon",
         "Oasis",
         "Packed",
+        "Submarine",
         "Plasma",
         "Relic",
+		"Shoukou",
         "Snowball",
         "Exo",
     ];

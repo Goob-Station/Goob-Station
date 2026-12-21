@@ -5,7 +5,7 @@
   mapName: 'Origin'
   mapPath: /Maps/_Goobstation/origin.yml
   minPlayers: 50
-  maxPlayers: 85
+  maxPlayers: 80
   stations:
     Origin:
       stationProto: StandardNanotrasenStation
