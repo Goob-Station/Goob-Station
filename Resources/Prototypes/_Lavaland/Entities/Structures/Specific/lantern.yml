@@ -42,6 +42,7 @@
     noRot: true
     sprite: _Lavaland/Objects/Decoration/Lanterns/lantern_small.rsi
     state: lantern_small
+    drawdepth: Overdoors 
   - type: PointLight
     radius: 4
     energy: 2
