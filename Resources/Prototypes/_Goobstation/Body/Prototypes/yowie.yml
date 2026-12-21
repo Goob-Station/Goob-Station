@@ -11,6 +11,7 @@
       - chest
       organs:
         brain: OrganHumanBrain
+        tongue: OrganHumanTongue
     chest:
       part: ChestYowie
       connections:
@@ -29,6 +30,7 @@
         stomach: OrganYowieStomach
         liver: OrganYowieLiver
         kidneys: OrganHumanKidneys
+        butt: Butt
     right arm:
       part: RightArmYowie
       connections:

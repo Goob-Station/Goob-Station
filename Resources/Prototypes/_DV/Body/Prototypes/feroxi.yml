@@ -12,6 +12,7 @@
       organs:
         brain: OrganHumanBrain
         eyes: OrganHumanEyes
+        tongue: OrganHumanTongue
     chest:
       part: ChestFeroxi
       connections:
@@ -31,6 +32,7 @@
         stomach: OrganFeroxiStomach
         liver: OrganAnimalLiver
         kidneys: OrganHumanKidneys
+        butt: Butt # Goob
     right arm:
       part: RightArmFeroxi
       connections:

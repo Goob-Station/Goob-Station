@@ -12,6 +12,7 @@
       organs:
         brain: OrganHumanBrain
         eyes: OrganHumanEyes
+        tongue: OrganHumanTongue
     chest:
       part: ChestTajaran
       connections:
@@ -31,6 +32,7 @@
         stomach: OrganAnimalStomach
         liver:  OrganAnimalLiver
         kidneys: OrganHumanKidneys
+        butt: Butt
     right arm:
       part: RightArmTajaran
       connections:

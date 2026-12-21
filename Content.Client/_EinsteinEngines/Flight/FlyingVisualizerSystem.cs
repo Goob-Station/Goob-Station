@@ -29,7 +29,7 @@ public sealed class FlyingVisualizerSystem : EntitySystem
         SetValues(comp, comp.Speed, comp.Offset, comp.Multiplier);
     }
 
-    private void OnShutdown(EntityUid uid, FlightVisualsComponent comp, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, FlightVisualsComponent comp, ref ComponentShutdown args)
     {
         AddShader(uid, null, comp.AnimateLayer, comp.TargetLayer);
     }
@@ -43,9 +43,6 @@ public sealed class FlyingVisualizerSystem : EntitySystem
 
         if (animateLayer && layer is not null)
             entity.Comp.LayerSetShader(layer.Value, shader);
-
-        //entity.Comp.GetScreenTexture = shader is not null;
-        entity.Comp.RaiseShaderEvent = shader is not null;
     }
 
     /// <summary>

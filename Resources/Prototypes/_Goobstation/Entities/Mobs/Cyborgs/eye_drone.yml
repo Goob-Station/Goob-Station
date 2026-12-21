@@ -1,0 +1,44 @@
+- type: entity
+  parent: [BaseMob, FlyingMobBase]
+  id: MobEyeDrone
+  name: E.Y.E. drone
+  description: A flimsy little camera drone. It can look, and not much else.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Mobs/Silicon/drone.rsi
+    scale: 0.6,0.6
+    layers:
+    - state: drone
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 30
+        mask:
+        - SmallMobMask
+        layer:
+        - SmallMobLayer
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 4
+  - type: Damageable
+    damageContainer: Silicon
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 20
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+  - type: RemoteControllable
+  - type: Tag
+    tags:
+    - DoorBumpOpener  

@@ -12,6 +12,7 @@
       organs:
         brain: OrganHumanBrain
         eyes: OrganVoxEyes
+        tongue: OrganVoxTongueA
     chest: # Goob
       part: ChestVox
       connections:
@@ -31,6 +32,7 @@
         stomach: OrganVoxStomach
         liver: OrganVoxLiver
         kidneys: OrganVoxKidneys
+        butt: Butt # Goob
     right arm:
       part: RightArmVox
       connections:

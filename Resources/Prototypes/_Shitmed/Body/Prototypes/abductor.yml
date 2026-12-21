@@ -12,6 +12,7 @@
       organs:
         brain: OrganAbductorBrain
         eyes: OrganAbductorEyes
+        tongue: OrganHumanTongue
     chest:
       part: ChestAbductor
       connections:
@@ -30,6 +31,7 @@
         stomach: OrganAbductorStomach
         liver: OrganAbductorLiver
         kidneys: OrganAbductorKidneys
+        butt: Butt # Goob
     right arm:
       part: RightArmAbductor
       connections:

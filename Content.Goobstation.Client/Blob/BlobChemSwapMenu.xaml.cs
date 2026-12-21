@@ -15,8 +15,8 @@ namespace Content.Goobstation.Client.Blob;
 [GenerateTypedNameReferences]
 public sealed partial class BlobChemSwapMenu : DefaultWindow
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
     private readonly SpriteSystem _sprite;
     public event Action<BlobChemType>? OnIdSelected;
 
@@ -39,11 +39,13 @@ public sealed partial class BlobChemSwapMenu : DefaultWindow
 
     protected override void EnteredTree()
     {
+        base.EnteredTree();
         UpdateGrid();
     }
 
     protected override void ExitedTree()
     {
+        base.ExitedTree();
         ClearGrid();
     }
 

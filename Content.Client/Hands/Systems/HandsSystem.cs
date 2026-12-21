@@ -80,6 +80,7 @@ namespace Content.Client.Hands.Systems
             ent.Comp.SortedHands = new (state.SortedHands);
 
             SetActiveHand(ent.AsNullable(), state.ActiveHandId);
+            ent.Comp.NextThrowTime = state.NextThrowTime; // Trauma
 
             _stripSys.UpdateUi(ent);
         }
@@ -396,7 +397,7 @@ namespace Content.Client.Hands.Systems
                 OnPlayerHandsAdded?.Invoke((uid, component));
         }
 
-        private void OnHandsShutdown(EntityUid uid, HandsComponent component, ComponentShutdown args)
+        private void OnHandsShutdown(EntityUid uid, HandsComponent component, ref ComponentShutdown args)
         {
             if (_playerManager.LocalEntity == uid)
                 OnPlayerHandsRemoved?.Invoke();

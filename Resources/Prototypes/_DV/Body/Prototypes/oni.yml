@@ -10,6 +10,7 @@
       organs:
         brain: OrganHumanBrain
         eyes: OrganHumanEyes
+        tongue: OrganHumanTongue
     chest:
       part: ChestOni
       connections:
@@ -29,6 +30,7 @@
         stomach: OrganOniStomach
         liver: OrganOniLiver
         kidneys: OrganHumanKidneys
+        butt: Butt # Goob
     right arm:
       part: RightArmOni
       connections:

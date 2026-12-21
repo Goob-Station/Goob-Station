@@ -1,7 +1,25 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
 # I couldn't figure out how randomsprite works so this mess was created!!!
 # Also pointlight masks were probably created by yakub or some shit to fuck with people holy god
 # Pointlight masks were coded in hell and sent up to us ong
+
+- type: entity
+  id: SpawnerChristmasLightsRandom
+  parent: MarkerBase
+  name: Christmas Lights Spawner
+  suffix: Random
+  components:
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: _Goobstation/Objects/Specific/Christmas/lights.rsi
+        state: base1
+  - type: RandomSpawner
+    offset: 0.0
+    prototypes:
+    - SpawnerChristmasLightsWhite
+    - SpawnerChristmasLightsRed
+    - SpawnerChristmasLightsBlue
+
 - type: entity
   id: SpawnerChristmasLightsWhite
   name: Christmas Lights Spawner
@@ -82,7 +100,7 @@
     color: "#f9f375"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsWhite2
@@ -99,7 +117,7 @@
     color: "#f9f375"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsWhite3
@@ -116,7 +134,7 @@
     color: "#f9f375"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsWhite4
@@ -133,7 +151,7 @@
     color: "#f9f375"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsWhite5
@@ -150,7 +168,7 @@
     color: "#f9f375"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsWhite6
@@ -167,7 +185,7 @@
     color: "#f9f375"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsRed1
@@ -185,7 +203,7 @@
     color: "#fc8d8d"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsRed2
@@ -203,7 +221,7 @@
     color: "#fc8d8d"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsRed3
@@ -221,7 +239,7 @@
     color: "#fc8d8d"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsRed4
@@ -239,7 +257,7 @@
     color: "#fc8d8d"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsRed5
@@ -257,7 +275,7 @@
     color: "#fc8d8d"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsRed6
@@ -275,7 +293,7 @@
     color: "#fc8d8d"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsBlue1
@@ -293,7 +311,7 @@
     color: "#61accf"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsBlue2
@@ -311,7 +329,7 @@
     color: "#61accf"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsBlue3
@@ -329,7 +347,7 @@
     color: "#61accf"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsBlue4
@@ -347,7 +365,7 @@
     color: "#61accf"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsBlue5
@@ -365,7 +383,7 @@
     color: "#61accf"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsBlue6
@@ -383,4 +401,4 @@
     color: "#61accf"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle

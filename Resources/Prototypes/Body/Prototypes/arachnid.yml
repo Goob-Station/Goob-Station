@@ -12,6 +12,7 @@
       organs:
         brain: OrganHumanBrain
         eyes: OrganArachnidEyes
+        tongue: OrganArachnidTongue
     chest:
       part: ChestArachnid
       organs:
@@ -34,6 +35,7 @@
         stomach: OrganArachnidStomach
         liver: OrganArachnidLiver
         kidneys: OrganArachnidKidneys
+        butt: Butt # Goob
     right arm:
       part: RightArmArachnid
       connections:

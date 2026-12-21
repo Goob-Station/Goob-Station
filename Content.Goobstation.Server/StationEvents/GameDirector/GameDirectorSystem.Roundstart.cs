@@ -1,9 +1,9 @@
-﻿using System.Linq;
+using System.Linq;
 using Content.Goobstation.Server.StationEvents.Components;
-using Content.Goobstation.Shared.StationEvents;
+using Content.Server.Antag.Components;
+using Content.Server.GameTicking;
+using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
-using Content.Shared.Random;
-using Content.Shared.Random.Helpers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
@@ -11,110 +11,87 @@ namespace Content.Goobstation.Server.StationEvents.GameDirector;
 
 public sealed partial class GameDirectorSystem
 {
-    /// <summary>
-    /// Tries to spawn roundstart antags at the beginning of the round.
-    /// </summary>
-    private void TrySpawnRoundstartAntags(GameDirectorComponent scheduler)
+    private void PlanRoundstart(GameDirectorComponent scheduler, StoryPrototype story, int players)
     {
-        if (scheduler.NoRoundstartAntags)
-            return;
-
-        var playerCount = GetPlayerCount();
-        LogMessage($"Total player count: {playerCount}", false);
-
-        var weightList = _prototypeManager.Index(scheduler.RoundStartAntagsWeightTable);
-
-        if (!scheduler.DualAntags)
-            SpawnSingleAntag(weightList, playerCount);
-        else
-            SpawnDualAntags(weightList, playerCount);
-    }
-    /// <summary>
-    /// Spawns a single antag game mode
-    /// </summary>
-    private void SpawnSingleAntag(WeightedRandomPrototype weightList, int playerCount)
-    {
-        var pick = weightList.Pick(_random);
-        TryStartGameMode(pick, playerCount);
-    }
-
-    /// <summary>
-    /// Spawns two compatible antag game modes
-    /// </summary>
-    private void SpawnDualAntags(WeightedRandomPrototype weightList, int playerCount)
-    {
-        var firstPick = weightList.Pick(_random);
-        var availableWeights = GetCompatibleWeights(weightList.Weights, firstPick);
-
-        // If no compatible modes, just spawn the first pick
-        if (availableWeights.Count == 0)
+        scheduler.RoundstartPopulation = players;
+        var scale = story.RoundstartThreat * scheduler.RoundstartThreatScale;
+        if (scale <= 0 || story.Roundstart.Count == 0)
         {
-            TryStartGameMode(firstPick, playerCount);
+            LogMessage($"No roundstart antags for {story.ID}");
             return;
         }
 
-        var secondPick = _random.Pick(availableWeights);
+        var budget = MathF.Max(scheduler.ThreatPerPlayer * StoryThreat(scheduler, story) * scale * players, scheduler.MinRoundstartThreat);
+        var remaining = budget;
+        var chosen = new List<EntProtoId>();
+        var now = _timing.CurTime;
 
-        // Validate both picks have enough players
-        if (!CanStartGameMode(firstPick, playerCount) || !CanStartGameMode(secondPick, playerCount))
+        for (var i = 0; i < story.Roundstart.Count; i++)
         {
-            LogMessage("Not enough players for roundstart antags selected...");
-            return;
+            var slot = story.Roundstart[i];
+            if (!_random.Prob(slot.Prob))
+                continue;
+
+            var slotBudget = slot.Share is { } share
+                ? MathF.Min(budget * share, remaining)
+                : remaining;
+
+            var picks = new List<AntagPick>();
+            foreach (var entry in _prototypeManager.Index(slot.Pool).Rules)
+            {
+                if (chosen.Contains(entry.Id)
+                    || !_prototypeManager.TryIndex(entry.Id, out var proto)
+                    || !CompatibleWith(entry.Id, chosen)
+                    || proto.TryComp<GameRuleComponent>(out var gameRule, _factory) && gameRule.MinPlayers > players)
+                    continue;
+
+                if (EvaluateAntag(scheduler, proto, entry, slotBudget, int.MaxValue, false) is { } pick)
+                    picks.Add(pick);
+            }
+
+            if (picks.Count == 0)
+                continue;
+
+            var picked = PickWeighted(picks, p => p.Score);
+            StartPurchase(scheduler, picked, true, now);
+            chosen.Add(picked.Proto);
+            remaining -= picked.Count * picked.Threat;
+            RoundstartAntagsSelectedTotal.WithLabels(picked.Proto).Set(picked.Count);
+            LogMessage($"Roundstart antag chosen: {picked.Proto} x{picked.Count} " +
+                       $"({picked.Count * picked.Threat:F1} of {budget:F1} threat for {players} players)");
         }
-
-        // Start both game modes
-        LogMessage("Choosing roundstart antags");
-        StartGameMode(firstPick);
-        StartGameMode(secondPick);
     }
 
-    /// <summary>
-    /// Gets weights filtered by compatibility with the given mode
-    /// </summary>
-    private Dictionary<string, float> GetCompatibleWeights(Dictionary<string, float> weights, string mode)
+    private void OnRulePlayerSpawning(RulePlayerSpawningEvent args)
     {
-        if (!_prototypeManager.TryIndex(mode, out IncompatibleGameModesPrototype? incompatible))
-            return weights;
+        var ready = args.PlayerPool.Count + _event.PlayerCountBias;
+        if (ready <= 0)
+            return;
 
-        return weights
-            .Where(w => !incompatible.Modes.Contains(w.Key))
-            .ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
-    }
-
-    /// <summary>
-    /// Checks if a game mode can start with the given player count
-    /// </summary>
-    private bool CanStartGameMode(string protoId, int playerCount)
-    {
-        var proto = _prototypeManager.Index<EntityPrototype>(protoId);
-
-        if (!proto.TryGetComponent<GameRuleComponent>(out var gameRule, _factory))
-            return false;
-
-        return gameRule.MinPlayers <= playerCount;
-    }
-
-    /// <summary>
-    /// Tries to start a game mode if player count requirements are met
-    /// </summary>
-    private void TryStartGameMode(string protoId, int playerCount)
-    {
-        if (!CanStartGameMode(protoId, playerCount))
+        var query = QueryActiveRules();
+        while (query.MoveNext(out _, out _, out var scheduler, out _))
         {
-            LogMessage("Not enough players for roundstart antags selected...");
-            return;
+            var purchases = scheduler.Purchases
+                .Where(p => p.Roundstart && HasComp<AntagSelectionComponent>(p.Rule))
+                .ToList();
+
+            var total = purchases.Sum(p => p.Count);
+            var cap = Math.Max(1, (int) MathF.Floor(ready * scheduler.MaxRoundstartAntagShare));
+            if (total <= cap)
+                continue;
+
+            var scale = (float) cap / total;
+            foreach (var purchase in purchases)
+            {
+                var count = Math.Clamp((int) MathF.Round(purchase.Count * scale), purchase.MinCount, purchase.MaxCount);
+                if (count == purchase.Count)
+                    continue;
+
+                ApplyAntagCount((purchase.Rule, Comp<AntagSelectionComponent>(purchase.Rule)), count);
+                RoundstartAntagsSelectedTotal.WithLabels(purchase.Proto).Set(count);
+                LogMessage($"Roundstart antag {purchase.Proto} capped from x{purchase.Count} to x{count} for {ready} ready players", false);
+                purchase.Count = count;
+            }
         }
-
-        StartGameMode(protoId);
-    }
-
-    /// <summary>
-    /// Starts a game mode and logs the selection
-    /// </summary>
-    private void StartGameMode(string protoId)
-    {
-        LogMessage($"Roundstart antag chosen: {protoId}");
-        RoundstartAntagsSelectedTotal.WithLabels(protoId).Inc();
-        GameTicker.AddGameRule(protoId);
     }
 }
