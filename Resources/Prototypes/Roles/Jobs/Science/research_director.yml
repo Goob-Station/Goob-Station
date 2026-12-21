@@ -37,8 +37,6 @@
   - Cryogenics
   - External # Goobstation
   special:
-  - !type:AddImplantSpecial
-    implants: [ MindShieldImplant ]
   - !type:AddComponentSpecial
     components:
       - type: CommandStaff
