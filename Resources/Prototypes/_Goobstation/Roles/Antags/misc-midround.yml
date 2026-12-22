@@ -133,15 +133,15 @@
 - type: startingGear
   id: SantaGear
   equipment:
-    ears: ClothingHeadsetCentCom
+    ears: ClothingHeadsetSantaUnremovable
     head: ClothingHeadHatSantahat
-    jumpsuit: ClothingUniformJumpsuitColorWhite
+    jumpsuit: ClothingUniformJumpsuitSanta
     shoes: ClothingShoesColorBlack
-    id: CentcomPDA
+    id: SantaPDA
     pocket1: FoodBakedCookie
     pocket2: DrinkGlassWhite
     gloves: ClothingHandsGlovesColorWhite
     outerClothing: ClothingOuterSanta
-    back: ClothingBackpackSantasSack
+    back: ClothingBackpackSantasSackUnremovable
   inhand:
-  - SantaCannonRegenerating
+  - SantaCannonRegeneratingUnremovable
