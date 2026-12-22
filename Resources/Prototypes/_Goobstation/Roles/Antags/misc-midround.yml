@@ -133,7 +133,7 @@
 - type: startingGear
   id: SantaGear
   equipment:
-    ears: ClothingHeadsetSantaUnremovable
+    ears: ClothingHeadsetSantaUnremoveable
     head: ClothingHeadHatSantahat
     jumpsuit: ClothingUniformJumpsuitSanta
     shoes: ClothingShoesColorBlack
@@ -142,6 +142,6 @@
     pocket2: DrinkGlassWhite
     gloves: ClothingHandsGlovesColorWhite
     outerClothing: ClothingOuterSanta
-    back: ClothingBackpackSantasSackUnremovable
+    back: ClothingBackpackSantasSackUnremoveable
   inhand:
-  - SantaCannonRegeneratingUnremovable
+  - SantaCannonRegeneratingUnremoveable

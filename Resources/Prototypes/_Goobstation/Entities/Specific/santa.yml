@@ -15,9 +15,9 @@
       path: /Audio/_Goobstation/Weapons/Guns/Gunshots/merrychristmas.ogg
 
 - type: entity
-  id: SantaCannonRegeneratingUnremovable
+  id: SantaCannonRegeneratingUnremoveable
   parent: SantaCannonRegenerating
-  suffix: Unremovable
+  suffix: Unremoveable
 
 - type: entity
   name: Santa's sack of holding
@@ -73,9 +73,9 @@
     - id: OxygenTankFilled
 
 - type: entity
-  id: ClothingBackpackSantasSackUnremovable
+  id: ClothingBackpackSantasSackUnremoveable
   parent: ClothingBackpackSantasSack
-  suffix: Unremovable
+  suffix: Unremoveable
 
 - type: entity
   parent: CentcomPDA
@@ -85,9 +85,9 @@
 
 - type: entity
   parent: SantaPDA
-  id: SantaPDAUnremovable
+  id: SantaPDAUnremoveable
   components:
-  - type: Unremovable
+  - type: Unremoveable
 
 - type: entity
   parent: ClothingHeadsetCentCom
@@ -97,6 +97,16 @@
 
 - type: entity
   parent: ClothingHeadsetSanta
-  id: ClothingHeadsetSantaUnremovable
+  id: ClothingHeadsetSantaUnremoveable
   components:
-  - type: Unremovable
+  - type: Unremoveable
+
+- type: entity
+  parent: ClothingUniformJumpsuitColorWhite
+  id: ClothingUniformJumpsuitSanta
+  name: santa's jumpsuit
+  description: Ho ho ho!
+
+- type: entity
+  parent: ClothingUniformJumpsuitSanta
+  id: ClothingUniformJumpsuitSantaUnremoveable

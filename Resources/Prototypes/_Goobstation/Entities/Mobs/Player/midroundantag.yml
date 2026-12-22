@@ -96,6 +96,7 @@
   name: Santa Claus
   components:
   - type: Santa # no shit
+  - type: VentCrawler # wee
   - type: Loadout
     prototypes: [ SantaGear ]
   - type: GhostTakeoverAvailable
@@ -110,13 +111,3 @@
     - MindRoleGhostRoleNeutral
     raffle:
       settings: default
-
-- type: entity
-  parent: ClothingUniformJumpsuitColorWhite
-  id: ClothingUniformJumpsuitSanta
-  name: santa's jumpsuit
-  description: Ho ho ho!
-
-- type: entity
-  parent: ClothingUniformJumpsuitSanta
-  id: ClothingUniformJumpsuitSantaUnremovable

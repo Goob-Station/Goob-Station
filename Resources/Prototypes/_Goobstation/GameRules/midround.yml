@@ -668,7 +668,7 @@
     eventType: Neutral
   - type: GameRule
     chaosScore: 100
-  - type: VentCrittersRule # like a chimney
+  - type: VentCrawlerSpawnRule # like a chimney
     min: 1
     max: 1
     table:
@@ -684,13 +684,6 @@
     minimumPlayers: 10
     maxOccurrences: 1
     eventType: Neutral
-  - type: GameRule
-    chaosScore: 100
-  - type: VentCrittersRule # like a chimney
-    min: 1
-    max: 1
-    table:
-      id: SantaClaus
 
 #Contractor
 - type: entity

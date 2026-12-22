@@ -189,7 +189,7 @@ public sealed class VentCrawlerTubeSystem : EntitySystem
         }
     }
 
-    private bool TryInsert(EntityUid uid, EntityUid entity, VentCrawlerEntryComponent? entry = null)
+    public bool TryInsert(EntityUid uid, EntityUid entity, VentCrawlerEntryComponent? entry = null)
     {
         if (!Resolve(uid, ref entry))
             return false;
