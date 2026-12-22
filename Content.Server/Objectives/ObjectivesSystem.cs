@@ -155,10 +155,11 @@ public sealed class ObjectivesSystem : SharedObjectivesSystem
 
         // Goob - start
         // objectives without gamerule quickfix cuz above is slop
+        // also shows crew purchasing shit
         var query2 = EntityQueryEnumerator<MindComponent>();
         while (query2.MoveNext(out var uid, out var mindComp))
         {
-            if (alreadyHandledMinds.Contains(uid) || mindComp.Objectives.Count == 0)
+            if (alreadyHandledMinds.Contains(uid) || (mindComp.Objectives.Count == 0 && !HasComp<MindListingsComponent>(uid)))
                 continue;
 
             var result = new StringBuilder();
