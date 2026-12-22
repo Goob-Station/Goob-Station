@@ -200,7 +200,20 @@ public sealed class ObjectivesSystem : SharedObjectivesSystem
             var objectives = mind.Objectives;
             if (objectives.Count == 0)
             {
-                agentSummaries.Add((Loc.GetString("objectives-no-objectives", ("custody", custody), ("title", title), ("agent", agent)), 0f, 0));
+                // Goob - move around this for prepending
+                //agentSummaries.Add((Loc.GetString("objectives-no-objectives", ("custody", custody), ("title", title), ("agent", agent)), 0f, 0));
+
+                // Goobstation start
+                var summary = new StringBuilder();
+                summary.AppendLine(Loc.GetString("objectives-no-objectives", ("custody", custody), ("title", title), ("agent", agent)));
+
+                var evv = new PrependObjectivesSummaryTextEvent();
+                RaiseLocalEvent(mindId, ref evv);
+                if (evv.Text != string.Empty)
+                    summary.AppendLine(evv.Text);
+
+                agentSummaries.Add((summary.ToString(), 0, 0));
+                // Goobstation end
                 continue;
             }
 
