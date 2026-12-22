@@ -97,6 +97,8 @@
   components:
   - type: Santa # no shit
   - type: VentCrawler # wee
+  - type: PressureImmunity # christmas magic
+  - type: BreathingImmunity
   - type: Loadout
     prototypes: [ SantaGear ]
   - type: GhostTakeoverAvailable
