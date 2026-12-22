@@ -75,6 +75,7 @@ public sealed class ObjectivesSystem : SharedObjectivesSystem
     /// </summary>
     private void OnRoundEndText(RoundEndTextAppendEvent ev)
     {
+        var alreadyHandledMinds = new HashSet<EntityUid>(); // Goob - for below fix
         // go through each gamerule getting data for the roundend summary.
         var summaries = new Dictionary<string, Dictionary<string, Dictionary<string, List<(EntityUid, string)>>>>();
         var query = EntityQueryEnumerator<GameRuleComponent>();
@@ -87,6 +88,8 @@ public sealed class ObjectivesSystem : SharedObjectivesSystem
             RaiseLocalEvent(uid, ref info);
             if (info.Minds.Count == 0)
                 continue;
+
+            alreadyHandledMinds.UnionWith(info.Minds.Select(x => x.Item1)); // Goob - for below fix
 
             // first group the gamerules by their factions, for example 2 different dragons
             var agent = info.Faction ?? info.AgentName;
@@ -149,6 +152,21 @@ public sealed class ObjectivesSystem : SharedObjectivesSystem
                 ev.AddLine(result.AppendLine().ToString());
             }
         }
+
+        // Goob - start
+        // objectives without gamerule quickfix cuz above is slop
+        var query2 = EntityQueryEnumerator<MindComponent>();
+        while (query2.MoveNext(out var uid, out var mindComp))
+        {
+            if (alreadyHandledMinds.Contains(uid) || mindComp.Objectives.Count == 0)
+                continue;
+
+            var result = new StringBuilder();
+            var agentName = Loc.GetString("job-objectives-round-end-crew-name");
+            AddSummary(result, agentName, [(uid, mindComp.CharacterName ?? "Unknown")]);
+            ev.AddLine(result.AppendLine().ToString());
+        }
+        // Goob - end
     }
 
     private void AddSummary(StringBuilder result, string agent, List<(EntityUid, string)> minds)
