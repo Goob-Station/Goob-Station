@@ -108,8 +108,8 @@
     allowMovement: true
     name: ghost-role-information-santa-name
     description: ghost-role-information-santa-description
-    rules: ghost-role-information-nonantagonist-rules
+    rules: ghost-role-information-santa-rules
     mindRoles:
-    - MindRoleGhostRoleNeutral
+    - MindRoleGhostRoleSanta
     raffle:
       settings: default

@@ -18,13 +18,14 @@
   id: SantaCannonRegeneratingUnremoveable
   parent: SantaCannonRegenerating
   suffix: Unremoveable
+  components:
+  - type: Unremoveable
 
 - type: entity
   name: Santa's sack of holding
   description: All you need to spread christmas cheer is contained inside!
   parent: ClothingBackpackHolding
   id: ClothingBackpackSantasSack
-  suffix: Unremoveable
   components:
   - type: StorageFill
     contents: #:godo:
@@ -76,6 +77,8 @@
   id: ClothingBackpackSantasSackUnremoveable
   parent: ClothingBackpackSantasSack
   suffix: Unremoveable
+  components:
+  - type: Unremoveable
 
 - type: entity
   parent: CentcomPDA
@@ -86,6 +89,7 @@
 - type: entity
   parent: SantaPDA
   id: SantaPDAUnremoveable
+  suffix: Unremoveable
   components:
   - type: Unremoveable
 
@@ -98,6 +102,7 @@
 - type: entity
   parent: ClothingHeadsetSanta
   id: ClothingHeadsetSantaUnremoveable
+  suffix: Unremoveable
   components:
   - type: Unremoveable
 
@@ -110,3 +115,6 @@
 - type: entity
   parent: ClothingUniformJumpsuitSanta
   id: ClothingUniformJumpsuitSantaUnremoveable
+  suffix: Unremoveable
+  components:
+  - type: Unremoveable
