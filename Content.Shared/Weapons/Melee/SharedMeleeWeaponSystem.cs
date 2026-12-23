@@ -761,7 +761,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem // Goob - p
 
         var damage = GetDamage(meleeUid, user, component);
         var resistanceBypass = GetResistanceBypass(meleeUid, user, component);
-        var entities = GetEntityList(ev.Entities);
+        var entities = GetEntityList(ev.Entities).Distinct().ToList(); // Goob
 
         if (entities.Count == 0)
         {
