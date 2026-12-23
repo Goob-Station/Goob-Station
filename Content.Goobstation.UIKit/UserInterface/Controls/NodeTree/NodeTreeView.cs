@@ -77,6 +77,10 @@ public sealed class NodeTreeView : Control
     private bool _highlightDirty = true;
     private readonly HashSet<NodeTreeEdge> _prereqEdges = new();
     private readonly HashSet<NodeTreeEdge> _dependentEdges = new();
+
+    // Reusable vertex buffer for DrawThickLine: stackalloc (localloc) does not pass the
+    // content sandbox's IL verification, so a per-control buffer is used instead.
+    private readonly Vector2[] _thickLineQuad = new Vector2[6];
     private bool _dragging;
 
     public NodeTreeView()
@@ -332,7 +336,7 @@ public sealed class NodeTreeView : Control
     /// through the layout's waypoints are diagonal, and their bounding box would smear across
     /// everything the segment spans.
     /// </summary>
-    private static void DrawThickLine(DrawingHandleScreen handle, Vector2 from, Vector2 to, float thickness, Color color)
+    private void DrawThickLine(DrawingHandleScreen handle, Vector2 from, Vector2 to, float thickness, Color color)
     {
         var direction = to - from;
         var length = direction.Length();
@@ -341,7 +345,7 @@ public sealed class NodeTreeView : Control
 
         // Perpendicular offset of half the line width at both ends of the segment.
         var normal = new Vector2(-direction.Y, direction.X) * (thickness / 2f / length);
-        Span<Vector2> quad = stackalloc Vector2[6];
+        var quad = _thickLineQuad;
         quad[0] = from + normal;
         quad[1] = to + normal;
         quad[2] = to - normal;
