@@ -77,13 +77,6 @@ public sealed class IdCardSystem : SharedIdCardSystem
                 return;
             }
 
-            //Explode if the microwave can't handle it
-            if (!micro.CanMicrowaveIdsSafely)
-            {
-                _microwave.Explode((args.Microwave, micro));
-                return;
-            }
-
             // If they're unlucky, brick their ID
             if (randomPick <= 0.4f)
             {
