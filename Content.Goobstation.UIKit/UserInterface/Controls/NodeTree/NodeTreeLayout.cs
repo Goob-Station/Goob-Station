@@ -21,13 +21,12 @@ public readonly record struct NodeTreeLayoutResult(
 /// <summary>
 /// Layered (hierarchical) graph drawing in the spirit of graphviz' <c>dot</c> (the Sugiyama framework):
 /// longest-path rank assignment, dummy nodes for edges spanning multiple ranks, median-heuristic
-/// crossing minimization, and neighbor-median coordinate assignment. Pure computation with no UI
+/// crossing minimization, and Brandes–Köpf coordinate assignment. Pure computation with no UI
 /// dependencies, so it can be exercised outside the engine.
 /// </summary>
 public static class NodeTreeLayout
 {
     private const int OrderingSweeps = 8;
-    private const int CoordinatePasses = 6;
 
     /// <summary>Minimum center-to-center distance between two nodes of the same rank, in grid units.</summary>
     private const double NodeGap = 1.0;
@@ -89,6 +88,33 @@ public static class NodeTreeLayout
         }
 
         return new NodeTreeLayoutResult(nodePositions, waypoints);
+    }
+
+    /// <summary>
+    /// Collects every edge index on a directed path into <paramref name="node"/> — all edges whose
+    /// target is the node or one of its transitive prerequisites — into <paramref name="result"/>
+    /// when <paramref name="towardNode"/> is set, or every edge leaving the node or one of the techs
+    /// it unlocks otherwise. Cycle-safe: each node is visited once.
+    /// </summary>
+    public static void CollectChainEdgeIndices(IReadOnlyList<(int From, int To)> edges, int node, bool towardNode, HashSet<int> result)
+    {
+        var visited = new HashSet<int> { node };
+        var stack = new Stack<int>();
+        stack.Push(node);
+        while (stack.Count > 0)
+        {
+            var current = stack.Pop();
+            for (var i = 0; i < edges.Count; i++)
+            {
+                var (from, to) = edges[i];
+                if (towardNode ? to != current : from != current)
+                    continue;
+                result.Add(i);
+                var next = towardNode ? from : to;
+                if (visited.Add(next))
+                    stack.Push(next);
+            }
+        }
     }
 
     /// <summary>Allocates an array of <paramref name="length"/> independent, ready-to-use lists.</summary>
@@ -197,7 +223,7 @@ public static class NodeTreeLayout
         {
             var (from, to) = edges[i];
             if (from == to || backEdges[i])
-                continue; // the view draws these as plain elbows
+                continue; // the view draws these as plain straight lines
 
             var span = ranks[to] - ranks[from];
             if (span <= 1)
@@ -362,90 +388,145 @@ public static class NodeTreeLayout
     }
 
     /// <summary>
-    /// Iterative neighbor-median coordinate assignment: every layer is pulled toward the median of its
-    /// neighbors' positions, alternating direction, then overlaps are removed while preserving order.
+    /// Brandes–Köpf style coordinate assignment: computes the four orientations — vertical alignment
+    /// toward upper or lower neighbors, each compacted left-to-right and right-to-left — and balances
+    /// them by averaging. The averaged result stays compact without the drift and edge-stretch that
+    /// single-direction median sweeps introduce.
     /// </summary>
     private static double[] AssignCoordinates(LayoutGraph graph, List<List<int>> layers)
     {
         var xs = new double[graph.Count];
+        foreach (var up in new[] { true, false })
+        {
+            var align = VerticalAlignment(graph, layers, up);
+            foreach (var left in new[] { true, false })
+            {
+                var oriented = Compact(graph, layers, align, up, left);
+                for (var v = 0; v < graph.Count; v++)
+                    xs[v] += oriented[v];
+            }
+        }
+
+        for (var v = 0; v < graph.Count; v++)
+            xs[v] /= 4; // the four orientations
+
+        return xs;
+    }
+
+    /// <summary>
+    /// One Brandes–Köpf vertical alignment: walking ranks away from the aligned side, every node picks
+    /// the median position of its neighbors on the adjacent rank (upper neighbors when
+    /// <paramref name="up"/> is set, lower ones otherwise) as its alignment partner. Nodes whose partner
+    /// would cross an already-marked alignment are skipped (type-1 conflicts), so aligned edges stay
+    /// planar.
+    /// </summary>
+    private static int[] VerticalAlignment(LayoutGraph graph, List<List<int>> layers, bool up)
+    {
+        var align = new int[graph.Count];
+        Array.Fill(align, -1);
+
+        var positions = new int[graph.Count];
         for (var rank = 0; rank < layers.Count; rank++)
             for (var i = 0; i < layers[rank].Count; i++)
-                xs[layers[rank][i]] = i;
+                positions[layers[rank][i]] = i;
 
-        for (var pass = 0; pass < CoordinatePasses; pass++)
+        var bufferSize = 0;
+        for (var node = 0; node < graph.Count; node++)
+            bufferSize = Math.Max(bufferSize, (up ? graph.Incoming[node] : graph.Outgoing[node]).Count);
+
+        var buffer = new int[Math.Max(bufferSize, 1)];
+        var markedPositions = new List<int>();
+        var ranks = up
+            ? Enumerable.Range(1, layers.Count - 1)
+            : Enumerable.Range(0, layers.Count - 1).Reverse();
+        foreach (var rank in ranks)
         {
-            if (pass % 2 == 0)
+            var neighborRank = up ? rank - 1 : rank + 1;
+            markedPositions.Clear();
+            foreach (var node in layers[rank])
             {
-                for (var rank = 1; rank < layers.Count; rank++)
-                    RefineLayer(graph, layers, rank, xs, fromBelow: true);
+                var count = 0;
+                foreach (var edge in up ? graph.Incoming[node] : graph.Outgoing[node])
+                {
+                    var (from, to) = graph.Edges[edge];
+                    var neighbor = up ? from : to;
+                    if (graph.Rank[neighbor] == neighborRank)
+                        buffer[count++] = positions[neighbor];
+                }
+
+                if (count == 0)
+                    continue;
+
+                var candidates = buffer.AsSpan(0, count);
+                candidates.Sort();
+                // Left-of-middle median, as in the Brandes–Köpf alignment rule.
+                var medianPosition = candidates[count % 2 == 1 ? count / 2 : count / 2 - 1];
+
+                // Type-1 conflict: nodes are visited in layer order, so aligning with a position left
+                // of an already-marked upper endpoint would cross that alignment.
+                var crosses = false;
+                foreach (var marked in markedPositions)
+                    if (marked > medianPosition)
+                    {
+                        crosses = true;
+                        break;
+                    }
+
+                if (crosses)
+                    continue;
+
+                markedPositions.Add(medianPosition);
+                align[node] = layers[neighborRank][medianPosition];
             }
-            else
+        }
+
+        return align;
+    }
+
+    /// <summary>
+    /// One Brandes–Köpf horizontal compaction: packs a rank so every node sits at least
+    /// <see cref="NodeGap"/> away from its predecessor while keeping its alignment partner, walking
+    /// ranks in the <paramref name="up"/> direction and nodes within a rank in the
+    /// <paramref name="left"/> direction.
+    /// </summary>
+    private static double[] Compact(LayoutGraph graph, List<List<int>> layers, int[] align, bool up, bool left)
+    {
+        var xs = new double[graph.Count];
+        var ranks = up
+            ? Enumerable.Range(0, layers.Count)
+            : Enumerable.Range(0, layers.Count).Reverse();
+        foreach (var rank in ranks)
+        {
+            var layer = layers[rank];
+            var previousX = 0.0;
+            var hasPrevious = false;
+            for (var i = 0; i < layer.Count; i++)
             {
-                for (var rank = layers.Count - 2; rank >= 0; rank--)
-                    RefineLayer(graph, layers, rank, xs, fromBelow: false);
+                var node = left ? layer[i] : layer[layer.Count - 1 - i];
+                var hasAnchor = align[node] >= 0;
+                var anchor = hasAnchor ? xs[align[node]] : 0.0;
+
+                double x;
+                if (!hasPrevious)
+                    x = anchor;
+                else
+                {
+                    var separation = left ? previousX + NodeGap : previousX - NodeGap;
+                    x = hasAnchor
+                        ? (left ? Math.Max(separation, anchor) : Math.Min(separation, anchor))
+                        : separation;
+                }
+
+                xs[node] = x;
+                previousX = x;
+                hasPrevious = true;
             }
         }
 
         return xs;
     }
 
-    private static void RefineLayer(LayoutGraph graph, List<List<int>> layers, int rank, double[] xs, bool fromBelow)
-    {
-        var layer = layers[rank];
-        if (layer.Count == 0)
-            return;
-
-        var bufferSize = 0;
-        foreach (var node in layer)
-            bufferSize = Math.Max(bufferSize, (fromBelow ? graph.Incoming[node] : graph.Outgoing[node]).Count);
-
-        var buffer = new double[Math.Max(bufferSize, 1)];
-        var targets = new double[layer.Count];
-        for (var i = 0; i < layer.Count; i++)
-        {
-            var node = layer[i];
-            var count = 0;
-            foreach (var edge in fromBelow ? graph.Incoming[node] : graph.Outgoing[node])
-            {
-                var (from, to) = graph.Edges[edge];
-                buffer[count++] = xs[fromBelow ? from : to];
-            }
-
-            targets[i] = count > 0 ? Median(buffer.AsSpan(0, count)) : xs[node];
-        }
-
-        for (var i = 0; i < layer.Count; i++)
-            xs[layer[i]] = targets[i];
-
-        // Enforce the minimum spacing without reordering the layer...
-        for (var i = 1; i < layer.Count; i++)
-            xs[layer[i]] = Math.Max(xs[layer[i]], xs[layer[i - 1]] + NodeGap);
-
-        // ...then keep the layer centered on where its neighbors want it, which cancels the drift
-        // the one-directional sweep above introduces.
-        var meanTarget = 0.0;
-        var meanX = 0.0;
-        for (var i = 0; i < layer.Count; i++)
-        {
-            meanTarget += targets[i];
-            meanX += xs[layer[i]];
-        }
-
-        var shift = meanTarget / layer.Count - meanX / layer.Count;
-        for (var i = 0; i < layer.Count; i++)
-            xs[layer[i]] += shift;
-    }
-
     private static double Median(ReadOnlySpan<int> values)
-    {
-        var sorted = values.ToArray();
-        Array.Sort(sorted);
-        return sorted.Length % 2 == 1
-            ? sorted[sorted.Length / 2]
-            : (sorted[sorted.Length / 2 - 1] + sorted[sorted.Length / 2]) / 2.0;
-    }
-
-    private static double Median(ReadOnlySpan<double> values)
     {
         var sorted = values.ToArray();
         Array.Sort(sorted);

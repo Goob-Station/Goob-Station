@@ -16,12 +16,67 @@ public sealed class NodeTreeView : Control
     public Color EdgeColor { get; set; } = Color.White;
     public Vector2 Home { get; set; }
 
+    /// <summary>
+    /// Node whose dependency chains get highlighted: the prerequisite chain — every edge on a path
+    /// into the node, i.e. everything that must be unlocked first — and, when
+    /// <see cref="HighlightDependents"/> is set, the chain of nodes the highlighted node unlocks.
+    /// Null highlights nothing. Highlighted edges are drawn last, so no other line covers them.
+    /// </summary>
+    public Control? HighlightedNode
+    {
+        get => _highlightedNode;
+        set
+        {
+            if (ReferenceEquals(_highlightedNode, value))
+                return;
+            _highlightedNode = value;
+            _highlightDirty = true;
+        }
+    }
+
+    /// <summary>Whether the prerequisite chain of <see cref="HighlightedNode"/> is highlighted.</summary>
+    public bool HighlightPrerequisites
+    {
+        get => _highlightPrerequisites;
+        set
+        {
+            _highlightPrerequisites = value;
+            _highlightDirty = true;
+        }
+    }
+
+    /// <summary>Whether the chain of nodes <see cref="HighlightedNode"/> unlocks is highlighted.</summary>
+    public bool HighlightDependents
+    {
+        get => _highlightDependents;
+        set
+        {
+            _highlightDependents = value;
+            _highlightDirty = true;
+        }
+    }
+
+    /// <summary>Color of highlighted prerequisite edges.</summary>
+    public Color PrerequisiteHighlightColor { get; set; } = Color.FromHex("#ffd700");
+
+    /// <summary>Color of highlighted "unlocks" edges.</summary>
+    public Color DependentHighlightColor { get; set; } = Color.FromHex("#4fc3f7");
+
+    /// <summary>Thickness of highlighted edges as a multiple of <see cref="EdgeThickness"/>.</summary>
+    public float HighlightThicknessScale { get; set; } = 1.75f;
+
     public float Zoom => _zoom;
 
     private readonly Dictionary<Control, Placement> _placements = new();
     private readonly List<NodeTreeEdge> _edges = new();
     private Vector2 _pan;
-    private float _zoom = 1f;
+    private float _zoom = 1.0f;
+    private Control? _highlightedNode;
+    private bool _highlightPrerequisites = true;
+    private bool _highlightDependents = true;
+    private bool _highlightDirty = true;
+    private readonly HashSet<NodeTreeEdge> _prereqEdges = new();
+    private readonly HashSet<NodeTreeEdge> _dependentEdges = new();
     private bool _dragging;
 
     public NodeTreeView()
@@ -56,6 +111,7 @@ public sealed class NodeTreeView : Control
     {
         var edge = new NodeTreeEdge(from, to) { Color = EdgeColor };
         _edges.Add(edge);
+        _highlightDirty = true;
         return edge;
     }
 
@@ -81,7 +137,7 @@ public sealed class NodeTreeView : Control
         for (var i = 0; i < autoNodes.Count; i++)
             index[autoNodes[i]] = i;
 
-        // Edges touching non-auto controls (decorations) fall back to plain elbows.
+        // Edges touching non-auto controls (decorations) fall back to plain straight lines.
         var graphEdges = new List<(int From, int To)>(_edges.Count);
         var edgeGraphIndex = new int[_edges.Count];
         for (var i = 0; i < _edges.Count; i++)
@@ -108,10 +164,60 @@ public sealed class NodeTreeView : Control
         InvalidateArrange();
     }
 
+    /// <summary>
+    /// Rebuilds the highlighted edge sets from <see cref="HighlightedNode"/>: the prerequisite chain
+    /// (every edge on a path into the node) and the unlock chain (every edge on a path out of it).
+    /// The graph is a couple of hundred edges at most, so the straightforward scan per node is plenty.
+    /// </summary>
+    private void RecomputeHighlight()
+    {
+        _highlightDirty = false;
+        _prereqEdges.Clear();
+        _dependentEdges.Clear();
+
+        var node = _highlightedNode;
+        if (node is null)
+            return;
+
+        var nodeIndex = new Dictionary<Control, int>();
+        var pairs = new List<(int From, int To)>(_edges.Count);
+        foreach (var edge in _edges)
+        {
+            if (!nodeIndex.TryGetValue(edge.From, out var from))
+                nodeIndex[edge.From] = from = nodeIndex.Count;
+            if (!nodeIndex.TryGetValue(edge.To, out var to))
+                nodeIndex[edge.To] = to = nodeIndex.Count;
+            pairs.Add((from, to));
+        }
+
+        if (!nodeIndex.TryGetValue(node, out var nodeIdx))
+            return; // a node without edges has no chain to highlight
+
+        if (_highlightPrerequisites)
+        {
+            var indices = new HashSet<int>();
+            NodeTreeLayout.CollectChainEdgeIndices(pairs, nodeIdx, towardNode: true, result: indices);
+            foreach (var i in indices)
+                _prereqEdges.Add(_edges[i]);
+        }
+
+        if (_highlightDependents)
+        {
+            var indices = new HashSet<int>();
+            NodeTreeLayout.CollectChainEdgeIndices(pairs, nodeIdx, towardNode: false, result: indices);
+            foreach (var i in indices)
+                _dependentEdges.Add(_edges[i]);
+        }
+    }
+
     public void Clear()
     {
         _edges.Clear();
         _placements.Clear();
+        _highlightedNode = null;
+        _highlightDirty = true;
+        _prereqEdges.Clear();
+        _dependentEdges.Clear();
         RemoveAllChildren();
     }
 
@@ -127,6 +233,9 @@ public sealed class NodeTreeView : Control
 
         _placements.Remove(child);
         _edges.RemoveAll(e => e.From == child || e.To == child);
+        if (ReferenceEquals(_highlightedNode, child))
+            _highlightedNode = null;
+        _highlightDirty = true;
     }
 
     protected override Vector2 MeasureOverride(Vector2 availableSize)
@@ -165,30 +274,50 @@ public sealed class NodeTreeView : Control
     {
         base.Draw(handle);
 
+        if (_highlightDirty)
+            RecomputeHighlight();
+
         var thickness = MathF.Max(1f, EdgeThickness * UIScale * _zoom);
+        var highlightThickness = MathF.Max(thickness, thickness * HighlightThicknessScale);
         // Draw works in physical pixels (PixelCenter is physical), while _pan and Size are virtual.
         var origin = (Size / 2 + _pan) * UIScale;
-        foreach (var edge in _edges)
+
+        // Two passes: regular edges first, highlighted chains last, so no other line can draw over
+        // the highlight.
+        for (var pass = 0; pass < 2; pass++)
         {
-            if (!edge.From.Visible || !edge.To.Visible)
-                continue;
-
-            var previous = PixelCenter(edge.From);
-            if (edge.Waypoints is not { Count: > 0 })
+            foreach (var edge in _edges)
             {
-                DrawElbow(handle, previous, PixelCenter(edge.To), thickness, edge.Color);
-                continue;
-            }
+                if (!edge.From.Visible || !edge.To.Visible)
+                    continue;
 
-            // Multi-rank edges bend at dummy-node positions instead of cutting across whole ranks.
-            foreach (var waypoint in edge.Waypoints)
-            {
-                var next = origin + waypoint * Spacing * _zoom * UIScale;
-                DrawElbow(handle, previous, next, thickness, edge.Color);
-                previous = next;
-            }
+                var prereq = _prereqEdges.Contains(edge);
+                var dependent = !prereq && _dependentEdges.Contains(edge);
+                var highlighted = prereq || dependent;
+                if ((pass == 1) != highlighted)
+                    continue;
 
-            DrawElbow(handle, previous, PixelCenter(edge.To), thickness, edge.Color);
+                // Draw the layout's own polyline — parent, routing waypoints, child — as straight
+                // segments. The elbow bends and lane offsets the renderer used to layer on top only
+                // ever added crossings the graph itself doesn't have.
+                var color = prereq
+                    ? PrerequisiteHighlightColor
+                    : dependent ? DependentHighlightColor : edge.Color;
+                var width = highlighted ? highlightThickness : thickness;
+                var previous = PixelCenter(edge.From);
+                if (edge.Waypoints is { Count: > 0 })
+                {
+                    // Multi-rank edges bend at dummy-node positions instead of cutting across whole ranks.
+                    foreach (var waypoint in edge.Waypoints)
+                    {
+                        var next = origin + waypoint * Spacing * _zoom * UIScale;
+                        DrawThickLine(handle, previous, next, width, color);
+                        previous = next;
+                    }
+                }
+
+                DrawThickLine(handle, previous, PixelCenter(edge.To), width, color);
+            }
         }
     }
 
@@ -197,26 +326,30 @@ public sealed class NodeTreeView : Control
         return (Vector2) control.PixelPosition + (Vector2) control.PixelSize / 2;
     }
 
-    private static void DrawElbow(DrawingHandleScreen handle, Vector2 from, Vector2 to, float thickness, Color color)
+    /// <summary>
+    /// Draws one edge segment as a screen-space quad oriented along the segment. An axis-aligned
+    /// bounding rect only works for the orthogonal runs of elbow routing; the straight segments
+    /// through the layout's waypoints are diagonal, and their bounding box would smear across
+    /// everything the segment spans.
+    /// </summary>
+    private static void DrawThickLine(DrawingHandleScreen handle, Vector2 from, Vector2 to, float thickness, Color color)
     {
-        if (MathF.Abs(from.X - to.X) < 1f || MathF.Abs(from.Y - to.Y) < 1f)
-        {
-            DrawSegment(handle, from, to, thickness, color);
+        var direction = to - from;
+        var length = direction.Length();
+        if (length < 0.0001f)
             return;
-        }
 
-        var midY = (from.Y + to.Y) / 2;
-        var bendA = new Vector2(from.X, midY);
-        var bendB = new Vector2(to.X, midY);
-        DrawSegment(handle, from, bendA, thickness, color);
-        DrawSegment(handle, bendA, bendB, thickness, color);
-        DrawSegment(handle, bendB, to, thickness, color);
-    }
+        // Perpendicular offset of half the line width at both ends of the segment.
+        var normal = new Vector2(-direction.Y, direction.X) * (thickness / 2f / length);
+        Span<Vector2> quad = stackalloc Vector2[6];
+        quad[0] = from + normal;
+        quad[1] = to + normal;
+        quad[2] = to - normal;
+        quad[3] = from + normal;
+        quad[4] = to - normal;
+        quad[5] = from - normal;
 
-    private static void DrawSegment(DrawingHandleScreen handle, Vector2 a, Vector2 b, float thickness, Color color)
-    {
-        var half = new Vector2(thickness / 2);
-        handle.DrawRect(new UIBox2(Vector2.Min(a, b) - half, Vector2.Max(a, b) + half), color);
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, quad, color);
     }
 
     protected override void KeyBindDown(GUIBoundKeyEventArgs args)
@@ -285,7 +418,7 @@ public sealed class NodeTreeEdge(Control from, Control to)
     /// <summary>
     /// Routing waypoints in grid units (the same space as node positions), computed by
     /// <see cref="NodeTreeView.AutoLayout"/> for edges spanning multiple ranks. Null means the edge is
-    /// drawn as a plain elbow between the two node centers.
+    /// drawn as a plain straight line between the two node centers.
     /// </summary>
     public IReadOnlyList<Vector2>? Waypoints;
 }

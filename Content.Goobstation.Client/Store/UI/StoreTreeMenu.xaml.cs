@@ -136,6 +136,11 @@ public sealed partial class StoreTreeMenu : FancyWindow
                 _selected = null;
         }
 
+        // Restore the chain highlight for the still-selected node after a rebuild.
+        Tree.HighlightedNode = _selected is { } current && _nodes.TryGetValue(current, out var currentNode)
+            ? currentNode
+            : null;
+
         Tree.Recenter();
     }
 
@@ -163,7 +168,9 @@ public sealed partial class StoreTreeMenu : FancyWindow
             previousNode.Selected = false;
 
         _selected = id;
-        if (_nodes.TryGetValue(id, out var node))
+        _nodes.TryGetValue(id, out var node);
+        Tree.HighlightedNode = node;
+        if (node is not null)
             node.Selected = true;
 
         UpdateInfo();
