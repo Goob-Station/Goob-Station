@@ -8,7 +8,7 @@
   components:
   - type: Microwave
     capacity: 10
-    canMicrowaveIdsSafely: false # Goobstation
+    canMicrowaveIdsSafely: true # Goobstation
     explosionChance: .25 # Goobstation
   - type: Appearance
   - type: GenericVisualizer
