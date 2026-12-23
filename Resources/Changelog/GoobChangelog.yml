@@ -27657,3 +27657,15 @@ Entries:
       message: Bumped the engine version to prevent a server crash exploit.
   id: 3091
   time: '2026-12-21T20:07:31.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: >-
+        More changes to director...... no more 10 nukies..... more antags should
+        spawn.... and changed how it counts connected/readied players again.
+        long story short if you freaks want the correct number of antags you
+        NEED TO READY UP. i cant magically fill 5 ling slots when only 25 people
+        are ready and only 4 of them have ling enabled. rot rot rot rot rot rot
+        rot rot rot rot rot
+  id: 3092
+  time: '2026-12-23T15:17:05.0000000+00:00'
