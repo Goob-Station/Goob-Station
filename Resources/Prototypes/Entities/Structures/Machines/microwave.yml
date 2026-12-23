@@ -8,7 +8,7 @@
   components:
   - type: Microwave
     capacity: 10
-    canMicrowaveIdsSafely: true # Goobstation
+    canMicrowaveIdsSafely: false # Goobstation
     explosionChance: .25 # Goobstation
   - type: Appearance
   - type: GenericVisualizer
@@ -169,7 +169,7 @@
     cookTimeMultiplier: 0.5
     baseHeatMultiplier: 200
     capacity: 10
-    canMicrowaveIdsSafely: true
+    canMicrowaveIdsSafely: false
     explosionChance: 0.10 # Goobstation
   - type: Sprite
     sprite: Structures/Machines/microwave_syndie.rsi
