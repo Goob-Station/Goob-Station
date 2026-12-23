@@ -169,7 +169,7 @@
     cookTimeMultiplier: 0.5
     baseHeatMultiplier: 200
     capacity: 10
-    canMicrowaveIdsSafely: false
+    canMicrowaveIdsSafely: true
     explosionChance: 0.10 # Goobstation
   - type: Sprite
     sprite: Structures/Machines/microwave_syndie.rsi
