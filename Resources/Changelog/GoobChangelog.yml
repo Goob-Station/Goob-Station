@@ -27651,3 +27651,9 @@ Entries:
       message: Fixed projectiles that were supposed to penetrate not doing as such.
   id: 3090
   time: '2026-12-16T19:35:42.0000000+00:00'
+- author: rivermyth
+  changes:
+    - type: Fix
+      message: Bumped the engine version to prevent a server crash exploit.
+  id: 3091
+  time: '2026-12-21T20:07:31.0000000+00:00'
