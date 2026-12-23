@@ -95,6 +95,9 @@ public sealed partial class AntagPoolEntry
 
     [DataField]
     public int? Max;
+
+    [DataField]
+    public bool ScaleWithPlayers;
 }
 
 [Prototype]

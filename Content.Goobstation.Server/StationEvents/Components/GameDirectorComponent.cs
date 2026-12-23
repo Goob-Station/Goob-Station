@@ -172,6 +172,15 @@ public sealed partial class GameDirectorComponent : Component
     public float MaxRoundstartAntagShare = 0.25f;
 
     [DataField]
+    public float MinReadyShare = 0.5f;
+
+    [DataField]
+    public ProtoId<AntagPoolPrototype> RoundstartFallback = "CrewAntags";
+
+    [DataField]
+    public ProtoId<AntagPoolPrototype> MidroundFallback = "InfiltratorMidrounds";
+
+    [DataField]
     public bool FeedbackVote = true;
 
     [DataField]
