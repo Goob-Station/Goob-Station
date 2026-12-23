@@ -22,7 +22,7 @@ namespace Content.Server.Materials;
 /// <summary>
 /// This handles <see cref="SharedMaterialStorageSystem"/>
 /// </summary>
-public sealed class MaterialStorageSystem : SharedMaterialStorageSystem
+public sealed partial class MaterialStorageSystem : SharedMaterialStorageSystem
 {
     [Dependency] private readonly IAdminLogManager _adminLogger = default!;
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
@@ -66,6 +66,9 @@ public sealed class MaterialStorageSystem : SharedMaterialStorageSystem
             return;
 
         if (!_actionBlocker.CanInteract(player, uid))
+            return;
+
+        if (!HasUiOpen(player, uid)) // Goob
             return;
 
         if (!component.CanEjectStoredMaterials || !_prototypeManager.TryIndex<MaterialPrototype>(msg.Material, out var material))
