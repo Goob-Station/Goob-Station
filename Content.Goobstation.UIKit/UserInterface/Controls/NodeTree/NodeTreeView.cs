@@ -311,7 +311,8 @@ public sealed class NodeTreeView : Control
                 var previous = PixelCenter(edge.From);
                 if (edge.Waypoints is { Count: > 0 })
                 {
-                    // Multi-rank edges bend at dummy-node positions instead of cutting across whole ranks.
+                    // Every cross-rank edge bends through the layout's orthogonal channel route
+                    // instead of cutting across whole ranks.
                     foreach (var waypoint in edge.Waypoints)
                     {
                         var next = origin + waypoint * Spacing * _zoom * UIScale;
@@ -343,15 +344,24 @@ public sealed class NodeTreeView : Control
         if (length < 0.0001f)
             return;
 
+        // Extend the quad by half the line width past both endpoints. Consecutive segments meet at
+        // waypoints, and without the overlap every 90° elbow leaves a sub-pixel notch on its outer
+        // corner that shimmers while the view is panned or zoomed. The extension is collinear with
+        // the segment, so straight runs are unaffected, and at the edge endpoints it tucks under
+        // the node icons drawn on top.
+        var unit = direction / length;
+        var start = from - unit * (thickness * 0.5f);
+        var end = to + unit * (thickness * 0.5f);
+
         // Perpendicular offset of half the line width at both ends of the segment.
-        var normal = new Vector2(-direction.Y, direction.X) * (thickness / 2f / length);
+        var normal = new Vector2(-unit.Y, unit.X) * (thickness * 0.5f);
         var quad = _thickLineQuad;
-        quad[0] = from + normal;
-        quad[1] = to + normal;
-        quad[2] = to - normal;
-        quad[3] = from + normal;
-        quad[4] = to - normal;
-        quad[5] = from - normal;
+        quad[0] = start + normal;
+        quad[1] = end + normal;
+        quad[2] = end - normal;
+        quad[3] = start + normal;
+        quad[4] = end - normal;
+        quad[5] = start - normal;
 
         handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, quad, color);
     }
@@ -420,9 +430,9 @@ public sealed class NodeTreeEdge(Control from, Control to)
     public Color Color;
 
     /// <summary>
-    /// Routing waypoints in grid units (the same space as node positions), computed by
-    /// <see cref="NodeTreeView.AutoLayout"/> for edges spanning multiple ranks. Null means the edge is
-    /// drawn as a plain straight line between the two node centers.
+    /// Orthogonal route in grid units (the same space as node positions), computed by
+    /// <see cref="NodeTreeView.AutoLayout"/>. Null or empty means the edge is drawn as a plain
+    /// straight line between the two node centers.
     /// </summary>
     public IReadOnlyList<Vector2>? Waypoints;
 }

@@ -11,8 +11,10 @@ namespace Content.Goobstation.UIKit.UserInterface.Controls.NodeTree;
 /// the same units <see cref="NodeTreeView.Spacing"/> scales by — centered around the origin.
 /// </param>
 /// <param name="EdgeWaypoints">
-/// Intermediate waypoints for every input edge, in the same order as the input. Empty for edges that
-/// connect adjacent ranks; used to route long edges through dummy nodes, the way graphviz does.
+/// Orthogonal route for every input edge, in the same order as the input and in the same grid units
+/// as node positions: a vertical stub at each endpoint's column and horizontal runs through the
+/// empty inter-rank bands. Empty for edges the router did not route (same-rank edges, or routes
+/// that failed verification).
 /// </param>
 public readonly record struct NodeTreeLayoutResult(
     IReadOnlyList<Vector2> NodePositions,
@@ -87,7 +89,254 @@ public static class NodeTreeLayout
             waypoints[i] = route;
         }
 
+        // Geometry refinement: route every edge connecting nodes on different ranks as an
+        // orthogonal channel route (vertical stubs at the endpoints' columns, horizontal runs
+        // through the empty inter-rank bands, clear columns for rank crossings), so all edges
+        // share one style. Icon half-extent (40px / 150px spacing = 0.2667 grid units) is
+        // hardcoded here to match NodeTreeView's defaults.
+        RefineGeometry(nodeCount, edges, positions, waypoints, 0.2667f);
+
         return new NodeTreeLayoutResult(nodePositions, waypoints);
+    }
+
+    /// <summary>
+    /// Graphviz-style post-pass over the raw Sugiyama geometry. Ranking and ordering decide where
+    /// nodes go; this pass decides how edges are routed between them so no edge segment cuts through
+    /// a real node's icon square.
+    /// </summary>
+    /// <remarks>
+    /// Every edge connecting nodes on different ranks is routed the same way, so the tree reads as
+    /// one consistent orthogonal style — and the thin diagonal lines that shimmer while the view is
+    /// panned or zoomed never appear. Each route is built from three kinds of segments:
+    /// <list type="bullet">
+    /// <item><description>
+    /// Vertical stubs at the endpoint columns. They only ever pass through the source's and target's
+    /// own icon bands; same-rank neighbors sit at least <see cref="NodeGap"/> away, which is wider
+    /// than the keep-out square (2 * (iconHalfExtent + margin)), so stubs never clip a neighbor.
+    /// </description></item>
+    /// <item><description>
+    /// Horizontal runs through the middle of an inter-rank band. Bands hold no icon squares at all —
+    /// icons live on the rank lines and are far smaller than the rank pitch — so runs cannot clip.
+    /// </description></item>
+    /// <item><description>
+    /// One vertical run per crossed rank line, placed at a column <c>x_r</c> chosen clear of every
+    /// icon on that rank (nearest such column to the straight line's crossing point, scanned on a
+    /// deterministic grid). The run spans exactly one rank's icon band, so that clearance is all it
+    /// needs.
+    /// </description></item>
+    /// </list>
+    /// The route is verified against the icon boxes before it is committed. An edge whose route
+    /// fails verification, or whose rank crossing has no clear column, keeps its original polyline —
+    /// the dummy chain from the layering pass, or the plain straight line.
+    /// </remarks>
+    private static void RefineGeometry(
+        int nodeCount,
+        IReadOnlyList<(int From, int To)> edges,
+        Vector2[] positions,
+        List<IReadOnlyList<Vector2>> waypoints,
+        float iconHalfExtent)
+    {
+        const float Margin = 0.08f; // clearance kept beyond the icon square
+        var avoid = iconHalfExtent + Margin;
+
+        // Real nodes grouped into rank rows (sorted by Y) for fast segment-vs-icon queries.
+        var rows = new List<(float Y, List<int> Nodes)>();
+        foreach (var v in Enumerable.Range(0, nodeCount).OrderBy(v => positions[v].Y).ThenBy(v => positions[v].X))
+        {
+            var y = positions[v].Y;
+            if (rows.Count > 0 && MathF.Abs(rows[^1].Y - y) <= 0.001f)
+                rows[^1].Nodes.Add(v);
+            else
+                rows.Add((y, new List<int> { v }));
+        }
+
+        if (rows.Count == 0)
+            return;
+
+        var minX = float.PositiveInfinity;
+        var maxX = float.NegativeInfinity;
+        for (var v = 0; v < nodeCount; v++)
+        {
+            minX = MathF.Min(minX, positions[v].X);
+            maxX = MathF.Max(maxX, positions[v].X);
+        }
+
+        int RankOf(float y)
+        {
+            for (var r = 0; r < rows.Count; r++)
+                if (MathF.Abs(rows[r].Y - y) <= 0.001f)
+                    return r;
+            return -1;
+        }
+
+        // Number of real-node icons (except the edge's own endpoints) the segment a-b cuts through.
+        int IconHits(int excludeFrom, int excludeTo, Vector2 a, Vector2 b)
+        {
+            var loY = MathF.Min(a.Y, b.Y) - avoid;
+            var hiY = MathF.Max(a.Y, b.Y) + avoid;
+            var hits = 0;
+            foreach (var (rowY, nodes) in rows)
+            {
+                if (rowY < loY)
+                    continue;
+                if (rowY > hiY)
+                    break;
+                foreach (var node in nodes)
+                {
+                    if (node == excludeFrom || node == excludeTo)
+                        continue;
+                    if (SegmentHitsBox(a, b, positions[node], avoid))
+                        hits++;
+                }
+            }
+            return hits;
+        }
+
+        bool RouteClears(int from, int to, IReadOnlyList<Vector2> route)
+        {
+            var previous = positions[from];
+            foreach (var point in route)
+            {
+                if (IconHits(from, to, previous, point) > 0)
+                    return false;
+                previous = point;
+            }
+            return IconHits(from, to, previous, positions[to]) == 0;
+        }
+
+        // A column is usable for crossing rank r when its keep-out square misses every icon on r.
+        bool ColumnClearForRank(int rank, float x)
+        {
+            foreach (var node in rows[rank].Nodes)
+                if (MathF.Abs(positions[node].X - x) < avoid)
+                    return false;
+            return true;
+        }
+
+        // Nearest column to naturalX that is clear for rank r. Two grid resolutions so tight
+        // icon pairs (gap below the coarse step) still yield a usable column; ties break toward
+        // the smaller x, keeping the choice deterministic. Returns false when no column qualifies.
+        bool TryFindCrossingX(int rank, float naturalX, out float x)
+        {
+            x = naturalX;
+            var lo = minX - 1.5f;
+            var span = maxX - minX + 3f;
+            foreach (var step in new[] { 0.25f, 0.05f })
+            {
+                var count = (int)MathF.Ceiling(span / step);
+                var best = float.NaN;
+                var bestDistance = float.MaxValue;
+                for (var i = 0; i <= count; i++)
+                {
+                    var candidate = lo + i * step;
+                    if (!ColumnClearForRank(rank, candidate))
+                        continue;
+                    var distance = MathF.Abs(candidate - naturalX);
+                    if (distance < bestDistance)
+                    {
+                        bestDistance = distance;
+                        best = candidate;
+                    }
+                }
+                if (!float.IsNaN(best))
+                {
+                    x = best;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        for (var e = 0; e < edges.Count; e++)
+        {
+            var (from, to) = edges[e];
+            if (from == to)
+                continue;
+
+            var a = positions[from];
+            var b = positions[to];
+            var rankFrom = RankOf(a.Y);
+            var rankTo = RankOf(b.Y);
+            if (rankFrom < 0 || rankTo < 0 || rankFrom == rankTo)
+                continue; // same-rank edges are never clipped by construction
+
+            // Every edge is routed the same way, so the tree reads as one consistent orthogonal
+            // style instead of a mix of straight diagonals and channel routes. Thin diagonal lines
+            // also shimmer while the view is panned or zoomed — axis-aligned runs do not. Routes
+            // that fail verification keep the edge's original polyline.
+            var s = MathF.Sign(b.Y - a.Y);
+            var direction = MathF.Sign(rankTo - rankFrom);
+            var routePoints = new List<Vector2> { new(a.X, a.Y + s * 0.5f) };
+            var usable = true;
+            for (var rank = rankFrom + direction; rank != rankTo; rank += direction)
+            {
+                var rankY = rows[rank].Y;
+                // Natural crossing column: where the straight line would pass this rank.
+                var naturalX = a.X + (b.X - a.X) * (rankY - a.Y) / (b.Y - a.Y);
+                if (!TryFindCrossingX(rank, naturalX, out var crossX))
+                {
+                    usable = false;
+                    break;
+                }
+                // Horizontal into the band on the source side of the rank, then across the rank.
+                routePoints.Add(new Vector2(crossX, rankY - s * 0.5f));
+                routePoints.Add(new Vector2(crossX, rankY + s * 0.5f));
+            }
+            if (!usable)
+                continue; // no clear column anywhere: keep the original polyline
+
+            // Final approach: horizontal through the band above the target rank, then a stub
+            // down onto the target's own icon column.
+            routePoints.Add(new Vector2(b.X, b.Y - s * 0.5f));
+
+            if (RouteClears(from, to, routePoints))
+                waypoints[e] = routePoints;
+        }
+    }
+
+    /// <summary>Liang-Barsky slab clip: does segment a-b intersect the axis-aligned box at center?</summary>
+    private static bool SegmentHitsBox(Vector2 a, Vector2 b, Vector2 center, float half)
+    {
+        var tMin = 0f;
+        var tMax = 1f;
+        var dx = b.X - a.X;
+        var dy = b.Y - a.Y;
+
+        if (MathF.Abs(dx) < 1e-6f)
+        {
+            if (a.X < center.X - half || a.X > center.X + half)
+                return false;
+        }
+        else
+        {
+            var t1 = (center.X - half - a.X) / dx;
+            var t2 = (center.X + half - a.X) / dx;
+            if (t1 > t2)
+                (t1, t2) = (t2, t1);
+            tMin = MathF.Max(tMin, t1);
+            tMax = MathF.Min(tMax, t2);
+            if (tMin > tMax)
+                return false;
+        }
+
+        if (MathF.Abs(dy) < 1e-6f)
+        {
+            if (a.Y < center.Y - half || a.Y > center.Y + half)
+                return false;
+        }
+        else
+        {
+            var t1 = (center.Y - half - a.Y) / dy;
+            var t2 = (center.Y + half - a.Y) / dy;
+            if (t1 > t2)
+                (t1, t2) = (t2, t1);
+            tMin = MathF.Max(tMin, t1);
+            tMax = MathF.Min(tMax, t2);
+            if (tMin > tMax)
+                return false;
+        }
+
+        return true;
     }
 
     /// <summary>
@@ -163,6 +412,7 @@ public static class NodeTreeLayout
                 else if (color[to] == 0)
                 {
                     color[to] = 1;
+                    stack.Push((node, next));
                     stack.Push((to, 0));
                 }
             }
@@ -540,7 +790,6 @@ public static class NodeTreeLayout
         var clone = new List<List<int>>(layers.Count);
         foreach (var layer in layers)
             clone.Add(new List<int>(layer));
-
         return clone;
     }
 
