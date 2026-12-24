@@ -139,24 +139,24 @@
   components:
   - type: Sterile # Goobstation
     permanent: true
-    - type: Sprite
-      sprite: _Shitmed/Objects/Specific/Medical/Surgery/bonesetter.rsi
-      state: abductor
-    - type: Item
-      sprite: _Shitmed/Objects/Specific/Medical/Surgery/bonesetter.rsi
-      heldPrefix: abductor
-      storedRotation: 90
-    - type: SurgeryTool
-      startSound:
-        path: /Audio/_Shitmed/Medical/Surgery/bone_setter.ogg
-    - type: MeleeWeapon
-      damage:
-        types:
-          Blunt: 15
-    - type: BoneSetter
-      speed: 2
-    - type: BoneGel
-      speed: 2
-    - type: GuideHelp
-      guides:
-      - Abductors
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/bonesetter.rsi
+    state: abductor
+  - type: Item
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/bonesetter.rsi
+    heldPrefix: abductor
+    storedRotation: 90
+  - type: SurgeryTool
+    startSound:
+      path: /Audio/_Shitmed/Medical/Surgery/bone_setter.ogg
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 15
+  - type: BoneSetter
+    speed: 2
+  - type: BoneGel
+    speed: 2
+  - type: GuideHelp
+    guides:
+    - Abductors
