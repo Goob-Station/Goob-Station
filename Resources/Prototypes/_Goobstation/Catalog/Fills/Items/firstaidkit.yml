@@ -36,7 +36,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: ClothingEyesGlassesMeson
+    - id: ClothingHeadHatWeldingMaskFlameBlue #Goob - Meson glasses do not protect from welders, blue for BSO
     - id: WelderIndustrial
     - id: CableApcStack
     - id: PowerCellHigh
@@ -64,7 +64,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: ClothingEyesGlassesMeson
+    - id: ClothingHeadHatWelding #Goob - Meson glasses do not protect from welders
     - id: WelderIndustrial
     - id: CableApcStack
     - id: PowerCellHigh
