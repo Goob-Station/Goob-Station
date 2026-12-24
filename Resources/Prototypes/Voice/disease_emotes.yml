@@ -68,6 +68,9 @@
   chatTriggers:
     - yawn
     - yawns
+  effects: # Goob
+  - !type:SpreadEmote
+    emote: Yawn
 
 - type: emote
   id: Snore

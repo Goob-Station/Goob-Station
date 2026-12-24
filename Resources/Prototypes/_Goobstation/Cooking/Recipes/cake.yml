@@ -1,0 +1,296 @@
+- type: mealRecipe
+  id: MealAssembleCakeCarrot
+  method: Assemble
+  group: Cake
+  result: FoodCakeCarrot
+  time: 3
+  complexity: 3
+  solids:
+    FoodCakePlain: 1
+    FoodCarrot: 2
+
+- type: mealRecipe
+  id: MealAssembleCakeCheese
+  method: Assemble
+  group: Cake
+  result: FoodCakeCheese
+  time: 3
+  complexity: 3
+  solids:
+    FoodCakePlain: 1
+    FoodCheeseSlice: 2
+
+- type: mealRecipe
+  id: MealAssembleCakeApple
+  method: Assemble
+  group: Cake
+  result: FoodCakeApple
+  time: 3
+  complexity: 3
+  solids:
+    FoodCakePlain: 1
+  groups:
+    Apple: 2
+
+- type: mealRecipe
+  id: MealAssembleCakeOrange
+  method: Assemble
+  group: Cake
+  result: FoodCakeOrange
+  time: 3
+  complexity: 3
+  solids:
+    FoodCakePlain: 1
+    FoodOrange: 2
+
+- type: mealRecipe
+  id: MealAssembleCakeLime
+  method: Assemble
+  group: Cake
+  result: FoodCakeLime
+  time: 3
+  complexity: 3
+  solids:
+    FoodCakePlain: 1
+    FoodLime: 2
+
+- type: mealRecipe
+  id: MealAssembleCakeLemon
+  method: Assemble
+  group: Cake
+  result: FoodCakeLemon
+  time: 3
+  complexity: 3
+  solids:
+    FoodCakePlain: 1
+    FoodLemon: 2
+
+- type: mealRecipe
+  id: MealAssembleCakeChocolate
+  method: Assemble
+  group: Cake
+  result: FoodCakeChocolate
+  time: 3
+  complexity: 3
+  solids:
+    FoodCakePlain: 1
+    FoodSnackChocolate: 2
+
+- type: mealRecipe
+  id: MealAssembleCakeBirthday
+  method: Assemble
+  group: Cake
+  result: FoodCakeBirthday
+  time: 3
+  complexity: 3
+  solids:
+    FoodCakePlain: 1
+    Candle: 1
+  reagents:
+    Sugar: 5
+    Caramel: 2
+
+- type: mealRecipe
+  id: MealAssembleCakeBirthdayEnergy
+  method: Assemble
+  group: Cake
+  result: FoodCakeBirthdayEnergy
+  time: 3
+  complexity: 4
+  solids:
+    FoodCakeBirthday: 1
+    EnergySword: 1
+
+- type: mealRecipe
+  id: MealAssembleCakeBrain
+  method: Assemble
+  group: Cake
+  result: FoodCakeBrain
+  time: 3
+  complexity: 3
+  solids:
+    OrganHumanBrain: 1
+    FoodCakePlain: 1
+
+- type: mealRecipe
+  id: MealAssembleCakePumpkin
+  method: Assemble
+  group: Cake
+  result: FoodCakePumpkin
+  time: 3
+  complexity: 3
+  solids:
+    FoodCakePlain: 1
+    FoodPumpkin: 2
+
+- type: mealRecipe
+  id: MealAssembleCakeHolyCake
+  method: Assemble
+  group: Cake
+  result: FoodCakeHolyCake
+  time: 3
+  complexity: 2
+  solids:
+    FoodCakePlain: 1
+  reagents:
+    Holywater: 15
+
+- type: mealRecipe
+  id: MealAssembleCakePoundCake
+  method: Assemble
+  group: Cake
+  result: FoodCakePoundCake
+  time: 3
+  complexity: 2
+  solids:
+    FoodCakePlain: 4
+
+- type: mealRecipe
+  id: MealAssembleCakeBerryChocolateCake
+  method: Assemble
+  group: Cake
+  result: FoodCakeBerryChocolateCake
+  time: 3
+  complexity: 4
+  solids:
+    FoodCakePlain: 1
+    FoodSnackChocolate: 2
+    FoodBerries: 5
+
+- type: mealRecipe
+  id: MealAssembleCakePavlova
+  method: Assemble
+  group: Cake
+  result: FoodCakePavlova
+  time: 3
+  complexity: 3
+  solids:
+    FoodBerries: 5
+  reagents:
+    Egg: 12
+    Sugar: 15
+    WhippedCream: 10
+
+- type: mealRecipe
+  id: MealAssembleCakePavlovaNuts
+  method: Assemble
+  group: Cake
+  result: FoodCakePavlovaNuts
+  time: 3
+  complexity: 3
+  solids:
+    FoodBerries: 5
+  reagents:
+    Egg: 12
+    Sugar: 15
+    KortaMilk: 10
+
+- type: mealRecipe
+  id: MealAssembleCakeBerryVanillaCake
+  method: Assemble
+  group: Cake
+  result: FoodCakeBerryVanillaCake
+  time: 3
+  complexity: 3
+  solids:
+    FoodCakePlain: 1
+    FoodBerries: 5
+
+- type: mealRecipe
+  id: MealAssembleCakeClown
+  method: Assemble
+  group: Cake
+  result: FoodCakeClown
+  time: 3
+  complexity: 5
+  buff: StatusEffectFoodWaddle
+  solids:
+    FoodCakePlain: 1
+    FoodSundae: 2
+  groups:
+    Banana: 5
+
+- type: mealRecipe
+  id: MealAssembleCakeVanilla
+  method: Assemble
+  group: Cake
+  result: FoodCakeVanilla
+  time: 3
+  complexity: 3
+  solids:
+    FoodCakePlain: 1
+    FoodVanillaPod: 2
+
+- type: mealRecipe
+  id: MealAssembleCakeSpaceman
+  method: Assemble
+  group: Cake
+  result: FoodCakeSpaceman
+  time: 3
+  complexity: 4
+  solids:
+    FoodCakePlain: 1
+    FoodSpacemansTrumpet: 2
+  reagents:
+    Cream: 5
+    JuiceBerry: 5
+
+- type: mealRecipe
+  id: MealAssembleCakeFruit
+  method: Assemble
+  group: Cake
+  result: FoodCakeFruit
+  time: 3
+  complexity: 4
+  solids:
+    FoodCakePlain: 1
+    FoodSnackRaisins: 1
+    FoodCherry: 1
+  reagents:
+    Rum: 5
+
+- type: mealRecipe
+  id: MealAssembleCakePlum
+  method: Assemble
+  group: Cake
+  result: FoodCakePlum
+  time: 3
+  complexity: 3
+  solids:
+    FoodCakePlain: 1
+    FoodPlum: 2
+
+- type: mealRecipe
+  id: MealAssembleCakeWedding
+  method: Assemble
+  group: Cake
+  result: FoodCakeWedding
+  time: 3
+  complexity: 3
+  solids:
+    FoodCakePlain: 4
+  reagents:
+    Sugar: 120
+
+- type: mealRecipe
+  id: MealAssembleCakePineappleCreamCake
+  method: Assemble
+  group: Cake
+  result: FoodCakePineappleCreamCake
+  time: 3
+  complexity: 3
+  solids:
+    FoodCakePlain: 1
+    FoodPineapple: 1
+  reagents:
+    Cream: 20
+
+- type: mealRecipe
+  id: MealOvenCakePlain
+  method: Oven
+  group: Cake
+  result: FoodCakePlain
+  time: 80
+  complexity: 2
+  solids:
+    FoodCakeBatter: 1

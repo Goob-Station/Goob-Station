@@ -5,3 +5,11 @@
   targetNode: bot
   category: construction-category-utilities
   objectType: Item
+
+- type: construction
+  id: hygienebot
+  graph: HygieneBot
+  startNode: start
+  targetNode: bot
+  category: construction-category-utilities
+  objectType: Item

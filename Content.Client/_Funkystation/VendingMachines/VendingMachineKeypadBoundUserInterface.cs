@@ -7,6 +7,7 @@ using Robust.Client.Player;
 using Robust.Client.UserInterface;
 using System.Linq;
 using Content.Shared._Funkystation.VendingMachines;
+using Content.Goobstation.Shared.Economy; // Goob
 
 namespace Content.Client._Funkystation.VendingMachines;
 
@@ -30,7 +31,25 @@ public sealed class VendingMachineKeypadBoundUserInterface(EntityUid owner, Enum
         _menu.Title = EntMan.GetComponent<MetaDataComponent>(Owner).EntityName;
         _menu.OnCodeEntered += OnCodeEntered;
         _menu.OnAudioPlayed += OnAudioPlayed;
+        _menu.GoobGetPrice = GoobGetPrice; // Goob
+        _menu.OnGoobCoinReturn += () => SendMessage(new CashCreditEjectMessage()); // Goob
         Refresh();
+    }
+
+    private int? GoobGetPrice(VendingMachineInventoryEntry entry) // Goob
+    {
+        if (entry.Type != InventoryType.Regular
+            || !EntMan.TryGetComponent<VendingPriceComponent>(Owner, out var pricing)
+            || !pricing.Prices.TryGetValue(entry.ID, out var price))
+            return null;
+
+        return price;
+    }
+
+    private void GoobUpdatePricing() // Goob
+    {
+        int? credit = EntMan.TryGetComponent<CashCreditComponent>(Owner, out var cash) ? cash.Credit : null;
+        _menu?.GoobSetPricing(EntMan.HasComponent<VendingPriceComponent>(Owner), credit);
     }
 
     public void Refresh()
@@ -41,6 +60,7 @@ public sealed class VendingMachineKeypadBoundUserInterface(EntityUid owner, Enum
         _cachedInventory = system.GetAllInventory(Owner);
 
         _menu?.Populate(_cachedInventory, enabled);
+        GoobUpdatePricing(); // Goob
     }
 
     public void UpdateAmounts()
@@ -50,6 +70,7 @@ public sealed class VendingMachineKeypadBoundUserInterface(EntityUid owner, Enum
         var system = EntMan.System<VendingMachineSystem>();
         _cachedInventory = system.GetAllInventory(Owner);
         _menu?.UpdateAmounts(_cachedInventory, enabled);
+        GoobUpdatePricing(); // Goob
     }
 
     private void OnAudioPlayed(VendingMachineKeypadSound type, float pitch)

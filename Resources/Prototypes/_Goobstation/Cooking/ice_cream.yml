@@ -1,0 +1,314 @@
+- type: entity
+  abstract: true
+  parent: FoodBase
+  id: FoodIceCreamConeBase
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/ice_cream.rsi
+    noRot: true
+    layers:
+    - state: cone_waffle
+    - map: ["foodSequenceLayers"]
+  - type: FoodSequenceStartPoint
+    key: IceCream
+    maxLayers: 2
+    startPosition: 0, 0.125
+    offset: 0, 0.15625
+    allowHorizontalFlip: false
+    nameGeneration: food-sequence-ice-cream-gen
+    contentSeparator: food-sequence-ice-cream-separator
+  - type: FlavorProfile
+    flavors:
+    - sweet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        canReact: false
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Sugar
+          Quantity: 2
+
+- type: entity
+  parent: FoodIceCreamConeBase
+  id: FoodIceCreamConeWaffle
+  name: waffle cone
+  description: A crunchy cone, waiting for a scoop.
+  components:
+  - type: Sprite
+    layers:
+    - state: cone_waffle
+    - map: ["foodSequenceLayers"]
+
+- type: entity
+  parent: FoodIceCreamConeBase
+  id: FoodIceCreamConeChocolate
+  name: chocolate cone
+  description: A chocolate-dipped cone, waiting for a scoop.
+  components:
+  - type: Sprite
+    layers:
+    - state: cone_chocolate
+    - map: ["foodSequenceLayers"]
+  - type: FlavorProfile
+    flavors:
+    - sweet
+    - chocolate
+
+- type: entity
+  abstract: true
+  parent: FoodBase
+  id: FoodIceCreamScoopBase
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/ice_cream.rsi
+    state: scoop
+
+- type: entity
+  parent: FoodIceCreamScoopBase
+  id: FoodIceCreamScoopVanilla
+  name: vanilla scoop
+  description: A scoop of vanilla ice cream.
+  components:
+  - type: Sprite
+    color: "#F3E5AB"
+  - type: FlavorProfile
+    flavors:
+    - sweet
+    - creamy
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: IceCream
+          Quantity: 5
+  - type: FoodSequenceElement
+    entries:
+      IceCream: IceCreamScoopVanilla
+
+- type: entity
+  parent: FoodIceCreamScoopBase
+  id: FoodIceCreamScoopChocolate
+  name: chocolate scoop
+  description: A scoop of chocolate ice cream.
+  components:
+  - type: Sprite
+    color: "#6B4226"
+  - type: FlavorProfile
+    flavors:
+    - chocolate
+    - creamy
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: IceCream
+          Quantity: 5
+        - ReagentId: CocoaPowder
+          Quantity: 2
+  - type: FoodSequenceElement
+    entries:
+      IceCream: IceCreamScoopChocolate
+
+- type: entity
+  parent: FoodIceCreamScoopBase
+  id: FoodIceCreamScoopBerry
+  name: berry scoop
+  description: A scoop of berry ice cream.
+  components:
+  - type: Sprite
+    color: "#E0738C"
+  - type: FlavorProfile
+    flavors:
+    - sweet
+    - creamy
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: IceCream
+          Quantity: 5
+        - ReagentId: JuiceBerry
+          Quantity: 5
+  - type: FoodSequenceElement
+    entries:
+      IceCream: IceCreamScoopBerry
+
+- type: entity
+  parent: FoodIceCreamScoopBase
+  id: FoodIceCreamScoopLemon
+  name: lemon scoop
+  description: A scoop of lemon ice cream.
+  components:
+  - type: Sprite
+    color: "#F5E663"
+  - type: FlavorProfile
+    flavors:
+    - sour
+    - creamy
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: IceCream
+          Quantity: 5
+        - ReagentId: JuiceLemon
+          Quantity: 5
+  - type: FoodSequenceElement
+    entries:
+      IceCream: IceCreamScoopLemon
+
+- type: entity
+  parent: FoodIceCreamScoopBase
+  id: FoodIceCreamScoopBanana
+  name: banana scoop
+  description: A scoop of banana ice cream.
+  components:
+  - type: Sprite
+    color: "#F2E27D"
+  - type: FlavorProfile
+    flavors:
+    - sweet
+    - creamy
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: IceCream
+          Quantity: 5
+        - ReagentId: JuiceBanana
+          Quantity: 5
+  - type: FoodSequenceElement
+    entries:
+      IceCream: IceCreamScoopBanana
+
+- type: entity
+  parent: FoodIceCreamScoopBase
+  id: FoodIceCreamScoopCherry
+  name: cherry scoop
+  description: A scoop of cherry ice cream.
+  components:
+  - type: Sprite
+    color: "#B3243F"
+  - type: FlavorProfile
+    flavors:
+    - sweet
+    - creamy
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: IceCream
+          Quantity: 5
+        - ReagentId: JuiceCherry
+          Quantity: 5
+  - type: FoodSequenceElement
+    entries:
+      IceCream: IceCreamScoopCherry
+
+- type: entity
+  parent: FoodIceCreamScoopBase
+  id: FoodIceCreamScoopOrange
+  name: orange scoop
+  description: A scoop of orange ice cream.
+  components:
+  - type: Sprite
+    color: "#F7A24B"
+  - type: FlavorProfile
+    flavors:
+    - sour
+    - creamy
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: IceCream
+          Quantity: 5
+        - ReagentId: JuiceOrange
+          Quantity: 5
+  - type: FoodSequenceElement
+    entries:
+      IceCream: IceCreamScoopOrange
+
+- type: foodSequenceElement
+  id: IceCreamScoopVanilla
+  name: food-sequence-content-ice-cream-vanilla
+  color: "#F3E5AB"
+  useRandomOffset: false
+  canFlip: false
+  sprites:
+  - sprite: _Goobstation/Objects/Consumable/Food/ice_cream.rsi
+    state: scoop
+
+- type: foodSequenceElement
+  id: IceCreamScoopChocolate
+  name: food-sequence-content-ice-cream-chocolate
+  color: "#6B4226"
+  useRandomOffset: false
+  canFlip: false
+  sprites:
+  - sprite: _Goobstation/Objects/Consumable/Food/ice_cream.rsi
+    state: scoop
+
+- type: foodSequenceElement
+  id: IceCreamScoopBerry
+  name: food-sequence-content-ice-cream-berry
+  color: "#E0738C"
+  useRandomOffset: false
+  canFlip: false
+  sprites:
+  - sprite: _Goobstation/Objects/Consumable/Food/ice_cream.rsi
+    state: scoop
+
+- type: foodSequenceElement
+  id: IceCreamScoopLemon
+  name: food-sequence-content-ice-cream-lemon
+  color: "#F5E663"
+  useRandomOffset: false
+  canFlip: false
+  sprites:
+  - sprite: _Goobstation/Objects/Consumable/Food/ice_cream.rsi
+    state: scoop
+
+- type: foodSequenceElement
+  id: IceCreamScoopBanana
+  name: food-sequence-content-ice-cream-banana
+  color: "#F2E27D"
+  useRandomOffset: false
+  canFlip: false
+  sprites:
+  - sprite: _Goobstation/Objects/Consumable/Food/ice_cream.rsi
+    state: scoop
+
+- type: foodSequenceElement
+  id: IceCreamScoopCherry
+  name: food-sequence-content-ice-cream-cherry
+  color: "#B3243F"
+  useRandomOffset: false
+  canFlip: false
+  sprites:
+  - sprite: _Goobstation/Objects/Consumable/Food/ice_cream.rsi
+    state: scoop
+
+- type: foodSequenceElement
+  id: IceCreamScoopOrange
+  name: food-sequence-content-ice-cream-orange
+  color: "#F7A24B"
+  useRandomOffset: false
+  canFlip: false
+  sprites:
+  - sprite: _Goobstation/Objects/Consumable/Food/ice_cream.rsi
+    state: scoop

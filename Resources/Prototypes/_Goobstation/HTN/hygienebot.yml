@@ -1,0 +1,119 @@
+- type: htnCompound
+  id: HygienebotCompound
+  branches:
+  - preconditions:
+    - !type:IsEmaggedPrecondition
+    tasks:
+    - !type:HTNCompoundTask
+      task: HygienebotEmaggedCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: HygienebotWashNearbyCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: IdleCompound
+
+- type: htnCompound
+  id: HygienebotEmaggedCompound
+  branches:
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:UtilityOperator
+        proto: NearbyHygienebotVictims
+    - !type:HTNCompoundTask
+      task: HygienebotChaseCompound
+    - !type:HTNPrimitiveTask
+      operator: !type:RaiseEventForOwnerOperator
+        args: !type:HygienebotWashEvent
+        targetKey: Target
+    - !type:HTNCompoundTask
+      task: HygienebotPauseCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: IdleCompound
+
+- type: htnCompound
+  id: HygienebotWashNearbyCompound
+  branches:
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:UtilityOperator
+        proto: NearbyUnhygienic
+    - !type:HTNCompoundTask
+      task: HygienebotChaseCompound
+    - !type:HTNPrimitiveTask
+      operator: !type:TendTargetOperator
+        targetKey: Target
+        doneKey: WashDone
+        tickEvent: !type:HygienebotWashEvent
+        tickInterval: 0.5
+    - !type:HTNCompoundTask
+      task: HygienebotPauseCompound
+
+- type: htnCompound
+  id: HygienebotChaseCompound
+  branches:
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:RaiseEventForOwnerOperator
+        args: !type:HygienebotTargetFoundEvent
+        targetKey: Target
+    - !type:HTNPrimitiveTask
+      operator: !type:ChaseTargetOperator
+        targetKey: Target
+        rangeKey: WashRange
+        tickEvent: !type:HygienebotChaseEvent
+        tickInterval: 4
+
+- type: htnCompound
+  id: HygienebotPauseCompound
+  branches:
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:SetFloatOperator
+        targetKey: IdleTime
+        amount: 1
+    - !type:HTNPrimitiveTask
+      operator: !type:WaitOperator
+        key: IdleTime
+      preconditions:
+      - !type:KeyExistsPrecondition
+        key: IdleTime
+
+- type: utilityQuery
+  id: NearbyUnhygienic
+  query:
+  - !type:ComponentQuery
+    components:
+    - type: HumanoidAppearance
+      species: Human
+  considerations:
+  - !type:TargetIsAliveCon
+    curve: !type:BoolCurve
+  - !type:TargetBloodStainedCon
+    curve: !type:BoolCurve
+  - !type:TargetInLOSOrCurrentCon
+    curve: !type:BoolCurve
+  - !type:TargetDistanceCon
+    curve: !type:PresetCurve
+      preset: TargetDistance
+
+- type: utilityQuery
+  id: NearbyHygienebotVictims
+  query:
+  - !type:ComponentQuery
+    components:
+    - type: HumanoidAppearance
+      species: Human
+  - !type:ComponentFilter
+    retainWithComp: false
+    components:
+    - type: RecentlyWashedByHygienebot
+  considerations:
+  - !type:TargetIsAliveCon
+    curve: !type:BoolCurve
+  - !type:TargetInLOSOrCurrentCon
+    curve: !type:BoolCurve
+  - !type:TargetDistanceCon
+    curve: !type:PresetCurve
+      preset: TargetDistance

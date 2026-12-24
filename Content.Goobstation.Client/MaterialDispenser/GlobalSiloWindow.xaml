@@ -1,0 +1,16 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+                      Title="{Loc 'global-silo-title'}"
+                      MinSize="460 360"
+                      SetSize="500 440">
+    <BoxContainer Orientation="Vertical" Margin="10" VerticalExpand="True">
+        <BoxContainer Orientation="Horizontal" Margin="0 0 0 4">
+            <Label Text="{Loc 'global-silo-material'}" StyleClasses="LabelKeyText" HorizontalExpand="True"/>
+            <Label Text="{Loc 'global-silo-price-header'}" StyleClasses="LabelKeyText"/>
+        </BoxContainer>
+        <Label Name="EmptyLabel" Text="{Loc 'global-silo-empty'}" StyleClasses="LabelSubText"/>
+        <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+            <BoxContainer Name="StockContainer" Orientation="Vertical" HorizontalExpand="True"/>
+        </ScrollContainer>
+    </BoxContainer>
+</controls:FancyWindow>

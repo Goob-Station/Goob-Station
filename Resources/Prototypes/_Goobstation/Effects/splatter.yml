@@ -1,0 +1,277 @@
+- type: splatterStyle
+  id: Blood
+  blood: true
+  reagents:
+  - Blood
+  - CopperBlood
+  - InsectBlood
+  - AmmoniaBlood
+  - ZombieBlood
+  - AlienBlood
+  - BeastBlood
+  - BlackBlood
+  - DemonsBlood
+  - SynthBlood
+  - Slime
+  - Sap
+  droplets:
+  - SplatterDropletSmall
+  - SplatterDroplet
+  - SplatterDropletLarge
+  mist: SplatterMist
+  mistCount: 9
+  chunks:
+  - SplatterGoreChunk
+  - SplatterGoreChunkSmall
+  dryTint: "#8A6058"
+  dryColor: "#3A2016"
+  dryColorBlend: 0.35
+  dryTime: 360
+  opacity: 0.97
+
+- type: splatterStyle
+  id: Vomit
+  reagents:
+  - Vomit
+  droplets:
+  - SplatterDropletSmall
+  - SplatterDroplet
+  - SplatterDropletLarge
+  mist: SplatterMist
+  mistCount: 10
+  chunks:
+  - SplatterVomitChunk
+  - SplatterVomitChunkSmall
+  color: "#FFFF99"
+  colorBlend: 0.25
+  speckles:
+  - color: "#FFCC99"
+    weight: 4.3
+  - color: "#CCFF66"
+    weight: 4.2
+  - color: "#FFFF33"
+    weight: 2.9
+  - color: "#CC9900"
+    weight: 1
+  - color: "#33FF33"
+    weight: 0.55
+  - color: "#FFCC00"
+    weight: 0.4
+  particleSpeckleChance: 0.6
+  dryTint: "#C2B8A0"
+  dryColor: "#8A7C4A"
+  dryColorBlend: 0.3
+  dryTime: 480
+  opacity: 0.95
+  gloss: 0.55
+
+- type: splatterStyle
+  id: Liquid
+  droplets:
+  - SplatterDropletSmall
+  - SplatterDroplet
+  - SplatterDropletLarge
+  mist: SplatterMist
+  mistCount: 8
+  dryTint: "#D9D4CC"
+  dryTime: 600
+  opacity: 0.74
+
+- type: particleEffect
+  abstract: true
+  id: SplatterDropletBase
+  renderLayer: 2
+  startColor: "#FFFFFFFF"
+  endColor: "#FFFFFFFF"
+  lifetime: 1
+  lifetimeVariance: 0
+  speed: 0
+  speedVariance: 0
+  particleSize: 1
+  stretchFactor: 0.12
+  shader: WetParticle
+  randomFrame: true
+  emissionRate: 0
+  maxCount: 1
+  heightGravity: 9
+  groundShadow: 0.35
+  killOnLand: true
+  subEmitterOnLand: SplatterLandSplash
+
+- type: particleEffect
+  parent: SplatterDropletBase
+  id: SplatterDropletSmall
+  sprite:
+    sprite: _Goobstation/Effects/splatter_particles.rsi
+    state: droplet_small
+
+- type: particleEffect
+  parent: SplatterDropletBase
+  id: SplatterDroplet
+  sprite:
+    sprite: _Goobstation/Effects/splatter_particles.rsi
+    state: droplet
+
+- type: particleEffect
+  parent: SplatterDropletBase
+  id: SplatterDropletLarge
+  sprite:
+    sprite: _Goobstation/Effects/splatter_particles.rsi
+    state: droplet_large
+  subEmitterOnLand: SplatterLandCrown
+
+- type: particleEffect
+  id: SplatterLandCrown
+  inheritColor: true
+  renderLayer: 1
+  sprite:
+    sprite: _Goobstation/Effects/splatter_particles.rsi
+    state: crown
+  shader: WetParticle
+  startColor: "#FFFFFFFF"
+  endColor: "#FFFFFFFF"
+  lifetime: 0.19
+  lifetimeVariance: 0
+  speed: 0
+  speedVariance: 0
+  particleSize: 1
+  emissionRate: 0
+  maxCount: 1
+  burst: true
+  settleOnFloor: true
+  subEmitterOnSpawn: SplatterLandSplash
+
+- type: particleEffect
+  id: SplatterLandSplash
+  inheritColor: true
+  renderLayer: 1
+  sprite:
+    sprite: _Goobstation/Effects/splatter_particles.rsi
+    state: droplet_small
+  shader: WetParticle
+  randomFrame: true
+  startColor: "#FFFFFFFF"
+  endColor: "#FFFFFFFF"
+  alphaOverLifetime:
+  - time: 0.0
+    value: 1.0
+  - time: 0.7
+    value: 1.0
+  - time: 1.0
+    value: 0.0
+  lifetime: 0.26
+  lifetimeVariance: 0.06
+  speed: 0.9
+  speedVariance: 0.4
+  drag: 4
+  particleSize: 1
+  emissionRate: 0
+  maxCount: 2
+  burst: true
+  spreadAngle: 360
+  heightGravity: 9
+  groundShadow: 0.25
+  heightSpeed: 0.7
+  heightSpeedVariance: 0.3
+  killOnLand: true
+
+- type: particleEffect
+  id: SplatterMist
+  renderLayer: 3
+  sprite:
+    sprite: _Goobstation/Effects/splatter_particles.rsi
+    state: mist
+  shader: WetParticle
+  randomFrame: true
+  startColor: "#FFFFFFFF"
+  endColor: "#FFFFFFFF"
+  alphaOverLifetime:
+  - time: 0.0
+    value: 0.9
+  - time: 0.5
+    value: 0.8
+  - time: 1.0
+    value: 0.0
+  lifetime: 0.4
+  lifetimeVariance: 0.12
+  speed: 2.4
+  speedVariance: 1.1
+  drag: 5
+  gravity: 0.15
+  particleSize: 1
+  emissionRate: 0
+  maxCount: 1
+  spreadAngle: 55
+  shape:
+    type: CircleFill
+    radius: 0.04
+
+- type: particleEffect
+  abstract: true
+  id: SplatterChunkBase
+  renderLayer: 2
+  shader: WetParticle
+  randomFrame: true
+  startColor: "#FFFFFFFF"
+  endColor: "#FFFFFFFF"
+  alphaOverLifetime:
+  - time: 0.0
+    value: 1.0
+  - time: 0.85
+    value: 1.0
+  - time: 1.0
+    value: 0.0
+  lifetime: 7
+  lifetimeVariance: 2
+  speed: 1.8
+  speedVariance: 0.9
+  particleSize: 1
+  emissionRate: 0
+  maxCount: 1
+  spreadAngle: 80
+  startRotationVariance: 180
+  rotationSpeedVariance: 600
+  heightGravity: 9
+  heightSpeed: 1.6
+  heightSpeedVariance: 0.6
+  killOnLand: false
+  bounce: 0.35
+  groundDrag: 7
+  groundShadow: 0.4
+  settleOnFloor: true
+  subEmitterOnBounce: SplatterLandSplash
+
+- type: particleEffect
+  parent: SplatterChunkBase
+  id: SplatterGoreChunk
+  sprite:
+    sprite: _Goobstation/Effects/splatter_particles.rsi
+    state: gore_chunk
+
+- type: particleEffect
+  parent: SplatterChunkBase
+  id: SplatterGoreChunkSmall
+  sprite:
+    sprite: _Goobstation/Effects/splatter_particles.rsi
+    state: gore_chunk_small
+  speed: 2.2
+
+- type: particleEffect
+  parent: SplatterChunkBase
+  id: SplatterVomitChunk
+  sprite:
+    sprite: _Goobstation/Effects/splatter_particles.rsi
+    state: vomit_chunk
+  speed: 1.4
+  heightSpeed: 0.8
+  bounce: 0.2
+
+- type: particleEffect
+  parent: SplatterChunkBase
+  id: SplatterVomitChunkSmall
+  sprite:
+    sprite: _Goobstation/Effects/splatter_particles.rsi
+    state: vomit_chunk_small
+  speed: 1.7
+  heightSpeed: 0.9
+  bounce: 0.2

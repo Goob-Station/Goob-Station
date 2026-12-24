@@ -1,0 +1,286 @@
+- type: mealRecipe
+  id: MealAssemblePieBananaCream
+  method: Assemble
+  group: Pie
+  result: FoodPieBananaCream
+  time: 3
+  complexity: 3
+  solids:
+    FoodPiePlain: 1
+  groups:
+    Banana: 1
+  reagents:
+    Milk: 5
+
+- type: mealRecipe
+  id: MealAssemblePieMeat
+  method: Assemble
+  group: Pie
+  result: FoodPieMeat
+  time: 3
+  complexity: 3
+  solids:
+    FoodPiePlain: 1
+    FoodMeatCooked: 1
+  reagents:
+    Blackpepper: 1
+    TableSalt: 1
+
+- type: mealRecipe
+  id: MealAssemblePieTofupie
+  method: Assemble
+  group: Pie
+  result: FoodPieTofupie
+  time: 3
+  complexity: 3
+  solids:
+    FoodPiePlain: 1
+    FoodTofu: 1
+
+- type: mealRecipe
+  id: MealAssemblePieXeno
+  method: Assemble
+  group: Pie
+  result: FoodPieXeno
+  time: 3
+  complexity: 3
+  solids:
+    FoodPiePlain: 1
+    FoodMeatXenoCutletCooked: 1
+
+- type: mealRecipe
+  id: MealAssemblePieCherry
+  method: Assemble
+  group: Pie
+  result: FoodPieCherry
+  time: 3
+  complexity: 3
+  solids:
+    FoodPiePlain: 1
+    FoodCherry: 1
+
+- type: mealRecipe
+  id: MealAssemblePieClafoutis
+  method: Assemble
+  group: Pie
+  result: FoodPieClafoutis
+  time: 3
+  complexity: 3
+  solids:
+    FoodPiePlain: 1
+    FoodBerries: 1
+
+- type: mealRecipe
+  id: MealAssemblePieBearypie
+  method: Assemble
+  group: Pie
+  result: FoodPieBearypie
+  time: 3
+  complexity: 4
+  solids:
+    FoodPiePlain: 1
+    FoodBerries: 1
+    FoodMeatBearCooked: 1
+
+- type: mealRecipe
+  id: MealAssemblePieAmanita
+  method: Assemble
+  group: Pie
+  result: FoodPieAmanita
+  time: 3
+  complexity: 3
+  solids:
+    FoodPiePlain: 1
+    FoodFlyAmanita: 1
+
+- type: mealRecipe
+  id: MealAssemblePiePlump
+  method: Assemble
+  group: Pie
+  result: FoodPiePlump
+  time: 3
+  complexity: 3
+  solids:
+    FoodPiePlain: 1
+    FoodPlumpHelmet: 1
+
+- type: mealRecipe
+  id: MealAssemblePieApple
+  method: Assemble
+  group: Pie
+  result: FoodPieApple
+  time: 3
+  complexity: 3
+  solids:
+    FoodPiePlain: 1
+  groups:
+    Apple: 1
+
+- type: mealRecipe
+  id: MealAssemblePiePumpkin
+  method: Assemble
+  group: Pie
+  result: FoodPiePumpkin
+  time: 3
+  complexity: 3
+  solids:
+    FoodPiePlain: 1
+    FoodPumpkin: 1
+  reagents:
+    Milk: 5
+    Sugar: 5
+
+- type: mealRecipe
+  id: MealAssembleTartGapple
+  method: Assemble
+  group: Pie
+  result: FoodTartGapple
+  time: 3
+  complexity: 4
+  solids:
+    FoodPiePlain: 1
+    FoodGoldenApple: 1
+  reagents:
+    Milk: 5
+    Sugar: 5
+
+- type: mealRecipe
+  id: MealAssembleTartGrape
+  method: Assemble
+  group: Pie
+  result: FoodTartGrape
+  time: 3
+  complexity: 4
+  solids:
+    FoodPiePlain: 1
+    FoodGrape: 3
+  reagents:
+    Milk: 5
+    Sugar: 5
+
+- type: mealRecipe
+  id: MealAssembleTartMime
+  method: Assemble
+  group: Pie
+  result: FoodTartMime
+  time: 3
+  complexity: 2
+  buff: StatusEffectFoodMute
+  solids:
+    FoodPiePlain: 1
+  reagents:
+    Milk: 5
+    Sugar: 5
+    Nothing: 5
+
+- type: mealRecipe
+  id: MealAssemblePieBerrytart
+  method: Assemble
+  group: Pie
+  result: FoodPieBerrytart
+  time: 3
+  complexity: 2
+  solids:
+    FoodPiePlain: 1
+    FoodBerries: 3
+  reagents:
+    Milk: 5
+    Sugar: 5
+
+- type: mealRecipe
+  id: MealAssemblePieBlumpkinpie
+  method: Assemble
+  group: Pie
+  result: FoodPieBlumpkinpie
+  time: 3
+  complexity: 3
+  solids:
+    FoodPiePlain: 1
+    FoodBluePumpkin: 1
+  reagents:
+    Milk: 5
+    Sugar: 5
+
+- type: mealRecipe
+  id: MealAssemblePieDulcedebatata
+  method: Assemble
+  group: Pie
+  result: FoodPieDulcedebatata
+  time: 3
+  complexity: 3
+  solids:
+    FoodSweetPotato: 2
+  reagents:
+    Vanilla: 5
+    Water: 5
+
+- type: mealRecipe
+  id: MealAssemblePieFrosty
+  method: Assemble
+  group: Pie
+  result: FoodPieFrosty
+  time: 3
+  complexity: 3
+  solids:
+    FoodPiePlain: 1
+    FoodBlueCherry: 1
+
+- type: mealRecipe
+  id: MealAssemblePieFrenchsilkpie
+  method: Assemble
+  group: Pie
+  result: FoodPieFrenchsilkpie
+  time: 3
+  complexity: 3
+  solids:
+    FoodPiePlain: 1
+    FoodSnackChocolate: 2
+  reagents:
+    Sugar: 5
+
+- type: mealRecipe
+  id: MealAssemblePieShepherdsPie
+  method: Assemble
+  group: Pie
+  result: FoodPieShepherdsPie
+  time: 3
+  complexity: 5
+  solids:
+    FoodMashedPotatoes: 1
+    FoodPeaPod: 1
+    FoodCorn: 1
+    FoodGarlic: 1
+  groups:
+    Cutlet: 3
+    Onion: 1
+
+- type: mealRecipe
+  id: MealAssemblePieAsdfpie
+  method: Assemble
+  group: Pie
+  result: FoodPieAsdfpie
+  time: 3
+  complexity: 2
+  solids:
+    FoodPiePlain: 2
+
+- type: mealRecipe
+  id: MealAssemblePieBacidPie
+  method: Assemble
+  group: Pie
+  result: FoodPieBacidPie
+  time: 3
+  complexity: 3
+  solids:
+    FoodPiePlain: 1
+    PowerCellSmall: 2
+
+- type: mealRecipe
+  id: MealOvenPiePlain
+  method: Oven
+  group: Pie
+  result: FoodPiePlain
+  time: 38
+  complexity: 2
+  solids:
+    FoodDoughPie: 1

@@ -1,0 +1,120 @@
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCheeseCheeseCurds
+  name: cheese curds
+  description: Not to be mistaken for curd cheese. Tasty deep fried.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: cheese_curds
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Fat
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - cheese
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCheeseCurdCheese
+  name: curd cheese
+  description: "Known by many names throughout human cuisine, curd cheese is useful for a wide variety of dishes."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: curd_cheese
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Cream
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - cream
+    - cheese
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCheeseFirmCheese
+  name: firm cheese
+  description: "Firm aged cheese, similar in texture to firm tofu. Due to its lack of moisture it's particularly useful for cooking with, as it doesn't melt easily."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: firm_cheese
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Fat
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - agedcheese
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodCheeseFirmCheeseSlice
+    count: 3
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCheeseFirmCheeseSlice
+  name: firm cheese slice
+  description: A slice of firm cheese. Perfect for grilling or making into delicious pesto.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: firm_cheese_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Fat
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - agedcheese
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCheeseMozzarella
+  name: mozzarella cheese
+  description: "Delicious, creamy, and cheesy, all in one simple package."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: mozzarella
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Fat
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - mozzarella
+  - type: Item
+    size: Small

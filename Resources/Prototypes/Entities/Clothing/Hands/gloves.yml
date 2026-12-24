@@ -157,6 +157,16 @@
   - type: Fiber
     fiberMaterial: fibers-latex
   - type: FingerprintMask
+  # Goobstation start
+  - type: Disposable
+  - type: Sterile
+  - type: Inflatable
+    inflated: GloveBalloon
+  - type: DiseaseProtection
+    incoming:
+      chanceMultipliers:
+        Contact: 0.3
+  # Goobstation end
 
 - type: entity
   parent: ClothingHandsButcherable
@@ -171,6 +181,11 @@
   - type: Fiber
     fiberMaterial: fibers-nitrile
   - type: FingerprintMask
+  - type: Sterile # Goobstation
+  - type: DiseaseProtection # Goobstation
+    incoming:
+      chanceMultipliers:
+        Contact: 0.3
 ####
 - type: entity
   parent: ClothingHandsButcherable

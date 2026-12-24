@@ -109,7 +109,8 @@ public abstract partial class SharedGunSystem
             var muzzleDir = mapDirection.Normalized();
             var muzzleRay = new CollisionRay(fromMap.Position, muzzleDir,
                 (int) (CollisionGroup.Impassable | CollisionGroup.BulletImpassable));
-            var blocked = Physics.IntersectRay(fromMap.MapId, muzzleRay, gun.Comp.MuzzleDistance, user, false).Any();
+            var blocked = Physics.IntersectRay(fromMap.MapId, muzzleRay, gun.Comp.MuzzleDistance, user, false)
+                .Any(r => user is not { } shooter || !_carrying.IsPiggybackMount(shooter, r.HitEntity)); // Goob
 
             if (!blocked)
             {

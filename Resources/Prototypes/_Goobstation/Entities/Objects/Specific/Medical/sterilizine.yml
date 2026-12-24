@@ -1,0 +1,16 @@
+- type: entity
+  parent: MegaSprayBottle
+  id: MegaSprayBottleSterilizine
+  name: sterilizine spray bottle
+  suffix: Sterilizine
+  description: A big spray bottle of sterilizine for prepping patients and tools before surgery.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 250
+        reagents:
+        - ReagentId: Sterilizine
+          Quantity: 250
+  - type: Label
+    currentLabel: sterilizine

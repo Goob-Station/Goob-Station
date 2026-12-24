@@ -1,0 +1,416 @@
+- type: mealRecipe
+  id: MealAssembleFrozenSandwich
+  method: Assemble
+  group: Frozen
+  result: FoodFrozenSandwich
+  time: 3
+  complexity: 2
+  buff: StatusEffectFoodChill
+  solids:
+    FoodIceCreamConeWaffle: 1
+  reagents:
+    Cream: 5
+    Ice: 5
+
+- type: mealRecipe
+  id: MealAssembleFrozenSandwichStrawberry
+  method: Assemble
+  group: Frozen
+  result: FoodFrozenSandwichStrawberry
+  time: 3
+  complexity: 3
+  buff: StatusEffectFoodChill
+  solids:
+    FoodBerries: 2
+    FoodIceCreamConeWaffle: 1
+  reagents:
+    Cream: 5
+    Ice: 5
+
+- type: mealRecipe
+  id: MealAssembleFrozenFreezy
+  method: Assemble
+  group: Frozen
+  result: FoodFrozenFreezy
+  time: 3
+  complexity: 3
+  buff: StatusEffectFoodChill
+  solids:
+    FoodIceCreamConeWaffle: 1
+  reagents:
+    BlueCherryJelly: 5
+    SpaceMountainWind: 15
+
+- type: mealRecipe
+  id: MealAssembleSundae
+  method: Assemble
+  group: Frozen
+  result: FoodSundae
+  time: 3
+  complexity: 3
+  buff: StatusEffectFoodChill
+  solids:
+    FoodCherry: 1
+    FoodIceCreamConeWaffle: 1
+  groups:
+    Banana: 1
+  reagents:
+    Cream: 5
+
+- type: mealRecipe
+  id: MealAssembleHonkdae
+  method: Assemble
+  group: Frozen
+  result: FoodHonkdae
+  time: 3
+  complexity: 4
+  buff: StatusEffectFoodChill
+  solids:
+    ClothingMaskClown: 1
+    FoodCherry: 1
+    FoodIceCreamConeWaffle: 1
+  groups:
+    Banana: 2
+  reagents:
+    Cream: 5
+
+- type: mealRecipe
+  id: MealAssembleFrozenCornuto
+  method: Assemble
+  group: Frozen
+  result: FoodFrozenCornuto
+  time: 3
+  complexity: 3
+  buff: StatusEffectFoodChill
+  solids:
+    FoodSnackChocolate: 1
+    FoodIceCreamConeWaffle: 1
+  reagents:
+    Cream: 4
+    Ice: 2
+    Sugar: 4
+
+- type: mealRecipe
+  id: MealAssembleFrozenSnowcone
+  method: Assemble
+  group: Frozen
+  result: FoodFrozenSnowcone
+  time: 3
+  complexity: 2
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenSnowconeTrash: 1
+  reagents:
+    Ice: 15
+
+- type: mealRecipe
+  id: MealAssembleSnowconesPineapple
+  method: Assemble
+  group: Frozen
+  result: FoodSnowconesPineapple
+  time: 3
+  complexity: 2
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenSnowconeTrash: 1
+  reagents:
+    Ice: 15
+    JuicePineapple: 5
+
+- type: mealRecipe
+  id: MealAssembleSnowconesLime
+  method: Assemble
+  group: Frozen
+  result: FoodSnowconesLime
+  time: 3
+  complexity: 2
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenSnowconeTrash: 1
+  reagents:
+    Ice: 15
+    JuiceLime: 5
+
+- type: mealRecipe
+  id: MealAssembleSnowconesLemon
+  method: Assemble
+  group: Frozen
+  result: FoodSnowconesLemon
+  time: 3
+  complexity: 2
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenSnowconeTrash: 1
+  reagents:
+    Ice: 15
+    JuiceLemon: 5
+
+- type: mealRecipe
+  id: MealAssembleSnowconesApple
+  method: Assemble
+  group: Frozen
+  result: FoodSnowconesApple
+  time: 3
+  complexity: 2
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenSnowconeTrash: 1
+  reagents:
+    Ice: 15
+    JuiceApple: 5
+
+- type: mealRecipe
+  id: MealAssembleSnowconesGrape
+  method: Assemble
+  group: Frozen
+  result: FoodSnowconesGrape
+  time: 3
+  complexity: 2
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenSnowconeTrash: 1
+  reagents:
+    Ice: 15
+    JuiceGrape: 5
+
+- type: mealRecipe
+  id: MealAssembleSnowconesOrange
+  method: Assemble
+  group: Frozen
+  result: FoodSnowconesOrange
+  time: 3
+  complexity: 2
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenSnowconeTrash: 1
+  reagents:
+    Ice: 15
+    JuiceOrange: 5
+
+- type: mealRecipe
+  id: MealAssembleSnowconesBlue
+  method: Assemble
+  group: Frozen
+  result: FoodSnowconesBlue
+  time: 3
+  complexity: 2
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenSnowconeTrash: 1
+  reagents:
+    Ice: 15
+    BlueCherryJelly: 5
+
+- type: mealRecipe
+  id: MealAssembleSnowconesRed
+  method: Assemble
+  group: Frozen
+  result: FoodSnowconesRed
+  time: 3
+  complexity: 2
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenSnowconeTrash: 1
+  reagents:
+    Ice: 15
+    CherryJelly: 5
+
+- type: mealRecipe
+  id: MealAssembleFrozenSnowconeBerry
+  method: Assemble
+  group: Frozen
+  result: FoodFrozenSnowconeBerry
+  time: 3
+  complexity: 2
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenSnowconeTrash: 1
+  reagents:
+    Ice: 15
+    JuiceBerry: 5
+
+- type: mealRecipe
+  id: MealAssembleFrozenSnowconeFruit
+  method: Assemble
+  group: Frozen
+  result: FoodFrozenSnowconeFruit
+  time: 3
+  complexity: 2
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenSnowconeTrash: 1
+  reagents:
+    Water: 5
+    Ice: 15
+    JuiceOrange: 5
+    JuiceLime: 5
+    JuiceLemon: 5
+
+- type: mealRecipe
+  id: MealAssembleFrozenSnowconeMime
+  method: Assemble
+  group: Frozen
+  result: FoodFrozenSnowconeMime
+  time: 3
+  complexity: 2
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenSnowconeTrash: 1
+  reagents:
+    Ice: 15
+    Nothing: 5
+
+- type: mealRecipe
+  id: MealAssembleSnowconesClown
+  method: Assemble
+  group: Frozen
+  result: FoodSnowconesClown
+  time: 3
+  complexity: 2
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenSnowconeTrash: 1
+  reagents:
+    Ice: 15
+    Laughter: 5
+
+- type: mealRecipe
+  id: MealAssembleSnowconesSoda
+  method: Assemble
+  group: Frozen
+  result: FoodSnowconesSoda
+  time: 3
+  complexity: 2
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenSnowconeTrash: 1
+  reagents:
+    Ice: 15
+    Cola: 5
+
+- type: mealRecipe
+  id: MealAssembleSnowconesSpacemountainwind
+  method: Assemble
+  group: Frozen
+  result: FoodSnowconesSpacemountainwind
+  time: 3
+  complexity: 2
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenSnowconeTrash: 1
+  reagents:
+    Ice: 15
+    SpaceMountainWind: 5
+
+- type: mealRecipe
+  id: MealAssembleSnowconesPwrgame
+  method: Assemble
+  group: Frozen
+  result: FoodSnowconesPwrgame
+  time: 3
+  complexity: 2
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenSnowconeTrash: 1
+  reagents:
+    Ice: 15
+    PwrGame: 15
+
+- type: mealRecipe
+  id: MealAssembleSnowconesHoney
+  method: Assemble
+  group: Frozen
+  result: FoodSnowconesHoney
+  time: 3
+  complexity: 3
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenSnowconeTrash: 1
+  reagents:
+    Ice: 15
+    Honey: 5
+
+- type: mealRecipe
+  id: MealAssembleFrozenPopsicleOrange
+  method: Assemble
+  group: Frozen
+  result: FoodFrozenPopsicleOrange
+  time: 3
+  complexity: 4
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenPopsicleTrash: 1
+  reagents:
+    JuiceOrange: 4
+    Ice: 2
+    Cream: 2
+    Vanilla: 2
+    Sugar: 2
+
+- type: mealRecipe
+  id: MealAssembleFrozenPopsicleBerry
+  method: Assemble
+  group: Frozen
+  result: FoodFrozenPopsicleBerry
+  time: 3
+  complexity: 4
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenPopsicleTrash: 1
+  reagents:
+    JuiceBerry: 4
+    Ice: 2
+    Cream: 2
+    Vanilla: 2
+    Sugar: 2
+
+- type: mealRecipe
+  id: MealAssembleFrozenPopsicleJumbo
+  method: Assemble
+  group: Frozen
+  result: FoodFrozenPopsicleJumbo
+  time: 3
+  complexity: 4
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenPopsicleTrash: 1
+    FoodSnackChocolate: 1
+  reagents:
+    Ice: 2
+    Cream: 2
+    Vanilla: 3
+    Sugar: 2
+
+- type: mealRecipe
+  id: MealAssemblePopsicleLicoriceCreamsicle
+  method: Assemble
+  group: Frozen
+  result: FoodPopsicleLicoriceCreamsicle
+  time: 3
+  complexity: 4
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenPopsicleTrash: 1
+  reagents:
+    JuiceBlumpkin: 4
+    TableSalt: 2
+    Ice: 2
+    Cream: 2
+    Vanilla: 2
+    Sugar: 2
+
+- type: mealRecipe
+  id: MealAssemblePopsicleMeatsicle
+  method: Assemble
+  group: Frozen
+  result: FoodPopsicleMeatsicle
+  time: 3
+  complexity: 4
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenPopsicleTrash: 1
+  groups:
+    RawMeat: 1
+  reagents:
+    Ice: 2
+    Sugar: 2

@@ -144,6 +144,7 @@ public sealed partial class CargoSystem
 
         var ev = new EntitySoldEvent(toSell, station);
         RaiseLocalEvent(ref ev);
+        GoobCommitSales(); // Goob
 
         foreach (var ent in toSell)
         {
@@ -157,6 +158,7 @@ public sealed partial class CargoSystem
     {
         goods = new HashSet<(EntityUid, OverrideSellComponent?, double)>();
         toSell = new HashSet<EntityUid>();
+        GoobBeginSaleAppraisal(gridUid); // Goob
 
         foreach (var (palletUid, _, _) in GetCargoPallets(gridUid, BuySellType.Sell))
         {
@@ -184,7 +186,7 @@ public sealed partial class CargoSystem
                 if (_blacklistQuery.HasComponent(ent))
                     continue;
 
-                var price = _pricing.GetPrice(ent);
+                var price = GoobGetSellPrice(ent); // Goob
                 if (price == 0)
                     continue;
                 toSell.Add(ent);

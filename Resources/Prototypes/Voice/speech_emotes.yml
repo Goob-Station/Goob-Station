@@ -456,6 +456,9 @@
   chatTriggers: # Floof - you can weh now
     - weh
     - wehs
+  effects: # Goob
+  - !type:SpreadEmote
+    emote: Weh
 
 - type: emote
   id: Hew

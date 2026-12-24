@@ -75,3 +75,61 @@
   id: ModDampenerField
   kind: source
   path: "/Textures/_Goobstation/Shaders/mod_dampener_field.swsl"
+
+- type: shader
+  id: Stain
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/stain.swsl"
+  params:
+    displacementSize: 127
+    displaced: 0
+    stainSize: 32
+    stainGrain: 1
+
+- type: shader
+  id: StainUV
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/stain_uv.swsl"
+  params:
+    displacementSize: 127
+    displaced: 0
+    stainSize: 32
+    stainGrain: 1
+
+- type: shader
+  id: PaiHologram
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/pai_hologram.swsl"
+
+- type: shader
+  id: PaiProjectionCone
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/pai_projection_cone.swsl"
+
+- type: shader
+  id: PaiProjectionSpot
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/pai_projection_spot.swsl"
+
+- type: shader
+  id: PaintInhand
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/paint_inhand.swsl"
+  params:
+    displacementSize: 127
+    displaced: 0
+
+- type: shader
+  id: SplatterShade
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/splatter_shade.swsl"
+
+- type: shader
+  id: SplatterCut
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/splatter_cut.swsl"
+
+- type: shader
+  id: WetParticle
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/wet_particle.swsl"

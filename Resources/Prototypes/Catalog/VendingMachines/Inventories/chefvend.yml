@@ -7,7 +7,6 @@
     ReagentContainerCornmeal: 2
     ReagentContainerSugar: 2
     ReagentContainerRice: 2
-    FoodCondimentPacketSalt: 4
     FoodCondimentBottleEnzyme: 2
     FoodCondimentBottleHotsauce: 1
     FoodCondimentBottleKetchup: 1
@@ -15,6 +14,22 @@
     FoodCondimentBottleVinegar: 2
     ReagentContainerOliveoil: 2
     ReagentContainerMayo: 1
+    ReagentContainerSalt: 1
+    ReagentContainerPepper: 1
+    CuttingBoard: 2 # Goob
+    FoodSeaweedsheet: 4 # Goob
+    FoodFishmeatOctopus: 3 # Goob
+    FoodCondimentBottleSprinkles: 2 # Goob
+    FoodCondimentBottleHoney: 2 # Goob
+    FoodCondimentBottleWorcestershire: 2 # Goob
+    FoodCondimentBottleRedBay: 2 # Goob
+    FoodCondimentBottleTeriyaki: 2 # Goob
+    FoodCondimentBottleCurryPowder: 2 # Goob
+    FoodCondimentBottleCornStarch: 2 # Goob
+    FoodCondimentBottleChar: 2 # Goob
+    FoodCondimentBottleVanilla: 2 # Goob
+    FoodCondimentBottleMintExtract: 2 # Goob
+    FoodCondimentBottleWhippedCream: 2 # Goob
     VariantCubeBox: 1
     FoodContainerEgg: 2 #Goobstation
     DrinkMilkCarton: 2

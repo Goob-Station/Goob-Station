@@ -109,3 +109,11 @@
   targetNode: frame
   category: construction-category-misc
   objectType: Item
+
+- type: construction
+  id: PicketSign
+  graph: PicketSignGraph
+  startNode: start
+  targetNode: sign
+  category: construction-category-misc
+  objectType: Item

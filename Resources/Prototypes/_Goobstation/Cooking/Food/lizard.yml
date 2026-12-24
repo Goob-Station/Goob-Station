@@ -1,0 +1,1659 @@
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodBlackEggs
+  name: black scrambled eggs
+  description: "A country dish from rural Tizira. Made with eggs, blood, and foraged greens. Traditionally eaten with rootbread and a spicy sauce."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: black_eggs
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - egg
+    - greens
+    - blood
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodBrainPate
+  name: eyeball-and-brain pate
+  description: "A thick pink puree made from finely chopped poached eyeballs and brains, fried onions, and fat. Lizards swear it's delicious!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: brain_pate
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: LiquidGibs
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - brains
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodBreadBase
+  id: FoodBreadRoot
+  name: rootbread
+  description: "The lizard equivalent to bread, made from tubers like potatoes and yams mixed with ground nuts and seeds. Noticeably denser than regular bread."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: lizard_bread
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 20
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - nuts
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodBreadRootSlice
+    count: 5
+
+- type: entity
+  parent: FoodBreadBase
+  id: FoodBreadRootEgg
+  name: rootbread
+  description: "The lizard equivalent to bread, made from tubers like potatoes and yams mixed with ground nuts and seeds. Noticeably denser than regular bread."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: lizard_bread
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 20
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - nuts
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodBreadRootEggSlice
+    count: 5
+
+- type: entity
+  parent: FoodBreadSliceBase
+  id: FoodBreadRootSlice
+  name: rootbread slice
+  description: "A slice of dense, chewy rootbread."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: lizard_breadslice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - nuts
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodBreadSliceBase
+  id: FoodBreadRootEggSlice
+  name: rootbread slice
+  description: "A slice of dense, chewy rootbread."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: lizard_breadslice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - nuts
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodBurgerBase
+  id: FoodBurgerPlainKorta
+  name: plain rootburger
+  description: A simple patty in a rootdough bun.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: kortaburger
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - beefpatty
+    - bun
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    heldPrefix: burger
+
+- type: entity
+  parent: FoodBurgerBase
+  id: FoodBurgerRatKorta
+  name: rat rootburger
+  description: "Pretty much what you'd expect... Just in a rootdough bun."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: ratburger
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - deadrat
+    - bun
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    heldPrefix: burger
+
+- type: entity
+  parent: FoodBurgerBase
+  id: FoodBurgerRootchicken
+  name: chicken rootwich
+  description: "A delicious chicken sandwich, in a soft rootbread roll."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: rootchicken
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Mayo
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 7
+        - ReagentId: Vitamin
+          Quantity: 1
+        - ReagentId: Cornoil
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - chicken
+    - bun
+    - godscovenant
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    heldPrefix: burger
+
+- type: entity
+  parent: FoodBurgerBase
+  id: FoodBurgerRootfish
+  name: fish rootwich
+  description: "Lightly battered fish, sandwiched in a rootroll."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: rootfish
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - bun
+    - fish
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    heldPrefix: burger
+
+- type: entity
+  parent: FoodBurgerBase
+  id: FoodBurgerRootguffin
+  name: root-guffin
+  description: A cheap and greasy lizard-friendly imitation of an eggs benedict.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: rootguffin
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Egg
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 7
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - bacon
+    - muffin
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    heldPrefix: burger
+
+- type: entity
+  parent: FoodBurgerBase
+  id: FoodBurgerRootrib
+  name: rootrib
+  description: An elusive rib shaped burger with limited availability across the galaxy. Now meeting subhuman requirements.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: rootrib
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 7
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: BbqSauce
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - porkpatty
+    - bun
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    heldPrefix: burger
+
+- type: entity
+  parent: FoodBurgerBase
+  id: FoodBurgerSloppyroot
+  name: sssloppy moe
+  description: "Ground meat mixed with onions and barbecue sssauce, sssloppily plopped onto a rootroll. Delicious, but guaranteed to get your hands dirty."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: sloppyroot
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - juicymeat
+    - bbqsauce
+    - onion
+    - bun
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    heldPrefix: burger
+
+- type: entity
+  parent: FoodCakeBase
+  id: FoodCakeKortaBrittle
+  name: korta brittle slab
+  description: "A big slab of korta nut brittle. So sugary it should be a crime!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: korta_brittle
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 55
+        reagents:
+        - ReagentId: Sugar
+          Quantity: 20
+        - ReagentId: Nutriment
+          Quantity: 15
+        - ReagentId: KortaNectar
+          Quantity: 15
+  - type: FlavorProfile
+    flavors:
+    - pepperyheat
+    - sweetness
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodCakeKortaBrittleSlice
+    count: 5
+
+- type: entity
+  parent: FoodCakeSliceBase
+  id: FoodCakeKortaBrittleSlice
+  name: korta brittle slice
+  description: "A little slice of korta nut brittle. A diabetic's worst enemy."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: korta_brittle_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Sugar
+          Quantity: 4
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: KortaNectar
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - pepperyheat
+    - sweetness
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCrispyHeadcheese
+  name: crispy breaded headcheese
+  description: "A delicious snack from the streets of Zagoskeld, consisting of headcheese coated in rootbread breadcrumbs. Commonly served with fries."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: crispy_headcheese
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Cornoil
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - cheese
+    - oil
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodEmperorRoll
+  name: emperor roll
+  description: "A popular sandwich on Tizira, named in honour of the Imperial family."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: emperor_roll
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - cheese
+    - liver
+    - caviar
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodFlatrootdough
+  name: flat rootdough
+  description: "Flattened rootdough, ready to be made into a flatbread, or cut into segments."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: flat_rootdough
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - potato
+    - earthyheat
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodRootdoughslice
+    count: 3
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodFlatrootdoughEgg
+  name: flat rootdough
+  description: "Flattened rootdough, ready to be made into a flatbread, or cut into segments."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: flat_rootdough
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - potato
+    - earthyheat
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodRootdoughsliceEgg
+    count: 3
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodFriedBloodSausage
+  name: fried blood sausage
+  description: "A blood sausage, battered and deep fried. Commonly served with fries as a quick and simple snack on the streets of Zagoskeld."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: fried_blood_sausage
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: TableSalt
+          Quantity: 1
+        - ReagentId: Cornoil
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - blackpudding
+    - batter
+    - oil
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodGrilledMoonfish
+  name: grilled moonfish
+  description: A slab of grilled moonfish. Traditionally served over scalloped roots with a wine-based sauce.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: grilled_moonfish
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - fish
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodHeadcheese
+  name: headcheese block
+  description: "A cured block of headcheese. Delicious, if you're a lizard."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: lizard_cheese
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Protein
+          Quantity: 15
+        - ReagentId: TableSalt
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - cheese
+    - salt
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodHeadcheeseSlice
+    count: 5
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodHeadcheeseSlice
+  name: headcheese slice
+  description: "A slice of headcheese, useful for making sandwiches and snacks. Or surviving the cold Tiziran winters."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: lizard_cheese_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: TableSalt
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - cheese
+    - salt
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodHoneyRoll
+  name: honey sweetroll
+  description: "A sweetened rootroll with sliced fruit, enjoyed as a seasonal dessert on Tizira."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: honey_roll
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 8
+        - ReagentId: Honey
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - honey
+    - fruit
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKebabPicossSkewers
+  name: picoss skewer
+  description: A popular Tiziran streetfood consisting of vinegar-marinated armorfish on a skewer with onion and chillis.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: picoss_skewer
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Vinegar
+          Quantity: 1
+        - ReagentId: CapsaicinOil
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - fish
+    - acid
+    - onion
+    - heat
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodKebabSkewer
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodLiverPate
+  name: liver pate
+  description: "A rich, meaty paste made from liver, meat, and a few additions for extra flavour."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: pate
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - liver
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodLizardDumplings
+  name: Tiziran dumplings
+  description: "Mashed root vegetables, mixed with korta flour and boiled to produce a large, round and slightly spicy dumpling. Commonly eaten in soup."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: lizard_dumplings
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - potato
+    - earthyheat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodLizardFries
+  name: loaded poms-franzisks
+  description: "One of the many human foods to make its way to the lizards was french fries, which are called poms-franzisks in Draconic. When topped with barbecued meat and sauce, they make a hearty meal."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: lizard_fries
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: TableSalt
+          Quantity: 1
+        - ReagentId: BbqSauce
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - fries
+    - bbqsauce
+    - barbecuedmeat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodLizardSurfNTurf
+  name: "Zagosk surf 'n' turf smorgasbord"
+  description: "A massive platter of Tizira's finest meat and seafood, typically shared by groups at the beach. Of course, nothing's stopping you eating it on your own... fatass."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: surf_n_turf
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 40
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 15
+        - ReagentId: Protein
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - surf
+    - turf
+  - type: Item
+    size: Large
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodMoonfishCaviar
+  name: moonfish caviar paste
+  description: "A rich paste made from moonfish eggs. Generally the only way most lizards can get them, and used fairly heavily in coastal cooking."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: moonfish_caviar
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - caviar
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodMoonfishDemiglace
+  name: moonfish demiglace
+  description: "A slab of beautifully seared moonfish on a bed of potatoes and carrots, with a wine and demiglace reduction on top. Simply marvelous."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: moonfish_demiglace
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: Nutriment
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - fish
+    - potatoes
+    - carrot
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodMoonfishEggs
+  name: moonfish eggs
+  description: "The moonfish lays large, translucent blue eggs which are prized in lizard cooking. Their flavour is similar to caviar, but generally is described as deeper and more complex."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: moonfish_eggs
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - caviar
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPatzikula
+  name: patzikula
+  description: A smooth and spicy tomato-based sauce topped with eggs and baked. Delicious.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: patzikula
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 8
+        - ReagentId: CapsaicinOil
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - egg
+    - tomato
+    - heat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaFlatbreadFish
+  name: BBQ fish flatbread
+  description: "Superengine delamination, clown ops, too cold outside, I just want to grill for Tizira's sake!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: fish_flatbread
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 45
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 20
+        - ReagentId: Protein
+          Quantity: 15
+        - ReagentId: BbqSauce
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - fish
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaFlatbreadImperial
+  name: Imperial flatbread
+  description: "A flatbread topped with pate, pickled vegetables, and cubed headcheese. Not very suited to anyone's tastes but the lizards."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: imperial_flatbread
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 45
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 15
+        - ReagentId: Protein
+          Quantity: 15
+        - ReagentId: Vitamin
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - herbs
+    - oil
+    - garlic
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaFlatbreadItalic
+  name: Italic flatbread
+  description: The introduction of human foods to Tizira led to an advancement in lizard cooking- the Italic flatbread is now a common sight on the menus of takeout stores on the planet.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: italic_flatbread
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 45
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 15
+        - ReagentId: Protein
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 15
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - herbs
+    - oil
+    - garlic
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaFlatbreadMushroom
+  name: mushroom and tomato flatbread
+  description: "A simple alternative to the Italic flatbread, for when you've already filled up on meat elsewhere."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: mushroom_flatbread
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 18
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - mushroom
+    - tomatoes
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaFlatbreadNutty
+  name: nut paste flatbread
+  description: "Modern advances in cuisine now allow for a double helping of the delicious taste of korta nuts, both as the base and as a topping on this flatbread."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: nutty_flatbread
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 20
+  - type: FlavorProfile
+    flavors:
+    - nuts
+    - bread
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaFlatbreadRawmeat
+  name: meatlovers flatbread
+  description: "Oddly enough, this Tiziran dish is actually a favorite of some health-minded humans."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: rawmeat_flatbread
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 15
+        - ReagentId: Protein
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - meat
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaFlatbreadRustic
+  name: rustic flatbread
+  description: "A simple Tiziran country dish, popular as a side to meat or fish dishes. Topped with herbs and oil."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: rustic_flatbread
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 15
+        - ReagentId: Vitamin
+          Quantity: 15
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - herbs
+    - oil
+    - garlic
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaFlatbreadZmorgast
+  name: Zmorgast flatbread
+  description: "A Tiziran spin on the original Swedish sandwich cake, the Zmorgast is a common dish at family gatherings."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: zmorgast_flatbread
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 16
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - liver
+    - family
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawHeadcheese
+  name: raw headcheese block
+  description: "A common food on Tizira, headcheese is traditionally made of an animal's head, with the organs removed, boiled until it falls apart, at which point it is collected, strained of moisture, salted heavily, packed into blocks, and left to dry and age for several months. The resulting hard block tastes similar to cheese."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: raw_lizard_cheese
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Protein
+          Quantity: 15
+        - ReagentId: TableSalt
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - salt
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawTiziranSausage
+  name: raw Tiziran blood sausage
+  description: "A raw Tiziran blood sausage, ready to be cured on a drying rack."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: raw_lizard_sausage
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: Blood
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - blackpudding
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRootFlatbread
+  name: root flatbread
+  description: A plain grilled root flatbread. Can be topped with a variety of foods that lizards like to eat.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: root_flatbread
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - earthyheat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRootFlatbreadEgg
+  name: root flatbread
+  description: A plain grilled root flatbread. Can be topped with a variety of foods that lizards like to eat.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: root_flatbread
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - earthyheat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRootbreadPeanutButterBanana
+  name: peanut butter and banana rootwich
+  description: "A peanut butter rootwich with banana slices mixed in, a good high protein treat."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: peanutbutter-banana
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: JuiceBanana
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - rootbread
+    - peanutbutter
+    - banana
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRootbreadPeanutButterJelly
+  name: peanut butter and jelly rootwich
+  description: "A classic PB&J rootwich, just like the replicant that replaced your mom used to make."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: peanutbutter-jelly
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - rootbread
+    - peanutbutter
+    - jelly
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRootdough
+  name: root dough
+  description: "A root based dough, made with nuts and tubers. Used in a wide range of Tiziran cooking."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: rootdough
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - potato
+    - earthyheat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRootdoughEgg
+  name: root dough
+  description: "A root based dough, made with nuts, tubers and eggs. Used in a wide range of Tiziran cooking."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: rootdough
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - potato
+    - earthyheat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRootdoughslice
+  name: rootdough ball
+  description: A ball of root dough. Perfect for making pasta or rolls.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: rootdough_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - potato
+    - earthyheat
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodSpaghettiNizaya
+    count: 1
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRootdoughsliceEgg
+  name: rootdough ball
+  description: A ball of root dough. Perfect for making pasta or rolls.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: rootdough_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - potato
+    - earthyheat
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodSpaghettiNizaya
+    count: 1
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRootroll
+  name: rootroll
+  description: "A dense, chewy roll, made from roots. A nice companion to a bowl of soup."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: rootroll
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - roll
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSauerkraut
+  name: sauerkraut
+  description: "Pickled cabbage, as made famous by Germans, and which has become common in lizard cooking, where it is known as Zauerkrat."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: sauerkraut
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - cabbage
+    - acid
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodShreddedLungs
+  name: crispy shredded lung stirfry
+  description: "Crispy lung strips, with veggies and a spicy sauce. Delicious, if you like lungs."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: lung_stirfry
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: CapsaicinOil
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - heat
+    - veggies
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSnowconesKortaIce
+  name: korta ice
+  description: "Shaved ice, korta nectar and berries. A sweet treat to eat to beat summer heat!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: korta_ice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 8
+        - ReagentId: Ice
+          Quantity: 4
+        - ReagentId: JuiceBerry
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - pepperysweet
+    - berry
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenSnowconeTrash
+
+- type: entity
+  parent: FoodNoodlesBase
+  id: FoodSpaghettiDemitNizaya
+  name: demit nizaya
+  description: "A sweet, creamy nizaya pasta dish made with korta milk and nectar."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: demit_nizaya
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: KortaNectar
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - pepperysweet
+    - veggies
+    - gnocchi
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodNoodlesBase
+  id: FoodSpaghettiGarlicNizaya
+  name: garlic-and-oil nizaya
+  description: "A lizard adaptation of the Italian pasta dish, aglio e olio, made with nizaya pasta."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: garlic_nizaya
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - garlic
+    - oil
+    - gnocchi
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodNoodlesBase
+  id: FoodSpaghettiNizaya
+  name: nizaya pasta
+  description: "A form of root and nut pasta originally native to the oceanside regions of Tizira. It's similar in texture and appearance to gnocchi."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: nizaya
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - gnocchi
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodTiziranSausage
+  name: Tiziran blood sausage
+  description: "A coarse dry-cured blood sausage, traditionally made by farmers in the farmlands around Zagoskeld. Similar in texture to old-Earth Spanish chorizo."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: lizard_sausage
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - blackpudding
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodTsatsikh
+  name: tsatsikh
+  description: "A Tiziran dish consisting of spiced ground offal, stuffed into a stomach and boiled. Pretty foul to anyone who's not used to the taste."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: tsatsikh
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - assortedmincedorgans
+  - type: Item
+    size: Small

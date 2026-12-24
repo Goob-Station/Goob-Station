@@ -522,7 +522,10 @@
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
   - type: ApcPowerReceiver
-    powerLoad: 1000
+    powerLoad: 50
+  - type: PowerState
+    idlePowerDraw: 50
+    workingPowerDraw: 1000
   - type: Computer
     board: ResearchComputerCircuitboard
   - type: AccessReader
@@ -573,7 +576,10 @@
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
   - type: ApcPowerReceiver
-    powerLoad: 1000
+    powerLoad: 50
+  - type: PowerState
+    idlePowerDraw: 50
+    workingPowerDraw: 1000
   - type: Computer
     board: AnalysisComputerCircuitboard
   - type: PointLight
@@ -653,8 +659,6 @@
   name: body scanner computer
   description: A body scanner.
   components:
-  - type: ApcPowerReceiver
-    powerLoad: 500
   - type: Computer
     board: BodyScannerComputerCircuitboard
   - type: PointLight
@@ -990,6 +994,7 @@
     announcementChannel: Engineering
     removeLimitAccess: [ "ChiefEngineer" ]
     mode: SendToPrimary
+  - type: PersonalOrderConsole # Goobstation
   - type: ActiveRadio
     channels:
     - Engineering
@@ -1023,6 +1028,7 @@
     announcementChannel: Medical
     removeLimitAccess: [ "ChiefMedicalOfficer" ]
     mode: SendToPrimary
+  - type: PersonalOrderConsole # Goobstation
   - type: ActiveRadio
     channels:
     - Medical
@@ -1056,6 +1062,7 @@
     announcementChannel: Science
     removeLimitAccess: [ "ResearchDirector" ]
     mode: SendToPrimary
+  - type: PersonalOrderConsole # Goobstation
   - type: ActiveRadio
     channels:
     - Science
@@ -1089,6 +1096,7 @@
     announcementChannel: Security
     removeLimitAccess: [ "HeadOfSecurity" ]
     mode: SendToPrimary
+  - type: PersonalOrderConsole # Goobstation
   - type: ActiveRadio
     channels:
     - Security
@@ -1122,6 +1130,7 @@
     announcementChannel: Service
     removeLimitAccess: [ "HeadOfPersonnel" ]
     mode: SendToPrimary
+  - type: PersonalOrderConsole # Goobstation
   - type: ActiveRadio
     channels:
     - Service
@@ -1175,8 +1184,8 @@
 - type: entity
   parent: BaseComputerAiAccess
   id: ComputerFundingAllocation
-  name: funding allocation computer
-  description: Terminal for controlling the distribution of funds and pay to departments.
+  name: payroll computer # Goobstation
+  description: The station's payroll terminal. # Goobstation
   components:
   - type: Sprite
     layers:
@@ -1190,18 +1199,35 @@
       state: generic_keys
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
-  - type: FundingAllocationConsole
+  # Goobstation start - crew economy
+  - type: PayrollConsole
+  - type: ItemSlots
+    slots:
+      payroll_card:
+        name: payroll-console-card-slot
+        ejectSound: /Audio/Machines/id_swipe.ogg
+        insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+        ejectOnBreak: true
+        swap: false
+        whitelist:
+          components:
+          - IdCard
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+      payroll_card: !type:ContainerSlot
   - type: ActivatableUI
-    key: enum.FundingAllocationConsoleUiKey.Key
+    key: enum.PayrollConsoleUiKey.Key
   - type: ActivatableUIRequiresAccess
   - type: AccessReader
-    access: [["HeadOfPersonnel"]]
+    access: [["HeadOfPersonnel"], ["Captain"]]
   - type: UserInterface
     interfaces:
-      enum.FundingAllocationConsoleUiKey.Key:
-        type: FundingAllocationConsoleBoundUserInterface
+      enum.PayrollConsoleUiKey.Key:
+        type: PayrollConsoleBoundUserInterface
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
+  # Goobstation end
   - type: Computer
     board: FundingAllocationComputerCircuitboard
   - type: PointLight
@@ -1231,8 +1257,6 @@
       state: generic_keys
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
-  - type: ApcPowerReceiver
-    powerLoad: 3100 #We want this to fail first so I transferred most of the scanner and pod's power here. (3500 in total)
   - type: Computer
     board: CloningConsoleComputerCircuitboard
   - type: PointLight
@@ -1602,7 +1626,11 @@
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
   - type: ApcPowerReceiver
-    powerLoad: 1000
+    powerLoad: 5
+  - type: PowerState
+    idlePowerDraw: 5
+    workingPowerDraw: 1000
+  - type: UIPowerState
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: RoboticsConsole
@@ -1647,7 +1675,10 @@
     channels:
     - Xenoborg
   - type: ApcPowerReceiver
-    powerLoad: 1000
+    powerLoad: 50
+  - type: PowerState
+    idlePowerDraw: 50
+    workingPowerDraw: 1000
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: Mothership
@@ -1674,7 +1705,10 @@
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
   - type: ApcPowerReceiver
-    powerLoad: 1000
+    powerLoad: 50
+  - type: PowerState
+    idlePowerDraw: 50
+    workingPowerDraw: 1000
   - type: Computer
     board: StationAiUploadCircuitboard
   - type: AccessReader
@@ -1766,7 +1800,10 @@
           True: { visible: false }
           False: { visible: true }
   - type: ApcPowerReceiver
-    powerLoad: 1000
+    powerLoad: 50
+  - type: PowerState
+    idlePowerDraw: 50
+    workingPowerDraw: 1000
   - type: Computer
     board: StationAiFixerCircuitboard
   - type: AccessReader

@@ -6,6 +6,8 @@
   name: SweatMAX
   description: An exercise aid and nutrition supplement vendor that preys on your inadequacy.
   components:
+  - type: VendingPrice # Goobstation
+  - type: CashCredit # Goobstation
   - type: Sprite
     noRot: true
     sprite: _Goobstation/Structures/Machines/VendingMachines/fitness.rsi
@@ -50,6 +52,8 @@
   name: hot foods
   description: An old vending machine promising 'hot foods'. You doubt any of its contents are still edible.
   components:
+  - type: VendingPrice # Goobstation
+  - type: CashCredit # Goobstation
   - type: Sprite
     noRot: true
     sprite: _Goobstation/Structures/Machines/VendingMachines/hotfood.rsi
@@ -89,6 +93,8 @@
   name: Mars Mart
   description: A SolCentric vending machine dispensing treats from home.
   components:
+  - type: VendingPrice # Goobstation
+  - type: CashCredit # Goobstation
   - type: Sprite
     noRot: true
     sprite: _Goobstation/Structures/Machines/VendingMachines/solsnack.rsi
@@ -129,6 +135,8 @@
   name: Nippon-tan
   description: A distressingly ethnic vending machine loaded with high sucrose low calorie for lack of better words snacks.
   components:
+  - type: VendingPrice # Goobstation
+  - type: CashCredit # Goobstation
   - type: Sprite
     noRot: true
     sprite: _Goobstation/Structures/Machines/VendingMachines/weeb.rsi
@@ -170,6 +178,8 @@
   name: sweet-toof co. candy
   description: A vending machine selling an unhealthy amount of candy. You'd have to have a 'sweet-tooth' to enjoy it.
   components:
+  - type: VendingPrice # Goobstation
+  - type: CashCredit # Goobstation
   - type: Sprite
     noRot: true
     sprite: _Goobstation/Structures/Machines/VendingMachines/sweettoof.rsi # Todo - Change this

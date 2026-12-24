@@ -1,0 +1,35 @@
+- type: entity
+  id: Splatter
+  name: splatter
+  description: Spots of something that came out of someone.
+  save: false
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Transform
+    noRot: true
+    anchored: true
+  - type: Sprite
+    drawdepth: FloorObjects
+    sprite: _Goobstation/Effects/splatter.rsi
+    layers:
+    - state: blank
+  - type: Appearance
+  - type: SolutionContainerManager
+    solutions:
+      splatter:
+        maxVol: 5
+  - type: Splatter
+  - type: Puddle
+    solution: splatter
+    affectsMovement: false
+    affectsSound: false
+  - type: ExaminableSolution
+    solution: splatter
+  - type: DrawableSolution
+    solution: splatter
+  - type: IgnoresFingerprints
+  - type: Tag
+    tags:
+    - DNASolutionScannable

@@ -1,0 +1,19 @@
+<economy:BankCartridgeUiFragment xmlns="https://spacestation14.io"
+                                 xmlns:economy="clr-namespace:Content.Goobstation.Client.Economy"
+                                 Margin="1 0 2 0">
+    <PanelContainer StyleClasses="BackgroundDark"/>
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="6">
+        <Label Name="NoAccountLabel" Text="{Loc 'bank-program-no-account'}" Visible="False" HorizontalAlignment="Center" VerticalAlignment="Center" VerticalExpand="True"/>
+        <BoxContainer Name="AccountBox" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+            <Label Name="OwnerLabel"/>
+            <Label Name="NumberLabel" StyleClasses="LabelSubText"/>
+            <RichTextLabel Name="BalanceLabel" Margin="0 4 0 4"/>
+            <Label Name="PaycheckLabel" StyleClasses="LabelSubText"/>
+            <Label Name="PaydayLabel" StyleClasses="LabelSubText"/>
+            <Label Text="{Loc 'bank-program-history-header'}" Margin="0 8 0 2"/>
+            <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
+                <BoxContainer Name="HistoryContainer" Orientation="Vertical" HorizontalExpand="True"/>
+            </ScrollContainer>
+        </BoxContainer>
+    </BoxContainer>
+</economy:BankCartridgeUiFragment>

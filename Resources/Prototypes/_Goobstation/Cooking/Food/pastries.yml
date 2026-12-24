@@ -1,0 +1,561 @@
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodAppleFritter
+  name: apple fritter
+  description: "For something that looks like a pile of glazed dirt, it's suprisingly tart. It smells sweet enough to knock you unconscious."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: apple_fritter
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 1
+        - ReagentId: Sugar
+          Quantity: 1
+        - ReagentId: JuiceApple
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - apple
+    - glaze
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCherrycupcake
+  name: cherry cupcake
+  description: A sweet cupcake with cherry bits.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: cherrycupcake
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - cake
+    - cherry
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCherrycupcakeBlue
+  name: blue cherry cupcake
+  description: Blue cherries inside a delicious cupcake.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: bluecherrycupcake
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - cake
+    - bluecherry
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodChococornet
+  name: chocolate cornet
+  description: "Which side's the head, the fat end or the thin end?"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: chococornet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - biscuit
+    - chocolate
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCookieChocolateChipCookie
+  name: chocolate chip cookie
+  description: "A delightful-smelling chocolate chip cookie. Where's the milk?"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: "COOKIE!!!"
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - chocolate
+    - softcookie
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCookieMacaron
+  name: macaron
+  description: A sandwich-like confectionary with a soft cookie shell and a creamy meringue center.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: macaron_1
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - creamymeringue
+    - wafer
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCookiePeanutButter
+  name: peanut butter cookie
+  description: "A tasty, chewy peanut butter cookie."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: peanut_butter_cookie
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: PeanutButter
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - peanutbutter
+    - cookie
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCookieSnickerdoodle
+  name: snickerdoodle
+  description: A soft cookie made from vanilla and cinnamon.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: snickerdoodle
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - vanilla
+    - softcookie
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCookieThumbprintCookie
+  name: thumbprint cookie
+  description: A cookie with a thumb-sized indent in the middle made for fillings. This one is filled with cherry jelly
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: thumbprint_cookie
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - cherryjelly
+    - cookie
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCracker
+  name: cracker
+  description: "It's a salted cracker."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: cracker
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - cracker
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCrunchyPeanutButterTart
+  name: crunchy peanut butter tart
+  description: "A miniature pie with a peanut butter filling, creamy icing, and topping of chopped nuts."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: crunchy_peanut_butter_tart
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Sugar
+          Quantity: 6
+        - ReagentId: PeanutButter
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - peanutbutter
+    - peanuts
+    - cream
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodJupitercupcake
+  name: jupiter-cup-cake
+  description: A static dessert.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: jupitercupcake
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: Caramel
+          Quantity: 3
+        - ReagentId: LiquidElectricity
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - cake
+    - caramel
+    - zap
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKhachapuri
+  name: khachapuri
+  description: Bread with egg and cheese?
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: khachapuri
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 11
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - egg
+    - cheese
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodMuffinBooberry
+  name: booberry muffin
+  description: "My stomach is a graveyard! No living being can quench my bloodthirst!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: berrymuffin
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - muffin
+    - spookiness
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPeanutButterBrownie
+  name: peanut butter brownie
+  description: "A square slice of delicious, chewy peanut butter brownie. Often the target of potheads."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: peanut_butter_brownie
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Sugar
+          Quantity: 4
+        - ReagentId: PeanutButter
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - brownie
+    - chocolateygoodness
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPeanutButterBrownieBatter
+  name: raw peanut butter brownie batter
+  description: "A sticky mixture of raw peanut butter brownie batter, cook it in the oven!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: peanut_butter_brownie_batter
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: PeanutButter
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - rawbrowniebatter
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPeanutButterBrownieSheet
+  name: peanut butter brownie sheet
+  description: "An uncut sheet of cooked peanut butter brownie, use a knife to cut it!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: peanut_butter_brownie_sheet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 65
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 24
+        - ReagentId: Sugar
+          Quantity: 16
+        - ReagentId: PeanutButter
+          Quantity: 20
+  - type: FlavorProfile
+    flavors:
+    - brownie
+    - chocolateygoodness
+    - peanutbutter
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodPeanutButterBrownie
+    count: 4
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPlumphelmetbiscuit
+  name: plump helmet biscuit
+  description: "This is a finely-prepared plump helmet biscuit. The ingredients are exceptionally minced plump helmet, and well-minced dwarven wheat flour."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: phelmbiscuit
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - mushroom
+    - biscuit
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawBrownieBatter
+  name: raw brownie batter
+  description: "A sticky mixture of raw brownie batter, cook it in the oven!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: raw_brownie_batter
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - rawbrowniebatter
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSoylentgreen
+  name: Soylent Green
+  description: Not made of people. Honest.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: soylent_green
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - waffles
+    - people
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSoylenviridians
+  name: Soylent Virdians
+  description: Not made of people. Honest.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: soylent_yellow
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - waffles
+    - thecolourgreen
+  - type: Item
+    size: Small

@@ -19,7 +19,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Weapons.Hitscan.Systems;
 
-public sealed class HitscanBasicRaycastSystem : EntitySystem
+public sealed partial class HitscanBasicRaycastSystem : EntitySystem // Goob
 {
     // <Trauma>
     [Dependency] private readonly IGameTiming _timing = default!;
@@ -47,6 +47,7 @@ public sealed class HitscanBasicRaycastSystem : EntitySystem
         var mapCords = _transform.ToMapCoordinates(args.FromCoordinates);
         var ray = new CollisionRay(mapCords.Position, args.ShotDirection, (int) ent.Comp.CollisionMask);
         var rayCastResults = _physics.IntersectRay(mapCords.MapId, ray, ent.Comp.MaxDistance, shooter, false);
+        rayCastResults = ExcludePiggybackMount(shooter, rayCastResults); // Goob
 
         var target = args.Target;
         // If you are in a container, use the raycast result
@@ -79,6 +80,7 @@ public sealed class HitscanBasicRaycastSystem : EntitySystem
             Gun = args.Gun,
             Shooter = args.Shooter,
             HitEntity = result?.HitEntity,
+            HitCoordinates = result is { } hit ? mapCords.Offset(args.ShotDirection.Normalized() * hit.Distance) : null, // Goob
         };
 
         var attemptEvent = new AttemptHitscanRaycastFiredEvent { Data = data };

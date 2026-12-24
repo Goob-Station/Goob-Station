@@ -32,7 +32,7 @@ public sealed partial class CargoSystem
 
         if (args.Account == ent.Comp.Account ||
             args.Amount <= 0 ||
-            args.Amount > GetBalanceFromAccount((station, bank), ent.Comp.Account) * ent.Comp.TransferLimit)
+            args.Amount > GoobGetSpendableBalance((station, bank), ent.Comp.Account) * ent.Comp.TransferLimit) // Goob
             return;
 
         if (Timing.CurTime < ent.Comp.NextAccountActionTime)
