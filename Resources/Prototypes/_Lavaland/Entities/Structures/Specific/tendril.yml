@@ -51,24 +51,29 @@
         layer:
         - MobLayer
         density: 200
-  - type: TriggerOnProximity
-    cooldown: 10.0
-    requiresAnchored: false
-    repeating: true
-    triggerSpeed: 0
-    shape:
-      !type:PhysShapeCircle
-      radius: 8
-    layer:
-    - MobMask
-  - type: TriggerCounter
-  - type: TriggerCounterLimit
-    maxCount: 5
-  - type: SpawnTableOnTrigger
-  - type: WhitelistTriggerCondition
-    userWhitelist:
-      components:
-      - Actor
+  - type: MobSpawnerNode
+    table:
+      id: MobCarpDungeon
+    activationRange: 8
+    spawnInterval: 10
+    maxSpawns: 5
+    activateSound:
+      !type:SoundPathSpecifier
+      path: /Audio/_Lavaland/heartbeat.ogg
+    hurtSound:
+      !type:SoundPathSpecifier
+      path: /Audio/Items/Anomaly/flesh_crit.ogg
+    stages:
+    - damage: 100
+      waveSize: 2
+      sound:
+        !type:SoundPathSpecifier
+        path: /Audio/Magic/rumble.ogg
+    - damage: 175
+      waveSize: 3
+      sound:
+        !type:SoundPathSpecifier
+        path: /Audio/Magic/rumble.ogg
 
 - type: entity
   parent: LavalandTendrilBase
@@ -77,42 +82,64 @@
   description: A huge structure.
   suffix: Goliath
   components:
-  - type: SpawnTableOnTrigger
+  - type: MobSpawnerNode
     table:
       id: MobLavalandGoliath
-  - type: TriggerCounterLimit
-    maxCount: 3
-  - type: TriggerOnProximity
-    cooldown: 15.0
+    spawnInterval: 15
+    maxSpawns: 3
+    stages:
+    - damage: 100
+      waveSize: 2
+      sound:
+        !type:SoundPathSpecifier
+        path: /Audio/Magic/rumble.ogg
+    - damage: 175
+      waveSize: 2
+      table:
+        id: MobLegion
+      sound:
+        !type:SoundPathSpecifier
+        path: /Audio/Magic/rumble.ogg
 
 - type: entity
   parent: LavalandTendrilBase
   id: LavalandTendrilLegion
   suffix: Legion
   components:
-  - type: SpawnTableOnTrigger
+  - type: MobSpawnerNode
     table:
       id: MobLegion
-  - type: TriggerCounterLimit
-    maxCount: 3
-  - type: TriggerOnProximity
-    cooldown: 15.0
+    spawnInterval: 15
+    maxSpawns: 3
 
 - type: entity
   parent: LavalandTendrilBase
   id: LavalandTendrilLavaWatcher
   suffix: Watcher
   components:
-  - type: SpawnTableOnTrigger
+  - type: MobSpawnerNode
     table:
       id: MobWatcherLavaland
+    stages:
+    - damage: 100
+      waveSize: 2
+      table:
+        id: MobWatcherMagmawing
+      sound:
+        !type:SoundPathSpecifier
+        path: /Audio/Magic/rumble.ogg
+    - damage: 175
+      waveSize: 3
+      sound:
+        !type:SoundPathSpecifier
+        path: /Audio/Magic/rumble.ogg
 
 - type: entity
   parent: LavalandTendrilBase
   id: LavalandTendrilIcewingWatcher
   suffix: Ice Watcher
   components:
-  - type: SpawnTableOnTrigger
+  - type: MobSpawnerNode
     table:
       id: MobWatcherIcewing
 
@@ -121,7 +148,7 @@
   id: LavalandTendrilMagmawingWatcher
   suffix: Magma Watcher
   components:
-  - type: SpawnTableOnTrigger
+  - type: MobSpawnerNode
     table:
       id: MobWatcherMagmawing
 
@@ -130,8 +157,7 @@
   id: LavalandTendrilSpaceCarp
   suffix: Carp
   components:
-  - type: SpawnTableOnTrigger
+  - type: MobSpawnerNode
     table:
       id: MobCarpDungeon
-  - type: TriggerCounterLimit
-    maxCount: 7
+    maxSpawns: 7

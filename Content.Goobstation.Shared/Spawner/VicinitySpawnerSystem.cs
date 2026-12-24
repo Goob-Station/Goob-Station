@@ -6,7 +6,7 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
-namespace Content.Goobstation.Shared.Spawners;
+namespace Content.Goobstation.Shared.Spawner;
 
 /// <summary>
 /// This system handles spawning from a list of entities within a range of the spawning entity.
@@ -67,7 +67,7 @@ public sealed partial class VicinitySpawnerSystem : EntitySystem
     }
 
     // Obstruction check
-    private List<EntityCoordinates> GetFreePositionsNearby(EntityUid uid, int range)
+    public List<EntityCoordinates> GetFreePositionsNearby(EntityUid uid, int range)
     {
         var freeSpots = new List<EntityCoordinates>();
         var xform = Transform(uid);
