@@ -27689,3 +27689,11 @@ Entries:
       message: Fixed Snowball and Exo not having CC jobs or Shaft Miners.
   id: 3094
   time: '2026-12-24T21:17:16.0000000+00:00'
+- author: HarelNo
+  changes:
+    - type: Add
+      message: Shaft miners to submarine.
+    - type: Tweak
+      message: Ai power fixed on submarine (guys I swear)
+  id: 3095
+  time: '2026-12-24T21:17:25.0000000+00:00'
