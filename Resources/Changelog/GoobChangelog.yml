@@ -27675,3 +27675,17 @@ Entries:
       message: Mining shuttle spawns on Packed again.
   id: 3093
   time: '2026-12-24T21:16:57.0000000+00:00'
+- author: rivermyth
+  changes:
+    - type: Fix
+      message: Fixed Exo not using new goob version of the map.
+    - type: Add
+      message: On Exo and Snowball, added Lawbringer.
+    - type: Add
+      message: On Exo, added xenobiology, CC jobs, and Brigmedic.
+    - type: Add
+      message: On Snowball, added plasma gas miner.
+    - type: Tweak
+      message: Fixed Snowball and Exo not having CC jobs or Shaft Miners.
+  id: 3094
+  time: '2026-12-24T21:17:16.0000000+00:00'
