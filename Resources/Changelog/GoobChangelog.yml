@@ -27669,3 +27669,9 @@ Entries:
         rot rot rot rot rot
   id: 3092
   time: '2026-12-23T15:17:05.0000000+00:00'
+- author: NotActuallyMarty
+  changes:
+    - type: Fix
+      message: Mining shuttle spawns on Packed again.
+  id: 3093
+  time: '2026-12-24T21:16:57.0000000+00:00'
