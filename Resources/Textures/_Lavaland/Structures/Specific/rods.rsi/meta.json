@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "license": null,
+  "copyright": null,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "rods_5"
+    },
+    {
+      "name": "rods_4"
+    },
+    {
+      "name": "rods_3"
+    },
+    {
+      "name": "rods_2"
+    },
+    {
+      "name": "rods_1"
+    },
+    {
+      "name": "rods_1$$mauxite"
+    },
+    {
+      "name": "rods_2$$mauxite"
+    },
+    {
+      "name": "rods_3$$mauxite"
+    },
+    {
+      "name": "rods_4$$mauxite"
+    },
+    {
+      "name": "rods_5$$mauxite"
+    },
+    {
+      "name": "rods_1$$wood"
+    },
+    {
+      "name": "rods_2$$wood"
+    },
+    {
+      "name": "rods_3$$wood"
+    },
+    {
+      "name": "rods_4$$wood"
+    },
+    {
+      "name": "rods_5$$wood"
+    },
+    {
+      "name": "rods_1$$bamboo"
+    },
+    {
+      "name": "rods_2$$bamboo"
+    },
+    {
+      "name": "rods_3$$bamboo"
+    },
+    {
+      "name": "rods_4$$bamboo"
+    },
+    {
+      "name": "rods_5$$bamboo"
+    },
+    {
+      "name": "rods_1$$cardboard"
+    },
+    {
+      "name": "rods_2$$cardboard"
+    },
+    {
+      "name": "rods_3$$cardboard"
+    },
+    {
+      "name": "rods_4$$cardboard"
+    },
+    {
+      "name": "rods_5$$cardboard"
+    }
+  ]
+}

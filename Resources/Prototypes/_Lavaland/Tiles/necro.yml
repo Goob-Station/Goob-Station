@@ -10,7 +10,7 @@
   indestructible: true
 
 - type: tile
-  id: FloorNecro1
+  id: FloorNecro2
   name: tiles-necro-2
   sprite: /Textures/_Lavaland/Tiles/Necro/necro2.png
   isSubfloor: true
@@ -21,7 +21,7 @@
   indestructible: true
 
 - type: tile
-  id: FloorNecro1
+  id: FloorNecro3
   name: tiles-necro-3
   sprite: /Textures/_Lavaland/Tiles/Necro/necro3.png
   isSubfloor: true

@@ -9,7 +9,6 @@
     drawdepth: Overlays
 
 - type: entity
-  parent: CarpetBase
   id: DojoLotus1
   name: lotus
   description: A lotus flower floating gracefully.
@@ -18,6 +17,9 @@
     sprite: _Lavaland/Structures/Specific/dojo.rsi
     state: lotus_1
     drawdepth: FloorTiles
+  - type: Icon
+    sprite: _Lavaland/Structures/Specific/dojo.rsi
+    state: lotus_1
   - type: Damageable
     damageContainer: Inorganic
   - type: Destructible
@@ -25,9 +27,10 @@
     - trigger:
         !type:DamageTrigger
         damage: 10
-        behaviors:
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
   - type: Tag
     tags:
     - Carpet
@@ -52,3 +55,6 @@
     sprite: _Lavaland/Structures/Specific/dojo.rsi
     state: lotus_2
     drawdepth: FloorTiles
+  - type: Icon
+    sprite: _Lavaland/Structures/Specific/dojo.rsi
+    state: lotus_2
