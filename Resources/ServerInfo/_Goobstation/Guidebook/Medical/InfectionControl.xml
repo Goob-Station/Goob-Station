@@ -61,7 +61,7 @@ A health analyzer lists infected body parts under the patient's conditions.
 ## Treatment
 - Spaceacilin fights infection in every body part at once and treats sepsis. Early infections can be cleared with a small dose.
 - Sterilizine on the patient holds an infection back for a while and helps prevents new infections.
-- Debridement surgery clears an infected part completely, and it's the only fix for necrosis. See [textlink="Utility Surgeries" link="UtilitySurgeries"].
+- Debridement surgery cuts out necrotic tissue. It's the only fix for necrosis, and it can't be done on an infection that hasn't gone necrotic yet. See [textlink="Utility Surgeries" link="UtilitySurgeries"].
 
 <GuideReagentEmbed Reagent="Spaceacilin"/>
 </Document>
