@@ -93,6 +93,8 @@
     size: 56, 60
     background: "#313532"
     finishedName: paint-finished-sandwich-board
+  - type: StaticPrice
+    price: 20
   - type: Anchorable
   - type: FoldableAnchor
   - type: Construction

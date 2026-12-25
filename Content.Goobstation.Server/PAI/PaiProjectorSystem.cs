@@ -49,7 +49,10 @@ public sealed partial class PaiProjectorSystem : EntitySystem
         var query = EntityQueryEnumerator<PaiHologramComponent>();
         while (query.MoveNext(out var uid, out var hologram))
         {
-            if (hologram.Card is not { } card || !TryComp<PaiProjectorComponent>(card, out var projector))
+            if (hologram.Card is not { } card)
+                continue;
+
+            if (!TryComp<PaiProjectorComponent>(card, out var projector))
             {
                 QueueDel(uid);
                 continue;
