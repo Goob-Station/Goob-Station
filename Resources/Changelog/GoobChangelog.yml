@@ -28018,3 +28018,11 @@ Entries:
       message: VoiceMask uplink text returned.
   id: 3099
   time: '2026-12-25T02:31:23.0000000+00:00'
+- author: jorgun
+  changes:
+    - type: Fix
+      message: Fixed chem movment modifier
+    - type: Fix
+      message: fixed drone t-ray
+  id: 3100
+  time: '2026-12-25T02:32:10.0000000+00:00'
