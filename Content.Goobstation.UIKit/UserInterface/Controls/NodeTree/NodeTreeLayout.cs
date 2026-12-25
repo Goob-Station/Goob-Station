@@ -22,7 +22,8 @@ public readonly record struct NodeTreeLayoutResult(
 
 /// <summary>
 /// Layered (hierarchical) graph drawing in the spirit of graphviz' <c>dot</c> (the Sugiyama framework):
-/// longest-path rank assignment, dummy nodes for edges spanning multiple ranks, median-heuristic
+/// network-simplex rank assignment (min-cost-flow potentials, see <see cref="NodeTreeRanking"/>),
+/// dummy nodes for edges spanning multiple ranks, median-heuristic
 /// crossing minimization, and Brandes–Köpf coordinate assignment. Pure computation with no UI
 /// dependencies, so it can be exercised outside the engine.
 /// </summary>
@@ -53,7 +54,11 @@ public static class NodeTreeLayout
         }
 
         var backEdges = FindBackEdges(nodeCount, edges, outgoing);
-        var ranks = AssignRanks(nodeCount, edges, outgoing, backEdges);
+        // Rank assignment is a min-cost-flow problem on the graph's constraint network, solved with
+        // network simplex (Gansner et al., "A Technique for Drawing Directed Graphs", §2): it
+        // minimizes total edge length over all feasible rank assignments instead of stacking every
+        // node at the deepest rank its prerequisites allow.
+        var ranks = NodeTreeRanking.Assign(nodeCount, edges, backEdges);
         var graph = BuildLayoutGraph(nodeCount, edges, ranks, backEdges);
         var layers = MinimizeCrossings(graph, InitialLayers(graph));
         var xs = AssignCoordinates(graph, layers);
@@ -419,42 +424,6 @@ public static class NodeTreeLayout
         }
 
         return backEdges;
-    }
-
-    /// <summary>Longest-path layering over the acyclic remainder: roots sit on rank 0.</summary>
-    private static int[] AssignRanks(int nodeCount, IReadOnlyList<(int From, int To)> edges, List<int>[] outgoing, bool[] backEdges)
-    {
-        var ranks = new int[nodeCount];
-        var indegree = new int[nodeCount];
-        for (var i = 0; i < edges.Count; i++)
-        {
-            if (backEdges[i] || edges[i].From == edges[i].To)
-                continue;
-
-            indegree[edges[i].To]++;
-        }
-
-        var queue = new Queue<int>();
-        for (var v = 0; v < nodeCount; v++)
-            if (indegree[v] == 0)
-                queue.Enqueue(v);
-
-        while (queue.Count > 0)
-        {
-            var v = queue.Dequeue();
-            foreach (var edge in outgoing[v])
-            {
-                if (backEdges[edge])
-                    continue;
-
-                var to = edges[edge].To;
-                ranks[to] = Math.Max(ranks[to], ranks[v] + 1);
-                if (--indegree[to] == 0)
-                    queue.Enqueue(to);
-            }
-        }
-
-        return ranks;
     }
 
     /// <summary>
