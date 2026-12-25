@@ -116,7 +116,7 @@ namespace Content.Server.Zombies
             SubscribeLocalEvent<ZombifyOnDeathComponent, MobStateChangedEvent>(OnDamageChanged);
 
             // Goob Edit - Prevent Zombies Speaking/Understanding Languages
-            SubscribeLocalEvent<ZombieComponent, DetermineEntityLanguagesEvent>(OnLanguageApply);
+            SubscribeLocalEvent<ZombieComponent, DetermineEntityLanguagesEvent>(OnLanguageApply, after: new[] { typeof(TranslatorSystem), typeof(TranslatorImplantSystem) });
             SubscribeLocalEvent<ZombieComponent, ComponentShutdown>(OnShutdown);
             // more goob something something unzombify this shit needs cleanup
             SubscribeLocalEvent<ZombieComponent, EntityUnZombifiedEvent>(OnUnZombifyEvent);
@@ -334,10 +334,8 @@ namespace Content.Server.Zombies
                     _damageable.TryChangeDamage(args.User, entity.Comp.HealingOnBite, true, false);
 
                     // If we cannot infect the living target, the zed will just heal itself.
-                    if (HasComp<ZombieImmuneComponent>(uid) || cannotSpread ||
-                        !_random.Prob(GetZombieInfectionChance(uid, entity.Comp)))
+                    if (HasComp<ZombieImmuneComponent>(uid) || cannotSpread || !_random.Prob(GetZombieInfectionChance(uid, entity.Comp)))
                         continue;
-
 
                     if (TryComp<BlockingUserComponent>(entity, out var blockingUser) &&
                         IsUserBlocking(

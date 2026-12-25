@@ -10,3 +10,17 @@
   - type: ConditionalSpawner
     prototypes:
     - MobGoidaBot
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobHygieneBot
+  name: hygienebot spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Goobstation/Mobs/Silicon/Bots/hygienebot.rsi
+      state: hygienebot
+  - type: ConditionalSpawner
+    prototypes:
+    - MobHygieneBot

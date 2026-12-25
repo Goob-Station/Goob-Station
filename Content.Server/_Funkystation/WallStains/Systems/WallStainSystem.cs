@@ -8,7 +8,7 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reaction;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.DoAfter;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Fluids;
 using Content.Shared.Fluids.Components;
 using Content.Shared.Forensics.Components;
@@ -66,7 +66,7 @@ public sealed partial class WallStainSystem : EntitySystem
         _stainCleanEffectEntry = new Shared.Chemistry.Reaction.ReactiveReagentEffectEntry()
         {
             Methods = [ReactionMethod.Touch],
-            Reagents = ["SpaceCleaner", "Bleach"],
+            Reagents = new(CleaningReagents), // Goob
             Effects = [new CleanWallStainReaction()]
         };
 
@@ -122,6 +122,20 @@ public sealed partial class WallStainSystem : EntitySystem
 
     private FixedPoint2 ApplyStainToWall(EntityUid wallUid, Solution solution, Vector2i direction, float fraction = 1.0f)
     {
+        var added = StainWall(wallUid, solution, direction, fraction, out var stain); // Goob
+        if (added.Volume > FixedPoint2.Zero) // Goob
+        {
+            var ev = new WallStainSplashedEvent(added);
+            RaiseLocalEvent(stain, ref ev);
+        }
+
+        return added.Volume; // Goob
+    }
+
+    public Solution StainWall(EntityUid wallUid, Solution solution, Vector2i direction, float fraction, out EntityUid stainUid) // Goob
+    {
+        var added = new Solution(); // Goob
+        solution = Rinse(solution); // Goob
         EnsureComp<StainedWallComponent>(wallUid);
 
         var reactive = EnsureComp<ReactiveComponent>(wallUid);
@@ -129,7 +143,7 @@ public sealed partial class WallStainSystem : EntitySystem
         if (!reactive.Reactions.Contains(_stainCleanEffectEntry))
             reactive.Reactions.Add(_stainCleanEffectEntry);
 
-        var stainUid = EntityUid.Invalid;
+        stainUid = EntityUid.Invalid; // Goob
         WallStainComponent? stainComp = null;
 
         var children = Transform(wallUid).ChildEnumerator;
@@ -160,19 +174,17 @@ public sealed partial class WallStainSystem : EntitySystem
 
             stainComp = Comp<WallStainComponent>(stainUid);
             stainComp.Direction = direction;
-            stainComp.SplatSeed = _random.Next();
             Dirty(stainUid, stainComp);
         }
 
-        var actualTransfer = FixedPoint2.Zero;
-
         if (stainComp != null && _solution.TryGetSolution(stainUid, stainComp.SolutionName, out var stainSolution))
         {
-            actualTransfer = FixedPoint2.Min(solution.Volume * fraction, stainComp.MaxStainVolume - stainSolution.Value.Comp.Solution.Volume);
+            var actualTransfer = FixedPoint2.Min(solution.Volume * fraction, stainComp.MaxStainVolume - stainSolution.Value.Comp.Solution.Volume);
 
             if (actualTransfer > 0)
             {
                 var split = solution.Clone().SplitSolution(actualTransfer);
+                added = split; // Goob
                 _solution.TryAddSolution(stainSolution.Value, split);
 
                 var wallForensics = EnsureComp<ForensicsComponent>(wallUid);
@@ -181,8 +193,7 @@ public sealed partial class WallStainSystem : EntitySystem
             }
         }
 
-        UpdateVisuals(stainUid, stainComp);
-        return actualTransfer;
+        return added; // Goob
     }
 
     private void OnSpillableAfterInteract(EntityUid uid, SpillableComponent component, AfterInteractEvent args)
@@ -299,7 +310,7 @@ public sealed partial class WallStainSystem : EntitySystem
         args.Handled = true;
         _popup.PopupEntity(Loc.GetString("wall-stain-cleaning-success"), uid, args.User);
 
-        RaiseLocalEvent(uid, new CleanWallStainsEvent(transformToWater: false));
+        RaiseLocalEvent(uid, new CleanWallStainsEvent(transformToWater: HasComp<AbsorbentComponent>(args.Used))); // Goob
     }
 
     private void OnCleanEvent(EntityUid uid, StainedWallComponent component, CleanWallStainsEvent args)
@@ -316,8 +327,9 @@ public sealed partial class WallStainSystem : EntitySystem
                 if (totalVolume <= 0)
                     continue;
                 _solution.RemoveAllSolution(solComp.Value);
-                _solution.TryAddReagent(solComp.Value, WaterReagent, totalVolume, out _);
-                UpdateVisuals(child, stain);
+                _solution.TryAddReagent(solComp.Value, WaterReagent, FixedPoint2.Max(totalVolume, MinWashVolume), out _); // Goob
+                var washed = new WallStainWashedEvent(solComp.Value.Comp.Solution); // Goob
+                RaiseLocalEvent(child, ref washed); // Goob
             }
 
             if (TryComp<ForensicsComponent>(uid, out var forensics))
@@ -346,21 +358,6 @@ public sealed partial class WallStainSystem : EntitySystem
     private bool IsCleaningTool(EntityUid uid)
     {
         return HasComp<AbsorbentComponent>(uid) || _tag.HasTag(uid, SoapTag);
-    }
-
-    private void UpdateVisuals(EntityUid uid, WallStainComponent? comp = null)
-    {
-        if (!Resolve(uid, ref comp))
-            return;
-
-        if (!_solution.TryGetSolution(uid, comp.SolutionName, out _, out var solution))
-            return;
-
-        var color = solution.GetColor(ProtoMan);
-        comp.Color = color.WithAlpha(color.A * 0.6f);
-        comp.StainState = solution.ContainsPrototype(WaterReagent) || solution.ContainsPrototype(SpaceCleanerReagent) ? "drip" : "splatter";
-        comp.FillLevel = comp.MaxStainVolume > 0 ? (float) (solution.Volume / comp.MaxStainVolume) : 0f;
-        Dirty(uid, comp);
     }
 
     public override void Update(float frameTime)
@@ -407,7 +404,9 @@ public sealed partial class WallStainSystem : EntitySystem
                 }
 
                 _solution.UpdateChemicals(solComp.Value);
-                UpdateVisuals(uid, stain);
+                var left = solution.GetTotalPrototypeQuantity(WaterReagent, SpaceCleanerReagent); // Goob
+                var evaporated = new WallStainEvaporatedEvent(left.Float() / (waterQty + cleanerQty).Float()); // Goob
+                RaiseLocalEvent(uid, ref evaporated); // Goob
             }
 
             if (solution.Volume > 0)

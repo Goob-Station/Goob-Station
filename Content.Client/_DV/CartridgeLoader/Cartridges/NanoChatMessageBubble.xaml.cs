@@ -37,6 +37,8 @@ public sealed partial class NanoChatMessageBubble : BoxContainer
         MessageText.Text = FormattedMessage.EscapeText(message.Content); // Goob Sanitize Text
         MessageText.Modulate = TextColor;
 
+        GoobApplyTransfer(message, isOwnMessage); // Goob
+
         // Show delivery failed text if needed (only for own messages)
         DeliveryFailedLabel.Visible = isOwnMessage && message.DeliveryFailed;
         if (DeliveryFailedLabel.Visible)

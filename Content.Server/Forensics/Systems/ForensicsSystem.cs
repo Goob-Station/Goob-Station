@@ -27,6 +27,7 @@ using Robust.Shared.Utility;
 using Content.Shared.Hands.Components;
 using Content.Shared.Inventory.Events;
 using Robust.Shared.Timing; // Goobstation
+using Content.Goobstation.Common.Forensics; // Goob
 
 namespace Content.Server.Forensics
 {
@@ -248,6 +249,11 @@ namespace Content.Server.Forensics
         /// <returns>True if the target can be cleaned and has some sort of DNA or fingerprints / fibers and false otherwise.</returns>
         public bool TryStartCleaning(Entity<CleansForensicsComponent> cleanForensicsEntity, EntityUid user, EntityUid target)
         {
+            var cleanable = new ForensicsCleanableEvent(); // Goob
+            RaiseLocalEvent(target, ref cleanable); // Goob
+            if (cleanable.Cleanable) // Goob
+                EnsureComp<ForensicsComponent>(target); // Goob
+
             if (!TryComp<ForensicsComponent>(target, out var forensicsComp))
             {
                 _popupSystem.PopupEntity(Loc.GetString("forensics-cleaning-cannot-clean", ("target", target)), user, user, PopupType.MediumCaution);
@@ -257,7 +263,7 @@ namespace Content.Server.Forensics
             var totalPrintsAndFibers = forensicsComp.Fingerprints.Count + forensicsComp.Fibers.Count;
             var hasRemovableDNA = forensicsComp.DNAs.Count > 0 && forensicsComp.CanDnaBeCleaned;
 
-            if (hasRemovableDNA || totalPrintsAndFibers > 0)
+            if (hasRemovableDNA || totalPrintsAndFibers > 0 || cleanable.Cleanable) // Goob
             {
                 var cleanDelay = cleanForensicsEntity.Comp.CleanDelay;
                 if (HasComp<ScentComponent>(target)) // EinsteinEngines

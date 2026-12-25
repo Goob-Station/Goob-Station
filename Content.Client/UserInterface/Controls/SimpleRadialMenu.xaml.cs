@@ -62,6 +62,7 @@ public sealed partial class SimpleRadialMenu : RadialMenu
             Visible = true
         };
         rootControlChildren.Add(rootContainer);
+        RootLayer = rootContainer; // Goob
 
         foreach (var model in models)
         {

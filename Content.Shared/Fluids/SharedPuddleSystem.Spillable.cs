@@ -9,7 +9,7 @@ using Content.Shared.CombatMode.Pacification;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Fluids.Components;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Nutrition.EntitySystems;
@@ -169,6 +169,9 @@ public abstract partial class SharedPuddleSystem
                 $"{ToPrettyString(args.User):actor} "
                 + $"splashed {SharedSolutionContainerSystem.ToPrettyString(splitSolution):solution} "
                 + $"from {ToPrettyString(entity.Owner):entity} onto {ToPrettyString(hit):target}");
+
+            var splashedEv = new SolutionSplashedOnEvent(args.User, entity.Owner, hit, splitSolution); // Goob
+            RaiseLocalEvent(ref splashedEv); // Goob
 
             Reactive.DoEntityReaction(hit, splitSolution, ReactionMethod.Touch);
 

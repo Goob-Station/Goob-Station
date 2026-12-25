@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/mob/inhands/items/food_lefthand.dmi | Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/mob/inhands/items/food_righthand.dmi | Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/obj/food/meat.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "american_sausage"
+    },
+    {
+      "name": "beef_wellington"
+    },
+    {
+      "name": "beef_wellington_slice"
+    },
+    {
+      "name": "beefstroganoff"
+    },
+    {
+      "name": "birdsteak"
+    },
+    {
+      "name": "chicken_meatball"
+    },
+    {
+      "name": "chicken_patty"
+    },
+    {
+      "name": "crabrangoon"
+    },
+    {
+      "name": "cutlet"
+    },
+    {
+      "name": "danish_hotdog"
+    },
+    {
+      "name": "doubleratkebab"
+    },
+    {
+      "name": "fiestaskewer"
+    },
+    {
+      "name": "fishandchips"
+    },
+    {
+      "name": "fishfingers"
+    },
+    {
+      "name": "fishfry"
+    },
+    {
+      "name": "full_roast"
+    },
+    {
+      "name": "full_roast_lizzy"
+    },
+    {
+      "name": "full_roast_tofu"
+    },
+    {
+      "name": "hotdog"
+    },
+    {
+      "name": "kebab"
+    },
+    {
+      "name": "khinkali"
+    },
+    {
+      "name": "korta_wellington"
+    },
+    {
+      "name": "korta_wellington_slice"
+    },
+    {
+      "name": "meatball"
+    },
+    {
+      "name": "meatball-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "meatball-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "meatloaf"
+    },
+    {
+      "name": "meatloaf_slice"
+    },
+    {
+      "name": "meatsteak"
+    },
+    {
+      "name": "meatsteak_old"
+    },
+    {
+      "name": "patty"
+    },
+    {
+      "name": "pineapple_skewer"
+    },
+    {
+      "name": "ratkebab"
+    },
+    {
+      "name": "raw_meatball"
+    },
+    {
+      "name": "raw_meatloaf"
+    },
+    {
+      "name": "raw_patty"
+    },
+    {
+      "name": "raw_sausage"
+    },
+    {
+      "name": "rawcutlet"
+    },
+    {
+      "name": "roast_slice"
+    },
+    {
+      "name": "roast_slice_lizzy"
+    },
+    {
+      "name": "roast_slice_tofu"
+    },
+    {
+      "name": "sausage"
+    },
+    {
+      "name": "sweet_and_sour_meatballs"
+    }
+  ]
+}

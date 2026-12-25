@@ -1032,7 +1032,7 @@
     node: meat steak
   - type: FoodSequenceElement
     entries:
-      Burger: MeatSteak
+      Burger: MeatSteakBurger
       Taco: MeatSteak
   - type: Item
     storedOffset: -2,1
@@ -1554,7 +1554,6 @@
   - type: FoodSequenceElement
     entries:
       Burger: MeatPatty
-      Taco: MeatPatty
   - type: Item
     size: Tiny
     shape:
@@ -2095,7 +2094,7 @@
     node: cutlet
   - type: FoodSequenceElement
     entries:
-      Burger: MeatCutlet
+      Burger: MeatCutletBurger
       Taco: MeatCutlet
   - type: Item
     size: Tiny
@@ -2223,7 +2222,7 @@
     node: chicken cutlet
   - type: FoodSequenceElement
     entries:
-      Burger: ChickenCutlet
+      Burger: ChickenCutletBurger
       Taco: ChickenCutlet
   - type: Item
     size: Tiny
@@ -2265,7 +2264,7 @@
     node: duck cutlet
   - type: FoodSequenceElement
     entries:
-      Burger: DuckCutlet
+      Burger: DuckCutletBurger
       Taco: DuckCutlet
   - type: Item
     size: Tiny
@@ -2390,7 +2389,7 @@
     node: xeno cutlet
   - type: FoodSequenceElement
     entries:
-      Burger: XenoCutlet
+      Burger: XenoCutletBurger
       Taco: XenoCutlet
 
   - type: Item
@@ -2434,8 +2433,8 @@
     node: dragon cutlet
   - type: FoodSequenceElement
     entries:
-      Burger: DragonSteak
-      Taco: DragonSteak
+      Burger: DragonCutletBurger
+      Taco: DragonCutlet
   - type: Item
     size: Tiny
     shape:

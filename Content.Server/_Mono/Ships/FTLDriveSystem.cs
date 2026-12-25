@@ -35,7 +35,7 @@ public sealed class FTLDriveSystem : EntitySystem
         UpdateFtlDrives((grid.Value, ftl));
     }
 
-    private void OnShutdown(EntityUid uid, FTLDriveGeneratorComponent generatorComponent, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, FTLDriveGeneratorComponent generatorComponent, ref ComponentShutdown args)
     {
         var grid = Transform(uid).GridUid;
         if (!TryComp(grid, out FTLDriveComponent? ftl))

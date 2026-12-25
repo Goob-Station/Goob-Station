@@ -58,6 +58,11 @@
     - id: FishSilver
     - id: FishTropicalSun
     - id: FishTropical
+    - id: FishArmorfish
+    - id: FishGunnerJellyfish
+    - id: FishSquid
+    - id: FishMoonfish
+      weight: 0.5
 
 # Items from Water
 - type: entityTable

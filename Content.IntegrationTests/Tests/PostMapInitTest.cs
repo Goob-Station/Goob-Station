@@ -88,6 +88,7 @@ namespace Content.IntegrationTests.Tests
             "/Maps/_Goobstation/cluster.yml",
             "/Maps/_Goobstation/amber.yml",
             "/Maps/_Goobstation/kettle.yml",
+            "/Maps/_Goobstation/submarine.yml",
             "/Maps/_Goobstation/lambda.yml",
             "/Maps/_Goobstation/leonid.yml",
             "/Maps/_Goobstation/Nonstations/wizden.yml", // Obviously
@@ -147,8 +148,9 @@ namespace Content.IntegrationTests.Tests
             "Reach",
             "Saltern",
             "Serpentcrest",
-			"Shoukou",
+            "Shoukou",
             "Snowball",
+            "Submarine",
             "TestTeg",        // Dev map
             "Train"           // Not in pool
             // Goob end
@@ -161,12 +163,12 @@ namespace Content.IntegrationTests.Tests
               "Atlas",
               "Bagel",
              //  "Barratry", kill memory concerns
-            //"Box",            // Not in pool
+              "Box",            // Not in pool
               "CentComm",      // CentComm
               "Chloris",
               "Cluster",
               "Cog",
-            //"Core",           // Not in pool.
+              "Core",           // Not in pool.
               "Delta",
               "Dev",            // Dev map
             //"dm01-entryway",  // Deathmatch
@@ -184,6 +186,7 @@ namespace Content.IntegrationTests.Tests
             //"MeteorArena",    // Deathmatch
             //  "Oasis",        // kill due to memory
               "OasisHighPop",
+              "Submarine",
               "Omega",
               "Origin",
             //"OriginHighPop",  //Not in pool
@@ -193,7 +196,8 @@ namespace Content.IntegrationTests.Tests
               "Reach",
               "Saltern",
               "Serpentcrest",
-			  "Shoukou",
+              "Shoukou",
+              "Submarine",
              // "Snowball", // fuck off not in pool
         };
         // Goobstation edit end
@@ -410,7 +414,7 @@ namespace Content.IntegrationTests.Tests
             HashSet<EntProtoId> unusedExemptions = DoNotMapWhitelistSpecific.TryGetValue(map.ToString(), out var exemptions) ? new(exemptions) : [];
             Assert.Multiple(() =>
             {
-                foreach (var yamlEntity in (YamlSequenceNode)yamlEntities)
+                foreach (var yamlEntity in (YamlSequenceNode) yamlEntities)
                 {
                     var protoId = yamlEntity["proto"].AsString();
 
@@ -597,7 +601,7 @@ namespace Content.IntegrationTests.Tests
 #nullable enable
             while (queryPoint.MoveNext(out T? comp, out var xform))
             {
-                var spawner = (ISpawnPoint)comp;
+                var spawner = (ISpawnPoint) comp;
 
                 if (spawner.SpawnType is not SpawnPointType.LateJoin
                     || xform.GridUid == null

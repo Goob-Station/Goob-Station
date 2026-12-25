@@ -43,7 +43,7 @@ public sealed class VelocityModifierContactsSystem : EntitySystem
         _toUpdate.Clear();
     }
 
-    private void OnShutdown(EntityUid uid, VelocityModifierContactsComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, VelocityModifierContactsComponent component, ref ComponentShutdown args)
     {
         if (!TryComp(uid, out PhysicsComponent? phys))
             return;

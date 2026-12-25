@@ -4,6 +4,7 @@ using Content.Server.Fluids.Components;
 using Content.Shared._Funkystation.WallStains; // Goob
 using Content.Server.Spreader;
 using Content.Goobstation.Common.Footprints;
+using Content.Goobstation.Shared.Splatter; // Goob
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
@@ -11,7 +12,7 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reaction;
 using Content.Shared.Database;
 using Content.Shared.Effects;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Fluids;
 using Content.Shared.Fluids.Components;
@@ -445,6 +446,12 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
         if (solution.Volume == 0)
             return false;
 
+        var splashEv = new SplashSpillEvent(entity, coordinates, solution); // Goob
+        RaiseLocalEvent(ref splashEv); // Goob
+
+        if (solution.Volume == 0) // Goob
+            return false; // Goob
+
         var spilled = solution.SplitSolution(solution.Volume);
         var targets = new List<EntityUid>();
         var reactive = new HashSet<Entity<ReactiveComponent>>();
@@ -561,6 +568,7 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
         var puddleQuery = GetEntityQuery<PuddleComponent>();
         var sparklesQuery = GetEntityQuery<EvaporationSparkleComponent>();
         var footprintQuery = GetEntityQuery<FootprintComponent>(); // Corvax-Next-Footprints
+        var splatterQuery = GetEntityQuery<SplatterComponent>(); // Goob
 
         while (anchored.MoveNext(out var ent))
         {
@@ -575,7 +583,7 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
                 continue;
 
             // Corvax-Next-Footprints-Start
-            if (footprintQuery.HasComp(ent))
+            if (footprintQuery.HasComp(ent) || splatterQuery.HasComp(ent)) // Goob
                 continue;
             // Corvax-Next-Footprints-End
 
@@ -614,6 +622,7 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
         var anc = _map.GetAnchoredEntitiesEnumerator(tile.GridUid, grid, tile.GridIndices);
         var puddleQuery = GetEntityQuery<PuddleComponent>();
         var footprintQuery = GetEntityQuery<FootprintComponent>(); // Corvax-Next-Footprints
+        var splatterQuery = GetEntityQuery<SplatterComponent>(); // Goob
 
         while (anc.MoveNext(out var ent))
         {
@@ -621,7 +630,7 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
                 continue;
 
             // Corvax-Next-Footprints-Start
-            if (footprintQuery.HasComponent(ent.Value))
+            if (footprintQuery.HasComponent(ent.Value) || splatterQuery.HasComponent(ent.Value)) // Goob
                 continue;
             // Corvax-Next-Footprints-End
 

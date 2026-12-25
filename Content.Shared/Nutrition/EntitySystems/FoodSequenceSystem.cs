@@ -20,7 +20,7 @@ using Content.Shared.Interaction.Components; // Goobstation - anythingburgers
 
 namespace Content.Shared.Nutrition.EntitySystems;
 
-public sealed class FoodSequenceSystem : SharedFoodSequenceSystem
+public sealed partial class FoodSequenceSystem : SharedFoodSequenceSystem // Goob
 {
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
@@ -49,11 +49,10 @@ public sealed class FoodSequenceSystem : SharedFoodSequenceSystem
              || HasComp<UnremoveableComponent>(args.Used)) // Goobstation - Prevent burgering unremovable items
              return; // Prevent Backpacks/Pet Carriers
 
-         if (ent.Comp.AcceptAll) // Goobstation - anythingburgers
-             EnsureComp<FoodSequenceElementComponent>(args.Used);
-
-         if (TryComp<FoodSequenceElementComponent>(args.Used, out var sequenceElement) && HasComp<ItemComponent>(args.Used) && !HasComp<FoodSequenceStartPointComponent>(args.Used)) // Goobstation - anythingburgers - no non items allowed! otherwise you can grab players and lockers and such and add them to burgers
+         if (TryComp<FoodSequenceElementComponent>(args.Used, out var sequenceElement) && TryGetEntry(ent.Comp, sequenceElement, out _)) // Goob
              args.Handled = TryAddFoodElement(ent, (args.Used, sequenceElement), args.User);
+         else if (CanAddAnything(ent, args.Used)) // Goob
+             args.Handled = TryAddAnything(ent, args.Used, args.User); // Goob
     }
 
     private void OnIngredientAdded(Entity<FoodMetamorphableByAddingComponent> ent, ref FoodSequenceIngredientAddedEvent args)
@@ -137,7 +136,7 @@ public sealed class FoodSequenceSystem : SharedFoodSequenceSystem
         // <Trauma>
         // i cba making my own fixes for this
         //looking for a suitable FoodSequence prototype
-        if (!element.Comp1.Entries.TryGetValue(start.Comp.Key, out var elementProto))
+        if (!TryGetEntry(start.Comp, element.Comp1, out var elementProto)) // Goob
             return false;
 
         if (!_proto.Resolve(elementProto, out var elementIndexed))
@@ -159,14 +158,21 @@ public sealed class FoodSequenceSystem : SharedFoodSequenceSystem
         }
 
         //Generate new visual layer
-        var flip = start.Comp.AllowHorizontalFlip && _random.Prob(0.5f);
+        var canFlip = start.Comp.AllowHorizontalFlip && elementIndexed.CanFlip;
+        var flip = canFlip && _random.Prob(0.5f);
+
+        var offset = elementIndexed.Offset;
+        if (elementIndexed.UseRandomOffset)
+            offset += _random.NextVector2Box(start.Comp.MinLayerOffset.X, start.Comp.MinLayerOffset.Y, start.Comp.MaxLayerOffset.X, start.Comp.MaxLayerOffset.Y);
+
         var layer = new FoodSequenceVisualLayer(elementIndexed,
             _random.Pick(elementIndexed.Sprites),
             new Vector2(flip ? -elementIndexed.Scale.X : elementIndexed.Scale.X, elementIndexed.Scale.Y),
-            new Vector2(
-                _random.NextFloat(start.Comp.MinLayerOffset.X, start.Comp.MaxLayerOffset.X),
-                _random.NextFloat(start.Comp.MinLayerOffset.Y, start.Comp.MaxLayerOffset.Y))
-        );
+            offset
+        ) { Color = elementIndexed.Color }; // Goob
+
+        if (start.Comp.UseItemNames && !elementIndexed.Final) // Goob
+            layer.Name = Name(element); // Goob
 
         start.Comp.FoodLayers.Add(layer);
         Dirty(start);
@@ -192,6 +198,12 @@ public sealed class FoodSequenceSystem : SharedFoodSequenceSystem
     {
         if (start.Comp.NameGeneration is null)
             return;
+
+        if (start.Comp.AcceptAll || start.Comp.UseItemNames) // Goob
+        {
+            UpdateAnythingName(start);
+            return;
+        }
 
         var content = new StringBuilder();
         var separator = "";
@@ -291,42 +303,5 @@ public sealed class FoodSequenceSystem : SharedFoodSequenceSystem
         EnsureComp<TagComponent>(start);
 
         _tag.TryAddTags(start, elementTags.Tags);
-    }
-
-    private void UpdateFoodSize(Entity<FoodSequenceStartPointComponent> start) // Goobstation - anythingburgers dynamic item size
-    {
-        var increment = (start.Comp.FoodLayers.Count / 2);
-
-        if (HasComp<ItemComponent>(start))
-        {
-            var sizeMap = new Dictionary<int, string>
-            {
-                { 1, "Small" },
-                { 2, "Normal" },
-                { 3, "Large" },
-                { 4, "Huge" },
-                { 5, "Ginormous" }
-            };
-
-            if (sizeMap.ContainsKey(increment))
-            {
-                _item.SetSize(start, sizeMap[increment]);
-            }
-            else if (increment == 6)
-            {
-                _transform.DropNextTo(start.Owner, start.Owner);
-                RemComp<ItemComponent>(start);
-            }
-
-            _item.SetShape(start, new List<Box2i> { new Box2i(0, 0, 1, increment) });
-        }
-        // todo goob refactor this or move GravityWellComponent to shared
-        // This kinda works but the teleport afterwards is kinda ass so replace or kill
-        // you cant do this anyway with most things due to limit on stacking
-        else if (increment >= 8) {
-            EnsureComp<SpawnGravityWellComponent>(start, out var gravityWell);
-            gravityWell.MaxRange = (float)Math.Sqrt(increment/4);
-            gravityWell.BaseRadialAcceleration = (float)Math.Sqrt(increment/4);
-        }
     }
 }

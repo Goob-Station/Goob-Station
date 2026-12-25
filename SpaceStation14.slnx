@@ -42,7 +42,7 @@
   <Project Path="Content.Goobstation.Shared/Content.Goobstation.Shared.csproj" />
   <Project Path="Content.Goobstation.Client/Content.Goobstation.Client.csproj" />
   <Project Path="Content.Goobstation.Common/Content.Goobstation.Common.csproj" />
-  <Project Path="Content.Goobstation.Maths/Content.Goobstation.Maths.csproj" />
+  <Project Path="Content.Common/Content.Common.csproj" />
   <Project Path="Content.Goobstation.UIKit/Content.Goobstation.UIKit.csproj" />
   <Project Path="Content.ModuleManager/Content.ModuleManager.csproj" />
   <!-- </Goob End> -->
@@ -83,12 +83,6 @@
     <File Path="RobustToolbox/MSBuild/Robust.Properties.targets" />
     <File Path="RobustToolbox/MSBuild/Robust.Trimming.targets" />
     <File Path="RobustToolbox/MSBuild/XamlIL.targets" />
-  </Folder>
-  <Folder Name="/RobustToolbox/NetSerializer/">
-    <Project Path="RobustToolbox/NetSerializer/NetSerializer/NetSerializer.csproj">
-      <BuildType Solution="DebugOpt|*" Project="Debug" />
-      <BuildType Solution="Tools|*" Project="Release" />
-    </Project>
   </Folder>
   <Folder Name="/RobustToolbox/Project Files/">
     <File Path="RobustToolbox/Directory.Build.props" />

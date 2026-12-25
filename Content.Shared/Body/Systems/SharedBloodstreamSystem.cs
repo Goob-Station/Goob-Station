@@ -1,6 +1,6 @@
 using Content.Goobstation.Common.Bloodstream;
 using Content.Goobstation.Common.CCVar; // Goobstation
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared._Shitmed.Body;
 using Content.Shared._Shitmed.Damage;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness;
@@ -287,7 +287,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
         if (TryComp<BodyComponent>(ent, out var body) && body.BodyType == BodyType.Simple) // Goobstation
             TryModifyBleedAmount(ent.AsNullable(), totalFloat); // Goobstation - do not apply base bleed to woundmed supported bodies
 
-        SplatterBloodOnWalls(ent, totalFloat); // Goob
+        SplatterBloodOnWalls(ent, totalFloat, damage.GetTotal().Float(), args.Origin); // Goob
 
         /// Critical hit. Causes target to lose blood, using the bleed rate modifier of the weapon, currently divided by 5
         /// The crit chance is currently the bleed rate modifier divided by 25.
@@ -647,7 +647,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
             SolutionContainer.RemoveAllSolution(ent.Comp.TemporarySolution.Value);
         }
 
-        RaiseSplashOnWall(Transform(ent).Coordinates, tempSol.Clone()); // Goob
+        OnAllSolutionsSpilled(ent.Owner, tempSol); // Goob
         _puddle.TrySpillAt(ent, tempSol, out _);
     }
 

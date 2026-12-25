@@ -32,6 +32,7 @@
     - BaseStationDeliveries
     - BaseStationWizardTarget # Goobstation
     - DistantGridsDeepSpace # Goobstation
+    - BaseStationEconomy # Goobstation
   categories: [ HideSpawnMenu ]
   components:
     - type: Transform

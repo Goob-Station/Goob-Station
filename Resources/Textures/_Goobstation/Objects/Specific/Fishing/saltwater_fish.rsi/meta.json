@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/mob/inhands/fish_lefthand.dmi | Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/mob/inhands/fish_righthand.dmi | Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/obj/aquarium/fish.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "armorfish"
+    },
+    {
+      "name": "bulky-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "bulky-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "gunner_jellyfish"
+    },
+    {
+      "name": "moonfish"
+    },
+    {
+      "name": "normal-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "normal-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "small-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "small-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "squid"
+    }
+  ]
+}

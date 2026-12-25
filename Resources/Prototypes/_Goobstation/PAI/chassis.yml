@@ -1,0 +1,133 @@
+- type: paiChassis
+  id: Bat
+  name: pai-chassis-bat
+  state: bat
+  restState: bat_rest
+
+- type: paiChassis
+  id: Butterfly
+  name: pai-chassis-butterfly
+  state: butterfly
+  restState: butterfly_rest
+
+- type: paiChassis
+  id: Cat
+  name: pai-chassis-cat
+  state: cat
+  restState: cat_rest
+  carriable: true
+  heldPrefix: cat
+
+- type: paiChassis
+  id: Chicken
+  name: pai-chassis-chicken
+  state: chicken
+  movingState: chicken_moving
+  restState: chicken_rest
+
+- type: paiChassis
+  id: Corgi
+  name: pai-chassis-corgi
+  state: corgi
+  restState: corgi_rest
+
+- type: paiChassis
+  id: Crow
+  name: pai-chassis-crow
+  state: crow
+  movingState: crow_moving
+  restState: crow_rest
+  carriable: true
+  heldPrefix: crow
+
+- type: paiChassis
+  id: Duffel
+  name: pai-chassis-duffel
+  state: duffel
+  restState: duffel_rest
+  carriable: true
+  heldPrefix: duffel
+
+- type: paiChassis
+  id: Fox
+  name: pai-chassis-fox
+  state: fox
+  restState: fox_rest
+
+- type: paiChassis
+  id: Frog
+  name: pai-chassis-frog
+  state: frog
+  movingState: frog_moving
+  restState: frog_rest
+  carriable: true
+  heldPrefix: frog
+
+- type: paiChassis
+  id: Hawk
+  name: pai-chassis-hawk
+  state: hawk
+  restState: hawk_rest
+
+- type: paiChassis
+  id: Kitten
+  name: pai-chassis-kitten
+  state: kitten
+  restState: kitten_rest
+  carriable: true
+  heldPrefix: cat
+
+- type: paiChassis
+  id: Lizard
+  name: pai-chassis-lizard
+  state: lizard
+  restState: lizard_rest
+
+- type: paiChassis
+  id: Monkey
+  name: pai-chassis-monkey
+  state: monkey
+  restState: monkey_rest
+  carriable: true
+  heldPrefix: monkey
+
+- type: paiChassis
+  id: Mouse
+  name: pai-chassis-mouse
+  state: mouse
+  restState: mouse_rest
+  carriable: true
+  heldPrefix: mouse
+
+- type: paiChassis
+  id: Puppy
+  name: pai-chassis-puppy
+  state: puppy
+  restState: puppy_rest
+  carriable: true
+  heldPrefix: puppy
+
+- type: paiChassis
+  id: Rabbit
+  name: pai-chassis-rabbit
+  state: rabbit
+  restState: rabbit_rest
+  carriable: true
+  heldPrefix: rabbit
+
+- type: paiChassis
+  id: Repairbot
+  name: pai-chassis-repairbot
+  state: repairbot
+  movingState: repairbot_moving
+  restState: repairbot_rest
+  carriable: true
+  heldPrefix: repairbot
+
+- type: paiChassis
+  id: Spider
+  name: pai-chassis-spider
+  state: spider
+  restState: spider_rest
+  carriable: true
+  heldPrefix: spider

@@ -57,3 +57,26 @@
     - SecurityClown
     - PartyMaker
     - CommandMaid
+
+- type: entityTable
+  id: FestiveEventTable
+  table: !type:GroupSelector
+    children:
+    - !type:GroupSelector
+      children:
+      - id: SantaClausSpawn
+      conditions:
+      - !type:HolidayTableCondition
+        holidays: [ FestiveSeason ]
+      - !type:HolidayTableCondition # otherwise exclusives can spawn twice per shift on christmas
+        holidays: [ Christmas ]
+        invert: true
+    - !type:GroupSelector # Goobstation , Christmas Day events
+      children:
+      - id: SantaClausSpawnChristmasDay # has 25 weight on christmas day
+      conditions:
+      - !type:HolidayTableCondition
+        holidays: [ Christmas ]
+      - !type:HolidayTableCondition # otherwise exclusives can spawn twice per shift on christmas
+        holidays: [ FestiveSeason ]
+        invert: true

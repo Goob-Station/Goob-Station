@@ -59,6 +59,11 @@ public sealed partial class AudioTab : Control
             scale: ContentAudioSystem.LobbyMultiplier);
 
         Control.AddOptionPercentSlider(
+            GoobCVars.EventMusicVolume,
+            SliderVolumeEventMusic,
+            scale: 1f); // Goob
+
+        Control.AddOptionPercentSlider(
             CCVars.InterfaceVolume,
             SliderVolumeInterface,
             scale: ContentAudioSystem.InterfaceMultiplier);

@@ -179,7 +179,7 @@ public sealed class MovementModStatusSystem : EntitySystem
 
         status.Comp.SprintSpeedModifier = sprintSpeedModifier;
         status.Comp.WalkSpeedModifier = walkSpeedModifier;
-
+        Dirty(status); // Goobstation -Fixes
         _movementSpeedModifier.RefreshMovementSpeedModifiers(uid);
 
         // Goob edit start

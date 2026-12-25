@@ -157,6 +157,10 @@ public partial record struct FoodSequenceVisualLayer
     /// </summary>
     public EntProtoId? EntProto;
 
+    public string? Name; // Goob
+
+    public Color Color = Color.White; // Goob
+
     public FoodSequenceVisualLayer(ProtoId<FoodSequenceElementPrototype> proto,
         SpriteSpecifier? sprite,
         Vector2 scale,
