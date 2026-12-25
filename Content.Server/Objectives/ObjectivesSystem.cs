@@ -75,6 +75,7 @@ public sealed class ObjectivesSystem : SharedObjectivesSystem
     /// </summary>
     private void OnRoundEndText(RoundEndTextAppendEvent ev)
     {
+        var alreadyHandledMinds = new HashSet<EntityUid>(); // Goob - for below fix
         // go through each gamerule getting data for the roundend summary.
         var summaries = new Dictionary<string, Dictionary<string, Dictionary<string, List<(EntityUid, string)>>>>();
         var query = EntityQueryEnumerator<GameRuleComponent>();
@@ -87,6 +88,8 @@ public sealed class ObjectivesSystem : SharedObjectivesSystem
             RaiseLocalEvent(uid, ref info);
             if (info.Minds.Count == 0)
                 continue;
+
+            alreadyHandledMinds.UnionWith(info.Minds.Select(x => x.Item1)); // Goob - for below fix
 
             // first group the gamerules by their factions, for example 2 different dragons
             var agent = info.Faction ?? info.AgentName;
@@ -149,6 +152,22 @@ public sealed class ObjectivesSystem : SharedObjectivesSystem
                 ev.AddLine(result.AppendLine().ToString());
             }
         }
+
+        // Goob - start
+        // objectives without gamerule quickfix cuz above is slop
+        // also shows crew purchasing shit
+        var query2 = EntityQueryEnumerator<MindComponent>();
+        while (query2.MoveNext(out var uid, out var mindComp))
+        {
+            if (alreadyHandledMinds.Contains(uid) || (mindComp.Objectives.Count == 0 && !HasComp<MindListingsComponent>(uid)))
+                continue;
+
+            var result = new StringBuilder();
+            var agentName = Loc.GetString("job-objectives-round-end-crew-name");
+            AddSummary(result, agentName, [(uid, mindComp.CharacterName ?? "Unknown")]);
+            ev.AddLine(result.AppendLine().ToString());
+        }
+        // Goob - end
     }
 
     private void AddSummary(StringBuilder result, string agent, List<(EntityUid, string)> minds)
@@ -181,7 +200,20 @@ public sealed class ObjectivesSystem : SharedObjectivesSystem
             var objectives = mind.Objectives;
             if (objectives.Count == 0)
             {
-                agentSummaries.Add((Loc.GetString("objectives-no-objectives", ("custody", custody), ("title", title), ("agent", agent)), 0f, 0));
+                // Goob - move around this for prepending
+                //agentSummaries.Add((Loc.GetString("objectives-no-objectives", ("custody", custody), ("title", title), ("agent", agent)), 0f, 0));
+
+                // Goobstation start
+                var summary = new StringBuilder();
+                summary.AppendLine(Loc.GetString("objectives-no-objectives", ("custody", custody), ("title", title), ("agent", agent)));
+
+                var evv = new PrependObjectivesSummaryTextEvent();
+                RaiseLocalEvent(mindId, ref evv);
+                if (evv.Text != string.Empty)
+                    summary.AppendLine(evv.Text);
+
+                agentSummaries.Add((summary.ToString(), 0, 0));
+                // Goobstation end
                 continue;
             }
 
