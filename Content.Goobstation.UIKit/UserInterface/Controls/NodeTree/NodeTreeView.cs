@@ -78,9 +78,12 @@ public sealed class NodeTreeView : Control
     private readonly HashSet<NodeTreeEdge> _prereqEdges = new();
     private readonly HashSet<NodeTreeEdge> _dependentEdges = new();
 
-    // Reusable vertex buffer for DrawThickLine: stackalloc (localloc) does not pass the
-    // content sandbox's IL verification, so a per-control buffer is used instead.
-    private readonly Vector2[] _thickLineQuad = new Vector2[6];
+    // Reusable vertex buffers for the edge-curve ribbon: stackalloc (localloc) does not pass the
+    // content sandbox's IL verification, so per-control buffers are used instead. The point buffer
+    // is sized for the maximum sampled segment count (NodeTreeCurves.MaxSegments); the ribbon
+    // buffer for six vertices per segment.
+    private readonly Vector2[] _curvePoints = new Vector2[NodeTreeCurves.MaxSegments + 1];
+    private readonly Vector2[] _curveQuads = new Vector2[NodeTreeCurves.MaxSegments * 6];
     private bool _dragging;
 
     public NodeTreeView()
@@ -283,9 +286,6 @@ public sealed class NodeTreeView : Control
 
         var thickness = MathF.Max(1f, EdgeThickness * UIScale * _zoom);
         var highlightThickness = MathF.Max(thickness, thickness * HighlightThicknessScale);
-        // Draw works in physical pixels (PixelCenter is physical), while _pan and Size are virtual.
-        var origin = (Size / 2 + _pan) * UIScale;
-
         // Two passes: regular edges first, highlighted chains last, so no other line can draw over
         // the highlight.
         for (var pass = 0; pass < 2; pass++)
@@ -301,27 +301,16 @@ public sealed class NodeTreeView : Control
                 if ((pass == 1) != highlighted)
                     continue;
 
-                // Draw the layout's own polyline — parent, routing waypoints, child — as straight
-                // segments. The elbow bends and lane offsets the renderer used to layer on top only
-                // ever added crossings the graph itself doesn't have.
                 var color = prereq
                     ? PrerequisiteHighlightColor
                     : dependent ? DependentHighlightColor : edge.Color;
                 var width = highlighted ? highlightThickness : thickness;
-                var previous = PixelCenter(edge.From);
-                if (edge.Waypoints is { Count: > 0 })
-                {
-                    // Every cross-rank edge bends through the layout's orthogonal channel route
-                    // instead of cutting across whole ranks.
-                    foreach (var waypoint in edge.Waypoints)
-                    {
-                        var next = origin + waypoint * Spacing * _zoom * UIScale;
-                        DrawThickLine(handle, previous, next, width, color);
-                        previous = next;
-                    }
-                }
 
-                DrawThickLine(handle, previous, PixelCenter(edge.To), width, color);
+                // Every edge is one cubic Bezier between the two node centers (NodeTreeCurves): both
+                // control points sit on the vertical through their endpoint, so an edge leaves and
+                // enters its nodes tangent to the rank axis and never shears across a rank. The
+                // layout's orthogonal waypoints are reference data for analysis, no longer drawn.
+                DrawEdgeCurve(handle, PixelCenter(edge.From), PixelCenter(edge.To), width, color);
             }
         }
     }
@@ -332,38 +321,47 @@ public sealed class NodeTreeView : Control
     }
 
     /// <summary>
-    /// Draws one edge segment as a screen-space quad oriented along the segment. An axis-aligned
-    /// bounding rect only works for the orthogonal runs of elbow routing; the straight segments
-    /// through the layout's waypoints are diagonal, and their bounding box would smear across
-    /// everything the segment spans.
+    /// Draws one edge as a cubic Bezier ribbon: samples the curve from <see cref="NodeTreeCurves"/>
+    /// into a triangle strip whose vertices are offset from the curve by the half-width along the
+    /// per-sample normal. Consecutive segments share their sample points exactly, so the stroke has
+    /// no segment seams at any zoom, and the whole edge is a single draw call.
     /// </summary>
-    private void DrawThickLine(DrawingHandleScreen handle, Vector2 from, Vector2 to, float thickness, Color color)
+    private void DrawEdgeCurve(DrawingHandleScreen handle, Vector2 from, Vector2 to, float thickness, Color color)
     {
-        var direction = to - from;
-        var length = direction.Length();
-        if (length < 0.0001f)
-            return;
+        var (c1, c2) = NodeTreeCurves.ControlPoints(from, to);
+        var segments = NodeTreeCurves.SegmentCount((to - from).Length());
+        var points = _curvePoints;
+        var quads = _curveQuads;
 
-        // Extend the quad by half the line width past both endpoints. Consecutive segments meet at
-        // waypoints, and without the overlap every 90° elbow leaves a sub-pixel notch on its outer
-        // corner that shimmers while the view is panned or zoomed. The extension is collinear with
-        // the segment, so straight runs are unaffected, and at the edge endpoints it tucks under
-        // the node icons drawn on top.
-        var unit = direction / length;
-        var start = from - unit * (thickness * 0.5f);
-        var end = to + unit * (thickness * 0.5f);
+        // Sample the curve once, then emit one quad per segment from consecutive samples.
+        for (var i = 0; i <= segments; i++)
+            points[i] = NodeTreeCurves.Evaluate(from, c1, c2, to, i / (float)segments);
 
-        // Perpendicular offset of half the line width at both ends of the segment.
-        var normal = new Vector2(-unit.Y, unit.X) * (thickness * 0.5f);
-        var quad = _thickLineQuad;
-        quad[0] = start + normal;
-        quad[1] = end + normal;
-        quad[2] = end - normal;
-        quad[3] = start + normal;
-        quad[4] = end - normal;
-        quad[5] = start - normal;
+        var half = thickness * 0.5f;
+        var v = 0;
+        for (var i = 0; i < segments; i++)
+        {
+            // Normal from the central difference of the neighbouring samples (one-sided at the
+            // ends), falling back to a vertical normal if the samples coincide (zero-length edge).
+            var tangent = points[i + 1] - points[Math.Max(i - 1, 0)];
+            if (tangent.LengthSquared() < 1e-8f)
+                tangent = new Vector2(0f, 1f);
+            var normal = new Vector2(-tangent.Y, tangent.X) / tangent.Length() * half;
 
-        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, quad, color);
+            var a = points[i] + normal;
+            var b = points[i] - normal;
+            var c = points[i + 1] + normal;
+            var d = points[i + 1] - normal;
+
+            quads[v++] = a;
+            quads[v++] = c;
+            quads[v++] = d;
+            quads[v++] = a;
+            quads[v++] = d;
+            quads[v++] = b;
+        }
+
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, quads.AsSpan(0, segments * 6), color);
     }
 
     protected override void KeyBindDown(GUIBoundKeyEventArgs args)
@@ -431,8 +429,9 @@ public sealed class NodeTreeEdge(Control from, Control to)
 
     /// <summary>
     /// Orthogonal route in grid units (the same space as node positions), computed by
-    /// <see cref="NodeTreeView.AutoLayout"/>. Null or empty means the edge is drawn as a plain
-    /// straight line between the two node centers.
+    /// <see cref="NodeTreeView.AutoLayout"/> and kept as reference data for analysis tooling.
+    /// The view no longer draws it: every edge is rendered as a cubic Bezier between the two node
+    /// centers (see <see cref="NodeTreeCurves"/>).
     /// </summary>
     public IReadOnlyList<Vector2>? Waypoints;
 }
