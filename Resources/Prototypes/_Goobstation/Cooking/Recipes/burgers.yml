@@ -1,0 +1,549 @@
+- type: mealRecipe
+  id: MealAssembleBurgerHuman
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerHuman
+  time: 3
+  complexity: 2
+  solids:
+    FoodBreadBun: 1
+    FoodPattyHuman: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerPlain
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerPlain
+  time: 3
+  complexity: 2
+  solids:
+    FoodMeatPattyCooked: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerCorgi
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerCorgi
+  time: 3
+  complexity: 2
+  solids:
+    FoodPattyCorgi: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerAppendix
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerAppendix
+  time: 3
+  complexity: 2
+  solids:
+    OrganHumanAppendix: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerBrain
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerBrain
+  time: 3
+  complexity: 2
+  solids:
+    OrganHumanBrain: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerXeno
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerXeno
+  time: 3
+  complexity: 3
+  solids:
+    FoodPattyXeno: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerBear
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerBear
+  time: 3
+  complexity: 3
+  solids:
+    FoodPattyBear: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerFish
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerFish
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadBun: 1
+    FoodCheeseSlice: 1
+  groups:
+    RawFish: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerTofu
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerTofu
+  time: 3
+  complexity: 2
+  solids:
+    FoodTofu: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerGhost
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerGhost
+  time: 3
+  complexity: 3
+  solids:
+    Ectoplasm: 1
+    FoodBreadBun: 1
+  reagents:
+    TableSalt: 2
+
+- type: mealRecipe
+  id: MealAssembleBurgerClown
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerClown
+  time: 3
+  complexity: 2
+  solids:
+    ClothingMaskClown: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerMime
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerMime
+  time: 3
+  complexity: 2
+  solids:
+    ClothingMaskMime: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerRed
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerRed
+  time: 3
+  complexity: 2
+  solids:
+    FoodMeatPattyCooked: 1
+    CrayonRed: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerOrange
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerOrange
+  time: 3
+  complexity: 2
+  solids:
+    FoodMeatPattyCooked: 1
+    CrayonOrange: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerYellow
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerYellow
+  time: 3
+  complexity: 2
+  solids:
+    FoodMeatPattyCooked: 1
+    CrayonYellow: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerGreen
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerGreen
+  time: 3
+  complexity: 2
+  solids:
+    FoodMeatPattyCooked: 1
+    CrayonGreen: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerBlue
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerBlue
+  time: 3
+  complexity: 2
+  solids:
+    FoodMeatPattyCooked: 1
+    CrayonBlue: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerPurple
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerPurple
+  time: 3
+  complexity: 2
+  solids:
+    FoodMeatPattyCooked: 1
+    CrayonPurple: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerBlack
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerBlack
+  time: 3
+  complexity: 2
+  solids:
+    FoodMeatPattyCooked: 1
+    CrayonBlack: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerWhite
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerWhite
+  time: 3
+  complexity: 2
+  solids:
+    FoodMeatPattyCooked: 1
+    CrayonWhite: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerSpell
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerSpell
+  time: 3
+  complexity: 2
+  solids:
+    ClothingHeadHatWizard: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerBig
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerBig
+  time: 3
+  complexity: 3
+  solids:
+    FoodMeatPattyCooked: 3
+    FoodBreadBun: 1
+    FoodCheeseSlice: 2
+
+- type: mealRecipe
+  id: MealAssembleBurgerSuper
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerSuper
+  time: 3
+  complexity: 5
+  solids:
+    FoodMeatPattyCooked: 5
+    FoodCheeseSlice: 3
+    FoodEggBoiled: 1
+    FoodMeatBaconCooked: 1
+    FoodBreadBun: 1
+    FoodPickle: 1
+  groups:
+    Tomato: 4
+  reagents:
+    TableSalt: 5
+    Blackpepper: 5
+
+- type: mealRecipe
+  id: MealAssembleBurgerJelly
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerJelly
+  time: 3
+  complexity: 2
+  solids:
+    FoodBreadBun: 1
+  reagents:
+    Slime: 5
+
+- type: mealRecipe
+  id: MealAssembleBurgerJelly2
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerJelly
+  time: 3
+  complexity: 2
+  solids:
+    FoodBreadBun: 1
+  reagents:
+    CherryJelly: 5
+
+- type: mealRecipe
+  id: MealAssembleBurgerFive
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerFive
+  time: 3
+  complexity: 3
+  solids:
+    FoodMeatPattyCooked: 1
+    FoodChillyPepper: 2
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerRat
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerRat
+  time: 3
+  complexity: 2
+  solids:
+    MobMouse: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerBaseball
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerBaseball
+  time: 3
+  complexity: 3
+  solids:
+    BaseBallBat: 1
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerBacon
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerBacon
+  time: 3
+  complexity: 3
+  solids:
+    FoodMeatBaconCooked: 3
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerEmpowered
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerEmpowered
+  time: 3
+  complexity: 2
+  solids:
+    FoodBreadBun: 1
+  stacks:
+    Plasma: 2
+
+- type: mealRecipe
+  id: MealAssembleBurgerCrab
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerCrab
+  time: 3
+  complexity: 3
+  solids:
+    FoodMeatCrabCooked: 2
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerCheese
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerCheese
+  time: 3
+  complexity: 3
+  solids:
+    FoodMeatPattyCooked: 1
+    FoodBreadBun: 1
+    FoodCheeseSlice: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerSoy
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerSoy
+  time: 3
+  complexity: 4
+  solids:
+    FoodSoylentgreen: 1
+    FoodBreadBun: 1
+    FoodCheeseSlice: 2
+
+- type: mealRecipe
+  id: MealAssembleBurgerMcrib
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerMcrib
+  time: 3
+  complexity: 3
+  solids:
+    FoodMealRibs: 1
+    FoodBreadBun: 1
+  groups:
+    OnionSlice: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerMcguffin
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerMcguffin
+  time: 3
+  complexity: 3
+  solids:
+    FoodMealFriedegg: 1
+    FoodMeatBaconCooked: 2
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerChicken
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerChicken
+  time: 3
+  complexity: 3
+  solids:
+    FoodPattyChicken: 1
+    FoodBreadBun: 1
+  reagents:
+    Mayo: 5
+
+- type: mealRecipe
+  id: MealAssembleBurgerCrazy
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerCrazy
+  time: 3
+  complexity: 4
+  solids:
+    FoodMeatPattyCooked: 2
+    FoodBreadBun: 1
+    FoodCheeseSlice: 2
+    FoodCabbage: 1
+    CrayonGreen: 1
+    Flare: 1
+  groups:
+    Chili: 1
+  reagents:
+    Cornoil: 15
+
+- type: mealRecipe
+  id: MealAssembleBurgerSloppyMoe
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerSloppyMoe
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadBun: 1
+  groups:
+    Cutlet: 2
+    OnionSlice: 1
+  reagents:
+    BbqSauce: 5
+
+- type: mealRecipe
+  id: MealAssembleBurgerPlainKorta
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerPlainKorta
+  time: 3
+  complexity: 3
+  solids:
+    FoodMeatPattyCooked: 1
+    FoodRootroll: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerRatKorta
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerRatKorta
+  time: 3
+  complexity: 3
+  solids:
+    MobMouse: 1
+    FoodRootroll: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerRootguffin
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerRootguffin
+  time: 3
+  complexity: 4
+  solids:
+    FoodMealFriedegg: 1
+    FoodMeatBaconCooked: 2
+    FoodRootroll: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerRootrib
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerRootrib
+  time: 3
+  complexity: 4
+  solids:
+    FoodMealRibs: 1
+    FoodRootroll: 1
+  groups:
+    OnionSlice: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerRootchicken
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerRootchicken
+  time: 3
+  complexity: 4
+  solids:
+    FoodPattyChicken: 1
+    FoodRootroll: 1
+  reagents:
+    Mayo: 5
+
+- type: mealRecipe
+  id: MealAssembleBurgerRootfish
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerRootfish
+  time: 3
+  complexity: 3
+  solids:
+    FoodRootroll: 1
+  groups:
+    RawFish: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerSloppyroot
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerSloppyroot
+  time: 3
+  complexity: 4
+  solids:
+    FoodRootroll: 1
+  groups:
+    Cutlet: 2
+    OnionSlice: 1
+  reagents:
+    BbqSauce: 5

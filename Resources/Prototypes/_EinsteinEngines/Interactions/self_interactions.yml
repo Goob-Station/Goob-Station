@@ -16,6 +16,9 @@
 - type: Interaction
   id: PinchSelf
   parent: SelfInteractionBase
+  icon: # Goob
+    sprite: /Textures/_Goobstation/Interface/Emotes/emote_menu.rsi
+    state: pinch-self
   delay: 1
   action:
     !type:ComplexAction
@@ -36,6 +39,9 @@
 - type: Interaction
   id: MakeSleepSelf
   parent: [SelfInteractionBase, MakeSleepOther]
+  icon: # Goob
+    sprite: /Textures/_Goobstation/Interface/Emotes/emote_menu.rsi
+    state: sleep
   delay: 4.5
   requirement:
     !type:ComplexRequirement

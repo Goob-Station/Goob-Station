@@ -38,6 +38,19 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                                HorizontalExpand="True" />
             </PanelContainer>
 
+            <BoxContainer Name="GoobTransferButtons"
+                          Orientation="Horizontal"
+                          HorizontalAlignment="Right"
+                          Margin="0 2 0 0"
+                          Visible="False"> <!-- Goob -->
+                <Button Name="GoobAcceptButton"
+                        Text="{Loc nano-chat-money-accept}"
+                        StyleClasses="OpenRight" />
+                <Button Name="GoobDeclineButton"
+                        Text="{Loc nano-chat-money-decline}"
+                        StyleClasses="OpenLeft" />
+            </BoxContainer>
+
             <!-- Delivery failed text -->
             <Label Name="DeliveryFailedLabel"
                    Text="{Loc nano-chat-delivery-failed}"

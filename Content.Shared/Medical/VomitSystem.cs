@@ -137,6 +137,9 @@ public sealed class VomitSystem : EntitySystem
         var wallSplash = new SplashOnWallEvent(Transform(uid).Coordinates, solution.Clone()); // Goob
         RaiseLocalEvent(ref wallSplash); // Goob
 
+        var vomitedEv = new VomitedEvent(uid, solution); // Goob
+        RaiseLocalEvent(ref vomitedEv); // Goob
+
         if (_puddle.TrySpillAt(uid, solution, out var puddle, false))
         {
             _forensics.TransferDna(puddle, uid, false);

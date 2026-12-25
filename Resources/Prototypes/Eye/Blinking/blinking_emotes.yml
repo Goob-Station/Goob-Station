@@ -1,6 +1,7 @@
 - type: emote
   id: Blink
   name: chat-emote-name-blink
+  category: Face # Goob
   icon: Interface/Emotes/blink.png
   chatMessages: ["chat-emote-msg-blink"]
   chatTriggers:

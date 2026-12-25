@@ -172,6 +172,18 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                                Margin="0 0 4 2"
                                Visible="False" />
                         <!-- Input row -->
+                        <Button Name="GoobMoneyButton"
+                                Text="$"
+                                ToggleMode="True"
+                                MinSize="32 32"
+                                StyleClasses="OpenRight"
+                                ToolTip="{Loc nano-chat-money-tooltip}"
+                                Margin="0 0 4 0" /> <!-- Goob -->
+                        <LineEdit Name="GoobMoneyInput"
+                                  PlaceHolder="{Loc nano-chat-money-placeholder}"
+                                  HorizontalExpand="True"
+                                  Visible="False"
+                                  StyleClasses="OpenRight" /> <!-- Goob -->
                         <LineEdit Name="MessageInput"
                                   PlaceHolder="{Loc nano-chat-message-placeholder}"
                                   HorizontalExpand="True"

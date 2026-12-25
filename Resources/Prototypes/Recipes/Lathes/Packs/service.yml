@@ -40,6 +40,12 @@
   - BoozeDispenserMachineCircuitboard
   - SodaDispenserMachineCircuitboard
   - SmartFridgeCircuitboard
+  - OvenMachineCircuitboard # Goob
+  - GriddleMachineCircuitboard # Goob
+  - DeepFryerMachineCircuitboard # Goob
+  - StoveMachineCircuitboard # Goob
+  - FoodProcessorMachineCircuitboard # Goob
+  - CoffeemakerMachineCircuitboard # Goob
 
 ## Dynamic
 

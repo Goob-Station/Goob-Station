@@ -1,0 +1,142 @@
+- type: reaction
+  id: CookingCaramel
+  impact: Low
+  minTemp: 413
+  reactants:
+    Sugar:
+      amount: 1
+  products:
+    Caramel: 1
+
+- type: reaction
+  id: CookingCaramelBurn
+  impact: Low
+  minTemp: 483
+  reactants:
+    Caramel:
+      amount: 1
+  products:
+    Carbon: 1
+
+- type: reaction
+  id: CookingChocolatePudding
+  impact: Low
+  reactants:
+    Cream:
+      amount: 5
+    CocoaPowder:
+      amount: 5
+    Egg:
+      amount: 2
+  products:
+    ChocolatePudding: 12
+
+- type: reaction
+  id: CookingVanillaPudding
+  impact: Low
+  reactants:
+    Vanilla:
+      amount: 5
+    Cream:
+      amount: 5
+    Egg:
+      amount: 2
+  products:
+    VanillaPudding: 12
+
+- type: reaction
+  id: CookingCornSyrup
+  impact: Low
+  minTemp: 374
+  reactants:
+    CornStarch:
+      amount: 1
+    SulfuricAcid:
+      amount: 1
+  products:
+    CornSyrup: 2
+
+- type: reaction
+  id: CookingRiceFlour
+  impact: Low
+  reactants:
+    Flour:
+      amount: 5
+    Rice:
+      amount: 5
+  products:
+    RiceFlour: 10
+
+- type: reaction
+  id: CookingPancakeBatter
+  impact: Low
+  priority: -1
+  reactants:
+    Egg:
+      amount: 18
+    Milk:
+      amount: 10
+    Flour:
+      amount: 5
+  products:
+    PancakeBatter: 30
+
+- type: reaction
+  id: CookingGravy
+  impact: Low
+  reactants:
+    Milk:
+      amount: 1
+    Nutriment:
+      amount: 1
+    Flour:
+      amount: 1
+  products:
+    Gravy: 3
+
+- type: reaction
+  id: CookingCornmealBatter
+  impact: Low
+  reactants:
+    Cornmeal:
+      amount: 20
+    Yoghurt:
+      amount: 10
+    Egg:
+      amount: 5
+  products:
+    CornmealBatter: 35
+
+- type: reaction
+  id: CookingYoghurt
+  impact: Low
+  reactants:
+    Cream:
+      amount: 10
+    Enzyme:
+      amount: 2
+      catalyst: true
+  products:
+    Yoghurt: 10
+
+- type: reaction
+  id: CookingMartianBatter
+  impact: Low
+  reactants:
+    Flour:
+      amount: 5
+    Dashi:
+      amount: 5
+  products:
+    MartianBatter: 10
+
+- type: reaction
+  id: CookingOliveOil
+  impact: Low
+  reactants:
+    OlivePaste:
+      amount: 4
+    Water:
+      amount: 1
+  products:
+    OilOlive: 2

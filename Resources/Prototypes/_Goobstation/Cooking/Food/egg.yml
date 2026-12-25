@@ -1,0 +1,111 @@
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodChawanmushi
+  name: chawanmushi
+  description: A legendary egg custard that makes friends out of enemies. Probably too hot for a cat to eat.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/egg.rsi
+    layers:
+    - state: chawanmushi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - custard
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodChocolateegg
+  name: chocolate egg
+  description: "Such, sweet, fattening food."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/egg.rsi
+    layers:
+    - state: chocolateegg
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Sugar
+          Quantity: 2
+        - ReagentId: CocoaPowder
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - chocolate
+    - sweetness
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodEggsausage
+  name: egg with sausage
+  description: A good egg with a side of sausages.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/egg.rsi
+    layers:
+    - state: eggsausage
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: Nutriment
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - egg
+    - meat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodEggwrap
+  name: egg wrap
+  description: The precursor to Pigs in a Blanket.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/egg.rsi
+    layers:
+    - state: eggwrap
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - egg
+  - type: Item
+    size: Tiny

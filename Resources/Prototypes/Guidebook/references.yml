@@ -27,8 +27,16 @@
   text: "/ServerInfo/Guidebook/Service/FoodRecipes.xml"
   filterEnabled: True
   children:
+  - CookingBasicsRecipes # Goob
   - PizzaRecipes
   - SavoryRecipes
+  - BurgerRecipes # Goob
+  - SandwichRecipes # Goob
+  - PastryRecipes # Goob
+  - FrozenRecipes # Goob
+  - MexicanRecipes # Goob
+  - LizardRecipes # Goob
+  - MartianRecipes # Goob
   - BreadRecipes
   - BreakfastRecipes
   - MothRecipes

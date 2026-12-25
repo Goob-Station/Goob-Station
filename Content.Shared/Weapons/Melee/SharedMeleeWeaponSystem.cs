@@ -977,6 +977,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem // Goob - p
                 ignore,
                 false)
                 .Where(x => !_tag.HasTag(x.HitEntity, "WideSwingIgnore")) // Goobstation
+                .Where(x => !_carrying.IsPiggybackMount(ignore, x.HitEntity)) // Goob
                 .ToList();
 
             if (res.Count != 0)

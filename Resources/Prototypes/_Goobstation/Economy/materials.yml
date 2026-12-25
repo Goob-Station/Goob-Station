@@ -1,0 +1,193 @@
+- type: entity
+  id: GlobalMaterialSilo
+  parent: BaseMachinePowered
+  name: station material silo
+  description: Bluespace storage feeding the station's material dispensers.
+  components:
+  - type: Physics
+    bodyType: Static
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Sprite
+    sprite: _Goobstation/Structures/Machines/silo.rsi
+    layers:
+    - state: ore_silo
+    - state: inserting
+      visible: false
+      map: ["enum.MaterialStorageVisualLayers.Inserting"]
+  - type: Appearance
+  - type: MaterialStorage
+    ignoreColor: true
+    canEjectStoredMaterials: false
+    whitelist:
+      tags:
+      - Sheet
+      - Ingot
+  - type: GlobalSilo
+    basePrices:
+      Steel: 2
+      Glass: 2
+      Plastic: 3
+      Plasteel: 5
+      Plasma: 8
+  - type: ActivatableUI
+    key: enum.GlobalSiloUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.GlobalSiloUiKey.Key:
+        type: GlobalSiloBoundUserInterface
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 600
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  id: MaterialDispenser
+  parent: BaseMachinePowered
+  name: material dispenser
+  description: Sells sheets of material straight out of the station silo.
+  components:
+  - type: Physics
+    bodyType: Static
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Goobstation/Structures/Machines/material_dispenser.rsi
+    snapCardinals: true
+    layers:
+    - state: base
+    - state: lights
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      shader: unshaded
+    - state: arms
+      map: ["arms"]
+    - state: arms-printing-unshaded
+      map: ["lasers"]
+      shader: unshaded
+      visible: false
+  - type: Appearance
+  - type: TimedVisuals
+    duration: 4.02
+  - type: GenericVisualizer
+    visuals:
+      enum.TimedVisualsKey.Active:
+        arms:
+          True: { state: arms-printing }
+          False: { state: arms }
+        lasers:
+          True: { state: arms-printing-unshaded, visible: true }
+          False: { visible: false }
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: MaterialDispenser
+  - type: CashCredit
+  - type: ActivatableUI
+    key: enum.MaterialDispenserUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.MaterialDispenserUiKey.Key:
+        type: MaterialDispenserBoundUserInterface
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  id: TrashRecycler
+  parent: BaseMachinePowered
+  name: recycling machine
+  description: NanoTrasen pays a pittance for every piece of trash fed into it.
+  components:
+  - type: Physics
+    bodyType: Static
+  - type: Transform
+    anchored: true
+    noRot: false
+  - type: Sprite
+    sprite: _Goobstation/Structures/Machines/trash_recycler.rsi
+    layers:
+    - state: off
+    - state: screen
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      shader: unshaded
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: TrashRecycler
+    payPerItem: 1
+  - type: CashCredit
+    acceptsCash: false
+  - type: ActivatableUI
+    key: enum.TrashRecyclerUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.TrashRecyclerUiKey.Key:
+        type: TrashRecyclerBoundUserInterface
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: ["Destruction"]

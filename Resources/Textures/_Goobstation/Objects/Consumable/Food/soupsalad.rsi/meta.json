@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/obj/food/soupsalad.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "antipasto_salad"
+    },
+    {
+      "name": "beetsoup"
+    },
+    {
+      "name": "bisque"
+    },
+    {
+      "name": "bungocurry"
+    },
+    {
+      "name": "chicken_noodle_soup"
+    },
+    {
+      "name": "citrusdelight"
+    },
+    {
+      "name": "coldchili"
+    },
+    {
+      "name": "corn_chowder"
+    },
+    {
+      "name": "cullen_skink"
+    },
+    {
+      "name": "eggbowl"
+    },
+    {
+      "name": "electronsoup",
+      "delays": [
+        [
+          1.4,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "eyeballsoup"
+    },
+    {
+      "name": "greek_salad"
+    },
+    {
+      "name": "hotchili"
+    },
+    {
+      "name": "indian_curry"
+    },
+    {
+      "name": "kale_salad"
+    },
+    {
+      "name": "meatballsoup"
+    },
+    {
+      "name": "misosoup"
+    },
+    {
+      "name": "monkeysdelight"
+    },
+    {
+      "name": "mushroomsoup"
+    },
+    {
+      "name": "mysterysoup"
+    },
+    {
+      "name": "nettlesoup"
+    },
+    {
+      "name": "oatmeal"
+    },
+    {
+      "name": "onionsoup"
+    },
+    {
+      "name": "peasoup"
+    },
+    {
+      "name": "pokefish"
+    },
+    {
+      "name": "pokemeat"
+    },
+    {
+      "name": "potato_salad"
+    },
+    {
+      "name": "redbeetsoup"
+    },
+    {
+      "name": "risotto"
+    },
+    {
+      "name": "slimesoup"
+    },
+    {
+      "name": "spinach_fruit_salad"
+    },
+    {
+      "name": "spring_salad"
+    },
+    {
+      "name": "stew"
+    },
+    {
+      "name": "sweetpotatosoup"
+    },
+    {
+      "name": "tomatosoup"
+    },
+    {
+      "name": "vegetablesoup"
+    },
+    {
+      "name": "wingfangchu"
+    },
+    {
+      "name": "zurek"
+    }
+  ]
+}

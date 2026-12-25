@@ -54,3 +54,33 @@
   id: chuddy
   flavorType: Base
   description: flavor-base-chuddy
+
+- type: flavor
+  id: love
+  flavorType: Complex
+  description: flavor-complex-love
+
+- type: flavor
+  id: caramel
+  flavorType: Complex
+  description: flavor-complex-caramel
+
+- type: flavor
+  id: vanilla
+  flavorType: Complex
+  description: flavor-complex-vanilla
+
+- type: flavor
+  id: coconut
+  flavorType: Complex
+  description: flavor-complex-coconut
+
+- type: flavor
+  id: peach
+  flavorType: Complex
+  description: flavor-complex-peach
+
+- type: flavor
+  id: pickle
+  flavorType: Complex
+  description: flavor-complex-pickle

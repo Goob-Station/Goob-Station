@@ -5,6 +5,7 @@
   name: guide-entry-surgery
   text: "/ServerInfo/_Shitmed/Guidebook/Medical/Surgery.xml"
   children:
+  - InfectionControl # Goobstation
   - PartManipulation
   - OrganManipulation
   - UtilitySurgeries
