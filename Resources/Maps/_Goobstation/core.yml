@@ -17840,8 +17840,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 22173
-      configurators:
-      - invalid
   - uid: 609
     components:
     - type: Transform
@@ -71499,11 +71497,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 70.5,-23.5
-    - type: UserInterface
-      actors:
-        enum.StorageUiKey.Key:
-        - invalid
-    - type: ActiveUserInterface
 - proto: DrinkBottleOfNothingFull
   entities:
   - uid: 10466
@@ -75232,8 +75225,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 22173
-      configurators:
-      - invalid
   - uid: 10864
     components:
     - type: Transform
@@ -76541,8 +76532,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 22173
-      configurators:
-      - invalid
   - uid: 11078
     components:
     - type: Transform
@@ -76552,8 +76541,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 22173
-      configurators:
-      - invalid
   - uid: 11079
     components:
     - type: Transform
@@ -76562,8 +76549,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 22173
-      configurators:
-      - invalid
   - uid: 11080
     components:
     - type: Transform
@@ -76635,8 +76620,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 22173
-      configurators:
-      - invalid
   - uid: 11093
     components:
     - type: Transform
@@ -76645,8 +76628,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 22173
-      configurators:
-      - invalid
   - uid: 11094
     components:
     - type: Transform
@@ -76777,8 +76758,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 22173
-      configurators:
-      - invalid
   - uid: 11117
     components:
     - type: Transform
@@ -77255,8 +77234,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 22173
-      configurators:
-      - invalid
   - uid: 11203
     components:
     - type: Transform
@@ -77266,8 +77243,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 22173
-      configurators:
-      - invalid
   - uid: 11204
     components:
     - type: Transform
@@ -77277,8 +77252,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 22173
-      configurators:
-      - invalid
   - uid: 11205
     components:
     - type: Transform
@@ -77288,8 +77261,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 22173
-      configurators:
-      - invalid
   - uid: 11206
     components:
     - type: Transform
@@ -77299,8 +77270,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 22173
-      configurators:
-      - invalid
   - uid: 11207
     components:
     - type: Transform
@@ -77310,8 +77279,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 22173
-      configurators:
-      - invalid
   - uid: 11208
     components:
     - type: Transform
@@ -97799,8 +97766,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 22173
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#0335FCFF'
   - uid: 13906
@@ -99082,8 +99047,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 22173
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#FF1212FF'
   - uid: 14061
