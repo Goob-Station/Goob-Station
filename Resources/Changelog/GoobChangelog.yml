@@ -28071,3 +28071,9 @@ Entries:
         need to set it to the closest job first then change the name)
   id: 3104
   time: '2026-12-25T15:11:08.0000000+00:00'
+- author: OnsenCapy
+  changes:
+    - type: Add
+      message: Added the bongle. Which side are you on?
+  id: 3105
+  time: '2026-12-25T22:07:47.0000000+00:00'
