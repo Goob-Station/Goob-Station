@@ -23,6 +23,7 @@
   parent: EdibleBase
   id: FoodBase
   components:
+  - type: FoodMold # Goob
   - type: SpaceGarbage
   - type: Appearance
   - type: HeatTint # Goob - Heat tint
