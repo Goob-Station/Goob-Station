@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "uvlight and uvlight-overlay taken from OnyxBay at https://github.com/ChaoticOnyx/OnyxBay/blob/11bfa3414dc0f79a4a09a60fb0c2f7eb1d80a479/icons/obj/device.dmi (overlay split from uv_on). In-hands taken from Aurora at https://github.com/Aurorastation/Aurora.3/blob/3f62424312d2ea20c8fbb1128d72f8a4b0e7fd0a/icons/obj/item/uv_light.dmi and recoloured.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "uvlight"
+    },
+    {
+      "name": "uvlight-overlay"
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "inhand-left-light",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right-light",
+      "directions": 4
+    }
+  ]
+}

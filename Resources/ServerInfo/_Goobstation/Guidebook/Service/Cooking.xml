@@ -1,0 +1,62 @@
+<Document>
+# Cooking
+
+Most dishes are made in a few steps. Prepare the ingredients, cook them, then put them together. Every recipe is listed in the [textlink="food recipes" link="FoodRecipes"] section, along with where and how it's made.
+
+## Cutting Boards
+<Box>
+<GuideEntityEmbed Entity="CuttingBoard"/>
+</Box>
+Set a [color=yellow]cutting board[/color] down near your ingredients, then alt-click it, or use [color=yellow]Prepare food[/color], to pick from the dishes you can make. Anything within about a tile and a half of the board counts, along with whatever you're holding. Tools like knives only need to be in your hands, and reagents come from open containers nearby, like a bottle of salt or a carton of milk.
+
+## Appliances
+<Box>
+<GuideEntityEmbed Entity="KitchenOven"/>
+<GuideEntityEmbed Entity="KitchenGriddle"/>
+<GuideEntityEmbed Entity="KitchenCharcoalGrill"/>
+<GuideEntityEmbed Entity="KitchenDeepFryer"/>
+</Box>
+- The [color=yellow]oven[/color] bakes food placed inside it. Switch it on and wait.
+- The [color=yellow]griddle[/color] sears food placed on top. Switch it on.
+- The [color=yellow]charcoal grill[/color] needs no power, but it burns logs or wooden planks as fuel.
+- The [color=yellow]deep fryer[/color] needs at least 25u of cooking oil.
+
+Leave cooked food in too long and it [color=red]burns[/color].
+
+<Box>
+<GuideEntityEmbed Entity="KitchenFoodProcessor"/>
+<GuideEntityEmbed Entity="KitchenDryingRack"/>
+<GuideEntityEmbed Entity="RollingPin"/>
+</Box>
+- The [color=yellow]food processor[/color] processes everything inside when switched on.
+- The [color=yellow]drying rack[/color] slowly dries food laid on it.
+- The [color=yellow]rolling pin[/color] is used directly on dough and batter.
+
+## Soups
+<Box>
+<GuideEntityEmbed Entity="KitchenStove"/>
+<GuideEntityEmbed Entity="CookingSoupPot"/>
+</Box>
+Put water and ingredients into a [color=yellow]soup pot[/color] and set it on a [color=yellow]stove[/color]. Once it's hot enough, the ingredients cook down into soup. Pour it into bowls to serve.
+
+## Ice Cream and Coffee
+<Box>
+<GuideEntityEmbed Entity="KitchenIceCreamVat"/>
+<GuideEntityEmbed Entity="KitchenCoffeemaker"/>
+</Box>
+The [color=yellow]ice cream vat[/color] makes cones and scoops from milk, ice, sugar and flavourings.
+
+The [color=yellow]coffeemaker[/color] brews a cartridge into its coffee pot.
+
+## Quality
+Dishes made from a recipe have a quality, shown when you examine them.
+The first person to eat a dish will recieve a buff based on it's quality, for most dishes this is a small bonus to movement and doafter speed, but a couple of dishes have special buffs!
+
+Some dishes have a special buff that can only be activated by putting your love into it.
+Hold one and give it a [color=yellow]chef's kiss[/color] to make it extra special!
+
+## Germs
+Food dropped on the floor for more than five seconds picks up germs, as well as people grabbing them with dirty hands.
+Eating food with germs can make you exteremly sick, so be careful! Make sure to wash your hands before preparing food, and don't eat anything off the floor!
+Additionally, plating food, keeping them in packaging, etc will help prevent germs from getting on them.
+</Document>

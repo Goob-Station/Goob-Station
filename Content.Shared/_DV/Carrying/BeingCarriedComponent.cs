@@ -13,4 +13,7 @@ public sealed partial class BeingCarriedComponent : Component
 {
     [DataField, AutoNetworkedField]
     public EntityUid Carrier;
+
+    [DataField, AutoNetworkedField] // Goob
+    public bool Piggyback;
 }

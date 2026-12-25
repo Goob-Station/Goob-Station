@@ -105,3 +105,5 @@ reagent-desc-spaceacilin = Commonly used and effective anti-bacterial medicine. 
 
 reagent-name-devirate = devirate
 reagent-desc-devirate = Anti-viral medicine. Slightly toxic.
+reagent-name-sterilizine = sterilizine
+reagent-desc-sterilizine = A topical disinfectant. Splash it on tools, gloves or a patient before surgery. Don't drink it.

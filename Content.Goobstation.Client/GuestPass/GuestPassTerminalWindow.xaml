@@ -1,0 +1,38 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+                      xmlns:access="clr-namespace:Content.Client.Access.UI;assembly=Content.Client"
+                      Title="{Loc 'guest-pass-terminal-window-title'}"
+                      MinSize="520 560"
+                      SetSize="520 600">
+    <TabContainer Name="Tabs" VerticalExpand="True" HorizontalExpand="True">
+        <BoxContainer Name="IssueTab" Orientation="Vertical" Margin="8" SeparationOverride="6">
+            <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                <Label Text="{Loc 'guest-pass-terminal-window-id-label'}" StyleClasses="LabelKeyText" />
+                <Label Name="IdLabel" HorizontalExpand="True" ClipText="True" />
+                <Button Name="IdButton" MinWidth="80" />
+            </BoxContainer>
+            <GridContainer Columns="2" HSeparationOverride="8" VSeparationOverride="4">
+                <Label Text="{Loc 'guest-pass-terminal-window-name-label'}" StyleClasses="LabelKeyText" />
+                <LineEdit Name="NameEdit" HorizontalExpand="True" PlaceHolder="{Loc 'guest-pass-terminal-window-name-placeholder'}" />
+                <Label Text="{Loc 'guest-pass-terminal-window-reason-label'}" StyleClasses="LabelKeyText" />
+                <LineEdit Name="ReasonEdit" HorizontalExpand="True" PlaceHolder="{Loc 'guest-pass-terminal-window-reason-placeholder'}" />
+                <Label Text="{Loc 'guest-pass-terminal-window-duration-label'}" StyleClasses="LabelKeyText" />
+                <SpinBox Name="DurationSpin" HorizontalAlignment="Left" />
+            </GridContainer>
+            <Label Name="NoAccessLabel" Text="{Loc 'guest-pass-terminal-window-no-access'}" StyleClasses="LabelWeak"
+                   HorizontalAlignment="Center" VerticalAlignment="Center" VerticalExpand="True" />
+            <BoxContainer Name="AccessContainer" Orientation="Vertical" VerticalExpand="True" />
+            <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                <Label Name="StatusLabel" HorizontalExpand="True" StyleClasses="LabelWeak" />
+                <Button Name="IssueButton" Text="{Loc 'guest-pass-terminal-window-issue'}" MinWidth="120" />
+            </BoxContainer>
+        </BoxContainer>
+        <BoxContainer Name="LogTab" Orientation="Vertical" Margin="8" SeparationOverride="6">
+            <ScrollContainer VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
+                <BoxContainer Name="LogContainer" Orientation="Vertical" SeparationOverride="6" />
+            </ScrollContainer>
+            <Label Name="EmptyLogLabel" Text="{Loc 'guest-pass-terminal-window-log-empty'}" StyleClasses="LabelWeak" HorizontalAlignment="Center" />
+            <Button Name="PrintLogButton" Text="{Loc 'guest-pass-terminal-window-print-log'}" HorizontalAlignment="Right" MinWidth="120" />
+        </BoxContainer>
+    </TabContainer>
+</controls:FancyWindow>

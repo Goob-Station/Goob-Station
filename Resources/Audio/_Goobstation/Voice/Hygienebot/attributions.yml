@@ -1,0 +1,4 @@
+- files: ["cutarteries.ogg", "degenerate.ogg", "dragyouout.ogg", "finally.ogg", "foulsmelling.ogg", "greencloud.ogg", "letmeclean.ogg", "stoprunning.ogg", "thankgod.ogg", "troglodyte.ogg", "unhygienicclient.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation at https://github.com/tgstation/tgstation/tree/2a6b05c831cae8fa315635cc64b44f3c53af2aa7/sound/mobs/non-humanoids/hygienebot, converted to mono"
+  source: "https://github.com/tgstation/tgstation/tree/2a6b05c831cae8fa315635cc64b44f3c53af2aa7/sound/mobs/non-humanoids/hygienebot"

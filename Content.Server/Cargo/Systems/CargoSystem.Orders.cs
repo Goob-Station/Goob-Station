@@ -221,10 +221,10 @@ namespace Content.Server.Cargo.Systems
             }
 
             var cost = order.Price * order.OrderQuantity;
-            var accountBalance = GetBalanceFromAccount((station.Value, bank), order.Account);
+            var accountBalance = GoobGetSpendableBalance((station.Value, bank), GoobGetPayingAccount(bank, order.Account)); // Goob
 
             // Not enough balance
-            if (cost > accountBalance)
+            if (cost > accountBalance && !order.GoobPrepaid) // Goob
             {
                 ConsolePopup(args.Actor, Loc.GetString("cargo-console-insufficient-funds", ("cost", cost)));
                 PlayDenySound(uid, component);
@@ -299,7 +299,7 @@ namespace Content.Server.Cargo.Systems
                 $"{ToPrettyString(player):user} approved order [orderId:{order.OrderId}, quantity:{order.OrderQuantity}, product:{order.ProductId}, requester:{order.Requester}, reason:{order.Reason}] on account {order.Account} with balance at {accountBalance}");
 
             orderDatabase.Orders[component.Account].Remove(order);
-            UpdateBankAccount((station.Value, bank), -cost, order.Account);
+            GoobChargeApprovedOrder((station.Value, bank), order, cost); // Goob
             UpdateOrders(station.Value);
         }
 
@@ -356,7 +356,10 @@ namespace Content.Server.Cargo.Systems
             var station = _station.GetOwningStation(uid);
 
             if (component.Mode != CargoOrderConsoleMode.DirectOrder)
+            {
+                GoobTryCancelPrepaidOrder(station, args.Actor, args.OrderId); // Goob
                 return;
+            }
 
             if (!TryGetOrderDatabase(station, out var orderDatabase))
                 return;
@@ -431,6 +434,12 @@ namespace Content.Server.Cargo.Systems
             var targetAccount = component.Mode == CargoOrderConsoleMode.SendToPrimary ? bank.PrimaryAccount : component.Account;
 
             var data = GetOrderData(args, product, GenerateOrderId(orderDatabase), component.Account);
+
+            if (!GoobTryPrepayOrder(uid, player, stationUid.Value, data, args.GoobPrepay)) // Goob
+            {
+                PlayDenySound(uid, component);
+                return;
+            }
 
             if (!TryAddOrder(stationUid.Value, targetAccount, data, orderDatabase))
             {
@@ -614,6 +623,7 @@ namespace Content.Server.Cargo.Systems
             var sequenceIdx = orderDB.Orders[account].FindIndex(order => order.OrderId == index);
             if (sequenceIdx != -1)
             {
+                GoobRefundOrder(dbUid, orderDB.Orders[account][sequenceIdx]); // Goob
                 orderDB.Orders[account].RemoveAt(sequenceIdx);
             }
             UpdateOrders(dbUid);

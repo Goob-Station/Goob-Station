@@ -1,0 +1,252 @@
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladAntipastoSalad
+  name: antipasto salad
+  description: "A traditional Italian salad made of salami, mozzarella cheese, olives, and tomatoes. Often served as a first course meal."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    layers:
+    - state: antipasto_salad
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 12
+        - ReagentId: Nutriment
+          Quantity: 12
+        - ReagentId: Protein
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - lettuce
+    - salami
+    - mozzarellacheese
+    - tomatoes
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladCitrusdelight
+  name: citrus delight
+  description: "Citrus overload!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    layers:
+    - state: citrusdelight
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 11
+        - ReagentId: Vitamin
+          Quantity: 7
+  - type: FlavorProfile
+    flavors:
+    - sourness
+    - leaves
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladEggbowl
+  name: egg bowl
+  description: A bowl of rice with a fried egg.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    layers:
+    - state: eggbowl
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - rice
+    - egg
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladGreekSalad
+  name: greek salad
+  description: "A popular salad made of tomatoes, onions, feta cheese, and olives all drizzled in olive oil. Though it feels like it's missing something..."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    layers:
+    - state: greek_salad
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 13
+        - ReagentId: Nutriment
+          Quantity: 14
+  - type: FlavorProfile
+    flavors:
+    - healthygreens
+    - olivedressing
+    - fetacheese
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladKaleSalad
+  name: kale salad
+  description: "A healthy kale salad drizzled in oil, perfect for warm summer months."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    layers:
+    - state: kale_salad
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 12
+        - ReagentId: Nutriment
+          Quantity: 12
+  - type: FlavorProfile
+    flavors:
+    - healthygreens
+    - olivedressing
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladPotatoSalad
+  name: potato salad
+  description: "A dish of boiled potatoes mixed with boiled eggs, onions, and mayonnaise. A staple of every self-respecting barbecue."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    layers:
+    - state: potato_salad
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 12
+        - ReagentId: Nutriment
+          Quantity: 12
+        - ReagentId: Protein
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - creamypotatoes
+    - egg
+    - mayonnaise
+    - onion
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladRisotto
+  name: risotto
+  description: Proof the Italians mastered every carb.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    layers:
+    - state: risotto
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - rice
+    - cheese
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladSpinachFruitSalad
+  name: spinach fruit salad
+  description: "A vibrant fruit salad made of spinach, berries, and pineapple chunks all drizzled in oil. Yummy!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    layers:
+    - state: spinach_fruit_salad
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 12
+        - ReagentId: Nutriment
+          Quantity: 12
+  - type: FlavorProfile
+    flavors:
+    - spinach
+    - berries
+    - pineapple
+    - dressing
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladSpringSalad
+  name: spring salad
+  description: "A simple salad of carrots, lettuce and peas drizzled in oil with a pinch of salt."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    layers:
+    - state: spring_salad
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 12
+        - ReagentId: Nutriment
+          Quantity: 12
+  - type: FlavorProfile
+    flavors:
+    - crispgreens
+    - olivedressing
+    - salt
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodUncookedRice
+  name: uncooked rice
+  description: A clump of raw rice.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: uncooked_rice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - rice
+  - type: Item
+    size: Small

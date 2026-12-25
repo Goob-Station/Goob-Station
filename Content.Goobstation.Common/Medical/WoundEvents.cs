@@ -6,3 +6,6 @@ namespace Content.Goobstation.Common.Medical;
 [ByRefEvent]
 public record struct BeforeAmputationDamageEvent(
     bool Cancelled = false);
+
+[ByRefEvent]
+public readonly record struct LimbSeveredEvent(EntityUid Part, bool Destroyed);

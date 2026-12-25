@@ -195,3 +195,10 @@
   files:
   - /Audio/_Starlight/Voice/Thaven/thavenFhum1.ogg
   - /Audio/_Starlight/Voice/Thaven/thavenFhum2.ogg
+
+- type: soundCollection
+  id: Shushes
+  files:
+  - /Audio/_Goobstation/Effects/Emotes/shush1.ogg
+  - /Audio/_Goobstation/Effects/Emotes/shush2.ogg
+  - /Audio/_Goobstation/Effects/Emotes/shush3.ogg

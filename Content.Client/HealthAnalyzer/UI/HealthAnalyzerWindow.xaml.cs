@@ -322,6 +322,8 @@ namespace Content.Client.HealthAnalyzer.UI
                 });
             }*/
 
+            AddContaminationConditions(_target.Value, part); // Goob
+
             if (ConditionsListContainer.ChildCount == 0)
             {
                 ConditionsListContainer.AddChild(new RichTextLabel
