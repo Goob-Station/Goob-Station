@@ -1,0 +1,107 @@
+- type: entity
+  parent: FoodBase
+  id: FoodPizzaCrust
+  name: pizza crust
+  description: A baked crust, ready for toppings.
+  components:
+  - type: Item
+    size: Normal
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/custom_food.rsi
+    layers:
+    - state: pizza_crust
+    - map: ["foodSequenceLayers"]
+  - type: FlavorProfile
+    flavors:
+    - bread
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        canReact: false
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+  - type: FoodSequenceStartPoint
+    key: CustomPizza
+    acceptAnyFood: true
+    useItemNames: true
+    anythingScale: 0.45, 0.45
+    maxLayers: 12
+    offset: 0, 0
+    minLayerOffset: -0.22, -0.18
+    maxLayerOffset: 0.22, 0.18
+    nameGeneration: food-sequence-custom-pizza-gen
+    contentSeparator: food-sequence-custom-separator
+  - type: Tag
+    tags:
+    - Pizza
+
+- type: entity
+  parent: FoodBase
+  id: FoodPiePlain
+  name: plain pie
+  description: An empty pie crust, waiting for a filling.
+  components:
+  - type: Item
+    size: Normal
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/custom_food.rsi
+    layers:
+    - state: pie_plain
+    - map: ["foodSequenceLayers"]
+  - type: FlavorProfile
+    flavors:
+    - sweet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        canReact: false
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+  - type: FoodSequenceStartPoint
+    key: CustomPie
+    acceptAnyFood: true
+    useItemNames: true
+    anythingScale: 0.45, 0.45
+    maxLayers: 8
+    offset: 0, 0
+    startPosition: 0, 0.06
+    minLayerOffset: -0.15, -0.06
+    maxLayerOffset: 0.15, 0.06
+    nameGeneration: food-sequence-custom-pie-gen
+    contentSeparator: food-sequence-custom-separator
+  - type: Tag
+    tags:
+    - Pie
+
+- type: foodSequenceElement
+  id: SandwichBreadTop
+  final: true
+  useRandomOffset: false
+  canFlip: false
+  sprites:
+  - sprite: Objects/Consumable/Food/Baked/bread.rsi
+    state: plain-slice
+
+- type: mealRecipe
+  id: MealBakePizzaCrust
+  method: Oven
+  group: Pizza
+  result: FoodPizzaCrust
+  time: 20
+  complexity: 1
+  solids:
+    FoodDoughFlat: 1
+
+- type: mealRecipe
+  id: MealBakePlainPie
+  method: Oven
+  group: Pie
+  result: FoodPiePlain
+  time: 25
+  complexity: 1
+  solids:
+    FoodDoughPie: 1

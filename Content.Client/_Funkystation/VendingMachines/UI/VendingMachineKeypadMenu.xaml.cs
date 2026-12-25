@@ -60,6 +60,7 @@ public sealed partial class VendingMachineKeypadMenu : FancyWindow
         BuildNumpad();
         ResetLedIndicators();
         UpdateBufferLabel();
+        GoobReturnButton.OnPressed += _ => OnGoobCoinReturn?.Invoke(); // Goob
     }
 
     private void BuildNumpad()
@@ -130,11 +131,13 @@ public sealed partial class VendingMachineKeypadMenu : FancyWindow
 
             var slot = new VendingMachineGridSlot();
             slot.SetItem(entry.ID, code, entry.Amount, entry.Amount == 0);
+            slot.SetPrice(GoobGetPrice?.Invoke(entry)); // Goob
 
             ItemGrid.AddChild(slot);
             _slots.Add(slot);
         }
 
+        _goobInventory = inventory; // Goob
         BuildLetterGrid();
         ClearBuffer();
     }
@@ -150,7 +153,11 @@ public sealed partial class VendingMachineKeypadMenu : FancyWindow
         for (var i = 0; i < inventory.Count; i++)
         {
             _slots[i].SetAmount(inventory[i].Amount, inventory[i].Amount == 0);
+            _slots[i].SetPrice(GoobGetPrice?.Invoke(inventory[i])); // Goob
         }
+
+        _goobInventory = inventory; // Goob
+        GoobUpdatePriceScreen(); // Goob
     }
 
     public void PlayVendAnimation(int slotIndex)
@@ -383,6 +390,8 @@ public sealed partial class VendingMachineKeypadMenu : FancyWindow
 
             _slots[i].SetHighlight(isRowMatch, isExactMatch);
         }
+
+        GoobUpdatePriceScreen(); // Goob
     }
 
     private static string GetCode(int index)

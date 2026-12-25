@@ -1,0 +1,841 @@
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodBechamelSauce
+  name: béchamel sauce
+  description: A classic white sauce common to several European cultures.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: bechamel_sauce
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - cream
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodBranrequests
+  name: bran requests cereal
+  description: A dry cereal that satiates your requests for bran. Tastes uniquely like raisins and salt.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: bran_requests
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: TableSalt
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - bran
+    - raisins
+    - salt
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCandiedPineapple
+  name: candied pineapple
+  description: A chunk of pineapple coated in sugar and dried into a chewy treat.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: candied_pineapple_1
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - chewypineapple
+    - sugar
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCheesePierogi
+  name: cheese pierogi
+  description: A dumpling made by wrapping unleavened dough around a savoury or sweet filling and cooking in boiling water. This one is filled with a potato and cheese mixture.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: cheese_pierogi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - potato
+    - cheese
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCrabRangoon
+  name: crab rangoon
+  description: "Has many names, like crab puffs, cheese won'tons, crab dumplings? Whatever you call them, they're a fabulous blast of cream cheesy crab."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: crabrangoon
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Protein
+          Quantity: 7
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - creamcheese
+    - crab
+    - crispiness
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodGranolaBar
+  name: granola bar
+  description: "A dried mixture of oats, nuts, fruits, and chocolate condensed into a chewy bar. Makes a great snack while space-hiking."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: granola_bar
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - granola
+    - nuts
+    - chocolate
+    - raisins
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodGrilledBeefGyro
+  name: grilled beef gyro
+  description: "A traditional Greek dish of meat wrapped in pita bread with tomato, cabbage, onion, and tzatziki sauce."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: grilled_beef_gyro
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - pitabread
+    - tendermeat
+    - tzatzikisauce
+    - mixedveggies
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodHoneybar
+  name: honey nut bar
+  description: "Oats and nuts compressed together into a bar, held together with a honey glaze."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: honeybar
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Honey
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - oats
+    - nuts
+    - honey
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodInkSac
+  name: ink sac
+  description: the ink sac from some sort of fish or mollusk. It could be canned with a processor.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: ink_sac
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: TableSalt
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - seafood
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodMeatPierogi
+  name: meat pierogi
+  description: A dumpling made by wrapping unleavened dough around a savoury or sweet filling and cooking in boiling water. This one is filled with a potato and meat mixture.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: meat_pierogi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - potato
+    - cheese
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodMoussaka
+  name: moussaka
+  description: "A layered Mediterranean dish made of eggplants, mixed veggies, and meat with a topping of bechamel sauce. Sliceable"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: moussaka
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 65
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 30
+        - ReagentId: Vitamin
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 20
+  - type: FlavorProfile
+    flavors:
+    - cookedeggplant
+    - meat
+    - bechamelsauce
+    - bakedveggies
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodMoussakaSlice
+    count: 4
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodMoussakaSlice
+  name: moussaka slice
+  description: "A layered Mediterranean dish made of eggplants, mixed veggies, and meat with a topping of bechamel sauce. Delish!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: moussaka_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - cookedeggplant
+    - meat
+    - bechamelsauce
+    - bakedveggies
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodOnigiri
+  name: onigiri
+  description: "A ball of cooked rice surrounding a filling formed into a triangular shape and wrapped in seaweed. Can be added fillings!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: onigiri
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - rice
+    - driedseaweed
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPacoca
+  name: paçoca
+  description: "A traditional Brazilian treat made of ground peanuts, sugar, and salt compressed into a cylinder."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: pacoca
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - peanuts
+    - sweetness
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPesto
+  name: pesto
+  description: "A combination of firm cheese, salt, herbs, garlic, oil, and pine nuts. Frequently used as a sauce for pasta or pizza, or eaten on bread."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: pesto
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - pesto
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPickle
+  name: pickle
+  description: "Slightly shriveled darkish cucumber. Smelling something sour, but incredibly inviting."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: pickle
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 1
+        - ReagentId: PickleJuice
+          Quantity: 1
+        - ReagentId: Antihol
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - saltwater
+    - pickle
+    - spices
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPierogi
+  name: pierogi
+  description: A dumpling made by wrapping unleavened dough around a savoury or sweet filling and cooking in boiling water. This one is filled with a potato and onion mixture.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: pierogi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - potato
+    - onion
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPitaBread
+  name: pita bread
+  description: a multi-purposed sweet flatbread of Mediterranean origins.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food_ingredients.rsi
+    layers:
+    - state: pita_bread
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - pitabread
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPopcornCaramel
+  name: caramel popcorn
+  description: "Caramel-covered popcorn. Sweet!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: caramel_popcorn
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Caramel
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - caramel
+    - popcorn
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPopcornSalty
+  name: salty popcorn
+  description: "Salty popcorn, a classic for all time."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: salty_popcorn
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: TableSalt
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - salt
+    - popcorn
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawPitaBread
+  name: raw pita bread
+  description: a sticky disk of raw pita bread.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food_ingredients.rsi
+    layers:
+    - state: raw_pita_bread
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - dough
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRoastedBellPepper
+  name: roasted bell pepper
+  description: "A blackened, blistered bell pepper. Great for making sauces."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: roasted_bell_pepper
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 5
+        - ReagentId: Char
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - bellpepper
+    - char
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSeaweedsheet
+  name: seaweed sheet
+  description: "A dried sheet of seaweed used for making sushi. Use an ingredient on it to start making custom sushi!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: seaweedsheet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - seaweed
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSoydope
+  name: soy dope
+  description: Dope from a soy.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: soydope
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: Protein
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - soy
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSpringroll
+  name: spring roll
+  description: "A plate of translucent rice wrappers filled with fresh vegetables, served with sweet chili sauce. You either love them or hate them."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: springroll
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 5
+        - ReagentId: CapsaicinOil
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - ricewrappers
+    - spices
+    - crunchyveggies
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodStuffedCabbage
+  name: stuffed cabbage
+  description: A savoury mixture of ground meat and rice wrapped in cooked cabbage leaves and topped with a tomato sauce. To die for.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: stuffed_cabbage
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - juicymeat
+    - rice
+    - cabbage
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodStuffedEggplant
+  name: stuffed eggplant
+  description: "A cooked half of an eggplant, with the insides scooped out and mixed with meat, cheese, and veggies."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: stuffed_eggplant
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - cookedeggplant
+    - cheese
+    - groundmeat
+    - veggies
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodTomatoSauce
+  name: tomato sauce
+  description: "Tomato sauce, perfect for pizza or pasta. Mamma mia!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: tomato_sauce
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - tomato
+    - herbs
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodTzatzikiAndPitaBread
+  name: tzatziki and pita bread
+  description: "Tzatziki sauce, now with pita bread for dipping. Very healthy and delicious all in one."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: tzatziki_and_pita_bread
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - pitabread
+    - tzatzikisauce
+    - oliveoil
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodTzatzikiSauce
+  name: tzatziki sauce
+  description: A garlic-based sauce or dip widely used in Mediterranean and Middle Eastern cuisine. Delicious on its own when dipped with pita bread or vegetables.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: tzatziki_sauce
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - garlic
+    - cucumber
+    - oliveoil
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodVegetarianGyro
+  name: vegetarian gyro
+  description: A traditional Greek gyro with cucumbers substituted for meat. Still full of intense flavor and very nourishing.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: vegetarian_gyro
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 12
+  - type: FlavorProfile
+    flavors:
+    - pitabread
+    - cucumber
+    - tzatzikisauce
+    - mixedveggies
+  - type: Item
+    size: Tiny

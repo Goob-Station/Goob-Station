@@ -82,6 +82,8 @@
           True: {visible: false}
           False: {visible: true}
   - type: Pullable
+  - type: Carriable # Goob
+    pickupDurationMultiplier: 0.8
   - type: AntiRottingContainer
   - type: ContainerContainer
     containers:

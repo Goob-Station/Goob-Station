@@ -1,0 +1,999 @@
+- type: reagent
+  id: SoupMeatball
+  name: reagent-name-soup-meatball
+  group: Foods
+  desc: reagent-desc-soup-meatball
+  physicalDesc: reagent-physical-desc-thick
+  flavor: meat
+  color: "#FFFDCF"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: meatballsoup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupVegetable
+  name: reagent-name-soup-vegetable
+  group: Foods
+  desc: reagent-desc-soup-vegetable
+  physicalDesc: reagent-physical-desc-thick
+  flavor: vegetables
+  color: "#FAA810"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: vegetablesoup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupNettle
+  name: reagent-name-soup-nettle
+  group: Foods
+  desc: reagent-desc-soup-nettle
+  physicalDesc: reagent-physical-desc-thick
+  flavor: nettles
+  color: "#C1E212"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: nettlesoup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupWingfangchu
+  name: reagent-name-soup-wingfangchu
+  group: Foods
+  desc: reagent-desc-soup-wingfangchu
+  physicalDesc: reagent-physical-desc-thick
+  flavor: soy
+  color: "#C1E212"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: wingfangchu
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupHotchili
+  name: reagent-name-soup-hotchili
+  group: Foods
+  desc: reagent-desc-soup-hotchili
+  physicalDesc: reagent-physical-desc-thick
+  flavor: hotpeppers
+  color: "#E23D12"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: hotchili
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupColdchili
+  name: reagent-name-soup-coldchili
+  group: Foods
+  desc: reagent-desc-soup-coldchili
+  physicalDesc: reagent-physical-desc-thick
+  flavor: tomato
+  color: "#3861C2"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: coldchili
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupChiliSinCarne
+  name: reagent-name-soup-chili-sin-carne
+  group: Foods
+  desc: reagent-desc-soup-chili-sin-carne
+  physicalDesc: reagent-physical-desc-thick
+  flavor: bitterness
+  color: "#E23D12"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: hotchili
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupEyeball
+  name: reagent-name-soup-eyeball
+  group: Foods
+  desc: reagent-desc-soup-eyeball
+  physicalDesc: reagent-physical-desc-thick
+  flavor: tomato
+  color: "#FF1C1C"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: eyeballsoup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupMiso
+  name: reagent-name-soup-miso
+  group: Foods
+  desc: reagent-desc-soup-miso
+  physicalDesc: reagent-physical-desc-thick
+  flavor: miso
+  color: "#E2BD12"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: misosoup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupSlime
+  name: reagent-name-soup-slime
+  group: Foods
+  desc: reagent-desc-soup-slime
+  physicalDesc: reagent-physical-desc-thick
+  flavor: slime
+  color: "#41C0C0"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: slimesoup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupMystery
+  name: reagent-name-soup-mystery
+  group: Foods
+  desc: reagent-desc-soup-mystery
+  physicalDesc: reagent-physical-desc-thick
+  flavor: chaos
+  color: "#4C2A18"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: mysterysoup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupMonkey
+  name: reagent-name-soup-monkey
+  group: Foods
+  desc: reagent-desc-soup-monkey
+  physicalDesc: reagent-physical-desc-thick
+  flavor: thejungle
+  color: "#4C2A18"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: monkeysdelight
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupMushroom
+  name: reagent-name-soup-mushroom
+  group: Foods
+  desc: reagent-desc-soup-mushroom
+  physicalDesc: reagent-physical-desc-thick
+  flavor: mushroom
+  color: "#CEB1B0"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: mushroomsoup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupWhiteBeet
+  name: reagent-name-soup-white-beet
+  group: Foods
+  desc: reagent-desc-soup-white-beet
+  physicalDesc: reagent-physical-desc-thick
+  flavor: beet
+  color: "#E00000"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: beetsoup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupStew
+  name: reagent-name-soup-stew
+  group: Foods
+  desc: reagent-desc-soup-stew
+  physicalDesc: reagent-physical-desc-thick
+  flavor: tomato
+  color: "#EB7C82"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: stew
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupSweetpotato
+  name: reagent-name-soup-sweetpotato
+  group: Foods
+  desc: reagent-desc-soup-sweetpotato
+  physicalDesc: reagent-physical-desc-thick
+  flavor: sweetpotato
+  color: "#903E22"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: sweetpotatosoup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupRedBeet
+  name: reagent-name-soup-red-beet
+  group: Foods
+  desc: reagent-desc-soup-red-beet
+  physicalDesc: reagent-physical-desc-thick
+  flavor: beet
+  color: "#851127"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: redbeetsoup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupFrenchOnion
+  name: reagent-name-soup-french-onion
+  group: Foods
+  desc: reagent-desc-soup-french-onion
+  physicalDesc: reagent-physical-desc-thick
+  flavor: caramelizedonions
+  color: "#E1C47F"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: onionsoup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupBisque
+  name: reagent-name-soup-bisque
+  group: Foods
+  desc: reagent-desc-soup-bisque
+  physicalDesc: reagent-physical-desc-thick
+  flavor: crab
+  color: "#C8682F"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: bisque
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupBungo
+  name: reagent-name-soup-bungo
+  group: Foods
+  desc: reagent-desc-soup-bungo
+  physicalDesc: reagent-physical-desc-thick
+  flavor: hotcurry
+  color: "#E6BC32"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: bungocurry
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupElectrons
+  name: reagent-name-soup-electrons
+  group: Foods
+  desc: reagent-desc-soup-electrons
+  physicalDesc: reagent-physical-desc-thick
+  flavor: electrons
+  color: "#E60040"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: electronsoup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupPea
+  name: reagent-name-soup-pea
+  group: Foods
+  desc: reagent-desc-soup-pea
+  physicalDesc: reagent-physical-desc-thick
+  flavor: creamypeas
+  color: "#9D7B20"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: peasoup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupIndianCurry
+  name: reagent-name-soup-indian-curry
+  group: Foods
+  desc: reagent-desc-soup-indian-curry
+  physicalDesc: reagent-physical-desc-thick
+  flavor: creamycurry
+  color: "#BB2D1A"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: indian_curry
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupOatmeal
+  name: reagent-name-soup-oatmeal
+  group: Foods
+  desc: reagent-desc-soup-oatmeal
+  physicalDesc: reagent-physical-desc-thick
+  flavor: oats
+  color: "#FFD7B4"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: oatmeal
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupZurek
+  name: reagent-name-soup-zurek
+  group: Foods
+  desc: reagent-desc-soup-zurek
+  physicalDesc: reagent-physical-desc-thick
+  flavor: creamyvegetables
+  color: "#F1CB6D"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: zurek
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupCullenSkink
+  name: reagent-name-soup-cullen-skink
+  group: Foods
+  desc: reagent-desc-soup-cullen-skink
+  physicalDesc: reagent-physical-desc-thick
+  flavor: creamybroth
+  color: "#F6F664"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: cullen_skink
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupChickenNoodle
+  name: reagent-name-soup-chicken-noodle
+  group: Foods
+  desc: reagent-desc-soup-chicken-noodle
+  physicalDesc: reagent-physical-desc-thick
+  flavor: broth
+  color: "#DDB23E"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: chicken_noodle_soup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupCornChowder
+  name: reagent-name-soup-corn-chowder
+  group: Foods
+  desc: reagent-desc-soup-corn-chowder
+  physicalDesc: reagent-physical-desc-thick
+  flavor: creamybroth
+  color: "#FFF200"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: corn_chowder
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupAtrakorDumplings
+  name: reagent-name-soup-atrakor-dumplings
+  group: Foods
+  desc: reagent-desc-soup-atrakor-dumplings
+  physicalDesc: reagent-physical-desc-thick
+  flavor: bonebroth
+  color: "#7B453B"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    state: atrakor_dumplings
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupMeatballNoodles
+  name: reagent-name-soup-meatball-noodles
+  group: Foods
+  desc: reagent-desc-soup-meatball-noodles
+  physicalDesc: reagent-physical-desc-thick
+  flavor: bonebroth
+  color: "#915145"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    state: meatball_noodles
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupBlackBroth
+  name: reagent-name-soup-black-broth
+  group: Foods
+  desc: reagent-desc-soup-black-broth
+  physicalDesc: reagent-physical-desc-thick
+  flavor: vinegar
+  color: "#340010"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    state: black_broth
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupJellyfish
+  name: reagent-name-soup-jellyfish
+  group: Foods
+  desc: reagent-desc-soup-jellyfish
+  physicalDesc: reagent-physical-desc-thick
+  flavor: slime
+  color: "#3FAA7E"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    state: jellyfish_stew
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupRootbread
+  name: reagent-name-soup-rootbread
+  group: Foods
+  desc: reagent-desc-soup-rootbread
+  physicalDesc: reagent-physical-desc-thick
+  flavor: bread
+  color: "#AC3232"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    state: rootbread_soup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupCheese
+  name: reagent-name-soup-cheese
+  group: Foods
+  desc: reagent-desc-soup-cheese
+  physicalDesc: reagent-physical-desc-thick
+  flavor: cheese
+  color: "#F3CE3A"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    state: moth_cheese_soup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupBeans
+  name: reagent-name-soup-beans
+  group: Foods
+  desc: reagent-desc-soup-beans
+  physicalDesc: reagent-physical-desc-thick
+  flavor: beans
+  color: "#DF7126"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    state: moth_bean_stew
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupMothOats
+  name: reagent-name-soup-moth-oats
+  group: Foods
+  desc: reagent-desc-soup-moth-oats
+  physicalDesc: reagent-physical-desc-thick
+  flavor: oats
+  color: "#CAA94E"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    state: moth_oat_stew
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupFire
+  name: reagent-name-soup-fire
+  group: Foods
+  desc: reagent-desc-soup-fire
+  physicalDesc: reagent-physical-desc-thick
+  flavor: love
+  color: "#FBA8F3"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    state: moth_fire_soup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupRicePorridge
+  name: reagent-name-soup-rice-porridge
+  group: Foods
+  desc: reagent-desc-soup-rice-porridge
+  physicalDesc: reagent-physical-desc-thick
+  flavor: nothing
+  color: "#EDE3E3"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    state: rice_porridge
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupCornmealPorridge
+  name: reagent-name-soup-cornmeal-porridge
+  group: Foods
+  desc: reagent-desc-soup-cornmeal-porridge
+  physicalDesc: reagent-physical-desc-thick
+  flavor: cornmeal
+  color: "#ECDA7B"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    state: cornmeal_porridge
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupCheesePorridge
+  name: reagent-name-soup-cheese-porridge
+  group: Foods
+  desc: reagent-desc-soup-cheese-porridge
+  physicalDesc: reagent-physical-desc-thick
+  flavor: cornmeal
+  color: "#F0DD5A"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    state: cheesy_porridge
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupRedPorridge
+  name: reagent-name-soup-red-porridge
+  group: Foods
+  desc: reagent-desc-soup-red-porridge
+  physicalDesc: reagent-physical-desc-thick
+  flavor: sweetbeets
+  color: "#FF858B"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    state: red_porridge
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupShoyuRamen
+  name: reagent-name-soup-shoyu-ramen
+  group: Foods
+  desc: reagent-desc-soup-shoyu-ramen
+  physicalDesc: reagent-physical-desc-thick
+  flavor: egg
+  color: "#442621"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    state: shoyu_ramen
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupGyuramen
+  name: reagent-name-soup-gyuramen
+  group: Foods
+  desc: reagent-desc-soup-gyuramen
+  physicalDesc: reagent-physical-desc-thick
+  flavor: beefbroth
+  color: "#442621"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    state: gyuramen
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupNewOsakaSunrise
+  name: reagent-name-soup-new-osaka-sunrise
+  group: Foods
+  desc: reagent-desc-soup-new-osaka-sunrise
+  physicalDesc: reagent-physical-desc-thick
+  flavor: miso
+  color: "#EAB26E"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    state: new_osaka_sunrise
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupSatsumaBlack
+  name: reagent-name-soup-satsuma-black
+  group: Foods
+  desc: reagent-desc-soup-satsuma-black
+  physicalDesc: reagent-physical-desc-thick
+  flavor: seafood
+  color: "#171221"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    state: satsuma_black
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupDragonRamen
+  name: reagent-name-soup-dragon-ramen
+  group: Foods
+  desc: reagent-desc-soup-dragon-ramen
+  physicalDesc: reagent-physical-desc-thick
+  flavor: meat
+  color: "#980F00"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    state: dragon_ramen
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupHongKongBorscht
+  name: reagent-name-soup-hong-kong-borscht
+  group: Foods
+  desc: reagent-desc-soup-hong-kong-borscht
+  physicalDesc: reagent-physical-desc-thick
+  flavor: tomato
+  color: "#CA4810"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    state: hong_kong_borscht
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupHongKongMacaroni
+  name: reagent-name-soup-hong-kong-macaroni
+  group: Foods
+  desc: reagent-desc-soup-hong-kong-macaroni
+  physicalDesc: reagent-physical-desc-thick
+  flavor: cream
+  color: "#FFFAB5"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    state: hong_kong_macaroni
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupFoxsPrize
+  name: reagent-name-soup-foxs-prize
+  group: Foods
+  desc: reagent-desc-soup-foxs-prize
+  physicalDesc: reagent-physical-desc-thick
+  flavor: egg
+  color: "#E9B200"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    state: foxs_prize_soup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: SoupSecretNoodle
+  name: reagent-name-soup-secret-noodle
+  group: Foods
+  desc: reagent-desc-soup-secret-noodle
+  physicalDesc: reagent-physical-desc-thick
+  flavor: noodles
+  color: "#D9BB79"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    state: secret_noodle_soup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1

@@ -1,0 +1,32 @@
+- type: constructionGraph
+  id: HygieneBot
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: assembly
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 1
+  - node: assembly
+    entity: HygieneBotAssembly
+    edges:
+    - to: bot
+      steps:
+      - tool: Welding
+        doAfter: 2
+      - tag: ProximitySensor
+        icon:
+          sprite: Objects/Misc/proximity_sensor.rsi
+          state: icon
+        name: construction-graph-tag-proximity-sensor
+        doAfter: 1
+      - tag: Bucket
+        icon:
+          sprite: Objects/Tools/bucket.rsi
+          state: icon
+        name: construction-graph-tag-bucket
+        doAfter: 4
+  - node: bot
+    entity: MobHygieneBot

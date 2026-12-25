@@ -1,0 +1,1882 @@
+- type: entity
+  parent: FoodBowlBase
+  id: FoodBeefStroganoff
+  name: beef stroganoff
+  description: "A Russian dish that consists of beef and sauce. Really popular in Japan, or at least that's what my animes would allude to."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: beefstroganoff
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Protein
+          Quantity: 16
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - beef
+    - sourcream
+    - salt
+    - pepper
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodBeefWellington
+  name: beef wellington
+  description: "A luxurious log of beef, covered in a fine mushroom duxelle and pancetta ham, then bound in puff pastry."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: beef_wellington
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Protein
+          Quantity: 21
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - beef
+    - mushroom
+    - pancetta
+  - type: Item
+    size: Normal
+  - type: SliceableFood
+    slice: FoodBeefWellingtonSlice
+    count: 3
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodBeefWellingtonSlice
+  name: beef wellington slice
+  description: "A slice of beef wellington, topped with a rich gravy. Simply delicious."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: beef_wellington_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 7
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - beef
+    - mushroom
+    - pancetta
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodFishPoke
+  name: fish poke
+  description: "Simple poke, rice on the bottom, vegetables and fish on top. Should be mixed before eating."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    layers:
+    - state: pokefish
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - riceandfish
+    - lettuce
+    - soysauce
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodFishandchips
+  name: fish and chips
+  description: I do say so myself chap.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: fishandchips
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - fish
+    - chips
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodFishfingers
+  name: fish fingers
+  description: A finger of fish.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: fishfingers
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - fish
+    - breadcrumbs
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodFishfry
+  name: fish fry
+  description: All that and no bag of chips...
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: fishfry
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - fish
+    - pansearedvegetables
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodFishmeatArmorfish
+  name: cleaned armorfish
+  description: "An armorfish with its guts and shell removed, ready for use in cooking."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: armorfish_fillet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - fish
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodFishmeatGunnerJellyfish
+  name: gunner jellyfish fillet
+  description: A gunner jellyfish with the stingers removed. Mildly hallucinogenic when raw.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: jellyfish_fillet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - fish
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodFishmeatMoonfish
+  name: moonfish fillet
+  description: A fillet of moonfish.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/lizard.rsi
+    layers:
+    - state: moonfish_fillet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - fish
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodFishmeatOctopus
+  name: octopus tentacle
+  description: A large tentacle from an octopus.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: octopus_fillet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - fish
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodFutomakiSushiRoll
+  name: futomaki sushi roll
+  description: "A roll of futomaki sushi, made of boiled egg, fish, and cucumber. Sliceable"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: futomaki_sushi_roll
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 12
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - fish
+    - boiledrice
+    - egg
+    - driedseaweed
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodFutomakiSushiSlice
+    count: 4
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodFutomakiSushiSlice
+  name: futomaki sushi slice
+  description: "A slice of futomaki sushi, made of boiled egg, fish, and cucumber."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: futomaki_sushi_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - fish
+    - boiledrice
+    - egg
+    - driedseaweed
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKebabFiesta
+  name: fiesta skewer
+  description: Variety of meats and vegetables on a stick.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: fiestaskewer
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Protein
+          Quantity: 12
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: CapsaicinOil
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - texmex
+    - cumin
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodKebabSkewer
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKebabHuman
+  name: human-kebab
+  description: "A human meat, on a stick."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: kebab
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Protein
+          Quantity: 16
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - tendermeat
+    - metal
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodKebabSkewer
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKebabMonkey
+  name: meat-kebab
+  description: "Delicious meat, on a stick."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: kebab
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Protein
+          Quantity: 16
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - metal
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodKebabSkewer
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKebabPineappleSkewer
+  name: pineapple skewer
+  description: "Chunks of glazed meat skewered on a rod with pineapple slices. Surprisingly not bad!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: pineapple_skewer
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Protein
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - juicymeat
+    - pineapple
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodKebabSkewer
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKebabRat
+  name: rat-kebab
+  description: "Not so delicious rat meat, on a stick."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: ratkebab
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Protein
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - ratmeat
+    - metal
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKebabRatDouble
+  name: double rat-kebab
+  description: "Not so delicious rat meat, on a stick."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: doubleratkebab
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Protein
+          Quantity: 20
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Iron
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - ratmeat
+    - metal
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKebabTofu
+  name: tofu-kebab
+  description: "Vegan meat, on a stick."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: kebab
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Protein
+          Quantity: 15
+  - type: FlavorProfile
+    flavors:
+    - tofu
+    - metal
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodKebabSkewer
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKhinkali
+  name: khinkali
+  description: One hundred khinkalis? Do I look like a pig?
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: khinkali
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - onion
+    - garlic
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKortaWellington
+  name: korta wellington
+  description: "A luxurious log of beef, covered in a fine mushroom duxelle and pancetta ham, then bound in korta pastry."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: korta_wellington
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Protein
+          Quantity: 21
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - beef
+    - mushroom
+    - pancetta
+  - type: Item
+    size: Normal
+  - type: SliceableFood
+    slice: FoodKortaWellingtonSlice
+    count: 3
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKortaWellingtonSlice
+  name: korta wellington slice
+  description: "A slice of korta & beef wellington, topped with a rich gravy. Simply delicious."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: korta_wellington_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 7
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - beef
+    - mushroom
+    - pancetta
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodLasagna
+  name: lasagna
+  description: A slice of lasagna. Perfect for a Monday afternoon.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: lasagna
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 1
+        - ReagentId: JuiceTomato
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - pasta
+    - tomato
+    - cheese
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodMeatPoke
+  name: meat poke
+  description: "Simple poke, rice on the bottom, vegetables and meat on top. Should be mixed before eating."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    layers:
+    - state: pokemeat
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 11
+        - ReagentId: Vitamin
+          Quantity: 5
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - riceandmeat
+    - lettuce
+    - soysauce
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodMeatballBear
+  name: bear meatball
+  description: A great meal all round. Not a cord of wood.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: meatball
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - salmon
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    heldPrefix: meatball
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodMeatballChicken
+  name: chicken meatball
+  description: A great meal all round. Not a cord of wood.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: chicken_meatball
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - chicken
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    heldPrefix: meatball
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodMeatballCorgi
+  name: corgi meatball
+  description: A great meal all round. Not a cord of wood.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: meatball
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    heldPrefix: meatball
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodMeatballHuman
+  name: strange meatball
+  description: A great meal all round. Not a cord of wood.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: meatball
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    heldPrefix: meatball
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodMeatballXeno
+  name: xenomorph meatball
+  description: A great meal all round. Not a cord of wood.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: meatball
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - acid
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    heldPrefix: meatball
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodMeatloaf
+  name: meatloaf
+  description: "A mixture of meat, onions, and garlic formed into a loaf and baked in an oven. It's covered in a generous slathering of ketchup. Use a knife to cut it into slices!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: meatloaf
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 110
+        reagents:
+        - ReagentId: Protein
+          Quantity: 40
+        - ReagentId: Vitamin
+          Quantity: 32
+        - ReagentId: Nutriment
+          Quantity: 32
+  - type: FlavorProfile
+    flavors:
+    - juicymeat
+    - onion
+    - garlic
+    - ketchup
+  - type: Item
+    size: Normal
+  - type: SliceableFood
+    slice: FoodMeatloafSlice
+    count: 4
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodMeatloafSlice
+  name: meatloaf slice
+  description: "A slice of delicious, juicy meatloaf with a ketchup topping."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: meatloaf_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Protein
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 8
+        - ReagentId: Nutriment
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - juicymeat
+    - onion
+    - garlic
+    - ketchup
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodNigiriSushi
+  name: nigiri sushi
+  description: A simple nigiri of fish atop a packed rice ball with a seaweed wrapping and a side of soy sauce.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: nigiri_sushi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - boiledrice
+    - fishfilet
+    - soysauce
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodPattyBear
+  name: bear patty
+  description: "The Nanotrasen patty is the patty for you and me!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: patty
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - salmon
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodPattyChicken
+  name: chicken patty
+  description: "The Nanotrasen patty is the patty for you and me!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: chicken_patty
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - chicken
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodPattyCorgi
+  name: corgi patty
+  description: "The Nanotrasen patty is the patty for you and me!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: patty
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodPattyHuman
+  name: strange patty
+  description: "The Nanotrasen patty is the patty for you and me!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: patty
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodPattyXeno
+  name: xenomorph patty
+  description: "The Nanotrasen patty is the patty for you and me!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: patty
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - acid
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPhiladelphiaSushiRoll
+  name: philadelphia sushi roll
+  description: "A roll of Philadelphia sushi, made of cheese, fish, and cucumber. Sliceable"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: philadelphia_sushi_roll
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 12
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - fish
+    - boiledrice
+    - creamycheese
+    - driedseaweed
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodPhiladelphiaSushiSlice
+    count: 4
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPhiladelphiaSushiSlice
+  name: philadelphia sushi slice
+  description: "A roll of Philadelphia sushi, made of cheese, fish, and cucumber."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: philadelphia_sushi_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - fish
+    - boiledrice
+    - creamycheese
+    - driedseaweed
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodRawMeatballBear
+  name: raw bear meatball
+  description: A great meal all round. Not a cord of wood. Kinda raw
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: raw_meatball
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodRawMeatballChicken
+  name: raw chicken meatball
+  description: A great meal all round. Not a cord of wood. Kinda raw
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: raw_meatball
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodRawMeatballCorgi
+  name: raw corgi meatball
+  description: A great meal all round. Not a cord of wood. Kinda raw
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: raw_meatball
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodRawMeatballHuman
+  name: strange raw meatball
+  description: A great meal all round. Not a cord of wood. Kinda raw
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: raw_meatball
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodRawMeatballXeno
+  name: raw xeno meatball
+  description: A great meal all round. Not a cord of wood. Kinda raw
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: raw_meatball
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawMeatloaf
+  name: raw meatloaf
+  description: "A heavy 'loaf' of minced meat, onions, and garlic. Bake it in an oven!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: raw_meatloaf
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 110
+        reagents:
+        - ReagentId: Protein
+          Quantity: 40
+        - ReagentId: Vitamin
+          Quantity: 32
+        - ReagentId: Nutriment
+          Quantity: 32
+  - type: FlavorProfile
+    flavors:
+    - rawmeat
+    - onion
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodRawPattyBear
+  name: raw bear patty
+  description: "I'm.....NOT REAAADDYY."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: raw_patty
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - salmon
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodRawPattyChicken
+  name: raw chicken patty
+  description: "I'm.....NOT REAAADDYY."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: raw_patty
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - chicken
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodRawPattyCorgi
+  name: raw corgi patty
+  description: "I'm.....NOT REAAADDYY."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: raw_patty
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodRawPattyHuman
+  name: strange raw patty
+  description: "I'm.....NOT REAAADDYY."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: raw_patty
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodRawPattyXeno
+  name: raw xenomorph patty
+  description: "I'm.....NOT REAAADDYY."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: raw_patty
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - acid
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawSausage
+  name: raw sausage
+  description: "A piece of mixed, long meat, but then raw."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: raw_sausage
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawkhinkali
+  name: raw khinkali
+  description: One hundred khinkalis? Do I look like a pig?
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: khinkali
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Protein
+          Quantity: 1
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - onion
+    - garlic
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRoastDinner
+  name: roast dinner
+  description: "A luxuriously roasted chicken, accompanied by cabbage, parsnip, potatoes, peas, stuffing and a small boat of gravy."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: full_roast
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Protein
+          Quantity: 21
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - chicken
+    - vegetables
+    - gravy
+  - type: Item
+    size: Normal
+  - type: SliceableFood
+    slice: FoodRoastSlice
+    count: 3
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRoastDinnerLizzy
+  name: grain-free roast dinner
+  description: "A luxuriously roasted chicken, accompanied by cabbage, parsnip, potatoes, peas, korta stuffing and a small boat of korta-blood gravy."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: full_roast_lizzy
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Protein
+          Quantity: 21
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - chicken
+    - vegetables
+    - gravy
+  - type: Item
+    size: Normal
+  - type: SliceableFood
+    slice: FoodRoastSliceLizzy
+    count: 3
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRoastDinnerTofu
+  name: tofu roast dinner
+  description: "A luxuriously roasted tofu-'chicken', accompanied by cabbage, parsnip, potatoes, peas, stuffing and a small boat of soy-based gravy."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: full_roast_tofu
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Protein
+          Quantity: 21
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - tofu
+    - vegetables
+    - gravy
+  - type: Item
+    size: Normal
+  - type: SliceableFood
+    slice: FoodRoastSliceTofu
+    count: 3
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRoastSlice
+  name: plate of roast dinner
+  description: "A small plate of roast chicken, peas, cabbage, parsnips, potatoes, stuffing and... WAIT is this all the gravy I get?!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: roast_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 7
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - chicken
+    - vegetables
+    - gravy
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRoastSliceLizzy
+  name: plate of grain-free roast dinner
+  description: "A small plate of roast chicken, peas, cabbage, parsnips, potatoes, korta stuffing and... WAIT is this all the korta-blood gravy I get?!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: roast_slice_lizzy
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 7
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - chicken
+    - vegetables
+    - gravy
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRoastSliceTofu
+  name: plate of tofu roast dinner
+  description: "A small plate of roast tofu-'chicken', peas, cabbage, parsnips, potatoes, stuffing and... WAIT is this all the soy gravy I get?!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: roast_slice_tofu
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 7
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - tofu
+    - vegetables
+    - gravy
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSausage
+  name: sausage
+  description: "A piece of mixed, long meat."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: sausage
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodMeatSalami
+    count: 6
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSausageAmerican
+  name: american sausage
+  description: Snip.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: american_sausage
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSpicyfiletsushiroll
+  name: spicy filet sushi roll
+  description: "A roll of tasty, spicy sushi made with fish and vegetables. Sliceable into pieces!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: spicyfiletroll
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 12
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: CapsaicinOil
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - boiledrice
+    - fish
+    - spicyness
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodSpicyfiletsushislice
+    count: 4
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSpicyfiletsushislice
+  name: spicy filet sushi slice
+  description: "A slice of tasty, spicy sushi made with fish and vegetables. Don't eat it too fast!."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: spicyfiletslice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 1
+        - ReagentId: CapsaicinOil
+          Quantity: 1
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - boiledrice
+    - fish
+    - spicyness
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodStewedsoymeat
+  name: stewed soy meat
+  description: "Even non-vegetarians will LOVE this!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: stewedsoymeat
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - soy
+    - vegetables
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSweetAndSourMeatballs
+  name: sweet and sour meatballs
+  description: "Golden meatballs glazed in a sticky savory sauce, served with pineapple and pepper chunks."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: sweet_and_sour_meatballs
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Protein
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 8
+        - ReagentId: Nutriment
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - savorysauce
+    - tangypineapple
+    - pepper
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodTempeh
+  name: raw tempeh block
+  description: "Fungus fermented soybean cake, warm to the touch."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: tempeh
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - earthy
+    - nutty
+    - bland
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodTempehslice
+    count: 4
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodTempehslice
+  name: tempeh slice
+  description: "A slice of tempeh, a slice of wkwkwk."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: tempehslice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - earthy
+    - nutty
+    - bland
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodTempehstarter
+  name: tempeh starter
+  description: "A mix of soy and joy. It's warm... and moving?"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: tempehstarter
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - nutty
+    - bland
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodVegetariansushiroll
+  name: vegetarian sushi roll
+  description: "A roll of simple vegetarian sushi with rice, carrots, and potatoes. Sliceable into pieces!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: vegetariansushiroll
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 12
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - boiledrice
+    - carrot
+    - potato
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodVegetariansushislice
+    count: 4
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodVegetariansushislice
+  name: vegetarian sushi slice
+  description: "A slice of simple vegetarian sushi with rice, carrots, and potatoes."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: vegetariansushislice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - boiledrice
+    - carrot
+    - potato
+  - type: Item
+    size: Small

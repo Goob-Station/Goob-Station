@@ -1,0 +1,452 @@
+- type: mealRecipe
+  id: MealAssembleMealOmelette
+  method: Assemble
+  group: Other
+  result: FoodMealOmelette
+  time: 3
+  complexity: 2
+  solids:
+    FoodCheeseSlice: 2
+  groups:
+    Egg: 2
+
+- type: mealRecipe
+  id: MealAssembleChawanmushi
+  method: Assemble
+  group: Other
+  result: FoodChawanmushi
+  time: 3
+  complexity: 3
+  solids:
+    FoodEggBoiled: 2
+    FoodMushroom: 1
+  reagents:
+    Water: 5
+    Soysauce: 5
+
+- type: mealRecipe
+  id: MealAssembleMealFriesCheesy
+  method: Assemble
+  group: Other
+  result: FoodMealFriesCheesy
+  time: 3
+  complexity: 2
+  solids:
+    FoodMealFries: 1
+    FoodCheeseSlice: 1
+
+- type: mealRecipe
+  id: MealAssemblePoutine
+  method: Assemble
+  group: Other
+  result: FoodPoutine
+  time: 3
+  complexity: 3
+  solids:
+    FoodMealFries: 1
+    FoodCheeseSlice: 1
+  reagents:
+    Gravy: 3
+
+- type: mealRecipe
+  id: MealAssembleTinBeans
+  method: Assemble
+  group: Other
+  result: FoodTinBeans
+  time: 3
+  complexity: 1
+  solids:
+    FoodSoybeans: 2
+  reagents:
+    Ketchup: 5
+
+- type: mealRecipe
+  id: MealAssembleHoneybar
+  method: Assemble
+  group: Other
+  result: FoodHoneybar
+  time: 3
+  complexity: 3
+  solids:
+    OatBushel: 1
+  reagents:
+    Honey: 5
+
+- type: mealRecipe
+  id: MealAssembleBranrequests
+  method: Assemble
+  group: Other
+  result: FoodBranrequests
+  time: 3
+  complexity: 2
+  solids:
+    WheatBushel: 1
+    FoodSnackRaisins: 1
+
+- type: mealRecipe
+  id: MealAssembleRicePudding
+  method: Assemble
+  group: Other
+  result: FoodRicePudding
+  time: 3
+  complexity: 2
+  solids:
+    FoodBowlBig: 1
+    FoodRiceBoiled: 1
+  reagents:
+    Milk: 5
+    Sugar: 5
+
+- type: mealRecipe
+  id: MealAssembleCrabRangoon
+  method: Assemble
+  group: Other
+  result: FoodCrabRangoon
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughSlice: 1
+    FoodCheeseSlice: 1
+    FoodMeatCrab: 1
+  reagents:
+    Cream: 5
+
+- type: mealRecipe
+  id: MealAssemblePierogi
+  method: Assemble
+  group: Other
+  result: FoodPierogi
+  time: 3
+  complexity: 2
+  solids:
+    FoodDoughSlice: 1
+  groups:
+    Potato: 1
+    Onion: 1
+
+- type: mealRecipe
+  id: MealAssembleGranolaBar
+  method: Assemble
+  group: Other
+  result: FoodGranolaBar
+  time: 3
+  complexity: 4
+  solids:
+    OatBushel: 1
+    FoodPeanut: 1
+    FoodSnackChocolate: 1
+    FoodSnackRaisins: 1
+
+- type: mealRecipe
+  id: MealAssembleOnigiri
+  method: Assemble
+  group: Other
+  result: FoodOnigiri
+  time: 3
+  complexity: 2
+  solids:
+    FoodRiceBoiled: 1
+    FoodSeaweedsheet: 1
+
+- type: mealRecipe
+  id: MealAssembleMashedPotatoes
+  method: Assemble
+  group: Other
+  result: FoodMashedPotatoes
+  time: 3
+  complexity: 2
+  solids:
+    FoodGarlic: 1
+    FoodButterSlice: 1
+  groups:
+    Potato: 2
+
+- type: mealRecipe
+  id: MealAssembleSpringroll
+  method: Assemble
+  group: Other
+  result: FoodSpringroll
+  time: 3
+  complexity: 3
+  solids:
+    FoodCarrot: 1
+    FoodCucumber: 1
+  groups:
+    Chili: 1
+  reagents:
+    Rice: 10
+    Water: 10
+
+- type: mealRecipe
+  id: MealAssemblePopcornSalty
+  method: Assemble
+  group: Other
+  result: FoodPopcornSalty
+  time: 3
+  complexity: 1
+  solids:
+    FoodSnackPopcorn: 1
+  reagents:
+    TableSalt: 3
+
+- type: mealRecipe
+  id: MealAssembleJellyDuff
+  method: Assemble
+  group: Other
+  result: FoodJellyDuff
+  time: 3
+  complexity: 2
+  solids:
+    FoodBowlBig: 1
+    FoodLibertyCap: 3
+  reagents:
+    Vodka: 5
+
+- type: mealRecipe
+  id: MealAssembleJellyAmanita
+  method: Assemble
+  group: Other
+  result: FoodJellyAmanita
+  time: 3
+  complexity: 2
+  solids:
+    FoodBowlBig: 1
+    FoodFlyAmanita: 3
+  reagents:
+    Vodka: 5
+
+- type: mealRecipe
+  id: MealAssembleButteredBakedPotato
+  method: Assemble
+  group: Other
+  result: FoodButteredBakedPotato
+  time: 3
+  complexity: 2
+  solids:
+    FoodBakedPotato: 1
+    FoodButterSlice: 1
+
+- type: mealRecipe
+  id: MealAssembleMealPotatoLoaded
+  method: Assemble
+  group: Other
+  result: FoodMealPotatoLoaded
+  time: 3
+  complexity: 3
+  solids:
+    FoodBakedPotato: 1
+    FoodCheeseSlice: 1
+    FoodMeatBaconCooked: 1
+    FoodCabbage: 1
+
+- type: mealRecipe
+  id: MealAssembleCheesePierogi
+  method: Assemble
+  group: Other
+  result: FoodCheesePierogi
+  time: 3
+  complexity: 2
+  solids:
+    FoodDoughSlice: 1
+    FoodCheeseSlice: 1
+  groups:
+    Potato: 1
+
+- type: mealRecipe
+  id: MealAssembleMeatPierogi
+  method: Assemble
+  group: Other
+  result: FoodMeatPierogi
+  time: 3
+  complexity: 2
+  solids:
+    FoodDoughSlice: 1
+  groups:
+    Potato: 1
+    Cutlet: 1
+
+- type: mealRecipe
+  id: MealAssembleBonbonCaramelTruffle
+  method: Assemble
+  group: Other
+  result: FoodBonbonCaramelTruffle
+  time: 3
+  complexity: 2
+  solids:
+    FoodSnackChocolate: 1
+  reagents:
+    Caramel: 2
+
+- type: mealRecipe
+  id: MealAssembleBonbonChocolateTruffle
+  method: Assemble
+  group: Other
+  result: FoodBonbonChocolateTruffle
+  time: 3
+  solids:
+    FoodSnackChocolate: 1
+  reagents:
+    Sugar: 2
+
+- type: mealRecipe
+  id: MealAssembleBonbonPeanutTruffle
+  method: Assemble
+  group: Other
+  result: FoodBonbonPeanutTruffle
+  time: 3
+  complexity: 1
+  solids:
+    FoodSnackChocolate: 1
+    FoodPeanut: 1
+
+- type: mealRecipe
+  id: MealAssembleSauteedEggplant
+  method: Assemble
+  group: Other
+  result: FoodSauteedEggplant
+  time: 3
+  complexity: 2
+  solids:
+    FoodEggplant: 1
+    FoodGarlic: 1
+  reagents:
+    OilOlive: 3
+
+- type: mealRecipe
+  id: MealAssembleMoussaka
+  method: Assemble
+  group: Other
+  result: FoodMoussaka
+  time: 3
+  complexity: 4
+  solids:
+    FoodEggplant: 2
+    FoodGarlic: 1
+    FoodBechamelSauce: 1
+  groups:
+    Onion: 1
+    Cutlet: 1
+
+- type: mealRecipe
+  id: MealAssembleFalafel
+  method: Assemble
+  group: Other
+  result: FoodFalafel
+  time: 3
+  complexity: 3
+  solids:
+    FoodSoybeans: 1
+    FoodGarlic: 1
+    FoodHerbs: 1
+  groups:
+    Onion: 1
+
+- type: mealRecipe
+  id: MealAssembleCandiedPineapple
+  method: Assemble
+  group: Other
+  result: FoodCandiedPineapple
+  time: 3
+  complexity: 1
+  solids:
+    FoodPineappleSlice: 1
+  reagents:
+    Sugar: 2
+    Water: 2
+
+- type: mealRecipe
+  id: MealAssembleTzatzikiSauce
+  method: Assemble
+  group: Other
+  result: FoodTzatzikiSauce
+  time: 3
+  complexity: 2
+  solids:
+    FoodCucumber: 1
+    FoodGarlic: 1
+  reagents:
+    OilOlive: 2
+    TableSalt: 1
+
+- type: mealRecipe
+  id: MealAssembleMozzarellaSticks
+  method: Assemble
+  group: Other
+  result: FoodMozzarellaSticks
+  time: 3
+  complexity: 4
+  solids:
+    FoodCheeseMozzarella: 1
+    FoodBreadPlainSlice: 2
+
+- type: mealRecipe
+  id: MealAssembleRawBrownieBatter
+  method: Assemble
+  group: Other
+  result: FoodRawBrownieBatter
+  time: 3
+  complexity: 1
+  solids:
+    FoodButterSlice: 1
+  groups:
+    Egg: 2
+  reagents:
+    Flour: 5
+    Sugar: 5
+    CocoaPowder: 5
+
+- type: mealRecipe
+  id: MealAssemblePeanutButterBrownieBatter
+  method: Assemble
+  group: Other
+  result: FoodPeanutButterBrownieBatter
+  time: 3
+  complexity: 1
+  solids:
+    FoodButterSlice: 1
+  groups:
+    Egg: 2
+  reagents:
+    Flour: 5
+    Sugar: 5
+    CocoaPowder: 5
+    PeanutButter: 5
+
+- type: mealRecipe
+  id: MealAssembleFishandchips
+  method: Assemble
+  group: Other
+  result: FoodFishandchips
+  time: 3
+  complexity: 2
+  solids:
+    FoodMealFries: 1
+  groups:
+    RawFish: 1
+
+- type: mealRecipe
+  id: MealAssembleFishfingers
+  method: Assemble
+  group: Other
+  result: FoodFishfingers
+  time: 3
+  complexity: 2
+  solids:
+    FoodBreadBun: 1
+  groups:
+    RawFish: 1
+  reagents:
+    Flour: 5
+
+- type: mealRecipe
+  id: MealAssembleFishfry
+  method: Assemble
+  group: Other
+  result: FoodFishfry
+  time: 3
+  complexity: 2
+  solids:
+    FoodCorn: 1
+    FoodPeaPod: 1
+  groups:
+    RawFish: 1

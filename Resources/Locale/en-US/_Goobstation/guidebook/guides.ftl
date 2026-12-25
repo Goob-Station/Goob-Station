@@ -11,6 +11,7 @@
 guide-entry-space-law = Space Law
 guide-entry-medpatches = Medical Patches
 guide-entry-virology = Virology
+guide-entry-infectioncontrol = Infection Control
 guide-entry-rules-nrp = NRP Ruleset
 guide-entry-sm = Supermatter Engine
 guide-entry-automation = Automation

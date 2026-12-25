@@ -27697,3 +27697,332 @@ Entries:
       message: Ai power fixed on submarine (guys I swear)
   id: 3095
   time: '2026-12-24T21:17:25.0000000+00:00'
+- author: IvanKuvalda
+  changes:
+    - type: Tweak
+      message: Secborg resprite by yummi
+  id: 3096
+  time: '2026-12-25T02:08:09.0000000+00:00'
+- author: rivermyth
+  changes:
+    - type: Fix
+      message: Maybe probably fixed multiple santas spawning at once
+    - type: Tweak
+      message: Most santa equipment is now unremovable.
+    - type: Tweak
+      message: Santa now spawns inside vents instead of on top of them.
+    - type: Tweak
+      message: Santa can no longer open unsafe presents.
+  id: 3097
+  time: '2026-12-25T02:30:10.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Add
+      message: >-
+        Crew now have personal bank accounts linked to their ID cards and get
+        paid every 10 minutes from the station treasury, based on their
+        department and job.
+    - type: Add
+      message: >-
+        The funding allocation computer is now the Payroll computer. The HoP and
+        Captain can set department wages, adjust individual pay, issue bonuses,
+        and lock or re-link accounts when an ID is lost or stolen.
+    - type: Add
+      message: >-
+        Added the NanoBank PDA program for checking your balance, paychecks and
+        transaction history.
+    - type: Add
+      message: Added ATMs for withdrawing and depositing spesos.
+    - type: Add
+      message: You can now send money to other crew over NanoChat.
+    - type: Add
+      message: >-
+        Added the payment terminal, a handheld card reader you can use to charge
+        others for services, found in the Vendomat
+    - type: Add
+      message: Most non-department specific vendors now cost money to get items from.
+    - type: Add
+      message: >-
+        Re implemented the global material silo (its functionally different
+        now). Instead of materials automatically going to linked machines, you
+        can now buy mats from cargo from material dispensers, located around the
+        station.
+    - type: Add
+      message: >-
+        Added the recycling machine, which pays a small amount for each piece of
+        trash you feed it.
+    - type: Add
+      message: >-
+        Security can now issue tickets for I and II Degree crimes using a ticket
+        printer, as an alternative to brig time. Fines are paid at the new
+        ticket console at sec front. Failure to pay tickets results in automatic
+        wanted status, and an additional failure to pay tickets charge.
+    - type: Add
+      message: >-
+        The HoS and Warden can change ticket fines and cancel active tickets at
+        the ticket console.
+    - type: Remove
+      message: >-
+        Department accounts have been removed. Cargo and the station effectively
+        share the same balance.
+    - type: Tweak
+      message: >-
+        Cargo consoles now show the spendable balance, excluding money reserved
+        for upcoming payroll.
+    - type: Remove
+      message: Removed departmental silos.
+    - type: Add
+      message: Added a new counterfeiting crime to SLaw.
+    - type: Fix
+      message: >-
+        Fixed a bug that allowed you to turn counterfeit spesos into real
+        spesos.
+    - type: Tweak
+      message: >-
+        Counterfeit spesos no longer can be accepted by machines, if you want to
+        turn them into real spesos go scam some people.
+    - type: Add
+      message: >-
+        The emote wheel now has an interactions section that replaces the old
+        right click interact verbs, open the emote wheel while your cursor is on
+        top of something to interact with it
+    - type: Add
+      message: >-
+        New interactions, including slapping, offering items, piggyback carry
+        (ts tuff trust), and leaning on walls
+    - type: Add
+      message: >-
+        New duo emotes that you can perform with others, including highfives,
+        fistbumps, and rock paper scissors
+    - type: Add
+      message: Bodybags can now be carried.
+    - type: Add
+      message: >-
+        Surrender emote, notably separate from the rest as it drops the items
+        you are currently holding and allows you to be instantly cuffed.
+    - type: Add
+      message: >-
+        Yawns are now contagious, (as well as some other emotes but shh dont
+        tell anyone)
+    - type: Add
+      message: >-
+        Several new emotes under existing categories, as well as new face and
+        body emote categories.
+    - type: Add
+      message: Sprite updates for several old emotes (and obviously all the new ones)
+    - type: Tweak
+      message: >-
+        Announcements are now in Tau-Ceti, if you do not understand it they will
+        appear as gibberish.
+    - type: Tweak
+      message: >-
+        SMES, and other batteries, now sell for much less. I may have nerfed
+        this too hard, so feel free to make PRs to buff it up again a bit.
+    - type: Add
+      message: >-
+        New market saturation system, the more you sell something on ATS the
+        less it's worth, with its value gradually returning to normal over time.
+    - type: Add
+      message: >-
+        Cigarettes and lollypops will now fall out of your mouth if you get
+        knocked down
+    - type: Tweak
+      message: Zombies are now slightly slower, and have a lot less regen.
+    - type: Add
+      message: >-
+        Guest passes and guest pass terminals. Command members can now hand out
+        temporary access to their departments, e.g. for janitors to clean them.
+    - type: Add
+      message: Added impact visuals and particles when hitting structures.
+    - type: Tweak
+      message: Walls can now be repaired via welding.
+    - type: Add
+      message: >-
+        Added dynamic blood drips, sprays, etc when bleeding or getting
+        delimbed, as well as vomit splatters and splatters from thrown
+        containers.
+    - type: Add
+      message: Added proper sinks, showers, and washing machines.
+    - type: Add
+      message: >-
+        Clothes, items, and mobs can now get stained with reagents, I bet you
+        cant guess how to clean them.
+    - type: Add
+      message: >-
+        Added hygeinebot, a build-able robot that chases down anyone covered in
+        blood to clean them
+    - type: Add
+      message: >-
+        MORE VIROLOGY SLOP!!! Blood, rotting bodies, and general grime and dirt
+        will make clothes, tools, and hands dirty. Touching shit will cause it
+        to spread, and you need to clean shit off with showers, washing machines
+        etc.
+    - type: Add
+      message: >-
+        Surgical tools, latex and nitrile gloves, and sterile masks now start
+        sterile, and lose it when touched by anything that isn't sterile
+    - type: Add
+      message: >-
+        Latex gloves and sterile masks are now single use, and come in dispenser
+        boxes of 12 that you click to pull one out
+    - type: Add
+      message: The medical techfab can print glove and mask boxes
+    - type: Add
+      message: >-
+        Added the autoclave, you can put tools and shit in them to sterilize
+        them
+    - type: Add
+      message: >-
+        Added wound infections, open wounds and doing surgery with unclean tools
+        and mask/gloves can cause an infection in limbs that will slowly go up
+        in sevirty until it becomes septic, followed by necrosis (which has a
+        new surgery to fix).
+    - type: Add
+      message: >-
+        Added sterilizine, a disinfectant made from ethanol, charcoal and
+        chlorine.
+    - type: Add
+      message: Diseases can now spread through blood
+    - type: Add
+      message: >-
+        Skin lesions, abscesses, coughing and sneezing symptoms will now cause
+        the player to spread disease through contact with their hands and
+        clothes
+    - type: Add
+      message: >-
+        Swabs can now take disease samples from contaminated items, not just
+        players
+    - type: Add
+      message: Latex gloves can be blown up into balloons by mouth or from a gas tank
+    - type: Add
+      message: >-
+        The health analyzer now lists infected body parts under the patient's
+        conditions
+    - type: Add
+      message: >-
+        Infection control guidebook page, plus updates to the surgery, utility
+        Surgeries and virology pages
+    - type: Add
+      message: >-
+        Abductors' tools are permanently sterile, cuz alien magic tech or sum
+        idk
+    - type: Add
+      message: >-
+        Borgs are always sterile, cuz i dun want to have to think about how to
+        deal with them
+    - type: Tweak
+      message: Operating without a mask and gloves no longer deals poison damage
+    - type: Tweak
+      message: Spaceacilin now also treats wound infections
+    - type: Tweak
+      message: >-
+        Latex and nitrile gloves now reduce the chance of catching diseases
+        through physical contact
+    - type: Tweak
+      message: >-
+        Surgical supplies boxes and duffel bags now come with glove and mask
+        boxes, as well as a bottle of sterilizine
+    - type: Remove
+      message: >-
+        You can no longer see if a mob is dead, or if a soul is departed (not
+        ssd/catatonic) without a medhud.
+    - type: Add
+      message: >-
+        You can now check the pulse of any mob to see if it's alive, crit, or
+        dead.
+    - type: Add
+      message: >-
+        Almost entirely 1-1 ported /tg/station's cooking. Kitchens can now use
+        ovens, griddles, charcoal grills, stoves with soup pots, deep fryers,
+        food processors, drying racks, ice cream vats and coffeemakers. You can
+        print their machine boards print from the service lathe.
+    - type: Add
+      message: >-
+        Added nearly 500 new foods and around 750 recipes from /tg/, including
+        burgers, sandwiches, pastries, frozen treats, Mexican, Tiziran, Martian
+        and Mothic dishes, and almost 50 soups.
+    - type: Add
+      message: >-
+        Cutting boards! Put ingredients on one and use Prepare to pick what to
+        make
+    - type: Add
+      message: >-
+        Soups are now cooked in a soup pot on a stove and poured into bowls,
+        which show what's in them. Cook a pot with random ingredients and you
+        get a custom soup wow!!!
+    - type: Add
+      message: >-
+        Make your own sandwiches, pizzas, pies, pasta, salads and ice cream from
+        almost any ingredients.
+    - type: Add
+      message: >-
+        Cooked food now has a quality rating, good food gives a "well fed" buff,
+        and some dishes give special effects such as cooling off or waddling
+    - type: Add
+      message: Chefs can give food a chef's kiss to infuse it with love
+    - type: Add
+      message: >-
+        Food dropped on the floor picks up germs, goes moldy if left out, and
+        can give you food poisoning
+    - type: Add
+      message: >-
+        The charcoal grill grills anything you put on it, and you can leave food
+        on it for better grills
+    - type: Add
+      message: >-
+        Added 20 new crops, including cucumbers, herbs, peanuts, olives, beets,
+        plums, korta nuts and vanilla.
+    - type: Add
+      message: New fish to catch, moonfish, armorfish, gunner jellyfish and squid.
+    - type: Add
+      message: Added plates that actually function as plates
+    - type: Add
+      message: >-
+        Every recipe is now in the guidebook, with its ingredients, cooking
+        method, quality and what it's used in.
+    - type: Tweak
+      message: Many dishes moved out of the microwave to the machine that makes sense
+    - type: Tweak
+      message: >-
+        The chef vendor now stocks cutting boards, more condiments, seaweed
+        sheets, plates, coffee cartridges, and octopus
+    - type: Add
+      message: Added paint-able picket signs and sandwhich boards.
+    - type: Add
+      message: >-
+        pAIs can now project themselves as a hologram near their card, with 18
+        forms to choose from
+    - type: Add
+      message: You can now alt-click a pAI to change some its settings
+    - type: Add
+      message: >-
+        Added four new pAI apps, Crew Manifest, Station News, Host Health Scan
+        and Integrated Light
+    - type: Fix
+      message: Wiping a pAI now resets its software store and memory points
+    - type: Add
+      message: >-
+        You can now shake cans and bottles by hitting alt+z or right clicking
+        them and clicking shake
+    - type: Add
+      message: Shaken drinks now burst and spray everywhere
+    - type: Tweak
+      message: Updated all maps currently in rotation, i think
+  id: 3098
+  time: '2026-12-25T02:30:34.0000000+00:00'
+- author: TurboTrackerss14
+  changes:
+    - type: Fix
+      message: BSO monitor implanter now correctly shows the injection text.
+    - type: Fix
+      message: VoiceMask uplink text returned.
+  id: 3099
+  time: '2026-12-25T02:31:23.0000000+00:00'
+- author: jorgun
+  changes:
+    - type: Fix
+      message: Fixed chem movment modifier
+    - type: Fix
+      message: fixed drone t-ray
+  id: 3100
+  time: '2026-12-25T02:32:10.0000000+00:00'

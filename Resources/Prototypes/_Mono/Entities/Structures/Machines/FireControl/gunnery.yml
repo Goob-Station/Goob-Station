@@ -129,6 +129,9 @@
   components:
   - type: ApcPowerReceiver
     powerLoad: 200
+  - type: PowerState
+    idlePowerDraw: 200
+    workingPowerDraw: 500
   - type: ExtensionCableReceiver
   - type: ActivatableUIRequiresPower
   - type: Sprite

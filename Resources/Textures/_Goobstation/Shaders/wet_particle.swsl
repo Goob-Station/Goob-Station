@@ -1,0 +1,7 @@
+void fragment() {
+    highp vec4 mask = zToSrgb(zTexture(UV));
+    highp float gloss = clamp((mask.r - 0.965) / 0.035, 0.0, 1.0);
+    highp vec3 tint = zToSrgb(vec4(MODULATE.rgb, 1.0)).rgb * mask.r;
+    COLOR = zFromSrgb(vec4(mix(tint, vec3(1.0), gloss * 0.55), mask.a));
+    MODULATE = vec4(1.0, 1.0, 1.0, MODULATE.a);
+}

@@ -1,0 +1,261 @@
+- type: mealRecipe
+  id: MealAssemblePizzaMargheritaRaw
+  method: Assemble
+  group: Pizza
+  result: FoodPizzaMargheritaRaw
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughFlat: 1
+    FoodCheeseSlice: 4
+  groups:
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssemblePizzaMeatRaw
+  method: Assemble
+  group: Pizza
+  result: FoodPizzaMeatRaw
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughFlat: 1
+    FoodCheeseSlice: 1
+  groups:
+    RawCutlet: 4
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssemblePizzaMushroomRaw
+  method: Assemble
+  group: Pizza
+  result: FoodPizzaMushroomRaw
+  time: 3
+  complexity: 2
+  solids:
+    FoodDoughFlat: 1
+    FoodCheeseSlice: 1
+  groups:
+    Mushroom: 5
+
+- type: mealRecipe
+  id: MealAssemblePizzaVegetableRaw
+  method: Assemble
+  group: Pizza
+  result: FoodPizzaVegetableRaw
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughFlat: 1
+    FoodEggplant: 1
+    FoodCarrot: 1
+    FoodCorn: 1
+    FoodCheeseSlice: 1
+  groups:
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssemblePizzaDonkpocketRaw
+  method: Assemble
+  group: Pizza
+  result: FoodPizzaDonkpocketRaw
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughFlat: 1
+    FoodDonkpocket: 3
+    FoodCheeseSlice: 1
+  groups:
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssemblePizzaDankRaw
+  method: Assemble
+  group: Pizza
+  result: FoodPizzaDankRaw
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughFlat: 1
+    FoodAmbrosiaVulgaris: 3
+    FoodCheeseSlice: 1
+  groups:
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssemblePizzaSassysageRaw
+  method: Assemble
+  group: Pizza
+  result: FoodPizzaSassysageRaw
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughFlat: 1
+    FoodMeatMeatball: 3
+    FoodCheeseSlice: 1
+  groups:
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssemblePizzaPineappleRaw
+  method: Assemble
+  group: Pizza
+  result: FoodPizzaPineappleRaw
+  time: 3
+  complexity: 4
+  solids:
+    FoodDoughFlat: 1
+    FoodPineappleSlice: 3
+    FoodCheeseSlice: 1
+  groups:
+    RawCutlet: 2
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssemblePizzaEnergyRaw
+  method: Assemble
+  group: Pizza
+  result: FoodPizzaEnergyRaw
+  time: 3
+  complexity: 2
+  solids:
+    FoodDoughFlat: 1
+    PowerCellSmall: 2
+
+- type: mealRecipe
+  id: MealAssembleRawMeatCalzone
+  method: Assemble
+  group: Pizza
+  result: FoodRawMeatCalzone
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughFlat: 1
+    FoodCheeseSlice: 2
+  groups:
+    RawCutlet: 3
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssembleRawVegetarianCalzone
+  method: Assemble
+  group: Pizza
+  result: FoodRawVegetarianCalzone
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughFlat: 1
+    FoodCabbage: 1
+  groups:
+    Tomato: 1
+    Onion: 1
+
+- type: mealRecipe
+  id: MealOvenPizzaMargherita
+  method: Oven
+  group: Pizza
+  result: FoodPizzaMargherita
+  time: 75
+  complexity: 3
+  solids:
+    FoodPizzaMargheritaRaw: 1
+
+- type: mealRecipe
+  id: MealOvenPizzaMeat
+  method: Oven
+  group: Pizza
+  result: FoodPizzaMeat
+  time: 75
+  complexity: 3
+  solids:
+    FoodPizzaMeatRaw: 1
+
+- type: mealRecipe
+  id: MealOvenPizzaMushroom
+  method: Oven
+  group: Pizza
+  result: FoodPizzaMushroom
+  time: 75
+  complexity: 2
+  solids:
+    FoodPizzaMushroomRaw: 1
+
+- type: mealRecipe
+  id: MealOvenPizzaVegetable
+  method: Oven
+  group: Pizza
+  result: FoodPizzaVegetable
+  time: 75
+  complexity: 2
+  solids:
+    FoodPizzaVegetableRaw: 1
+
+- type: mealRecipe
+  id: MealOvenPizzaDonkpocket
+  method: Oven
+  group: Pizza
+  result: FoodPizzaDonkpocket
+  time: 75
+  complexity: 3
+  solids:
+    FoodPizzaDonkpocketRaw: 1
+
+- type: mealRecipe
+  id: MealOvenPizzaDank
+  method: Oven
+  group: Pizza
+  result: FoodPizzaDank
+  time: 75
+  complexity: 3
+  solids:
+    FoodPizzaDankRaw: 1
+
+- type: mealRecipe
+  id: MealOvenPizzaSassysage
+  method: Oven
+  group: Pizza
+  result: FoodPizzaSassysage
+  time: 75
+  complexity: 3
+  solids:
+    FoodPizzaSassysageRaw: 1
+
+- type: mealRecipe
+  id: MealOvenPizzaPineapple
+  method: Oven
+  group: Pizza
+  result: FoodPizzaPineapple
+  time: 75
+  complexity: 4
+  solids:
+    FoodPizzaPineappleRaw: 1
+
+- type: mealRecipe
+  id: MealOvenPizzaEnergy
+  method: Oven
+  group: Pizza
+  result: FoodPizzaEnergy
+  time: 75
+  complexity: 2
+  solids:
+    FoodPizzaEnergyRaw: 1
+
+- type: mealRecipe
+  id: MealOvenMeatCalzone
+  method: Oven
+  group: Pizza
+  result: FoodMeatCalzone
+  time: 30
+  complexity: 3
+  solids:
+    FoodRawMeatCalzone: 1
+
+- type: mealRecipe
+  id: MealOvenVegetarianCalzone
+  method: Oven
+  group: Pizza
+  result: FoodVegetarianCalzone
+  time: 30
+  complexity: 3
+  solids:
+    FoodRawVegetarianCalzone: 1

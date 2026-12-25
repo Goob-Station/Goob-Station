@@ -1,0 +1,754 @@
+- type: entity
+  abstract: true
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  id: KitchenApplianceBase
+  components:
+  - type: Appearance
+  - type: GuideHelp
+    guides:
+    - Cooking
+
+- type: entity
+  parent: KitchenApplianceBase
+  id: KitchenOven
+  name: oven
+  description: Bakes whatever you slide into it. Leave it in too long and it burns.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Structures/Machines/Kitchen/oven.rsi
+    snapCardinals: true
+    layers:
+    - state: off
+      map: ["enum.CookingApplianceVisuals.State"]
+  - type: GenericVisualizer
+    visuals:
+      enum.CookingApplianceVisuals.State:
+        enum.CookingApplianceVisuals.State:
+          Off: { state: off }
+          On: { state: on }
+          Cooking: { state: cooking }
+  - type: AmbientSound
+    enabled: false
+    range: 5
+    volume: -6
+    sound:
+      path: /Audio/_Goobstation/Machines/Kitchen/oven_loop.ogg
+  - type: CookingAppliance
+    method: Oven
+    container: oven_contents
+    maxItems: 6
+    insertSound:
+      path: /Audio/_Goobstation/Machines/Kitchen/oven_close.ogg
+    ejectSound:
+      path: /Audio/_Goobstation/Machines/Kitchen/oven_open.ogg
+    whitelist:
+      components:
+      - Edible
+  - type: ApcPowerReceiver
+    powerLoad: 400
+  - type: Machine
+    board: OvenMachineCircuitboard
+  - type: ContainerContainer
+    containers:
+      oven_contents: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: Construction
+    graph: Machine
+    node: machine
+    containers:
+    - machine_parts
+    - machine_board
+    - oven_contents
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - oven_contents
+
+- type: entity
+  parent: KitchenApplianceBase
+  id: KitchenGriddle
+  name: griddle
+  description: A flat-top for searing meat and frying eggs. Put food on top and switch it on.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Structures/Machines/Kitchen/griddle.rsi
+    drawdepth: SmallObjects
+    snapCardinals: true
+    layers:
+    - state: off
+      map: ["enum.CookingApplianceVisuals.State"]
+  - type: GenericVisualizer
+    visuals:
+      enum.CookingApplianceVisuals.State:
+        enum.CookingApplianceVisuals.State:
+          Off: { state: off }
+          On: { state: on }
+          Cooking: { state: on }
+  - type: AmbientSound
+    enabled: false
+    range: 5
+    volume: -4
+    sound:
+      path: /Audio/_Goobstation/Machines/Kitchen/grill_sizzle.ogg
+  - type: CookingAppliance
+    method: Griddle
+    toggleSound:
+      path: /Audio/_Goobstation/Machines/Kitchen/griddle_on.ogg
+    toggleOffSound:
+      path: /Audio/_Goobstation/Machines/Kitchen/griddle_off.ogg
+    burntSound:
+      path: /Audio/Effects/sizzle.ogg
+  - type: ItemPlacer
+    maxEntities: 6
+    whitelist:
+      components:
+      - Edible
+  - type: PlaceableSurface
+  - type: Fixtures
+    fixtures:
+      itemcollide:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        layer:
+        - HighImpassable
+        hard: false
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 200
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+  - type: ApcPowerReceiver
+    powerLoad: 400
+  - type: Machine
+    board: GriddleMachineCircuitboard
+
+- type: entity
+  parent: BaseStructure
+  id: KitchenCharcoalGrill
+  name: charcoal grill
+  description: Feed it logs and it'll char anything you lay on it.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Structures/Machines/Kitchen/grill.rsi
+    drawdepth: SmallObjects
+    snapCardinals: true
+    layers:
+    - state: off
+      map: ["enum.CookingApplianceVisuals.State"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CookingApplianceVisuals.State:
+        enum.CookingApplianceVisuals.State:
+          Off: { state: off }
+          On: { state: on }
+          Cooking: { state: on }
+  - type: AmbientSound
+    enabled: false
+    range: 5
+    volume: -4
+    sound:
+      path: /Audio/_Goobstation/Machines/Kitchen/grill_sizzle.ogg
+  - type: CookingAppliance
+    method: Griddle
+    requiresPower: false
+    toggleable: false
+    burnUncookable: false
+    grillUncookable: true
+  - type: CookingFuel
+    fuelPerItem: 60
+    fuelWhitelist:
+      components:
+      - Log
+    fuelStacks:
+      WoodPlank: 20
+  - type: ItemPlacer
+    maxEntities: 4
+    whitelist:
+      components:
+      - Edible
+  - type: PlaceableSurface
+  - type: Anchorable
+  - type: Pullable
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      itemcollide:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        layer:
+        - HighImpassable
+        hard: false
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 150
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 2
+            max: 4
+  - type: GuideHelp
+    guides:
+    - Cooking
+
+- type: entity
+  parent: KitchenApplianceBase
+  id: KitchenDeepFryer
+  name: deep fryer
+  description: A vat of bubbling oil. Anything that goes in comes out crispy.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Structures/Machines/Kitchen/deep_fryer.rsi
+    snapCardinals: true
+    layers:
+    - state: off
+      map: ["enum.CookingApplianceVisuals.State"]
+  - type: GenericVisualizer
+    visuals:
+      enum.CookingApplianceVisuals.State:
+        enum.CookingApplianceVisuals.State:
+          Off: { state: off }
+          On: { state: off }
+          Cooking: { state: on }
+  - type: AmbientSound
+    enabled: false
+    range: 5
+    volume: -4
+    sound:
+      path: /Audio/_Goobstation/Machines/Kitchen/fryer_loop.ogg
+  - type: CookingAppliance
+    method: Fry
+    insertSound:
+      path: /Audio/_Goobstation/Machines/Kitchen/fryer_basket_add.ogg
+    ejectSound:
+      path: /Audio/_Goobstation/Machines/Kitchen/fryer_basket_remove.ogg
+    container: fryer_basket
+    maxItems: 3
+    toggleable: false
+    burnUncookable: false
+    burntSound:
+      path: /Audio/Effects/sizzle.ogg
+    blacklist:
+      components:
+      - MobState
+  - type: DeepFryer
+  - type: SolutionContainerManager
+    solutions:
+      vat_oil:
+        maxVol: 100
+        reagents:
+        - ReagentId: Cornoil
+          Quantity: 75
+  - type: RefillableSolution
+    solution: vat_oil
+  - type: DrainableSolution
+    solution: vat_oil
+  - type: ExaminableSolution
+    solution: vat_oil
+  - type: ApcPowerReceiver
+    powerLoad: 600
+  - type: Machine
+    board: DeepFryerMachineCircuitboard
+  - type: ContainerContainer
+    containers:
+      fryer_basket: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: Construction
+    graph: Machine
+    node: machine
+    containers:
+    - machine_parts
+    - machine_board
+    - fryer_basket
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - fryer_basket
+
+- type: entity
+  parent: BaseHeaterMachine
+  id: KitchenStove
+  name: stove
+  description: Four burners for pots and pans.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Structures/Machines/Kitchen/stove.rsi
+    snapCardinals: true
+    offset: 0, 0.25
+    layers:
+    - state: stove
+    - state: on_overlay
+      map: ["stoveOverlay"]
+      shader: unshaded
+      visible: false
+    - state: on_flame
+      map: ["stoveFlame"]
+      shader: unshaded
+      visible: false
+  - type: SolutionHeater
+    heatPerSecond: 600
+  - type: ItemPlacer
+    maxEntities: 4
+    whitelist:
+      tags:
+      - CookingPot
+  - type: PlaceableSurface
+  - type: Fixtures
+    fixtures:
+      itemcollide:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        layer:
+        - HighImpassable
+        hard: false
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 200
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+  - type: Machine
+    board: StoveMachineCircuitboard
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.SolutionHeaterVisuals.IsOn:
+        stoveOverlay:
+          True: { visible: true }
+          False: { visible: false }
+        stoveFlame:
+          True: { visible: true }
+          False: { visible: false }
+  - type: GuideHelp
+    guides:
+    - Cooking
+
+- type: entity
+  parent: KitchenApplianceBase
+  id: KitchenFoodProcessor
+  name: food processor
+  description: Load it up and switch it on. Chops, grinds and mashes whatever's inside.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Structures/Machines/Kitchen/processor.rsi
+    offset: 0, 0.125
+    snapCardinals: true
+    state: off
+  - type: CookingAppliance
+    method: Process
+    container: processor_contents
+    maxItems: 10
+    autoOff: true
+    ejectResults: true
+    burnUncookable: false
+    shakeWhileCooking: true
+    toggleSound:
+      path: /Audio/Machines/blender.ogg
+    toggleOffSound:
+      path: /Audio/Machines/machine_switch.ogg
+    cookedSound: null
+  - type: ApcPowerReceiver
+    powerLoad: 300
+  - type: Machine
+    board: FoodProcessorMachineCircuitboard
+  - type: ContainerContainer
+    containers:
+      processor_contents: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: Construction
+    graph: Machine
+    node: machine
+    containers:
+    - machine_parts
+    - machine_board
+    - processor_contents
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - processor_contents
+
+- type: entity
+  parent: BaseStructure
+  id: KitchenDryingRack
+  name: drying rack
+  description: Lay food out on it and wait. Grapes become raisins, meat becomes jerky.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Structures/Machines/Kitchen/drying_rack.rsi
+    snapCardinals: true
+    layers:
+    - state: rack
+      map: ["enum.CookingApplianceVisuals.State"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CookingApplianceVisuals.State:
+        enum.CookingApplianceVisuals.State:
+          Off: { state: rack }
+          On: { state: rack }
+          Cooking: { state: drying }
+  - type: CookingAppliance
+    method: Dry
+    requiresPower: false
+    toggleable: false
+    burnUncookable: false
+    cookedSound: null
+  - type: ItemPlacer
+    maxEntities: 6
+    whitelist:
+      components:
+      - Edible
+  - type: PlaceableSurface
+  - type: Anchorable
+  - type: Pullable
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      itemcollide:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        layer:
+        - HighImpassable
+        hard: false
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 60
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 2
+            max: 4
+  - type: GuideHelp
+    guides:
+    - Cooking
+
+- type: entity
+  parent: BaseStructure
+  id: KitchenIceCreamVat
+  name: ice cream vat
+  description: Fill it with milk, ice and sugar. Pick a flavour, then hold a cone against it.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Structures/Machines/Kitchen/ice_cream_vat.rsi
+    state: icon
+    snapCardinals: true
+  - type: FoodSequenceDispenser
+    buff: StatusEffectFoodChill
+    sound:
+      path: /Audio/Effects/Fluids/splat.ogg
+    elements:
+    - entity: FoodIceCreamScoopVanilla
+      cost: { Milk: 5, Ice: 5, Sugar: 2 }
+    - entity: FoodIceCreamScoopChocolate
+      cost: { Milk: 5, Ice: 5, Sugar: 2, CocoaPowder: 2 }
+    - entity: FoodIceCreamScoopBerry
+      cost: { Milk: 5, Ice: 5, Sugar: 2, JuiceBerry: 5 }
+    - entity: FoodIceCreamScoopLemon
+      cost: { Milk: 5, Ice: 5, Sugar: 2, JuiceLemon: 5 }
+    - entity: FoodIceCreamScoopBanana
+      cost: { Milk: 5, Ice: 5, Sugar: 2, JuiceBanana: 5 }
+    - entity: FoodIceCreamScoopCherry
+      cost: { Milk: 5, Ice: 5, Sugar: 2, JuiceCherry: 5 }
+    - entity: FoodIceCreamScoopOrange
+      cost: { Milk: 5, Ice: 5, Sugar: 2, JuiceOrange: 5 }
+    products:
+    - entity: FoodIceCreamConeWaffle
+      cost: { Flour: 5, Sugar: 5 }
+    - entity: FoodIceCreamConeChocolate
+      cost: { Flour: 5, Sugar: 5, CocoaPowder: 5 }
+  - type: SolutionContainerManager
+    solutions:
+      dispenser:
+        maxVol: 400
+        reagents:
+        - ReagentId: Milk
+          Quantity: 100
+        - ReagentId: Ice
+          Quantity: 100
+        - ReagentId: Sugar
+          Quantity: 50
+        - ReagentId: Flour
+          Quantity: 50
+  - type: RefillableSolution
+    solution: dispenser
+  - type: ExaminableSolution
+    solution: dispenser
+  - type: Anchorable
+  - type: Pullable
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 2
+            max: 4
+  - type: GuideHelp
+    guides:
+    - Cooking
+
+- type: entity
+  parent: KitchenApplianceBase
+  id: KitchenCoffeemaker
+  name: coffeemaker
+  description: Slot in a coffee pot and a cartridge, then brew.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Structures/Machines/Kitchen/coffeemaker.rsi
+    offset: 0, 0.125
+    drawdepth: SmallObjects
+    snapCardinals: true
+    layers:
+    - state: base
+    - state: pot_empty
+      map: ["enum.CoffeemakerVisuals.Pot"]
+      visible: false
+    - state: cartridge
+      map: ["enum.CoffeemakerVisuals.Cartridge"]
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.CoffeemakerVisuals.Pot:
+        enum.CoffeemakerVisuals.Pot:
+          None: { visible: false }
+          Empty: { visible: true, state: pot_empty }
+          Full: { visible: true, state: pot_full }
+      enum.CoffeemakerVisuals.Cartridge:
+        enum.CoffeemakerVisuals.Cartridge:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Coffeemaker
+    stock:
+    - entity: DrinkMug
+      count: 10
+      max: 10
+    - entity: FoodCondimentPacketSugar
+      count: 10
+      max: 10
+  - type: ItemSlots
+    slots:
+      coffeepot:
+        name: coffeemaker-slot-pot
+        startingItem: CookingCoffeePot
+        whitelist:
+          tags:
+          - CoffeePot
+      cartridge:
+        name: coffeemaker-slot-cartridge
+        startingItem: CoffeeCartridgeBasic
+        whitelist:
+          components:
+          - CoffeeCartridge
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.2,0.3,0.2"
+        density: 100
+        mask:
+        - TabletopMachineMask
+        layer:
+        - TabletopMachineLayer
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: Machine
+    board: CoffeemakerMachineCircuitboard
+  - type: ContainerContainer
+    containers:
+      coffeepot: !type:ContainerSlot
+      cartridge: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: Construction
+    graph: Machine
+    node: machine
+    containers:
+    - machine_parts
+    - machine_board
+    - coffeepot
+    - cartridge
+
+- type: entity
+  abstract: true
+  parent: BaseMachineCircuitboard
+  id: KitchenMachineCircuitboardBase
+  components:
+  - type: Sprite
+    state: service
+
+- type: entity
+  parent: KitchenMachineCircuitboardBase
+  id: OvenMachineCircuitboard
+  name: oven machine board
+  components:
+  - type: MachineBoard
+    prototype: KitchenOven
+    stackRequirements:
+      Manipulator: 2
+      Steel: 5
+      Cable: 2
+
+- type: entity
+  parent: KitchenMachineCircuitboardBase
+  id: GriddleMachineCircuitboard
+  name: griddle machine board
+  components:
+  - type: MachineBoard
+    prototype: KitchenGriddle
+    stackRequirements:
+      Manipulator: 1
+      Steel: 5
+      Cable: 2
+
+- type: entity
+  parent: KitchenMachineCircuitboardBase
+  id: DeepFryerMachineCircuitboard
+  name: deep fryer machine board
+  components:
+  - type: MachineBoard
+    prototype: KitchenDeepFryer
+    stackRequirements:
+      Manipulator: 1
+      Steel: 5
+      Cable: 2
+
+- type: entity
+  parent: KitchenMachineCircuitboardBase
+  id: StoveMachineCircuitboard
+  name: stove machine board
+  components:
+  - type: MachineBoard
+    prototype: KitchenStove
+    stackRequirements:
+      Manipulator: 2
+      Steel: 5
+      Cable: 2
+
+- type: entity
+  parent: KitchenMachineCircuitboardBase
+  id: FoodProcessorMachineCircuitboard
+  name: food processor machine board
+  components:
+  - type: MachineBoard
+    prototype: KitchenFoodProcessor
+    stackRequirements:
+      Manipulator: 2
+      Steel: 5
+      Cable: 2
+
+- type: entity
+  parent: KitchenMachineCircuitboardBase
+  id: CoffeemakerMachineCircuitboard
+  name: coffeemaker machine board
+  components:
+  - type: MachineBoard
+    prototype: KitchenCoffeemaker
+    stackRequirements:
+      Manipulator: 1
+      Glass: 2
+      Cable: 2
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: OvenMachineCircuitboard
+  icon: { sprite: _Goobstation/Structures/Machines/Kitchen/oven.rsi, state: off }
+  result: OvenMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: GriddleMachineCircuitboard
+  icon: { sprite: _Goobstation/Structures/Machines/Kitchen/griddle.rsi, state: off }
+  result: GriddleMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: DeepFryerMachineCircuitboard
+  icon: { sprite: _Goobstation/Structures/Machines/Kitchen/deep_fryer.rsi, state: off }
+  result: DeepFryerMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: StoveMachineCircuitboard
+  icon: { sprite: _Goobstation/Structures/Machines/Kitchen/stove.rsi, state: stove }
+  result: StoveMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: FoodProcessorMachineCircuitboard
+  icon: { sprite: _Goobstation/Structures/Machines/Kitchen/processor.rsi, state: off }
+  result: FoodProcessorMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: CoffeemakerMachineCircuitboard
+  icon: { sprite: _Goobstation/Structures/Machines/Kitchen/coffeemaker.rsi, state: base }
+  result: CoffeemakerMachineCircuitboard

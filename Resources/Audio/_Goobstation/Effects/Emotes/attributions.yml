@@ -1,0 +1,19 @@
+- files: ["slap.ogg"]
+  license: "CC-BY-NC-SA-3.0"
+  copyright: "Taken from Goonstation at https://github.com/goonstation/goonstation/blob/0c11a46275f493f295d6d05d1aa5fad1d935efb4/sound/impact_sounds/Generic_Snap_1.ogg"
+  source: "https://github.com/goonstation/goonstation"
+
+- files: ["shush1.ogg"]
+  license: "CC0-1.0"
+  copyright: "Sh Sound Effect Voice Shh by connerdrake98, trimmed and normalized"
+  source: "https://freesound.org/s/701175/"
+
+- files: ["shush2.ogg"]
+  license: "CC-BY-3.0"
+  copyright: "A Sh Noise Short by SkyraeVoicing, trimmed and normalized"
+  source: "https://freesound.org/s/363551/"
+
+- files: ["shush3.ogg"]
+  license: "CC-BY-3.0"
+  copyright: "Long Sh by SkyraeVoicing, trimmed and normalized"
+  source: "https://freesound.org/s/363552/"

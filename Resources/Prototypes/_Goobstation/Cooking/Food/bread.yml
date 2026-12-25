@@ -1,0 +1,128 @@
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodBreadstick
+  name: breadstick
+  description: "A delicious, buttery breadstick. Highly addictive, but oh-so worth it."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: breadstick
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - butter
+    - fluffybread
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodButterbiscuit
+  name: butter biscuit
+  description: "Well butter my biscuit!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: butterbiscuit
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - butter
+    - biscuit
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodButterdog
+  name: butterdog
+  description: Made from exotic butters.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: butterdog
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - butter
+    - exoticbutter
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawBreadstick
+  name: raw breadstick
+  description: An uncooked strip of dough in the shape of a breadstick.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: raw_breadstick
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - rawdough
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawFrenchtoast
+  name: raw french toast
+  description: "A slice of bread soaked in a beaten egg mixture. Put it on a griddle to start cooking!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: raw_frenchtoast
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - rawegg
+    - soakedbread
+  - type: Item
+    size: Small

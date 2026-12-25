@@ -1,0 +1,41 @@
+- type: entity
+  parent: BaseBalloon
+  id: GloveBalloon
+  name: glove balloon
+  description: You wanted a fiery fist of pain, but all you got was this dumb balloon.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Fun/glove_balloon.rsi
+    state: icon
+  - type: Item
+    sprite: _Goobstation/Objects/Fun/glove_balloon.rsi
+    size: Tiny
+  - type: GasBalloon
+    remains: GloveBalloonBurst
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/balloon-pop.ogg
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: BaseItem
+  id: GloveBalloonBurst
+  name: burst glove balloon
+  description: What's left of a latex glove that got blown up one too many times.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Fun/glove_balloon.rsi
+    state: burst
+  - type: Item
+    sprite: _Goobstation/Objects/Fun/glove_balloon.rsi
+    size: Tiny
+  - type: Tag
+    tags:
+    - Trash

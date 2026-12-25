@@ -6,3 +6,11 @@
 - type: diseaseSpread
   id: Blood
   name: Blood
+
+- type: diseaseSpread
+  id: Contact
+  name: Contact
+
+- type: diseaseSpread
+  id: Ingestion
+  name: Ingestion

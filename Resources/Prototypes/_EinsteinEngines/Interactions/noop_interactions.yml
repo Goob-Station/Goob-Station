@@ -6,7 +6,9 @@
   requiresCanInteract: false
   contactInteraction: false
   allowSelfInteract: true
-  icon: /Textures/Interface/Actions/eyeopen.png
+  icon: # Goob
+    sprite: /Textures/_Goobstation/Interface/Emotes/emote_menu.rsi
+    state: stare
   range: {max: 20}
   effectSuccess:
     popup: Obvious
@@ -19,6 +21,9 @@
   id: WaveAt
   parent: [BaseHands, BaseGlobal]
   priority: 3
+  icon: # Goob
+    sprite: /Textures/_Goobstation/Interface/Emotes/emote_menu.rsi
+    state: wave
   requiresCanInteract: false
   contactInteraction: false
   range: {max: 20}
@@ -33,26 +38,14 @@
   action:
     !type:NoOpAction
 
-- type: Interaction
-  id: Hug
-  parent: [BaseGlobal, BaseHands]
-  priority: 2
-  #icon: /Textures/Interface/Actions/hug.png
-  delay: 0.7
-  range: {max: 1}
-  hideByRequirement: true
-  requirement:
-    !type:MobStateRequirement
-    inverted: true
-  action:
-    # TODO: this should pull the target closer or sumth, but I need to code that action first
-    !type:NoOpAction
-
 # Knocking on the target - doors, etc.
 - type: Interaction
   id: KnockOn
   parent: BaseHands
   priority: 20
+  icon: # Goob
+    sprite: /Textures/_Goobstation/Interface/Emotes/emote_menu.rsi
+    state: knock
   effectSuccess:
     popup: Visible
     sound: {path: /Audio/Effects/glass_knock.ogg}

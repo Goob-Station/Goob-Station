@@ -106,7 +106,7 @@
     sprite: Clothing/Head/Hoods/Bio/bio.rsi
     state: icon
   product: CrateVirologyBiosuit
-  cost: 800
+  cost: 850 # Goob
   category: cargoproduct-category-name-medical
   group: market
 

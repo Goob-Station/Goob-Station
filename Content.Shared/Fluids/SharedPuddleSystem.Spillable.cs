@@ -170,6 +170,9 @@ public abstract partial class SharedPuddleSystem
                 + $"splashed {SharedSolutionContainerSystem.ToPrettyString(splitSolution):solution} "
                 + $"from {ToPrettyString(entity.Owner):entity} onto {ToPrettyString(hit):target}");
 
+            var splashedEv = new SolutionSplashedOnEvent(args.User, entity.Owner, hit, splitSolution); // Goob
+            RaiseLocalEvent(ref splashedEv); // Goob
+
             Reactive.DoEntityReaction(hit, splitSolution, ReactionMethod.Touch);
 
             Popups.PopupClient(Loc.GetString("spill-melee-hit-attacker",

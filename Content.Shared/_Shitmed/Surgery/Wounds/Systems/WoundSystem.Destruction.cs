@@ -102,6 +102,9 @@ public sealed partial class WoundSystem
             _body.DetachPart(parentWoundableEntity, bodyPartId.Remove(0, SharedBodySystem.PartSlotContainerIdPrefix.Length), woundableEntity);
             DestroyWoundableChildren(woundableEntity, woundableComp);
 
+            var severedEv = new LimbSeveredEvent(woundableEntity, true);
+            RaiseLocalEvent(body, ref severedEv);
+
             PredictedQueueDel(woundableEntity);
         }
     }
@@ -157,6 +160,9 @@ public sealed partial class WoundSystem
         AmputateWoundableSafely(parentWoundableEntity, woundableEntity);
 
         ApplyDismembermentBleeding(parentWoundableEntity);
+
+        var severedEv = new LimbSeveredEvent(woundableEntity, false);
+        RaiseLocalEvent(bodyPart.Body.Value, ref severedEv);
 
         if (!_net.IsServer)
             return;

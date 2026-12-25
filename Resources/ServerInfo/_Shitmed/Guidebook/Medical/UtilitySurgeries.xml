@@ -20,6 +20,17 @@ At which point then you can close the incision with a Cautery.
 This surgery performs best the more damaged your patient is, especially if they are still alive. And allows you to bring otherwise unrecoverable
 patients, such as the dumb Technical Assistant that just walked into the burn chamber.
 
+## Debride Infected Tissue
+
+Debridement cuts infected tissue out of a body part. It will clear an infection at any stage, and it's the only way to treat one that has gone necrotic.
+
+<Box>
+<GuideEntityEmbed Entity="Scalpel" Caption="scalpel"/>
+<GuideEntityEmbed Entity="Cautery" Caption="cautery"/>
+</Box>
+
+Make SURE you are using sterile gear when doing this one. Dirty tools will put the infection straight back in the limb. See [textlink="Infection Control" link="InfectionControl"].
+
 ## Cavity Implant
 
 This surgery allows you to implant any Tiny or Small item into a patient's torso. To begin you need to open an incision, and then open their ribcage.

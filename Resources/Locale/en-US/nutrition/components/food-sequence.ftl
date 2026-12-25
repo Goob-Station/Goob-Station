@@ -89,6 +89,9 @@ food-sequence-content-spacemans-trumpet = spaceman's trupmet
 food-sequence-content-cherry = cherry
 food-sequence-content-snail = snail
 food-sequence-content-anomaly-berry = anomaly berry
+food-sequence-content-meatball = meatball
+food-sequence-content-patty = patty
+food-sequence-content-bacon = bacon
 
 # BURGERS
 

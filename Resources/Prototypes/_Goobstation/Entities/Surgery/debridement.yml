@@ -1,0 +1,37 @@
+- type: entity
+  parent: BasePartSurgery
+  id: SurgeryDebridement
+  name: Debride Infected Tissue
+  components:
+  - type: Surgery
+    steps:
+    - SurgeryStepCarefulIncisionScalpel
+    - SurgeryStepDebride
+    - SurgeryStepSealTendWound
+  - type: SurgeryPartComponentCondition
+    components:
+    - type: SiteInfection
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepDebride
+  name: Cut away the infected tissue
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Scalpel
+    duration: 5
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/scalpel.rsi
+    state: scalpel
+  - type: SurgeryDebrideStep
+  - type: SurgeryDamageChangeEffect
+    damage:
+      types:
+        Bloodloss: 5
+    sleepModifier: 0.5
+  - type: SurgeryStepPainInflicter
+    painDuration: 30
+    painType: TraumaticPain
+    amount: 30
+    sleepModifier: 0.12

@@ -19,11 +19,29 @@
     sprite: Objects/Consumable/Food/bowl.rsi
     layers:
     - state: bowl
+      map: ["enum.SolutionContainerLayers.Base"] # Goob
     - map: ["enum.SolutionContainerLayers.Fill"]
       state: fill-1
       visible: false
+    - map: ["foodSequenceLayers"] # Goob
+  - type: FoodSequenceStartPoint # Goob
+    key: CustomSalad
+    acceptAnyFood: true
+    useItemNames: true
+    anythingScale: 0.5, 0.5
+    maxLayers: 6
+    offset: 0, 0
+    startPosition: 0, 0.06
+    minLayerOffset: -0.12, -0.04
+    maxLayerOffset: 0.12, 0.04
+    nameGeneration: food-sequence-custom-salad-gen
+    contentSeparator: food-sequence-custom-separator
+  - type: ExaminableSolution
+    solution: food
   - type: MixableSolution
     solution: food
+  - type: MetamorphicName # Goob
+    name: metamorphic-name-bowl
   - type: Edible
     edible: Drink
     solution: food
@@ -41,6 +59,10 @@
   - type: SolutionContainerVisuals
     maxFillLevels: 5
     fillBaseName: fill-
+    metamorphic: true # Goob
+    metamorphicDefaultSprite: # Goob
+      sprite: Objects/Consumable/Food/bowl.rsi
+      state: bowl
   - type: SolutionTransfer
     canChangeTransferAmount: true
   - type: UserInterface

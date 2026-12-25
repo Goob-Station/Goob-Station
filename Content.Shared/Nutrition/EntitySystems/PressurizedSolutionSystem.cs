@@ -182,7 +182,9 @@ public sealed partial class PressurizedSolutionSystem : EntitySystem
 
         // Spray the solution onto the ground and anyone nearby
         var coordinates = Transform(entity).Coordinates;
-        _puddle.TrySplashSpillAt(entity.Owner, coordinates, out _, out _, sound: false);
+        var sprayedEv = new PressurizedSolutionSprayedEvent(entity.Owner, target, solution); // Goob
+        RaiseLocalEvent(ref sprayedEv); // Goob
+        _puddle.TrySplashSpillAt(entity.Owner, coordinates, solution, out _, sound: false);
 
         var drinkName = Identity.Entity(entity, EntityManager);
 
