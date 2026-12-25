@@ -51,8 +51,8 @@
       effects:
       # Main effects
       - !type:MovementSpeedModifier
-        walkSpeedModifier: 1.20
-        sprintSpeedModifier: 1.20
+        walkSpeedModifier: 1.35
+        sprintSpeedModifier: 1.35
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDesoxyStamina # You are on meth. You keep going.
         time: 3
@@ -120,8 +120,8 @@
             Cold: -0.5
             Radiation: -0.5
       - !type:MovementSpeedModifier
-        walkSpeedModifier: 1.15
-        sprintSpeedModifier: 1.15
+        walkSpeedModifier: 1.25
+        sprintSpeedModifier: 1.25
       - !type:ModifyStatusEffect
         effectProto: StatusEffectStunned
         time: 1
@@ -195,6 +195,7 @@
   meltingPoint: 170.0
   metabolisms:
     Narcotic:
+      metabolismRate: 0.25
       effects:
       # Main effects
       - !type:HealthChange
@@ -210,8 +211,8 @@
             Cold: -0.5
             Radiation: -0.5
       - !type:MovementSpeedModifier
-        walkSpeedModifier: 1.25
-        sprintSpeedModifier: 1.25
+        walkSpeedModifier: 1.3
+        sprintSpeedModifier: 1.3
       - !type:HealthChange
         conditions:
           - !type:ReagentCondition

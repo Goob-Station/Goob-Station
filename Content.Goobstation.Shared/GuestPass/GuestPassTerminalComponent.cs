@@ -20,9 +20,6 @@ public sealed partial class GuestPassTerminalComponent : Component
     public HashSet<ProtoId<AccessLevelPrototype>> RequiredAccess = new() { "Command" };
 
     [DataField]
-    public ProtoId<AccessLevelPrototype> FullGrantAccess = "HeadOfPersonnel";
-
-    [DataField]
     public int DefaultDurationMinutes = 5;
 
     [DataField]

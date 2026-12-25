@@ -32,7 +32,6 @@ public abstract partial class SharedGuestPassTerminalSystem : EntitySystem
         if (!IsAuthorized(ent) || GetInsertedId(ent) is not { } id || !TryComp<AccessComponent>(id, out var access))
             return grantable;
 
-        var fullGrant = access.Tags.Contains(ent.Comp.FullGrantAccess);
         foreach (var groupId in ent.Comp.AccessGroups)
         {
             if (!ProtoMan.Resolve(groupId, out var group))
@@ -43,7 +42,7 @@ public abstract partial class SharedGuestPassTerminalSystem : EntitySystem
                 if (!ProtoMan.Resolve(level, out var levelProto) || !levelProto.CanAddToIdCard)
                     continue;
 
-                if (fullGrant || access.Tags.Contains(level))
+                if (access.Tags.Contains(level))
                     grantable.Add(level);
             }
         }

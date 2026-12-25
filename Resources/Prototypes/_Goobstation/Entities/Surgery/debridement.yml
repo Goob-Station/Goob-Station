@@ -9,6 +9,7 @@
     - SurgeryStepDebride
     - SurgeryStepSealTendWound
   - type: SurgeryPartComponentCondition
+    inverse: false
     components:
     - type: SiteInfection
 
