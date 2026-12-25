@@ -1,0 +1,40 @@
+- type: entity
+  parent: BaseItem
+  id: GuestPass
+  name: guest pass
+  description: A temporary pass that grants limited access to parts of the station. It stops working once it expires.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Misc/guest_pass.rsi
+    layers:
+    - state: guest
+      map: [ "enum.GuestPassVisuals.State" ]
+  - type: Item
+    size: Small
+    sprite: Objects/Misc/id_cards.rsi
+    heldPrefix: default
+    storedRotation: -90
+  - type: Clothing
+    slots:
+    - idcard
+    sprite: Objects/Misc/id_cards.rsi
+  - type: Access
+  - type: IdCard
+    jobTitle: guest-pass-job-title
+    jobIcon: JobIconVisitor
+    canMicrowave: false
+  - type: ExpireIdCard
+  - type: GuestPass
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.GuestPassVisuals.State:
+        enum.GuestPassVisuals.State:
+          Valid: { state: guest }
+          Expiring: { state: guest_warn }
+          Expired: { state: guest_expired }
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+  - type: StaticPrice
+    price: 0

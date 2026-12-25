@@ -60,10 +60,27 @@
                         <BoxContainer Orientation="Vertical" Margin="8 6" HorizontalAlignment="Center">
                             <Label Text="TARGET" StyleClasses="LabelSubText" FontColorOverride="#1a551a" HorizontalAlignment="Center"/>
                             <Label Name="BufferLabel" HorizontalAlignment="Center" Margin="0 2 0 0" StyleClasses="LabelBig" FontColorOverride="#33ff33" />
+                            <BoxContainer Name="GoobPriceBox" Orientation="Vertical" HorizontalAlignment="Center" Visible="False"> <!-- Goob -->
+                                <Label Text="{Loc 'vending-machine-keypad-price'}" StyleClasses="LabelSubText" FontColorOverride="#1a551a" HorizontalAlignment="Center" Margin="0 4 0 0"/>
+                                <Label Name="GoobPriceLabel" HorizontalAlignment="Center" FontColorOverride="#33ff33" />
+                            </BoxContainer>
                         </BoxContainer>
                     </PanelContainer>
                 </controls:StripeBack>
 
+            </BoxContainer>
+
+            <BoxContainer Name="GoobCreditBox" Orientation="Horizontal" Margin="12 0 12 0" HorizontalAlignment="Center" Visible="False"> <!-- Goob -->
+                <PanelContainer MinWidth="90">
+                    <PanelContainer.PanelOverride>
+                        <gfx:StyleBoxFlat BackgroundColor="#0a120a" BorderColor="#1a331a" BorderThickness="2" />
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Vertical" Margin="6 4" HorizontalAlignment="Center">
+                        <Label Text="{Loc 'vending-machine-keypad-credit'}" StyleClasses="LabelSubText" FontColorOverride="#1a551a" HorizontalAlignment="Center" />
+                        <Label Name="GoobCreditLabel" HorizontalAlignment="Center" FontColorOverride="#33ff33" />
+                    </BoxContainer>
+                </PanelContainer>
+                <Button Name="GoobReturnButton" Text="{Loc 'vending-machine-keypad-coin-return'}" Margin="6 0 0 0" VerticalAlignment="Center" />
             </BoxContainer>
 
             <Control VerticalExpand="True" />

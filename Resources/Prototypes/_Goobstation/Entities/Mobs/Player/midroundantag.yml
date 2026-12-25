@@ -95,6 +95,10 @@
   id: SantaClaus
   name: Santa Claus
   components:
+  - type: Santa # no shit
+  - type: VentCrawler # wee
+  - type: PressureImmunity # christmas magic
+  - type: BreathingImmunity
   - type: Loadout
     prototypes: [ SantaGear ]
   - type: GhostTakeoverAvailable
@@ -104,8 +108,8 @@
     allowMovement: true
     name: ghost-role-information-santa-name
     description: ghost-role-information-santa-description
-    rules: ghost-role-information-nonantagonist-rules
+    rules: ghost-role-information-santa-rules
     mindRoles:
-    - MindRoleGhostRoleNeutral
+    - MindRoleGhostRoleSanta
     raffle:
       settings: default

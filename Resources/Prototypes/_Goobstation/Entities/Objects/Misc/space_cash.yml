@@ -6,6 +6,11 @@
   id: SpaceCashCounterfeit
   name: suspicious spesos
   description: This looks like painted-on paper.
+  components:
+  - type: Stack
+    stackType: CounterfeitCredit
+  - type: PhysicalComposition
+    materialComposition: {}
 
 - type: entity
   parent: SpaceCashCounterfeit

@@ -1,0 +1,543 @@
+- type: entity
+  parent: FoodFrozenBase
+  id: FoodHonkdae
+  name: honkdae
+  description: "The clown's favorite dessert."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: honkdae
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: JuiceBanana
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - icecream
+    - banana
+    - abadjoke
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodFrozenBase
+  id: FoodPopsicleLicoriceCreamsicle
+  name: Void Bar™
+  description: A salty licorice ice cream. A salty frozen treat.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: popsicle_stick_s
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: TableSalt
+          Quantity: 1
+        - ReagentId: Cream
+          Quantity: 2
+        - ReagentId: Vanilla
+          Quantity: 1
+        - ReagentId: Sugar
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - saltyliquorice
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenPopsicleTrash
+
+- type: entity
+  parent: FoodFrozenBase
+  id: FoodPopsicleMeatsicle
+  name: meatsicle
+  description: "A horrific abomination of raw meat, glazed with sugar on a stick, then frozen."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: popsicle_stick_s
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Fat
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: Sugar
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - beetlejuice
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenPopsicleTrash
+
+- type: entity
+  parent: FoodFrozenBase
+  id: FoodSnowconesApple
+  name: apple snowcone
+  description: Apple syrup drizzled over a snowball in a paper cup.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: amber_sc
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: JuiceApple
+          Quantity: 5
+        - ReagentId: Water
+          Quantity: 11
+  - type: FlavorProfile
+    flavors:
+    - apple
+    - ice
+    - water
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenSnowconeTrash
+
+- type: entity
+  parent: FoodFrozenBase
+  id: FoodSnowconesBlue
+  name: bluecherry snowcone
+  description: "Bluecherry syrup drizzled over a snowball in a paper cup, how rare!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: blue_sc
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: BlueCherryJelly
+          Quantity: 5
+        - ReagentId: Water
+          Quantity: 11
+  - type: FlavorProfile
+    flavors:
+    - blue
+    - cherries
+    - ice
+    - water
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenSnowconeTrash
+
+- type: entity
+  parent: FoodFrozenBase
+  id: FoodSnowconesClown
+  name: clown snowcone
+  description: Laughter drizzled over a snowball in a paper cup.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: clown_sc
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: Laughter
+          Quantity: 5
+        - ReagentId: Water
+          Quantity: 11
+  - type: FlavorProfile
+    flavors:
+    - jokes
+    - brainfreeze
+    - joy
+    - ice
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenSnowconeTrash
+
+- type: entity
+  parent: FoodFrozenBase
+  id: FoodSnowconesGrape
+  name: grape snowcone
+  description: Grape syrup drizzled over a snowball in a paper cup.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: grape_sc
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: JuiceGrape
+          Quantity: 5
+        - ReagentId: Water
+          Quantity: 11
+  - type: FlavorProfile
+    flavors:
+    - grape
+    - ice
+    - water
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenSnowconeTrash
+
+- type: entity
+  parent: FoodFrozenBase
+  id: FoodSnowconesHoney
+  name: honey snowcone
+  description: Honey drizzled over a snowball in a paper cup.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: amber_sc
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: Honey
+          Quantity: 5
+        - ReagentId: Water
+          Quantity: 11
+  - type: FlavorProfile
+    flavors:
+    - flowers
+    - sweetness
+    - ice
+    - water
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenSnowconeTrash
+
+- type: entity
+  parent: FoodFrozenBase
+  id: FoodSnowconesLemon
+  name: lemon snowcone
+  description: Lemon syrup drizzled over a snowball in a paper cup.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: lemon_sc
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: JuiceLemon
+          Quantity: 5
+        - ReagentId: Water
+          Quantity: 11
+  - type: FlavorProfile
+    flavors:
+    - lemon
+    - ice
+    - water
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenSnowconeTrash
+
+- type: entity
+  parent: FoodFrozenBase
+  id: FoodSnowconesLime
+  name: lime snowcone
+  description: Lime syrup drizzled over a snowball in a paper cup.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: lime_sc
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: JuiceLime
+          Quantity: 5
+        - ReagentId: Water
+          Quantity: 11
+  - type: FlavorProfile
+    flavors:
+    - limes
+    - ice
+    - water
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenSnowconeTrash
+
+- type: entity
+  parent: FoodFrozenBase
+  id: FoodSnowconesOrange
+  name: orange snowcone
+  description: Orange syrup drizzled over a snowball in a paper cup.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: orange_sc
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: JuiceOrange
+          Quantity: 5
+        - ReagentId: Water
+          Quantity: 11
+  - type: FlavorProfile
+    flavors:
+    - orange
+    - ice
+    - water
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenSnowconeTrash
+
+- type: entity
+  parent: FoodFrozenBase
+  id: FoodSnowconesPineapple
+  name: pineapple snowcone
+  description: Pineapple syrup drizzled over a snowball in a paper cup.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: pineapple_sc
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: JuicePineapple
+          Quantity: 5
+        - ReagentId: Water
+          Quantity: 11
+  - type: FlavorProfile
+    flavors:
+    - pineapple
+    - ice
+    - water
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenSnowconeTrash
+
+- type: entity
+  parent: FoodFrozenBase
+  id: FoodSnowconesPwrgame
+  name: pwrgame snowcone
+  description: Pwrgame soda drizzled over a snowball in a paper cup.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: pwrgame_sc
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: PwrGame
+          Quantity: 5
+        - ReagentId: Water
+          Quantity: 11
+  - type: FlavorProfile
+    flavors:
+    - valid
+    - salt
+    - wats
+    - ice
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenSnowconeTrash
+
+- type: entity
+  parent: FoodFrozenBase
+  id: FoodSnowconesRed
+  name: cherry snowcone
+  description: Cherry syrup drizzled over a snowball in a paper cup.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: red_sc
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: CherryJelly
+          Quantity: 5
+        - ReagentId: Water
+          Quantity: 11
+  - type: FlavorProfile
+    flavors:
+    - red
+    - cherries
+    - ice
+    - water
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenSnowconeTrash
+
+- type: entity
+  parent: FoodFrozenBase
+  id: FoodSnowconesSoda
+  name: space cola snowcone
+  description: Space Cola drizzled over a snowball in a paper cup.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: soda_sc
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: Cola
+          Quantity: 5
+        - ReagentId: Water
+          Quantity: 11
+  - type: FlavorProfile
+    flavors:
+    - cola
+    - ice
+    - water
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenSnowconeTrash
+
+- type: entity
+  parent: FoodFrozenBase
+  id: FoodSnowconesSpacemountainwind
+  name: space mountain wind snowcone
+  description: Space Mountain Wind drizzled over a snowball in a paper cup.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: mountainwind_sc
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: SpaceMountainWind
+          Quantity: 5
+        - ReagentId: Water
+          Quantity: 11
+  - type: FlavorProfile
+    flavors:
+    - mountainwind
+    - ice
+    - water
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenSnowconeTrash
+
+- type: entity
+  parent: FoodFrozenBase
+  id: FoodSundae
+  name: sundae
+  description: A classic dessert.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: sundae
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: JuiceBanana
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - icecream
+    - banana
+  - type: Item
+    size: Small

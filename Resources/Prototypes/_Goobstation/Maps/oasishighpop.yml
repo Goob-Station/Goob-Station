@@ -4,7 +4,7 @@
   id: OasisHighPop
   mapName: 'Oasis'
   mapPath: /Maps/_Goobstation/oasis.yml
-  minPlayers: 85
+  minPlayers: 80
   stations:
     Oasis:
       stationProto: StandardNanotrasenStation

@@ -1,0 +1,276 @@
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSpaghettiBeefnoodle
+  name: beef noodle
+  description: "Nutritious, beefy and noodly."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/spaghetti.rsi
+    layers:
+    - state: beefnoodle
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: LiquidGibs
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - noodles
+    - meat
+
+- type: entity
+  parent: FoodNoodlesBase
+  id: FoodSpaghettiCarbonara
+  name: spaghetti carbonara
+  description: "Silky eggs, crispy pork, cheesy bliss. Mamma mia!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/spaghetti.rsi
+    layers:
+    - state: carbonara
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - spaghetti
+    - parmigianoreggiano
+    - guanciale
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSpaghettiKitakataRamen
+  name: kitakata ramen
+  description: "A hearty ramen composed of meat, mushrooms, onion, and garlic. Often given to the sick to comfort them"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/spaghetti.rsi
+    layers:
+    - state: kitakata_ramen
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 15
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - noodles
+    - meat
+    - mushroom
+    - onion
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSpaghettiKitsuneUdon
+  name: kitsune udon
+  description: "A vegetarian udon made of fried tofu and onions, made sweet and savory with sugar and soy sauce. The name comes from an old folktale about a fox enjoying fried tofu."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/spaghetti.rsi
+    layers:
+    - state: kitsune_udon
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 12
+        - ReagentId: Vitamin
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - noodles
+    - tofu
+    - sugar
+    - soysauce
+
+- type: entity
+  parent: FoodNoodlesBase
+  id: FoodSpaghettiMacNCheese
+  name: "mac n' cheese"
+  description: "Made the proper way with only the finest cheese and breadcrumbs. And yet, it can't scratch the same itch as Ready-Donk."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/spaghetti.rsi
+    layers:
+    - state: mac_n_cheese
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 9
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - cheese
+    - breadcrumbs
+    - pasta
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSpaghettiNikujaga
+  name: nikujaga
+  description: "A delightful Japanese stew of noodles, onions, potatoes, and meat with mixed vegetables."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/spaghetti.rsi
+    layers:
+    - state: nikujaga
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 45
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 16
+        - ReagentId: Vitamin
+          Quantity: 12
+        - ReagentId: Protein
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - noodles
+    - meat
+    - potato
+    - onion
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSpaghettiPadThai
+  name: pad thai
+  description: "A stir-fried noodle dish popular in Thailand made of peanuts, tofu, lime, and onions."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/spaghetti.rsi
+    layers:
+    - state: pad_thai
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 15
+        - ReagentId: Vitamin
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - noodles
+    - friedtofu
+    - peanuts
+    - limes
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSpaghettiPho
+  name: pho
+  description: "A Vietnamese dish made of noodles, vegetables, herbs, and meat. Makes for a very popular street food."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/spaghetti.rsi
+    layers:
+    - state: pho
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 12
+        - ReagentId: Vitamin
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - noodles
+    - meat
+    - cabbage
+    - onion
+
+- type: entity
+  parent: FoodNoodlesBase
+  id: FoodSpaghettiRaw
+  name: raw spaghetti
+  description: "Now that's a nic'e pasta!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/spaghetti.rsi
+    layers:
+    - state: spaghetti
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - pasta
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSpaghettiShoyuTonkotsuRamen
+  name: shoyu tonkotsu ramen
+  description: "A simple ramen made of meat, egg, onion, and a sheet of seaweed."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/spaghetti.rsi
+    layers:
+    - state: shoyu_tonkotsu_ramen
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 12
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - noodles
+    - egg
+    - meat
+    - driedseaweed

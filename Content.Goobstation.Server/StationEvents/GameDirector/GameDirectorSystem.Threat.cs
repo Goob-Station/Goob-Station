@@ -4,6 +4,7 @@ using Content.Goobstation.Server.StationEvents.Components;
 using Content.Goobstation.Server.StationEvents.Metric;
 using Content.Goobstation.Shared.StationEvents;
 using Content.Server.Antag.Components;
+using Content.Server.Polymorph.Components;
 using Content.Server.StationEvents.Components;
 using Content.Shared.Antag;
 using Content.Shared.GameTicking.Components;
@@ -60,7 +61,7 @@ public sealed partial class GameDirectorSystem
 
         if (beat.Threat > 0 && !beat.HelpOnly && TryGetCurrentStory(scheduler, out var story))
         {
-            target = scheduler.ThreatPerPlayer * story.Threat * beat.Threat * count.Players;
+            target = scheduler.ThreatPerPlayer * StoryThreat(scheduler, story) * beat.Threat * count.Players;
             target = MathF.Min(target, scheduler.BaseThreatCap + scheduler.ThreatCapPerSecurity * count.Staff(SecurityDepartment));
         }
 
@@ -94,11 +95,28 @@ public sealed partial class GameDirectorSystem
         return threat;
     }
 
+    private float StoryThreat(GameDirectorComponent scheduler, StoryPrototype story)
+    {
+        return scheduler.StoryThreat.TryGetValue(story.ID, out var threat) ? threat : story.Threat;
+    }
+
+    private bool IsAliveOrPolymorphed(EntityUid body)
+    {
+        if (_mobState.IsAlive(body))
+            return true;
+
+        return TryComp<PolymorphedEntityComponent>(body, out var polymorph)
+               && !polymorph.Reverted
+               && polymorph.Parent is { } parent
+               && !TerminatingOrDeleted(parent)
+               && !_mobState.IsDead(parent);
+    }
+
     private bool IsActiveAntag(EntityUid mindId)
     {
         return TryComp<MindComponent>(mindId, out var mind)
                && mind.OwnedEntity is { } body
-               && _mobState.IsAlive(body)
+               && IsAliveOrPolymorphed(body)
                && mind.UserId is { } user
                && _playerManager.TryGetSessionById(user, out var session)
                && session.Status == SessionStatus.InGame;
@@ -153,20 +171,9 @@ public sealed partial class GameDirectorSystem
 
         var ghosts = count.Ghosts - PendingGhostRoles(scheduler, now);
         var roundDuration = GameTicker.RoundDuration();
-        var picks = new List<AntagPick>();
-        var seen = new HashSet<EntProtoId>();
-
-        foreach (var entry in story.Midround.SelectMany(pool => _prototypeManager.Index(pool).Rules))
-        {
-            if (!seen.Add(entry.Id)
-                || !_prototypeManager.TryIndex(entry.Id, out var proto)
-                || !CanPurchaseMidround(proto, count, roundDuration))
-                continue;
-
-            var repeat = RepeatMultiplier(scheduler, entry.Id, now);
-            if (EvaluateAntag(scheduler, proto, entry, gap, ghosts, true) is { } pick)
-                picks.Add(pick with { Score = pick.Score * repeat });
-        }
+        var picks = MidroundPicks(scheduler, story.Midround, count, gap, ghosts, roundDuration, now);
+        if (picks.Count == 0)
+            picks = MidroundPicks(scheduler, new[] { scheduler.MidroundFallback }, count, gap, ghosts, roundDuration, now);
 
         if (picks.Count == 0)
             return false;
@@ -191,19 +198,57 @@ public sealed partial class GameDirectorSystem
         return true;
     }
 
-    private bool CanPurchaseMidround(EntityPrototype proto, PlayerCount count, TimeSpan roundDuration)
+    private List<AntagPick> MidroundPicks(GameDirectorComponent scheduler,
+        IEnumerable<ProtoId<AntagPoolPrototype>> pools,
+        PlayerCount count,
+        float gap,
+        int ghosts,
+        TimeSpan roundDuration,
+        TimeSpan now)
     {
-        if (proto.TryComp<GameRuleComponent>(out var gameRule, _factory) && gameRule.MinPlayers > count.InGame)
+        var picks = new List<AntagPick>();
+        var seen = new HashSet<EntProtoId>();
+
+        foreach (var entry in pools.SelectMany(pool => _prototypeManager.Index(pool).Rules))
+        {
+            if (!seen.Add(entry.Id)
+                || !_prototypeManager.TryIndex(entry.Id, out var proto)
+                || !CanPurchaseMidround(scheduler, proto, count, roundDuration))
+                continue;
+
+            var repeat = RepeatMultiplier(scheduler, entry.Id, now);
+            if (EvaluateAntag(scheduler, proto, entry, gap, count.InGame, ghosts, true) is { } pick)
+                picks.Add(pick with { Score = pick.Score * repeat });
+        }
+
+        return picks;
+    }
+
+    private bool CanPurchaseMidround(GameDirectorComponent scheduler, EntityPrototype proto, PlayerCount count, TimeSpan roundDuration)
+    {
+        if (roundDuration * _event.EventSpeedup < scheduler.MidroundEarliestStart
+            || proto.TryComp<GameRuleComponent>(out var gameRule, _factory) && gameRule.MinPlayers > count.InGame)
             return false;
 
-        return !proto.TryComp<StationEventComponent>(out var stationEvent, _factory)
-               || _event.CanRun(proto, stationEvent, count.InGame, roundDuration);
+        if (!proto.TryComp<StationEventComponent>(out var stationEvent, _factory))
+            return true;
+
+        var checkTime = roundDuration;
+        if (_event.TimeSinceLastEvent(proto) == TimeSpan.Zero)
+        {
+            var earliest = TimeSpan.FromMinutes(stationEvent.EarliestStart / _event.EventSpeedup);
+            if (earliest > checkTime)
+                checkTime = earliest;
+        }
+
+        return _event.CanRun(proto, stationEvent, count.InGame, checkTime);
     }
 
     private AntagPick? EvaluateAntag(GameDirectorComponent scheduler,
         EntityPrototype proto,
         AntagPoolEntry entry,
         float budget,
+        int players,
         int ghosts,
         bool midround)
     {
@@ -211,8 +256,16 @@ public sealed partial class GameDirectorSystem
         if (threat <= 0 || budget <= 0)
             return null;
 
-        var range = CountRange(scheduler, proto, entry, midround);
+        var range = CountRange(scheduler, proto, entry, players, midround);
         var hardMax = range.GhostRole ? Math.Min(range.HardMax, ghosts) : range.HardMax;
+        if (midround)
+        {
+            if (range.HardMin * threat > scheduler.MaxThreatPerPurchase)
+                return null;
+
+            hardMax = Math.Min(hardMax, (int) MathF.Floor(scheduler.MaxThreatPerPurchase / threat));
+        }
+
         if (hardMax < range.HardMin)
             return null;
 
@@ -250,7 +303,7 @@ public sealed partial class GameDirectorSystem
         return miss <= 0 ? 1f + 0.5f * miss : MathF.Max(0f, 1f - 1.5f * miss);
     }
 
-    private AntagCountRange CountRange(GameDirectorComponent scheduler, EntityPrototype proto, AntagPoolEntry entry, bool midround)
+    private AntagCountRange CountRange(GameDirectorComponent scheduler, EntityPrototype proto, AntagPoolEntry entry, int players, bool midround)
     {
         if (!proto.TryComp<AntagSelectionComponent>(out var selection, _factory) || selection.Definitions.Count == 0)
             return new AntagCountRange(1, 1, 1, 1, false);
@@ -267,8 +320,15 @@ public sealed partial class GameDirectorSystem
                          && (!def.PickPlayer || selection.SelectionTime == AntagSelectionTime.PrePlayerSpawn);
         }
 
+        var stretch = scheduler.CountStretch;
+        if (entry.ScaleWithPlayers)
+        {
+            max = Math.Clamp(_antagSelection.GetTargetAntagCount((EntityUid.Invalid, selection), players), min, max);
+            stretch = 1f;
+        }
+
         var hardMin = Math.Max(1, entry.Min ?? min);
-        var hardMax = Math.Max(hardMin, entry.Max ?? (int) MathF.Ceiling(Math.Max(1, max) * scheduler.CountStretch));
+        var hardMax = Math.Max(hardMin, entry.Max ?? (int) MathF.Ceiling(Math.Max(1, max) * stretch));
         var preferredMin = Math.Clamp(min, hardMin, hardMax);
         var preferredMax = Math.Clamp(max, preferredMin, hardMax);
         return new AntagCountRange(preferredMin, preferredMax, hardMin, hardMax, ghostRole);
@@ -278,7 +338,11 @@ public sealed partial class GameDirectorSystem
     {
         var rule = GameTicker.AddGameRule(pick.Proto);
         if (TryComp<GameRuleComponent>(rule, out var gameRule))
+        {
             gameRule.CancelPresetOnTooFewPlayers = false;
+            if (roundstart)
+                gameRule.MinPlayers = 0;
+        }
 
         if (TryComp<AntagSelectionComponent>(rule, out var selection))
             ApplyAntagCount((rule, selection), pick.Count);

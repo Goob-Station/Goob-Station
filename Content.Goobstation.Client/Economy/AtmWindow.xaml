@@ -1,0 +1,24 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+                      Title="{Loc 'atm-window-title'}"
+                      MinSize="320 220"
+                      SetSize="320 220">
+    <BoxContainer Orientation="Vertical" Margin="10" VerticalExpand="True">
+        <Label Name="NoAccountLabel" Text="{Loc 'atm-window-no-account'}" Visible="False" HorizontalAlignment="Center"/>
+        <BoxContainer Name="AccountBox" Orientation="Vertical">
+            <Label Name="OwnerLabel"/>
+            <Label Name="NumberLabel" StyleClasses="LabelSubText"/>
+            <RichTextLabel Name="BalanceLabel" Margin="0 6 0 6"/>
+            <BoxContainer Orientation="Horizontal" Margin="0 4 0 4">
+                <Button Name="Quick50" Text="50" HorizontalExpand="True"/>
+                <Button Name="Quick100" Text="100" HorizontalExpand="True"/>
+                <Button Name="Quick500" Text="500" HorizontalExpand="True"/>
+            </BoxContainer>
+            <BoxContainer Orientation="Horizontal">
+                <LineEdit Name="AmountEdit" PlaceHolder="{Loc 'atm-window-amount'}" HorizontalExpand="True"/>
+                <Button Name="WithdrawButton" Text="{Loc 'atm-window-withdraw'}"/>
+            </BoxContainer>
+            <Label Text="{Loc 'atm-window-deposit-hint'}" StyleClasses="LabelSubText" Margin="0 8 0 0"/>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

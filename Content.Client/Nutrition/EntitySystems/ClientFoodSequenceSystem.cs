@@ -3,14 +3,11 @@
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
 using Robust.Client.GameObjects;
-using Robust.Shared.Prototypes; // Goobstation - anythingburgers
-using Robust.Shared.Utility;
 
 namespace Content.Client.Nutrition.EntitySystems;
 
-public sealed class ClientFoodSequenceSystem : SharedFoodSequenceSystem
+public sealed partial class ClientFoodSequenceSystem : SharedFoodSequenceSystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly SpriteSystem _sprite = default!;
 
     public override void Initialize()
@@ -39,50 +36,15 @@ public sealed class ClientFoodSequenceSystem : SharedFoodSequenceSystem
         start.Comp.RevealedLayers.Clear();
 
         //Add new layers
-        // <Trauma> change it to regular for loop so it can modify layer sprite which is a struct
-        for (int counter = 0; counter < start.Comp.FoodLayers.Count;)
+        var counter = 0;
+        foreach (var state in start.Comp.FoodLayers)
         {
-            var state = start.Comp.FoodLayers[counter];
-            // </Trauma>
-            if (state.Sprite is null && _prototypeManager.TryIndex<EntityPrototype>(state.Proto, out var prototype)) // Goobstation - anythingburgers HOLY FUCK THIS IS SO BAD!!! BUT IT WORKS!!
+            if (state.Sprite is null && state.EntProto is { } entProto) // Goob
             {
-                if (prototype.TryGetComponent<SpriteComponent>(out var spriteComp))
-                {
-                    var rsiPath = spriteComp.BaseRSI?.Path.ToString();
-                    if (rsiPath == null)
-                        continue;
-                    var layercount = 0;
-                    foreach (var layer in spriteComp.AllLayers)
-                    {
-                        if (!layer.RsiState.IsValid || !layer.Visible || layer.ActualRsi == null || layer.RsiState == null || layer.RsiState.Name == null)
-                            continue;
-
-                        state.Sprite = new SpriteSpecifier.Rsi(layer.ActualRsi.Path, layer.RsiState.Name);
-
-                        var keyCodeProto = $"food-layer-{counter}-{layer.RsiState.Name}-{layercount}";
-                        layercount++;
-                        start.Comp.RevealedLayers.Add(keyCodeProto);
-
-                        sprite.LayerMapTryGet(start.Comp.TargetLayerMap, out var indexProto);
-
-                        if (start.Comp.InverseLayers)
-                            indexProto++;
-
-                        sprite.AddBlankLayer(indexProto);
-                        sprite.LayerMapSet(keyCodeProto, indexProto);
-                        sprite.LayerSetSprite(indexProto, state.Sprite);
-                        sprite.LayerSetColor(indexProto, layer.Color);
-
-                        var layerPosProto = start.Comp.StartPosition;
-                        layerPosProto += (start.Comp.Offset * counter) + state.LocalOffset;
-                        sprite.LayerSetOffset(indexProto, layerPosProto);
-
-                    }
-                }
+                AddEntityLayers(start, sprite, entProto, state, counter); // Goob
                 counter++;
                 continue;
             }
-
 
             if (state.Sprite is null)
                 continue;
@@ -95,10 +57,11 @@ public sealed class ClientFoodSequenceSystem : SharedFoodSequenceSystem
             if (start.Comp.InverseLayers)
                 index++;
 
-            sprite.AddBlankLayer(index);
-            sprite.LayerMapSet(keyCode, index);
-            sprite.LayerSetSprite(index, state.Sprite);
-            sprite.LayerSetScale(index, state.Scale);
+            _sprite.AddBlankLayer((start.Owner, sprite), index);
+            _sprite.LayerMapSet((start.Owner, sprite), keyCode, index);
+            _sprite.LayerSetSprite((start.Owner, sprite), index, state.Sprite);
+            _sprite.LayerSetScale((start.Owner, sprite), index, state.Scale);
+            _sprite.LayerSetColor((start.Owner, sprite), index, state.Color); // Goob
 
             //Offset the layer
             var layerPos = start.Comp.StartPosition;

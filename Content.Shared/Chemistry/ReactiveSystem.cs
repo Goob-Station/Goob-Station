@@ -16,6 +16,12 @@ public sealed class ReactiveSystem : EntitySystem
 
     public void DoEntityReaction(EntityUid uid, Solution solution, ReactionMethod method)
     {
+        if (method == ReactionMethod.Touch) // Goob
+        {
+            var touchedEv = new ReagentTouchedEvent(uid, solution); // Goob
+            RaiseLocalEvent(ref touchedEv); // Goob
+        }
+
         foreach (var reagent in solution.Contents.ToArray())
         {
             ReactionEntity(uid, method, reagent);

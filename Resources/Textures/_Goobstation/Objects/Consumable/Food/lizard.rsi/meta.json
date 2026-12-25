@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/mob/inhands/items/food_lefthand.dmi | Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/mob/inhands/items/food_righthand.dmi | Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/obj/food/lizard.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "armorfish_fillet"
+    },
+    {
+      "name": "atrakor_dumplings"
+    },
+    {
+      "name": "black_broth"
+    },
+    {
+      "name": "black_eggs"
+    },
+    {
+      "name": "brain_pate"
+    },
+    {
+      "name": "burger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "burger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "crispy_headcheese"
+    },
+    {
+      "name": "demit_nizaya"
+    },
+    {
+      "name": "emperor_roll"
+    },
+    {
+      "name": "fish_flatbread"
+    },
+    {
+      "name": "flat_rootdough"
+    },
+    {
+      "name": "fried_blood_sausage"
+    },
+    {
+      "name": "garlic_nizaya"
+    },
+    {
+      "name": "grilled_moonfish"
+    },
+    {
+      "name": "honey_roll"
+    },
+    {
+      "name": "imperial_flatbread"
+    },
+    {
+      "name": "italic_flatbread"
+    },
+    {
+      "name": "jellyfish_fillet"
+    },
+    {
+      "name": "jellyfish_stew"
+    },
+    {
+      "name": "korta_brittle"
+    },
+    {
+      "name": "korta_brittle_slice"
+    },
+    {
+      "name": "korta_ice"
+    },
+    {
+      "name": "kortaburger"
+    },
+    {
+      "name": "lizard_bread"
+    },
+    {
+      "name": "lizard_breadslice"
+    },
+    {
+      "name": "lizard_cheese"
+    },
+    {
+      "name": "lizard_cheese_slice"
+    },
+    {
+      "name": "lizard_dumplings"
+    },
+    {
+      "name": "lizard_fries"
+    },
+    {
+      "name": "lizard_sausage"
+    },
+    {
+      "name": "lung_stirfry"
+    },
+    {
+      "name": "meatball_noodles"
+    },
+    {
+      "name": "moonfish_caviar"
+    },
+    {
+      "name": "moonfish_demiglace"
+    },
+    {
+      "name": "moonfish_eggs"
+    },
+    {
+      "name": "moonfish_fillet"
+    },
+    {
+      "name": "mushroom_flatbread"
+    },
+    {
+      "name": "nizaya"
+    },
+    {
+      "name": "nutty_flatbread"
+    },
+    {
+      "name": "pate"
+    },
+    {
+      "name": "patzikula"
+    },
+    {
+      "name": "peanutbutter-banana"
+    },
+    {
+      "name": "peanutbutter-jelly"
+    },
+    {
+      "name": "picoss_skewer"
+    },
+    {
+      "name": "ratburger"
+    },
+    {
+      "name": "raw_lizard_cheese"
+    },
+    {
+      "name": "raw_lizard_sausage"
+    },
+    {
+      "name": "rawmeat_flatbread"
+    },
+    {
+      "name": "root_flatbread"
+    },
+    {
+      "name": "rootbread_soup"
+    },
+    {
+      "name": "rootchicken"
+    },
+    {
+      "name": "rootdough"
+    },
+    {
+      "name": "rootdough_slice"
+    },
+    {
+      "name": "rootfish"
+    },
+    {
+      "name": "rootguffin"
+    },
+    {
+      "name": "rootrib"
+    },
+    {
+      "name": "rootroll"
+    },
+    {
+      "name": "rustic_flatbread"
+    },
+    {
+      "name": "sauerkraut"
+    },
+    {
+      "name": "sloppyroot"
+    },
+    {
+      "name": "surf_n_turf"
+    },
+    {
+      "name": "tsatsikh"
+    },
+    {
+      "name": "zmorgast_flatbread"
+    }
+  ]
+}

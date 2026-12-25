@@ -80860,7 +80860,7 @@ entities:
     - type: Transform
       pos: -0.9538336,47.685658
       parent: 2
-- proto: FloraTreeChristmas02
+- proto: FloraTreeChristmas03
   entities:
   - uid: 12530
     components:

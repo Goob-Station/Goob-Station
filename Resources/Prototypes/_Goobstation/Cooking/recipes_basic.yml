@@ -1,0 +1,29 @@
+- type: mealRecipe
+  id: MealFryFries
+  method: Fry
+  group: Basics
+  result: FoodMealFries
+  time: 15
+  complexity: 1
+  solids:
+    FoodPotato: 1
+
+- type: mealRecipe
+  id: MealFryCarrotFries
+  method: Fry
+  group: Basics
+  result: FoodMealFriesCarrot
+  time: 15
+  complexity: 1
+  solids:
+    FoodCarrot: 1
+
+- type: mealRecipe
+  id: MealDryRaisins
+  method: Dry
+  group: Basics
+  result: FoodSnackRaisins
+  time: 30
+  complexity: 1
+  solids:
+    FoodGrape: 1

@@ -13,4 +13,7 @@ public sealed partial class CarriableComponent : Component
     /// </summary>
     [DataField]
     public int FreeHandsRequired = 2;
+
+    [DataField] // Goob
+    public float PickupDurationMultiplier = 1f;
 }

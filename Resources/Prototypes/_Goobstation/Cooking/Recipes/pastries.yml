@@ -1,0 +1,721 @@
+- type: mealRecipe
+  id: MealAssembleDonutPlain
+  method: Assemble
+  group: Pastries
+  result: FoodDonutPlain
+  time: 3
+  complexity: 2
+  solids:
+    FoodDoughPastryBase: 1
+  reagents:
+    Sugar: 1
+
+- type: mealRecipe
+  id: MealAssembleDonutChaos
+  method: Assemble
+  group: Pastries
+  result: FoodDonutChaos
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 1
+  reagents:
+    FrostOil: 5
+    CapsaicinOil: 5
+
+- type: mealRecipe
+  id: MealAssembleDonutMeat
+  method: Assemble
+  group: Pastries
+  result: FoodDonutMeat
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 1
+  groups:
+    RawCutlet: 1
+
+- type: mealRecipe
+  id: MealAssembleDonutJellyPlain
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJellyPlain
+  time: 3
+  complexity: 2
+  solids:
+    FoodDoughPastryBase: 1
+  reagents:
+    JuiceBerry: 5
+
+- type: mealRecipe
+  id: MealAssembleDonutJellyPlain2
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJellyPlain
+  time: 3
+  complexity: 2
+  solids:
+    FoodDoughPastryBase: 1
+  reagents:
+    Slime: 5
+
+- type: mealRecipe
+  id: MealAssembleDonutPink
+  method: Assemble
+  group: Pastries
+  result: FoodDonutPink
+  time: 3
+  complexity: 2
+  solids:
+    FoodDonutPlain: 1
+  reagents:
+    JuiceBerry: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutSpaceman
+  method: Assemble
+  group: Pastries
+  result: FoodDonutSpaceman
+  time: 3
+  complexity: 3
+  solids:
+    FoodDonutPlain: 1
+  reagents:
+    Bicaridine: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutApple
+  method: Assemble
+  group: Pastries
+  result: FoodDonutApple
+  time: 3
+  complexity: 2
+  solids:
+    FoodDonutPlain: 1
+  reagents:
+    JuiceApple: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutCaramel
+  method: Assemble
+  group: Pastries
+  result: FoodDonutCaramel
+  time: 3
+  complexity: 2
+  solids:
+    FoodDonutPlain: 1
+  reagents:
+    Caramel: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutChocolate
+  method: Assemble
+  group: Pastries
+  result: FoodDonutChocolate
+  time: 3
+  complexity: 3
+  solids:
+    FoodSnackChocolate: 1
+    FoodDonutPlain: 1
+
+- type: mealRecipe
+  id: MealAssembleDonutBluePumpkin
+  method: Assemble
+  group: Pastries
+  result: FoodDonutBluePumpkin
+  time: 3
+  complexity: 3
+  solids:
+    FoodDonutPlain: 1
+  reagents:
+    JuiceBlumpkin: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutBungo
+  method: Assemble
+  group: Pastries
+  result: FoodDonutBungo
+  time: 3
+  complexity: 2
+  solids:
+    FoodDonutPlain: 1
+  reagents:
+    JuiceBungo: 3
+
+- type: mealRecipe
+  id: MealAssembleDonut
+  method: Assemble
+  group: Pastries
+  result: FoodDonut
+  time: 3
+  complexity: 2
+  solids:
+    FoodDonutPlain: 1
+  reagents:
+    TeaPowder: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutSweetpea
+  method: Assemble
+  group: Pastries
+  result: FoodDonutSweetpea
+  time: 3
+  complexity: 3
+  solids:
+    FoodDonutPlain: 1
+  reagents:
+    LaughSyrup: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutJellyPink
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJellyPink
+  time: 3
+  complexity: 2
+  solids:
+    FoodDonutJellyPlain: 1
+  reagents:
+    JuiceBerry: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutJellySpaceman
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJellySpaceman
+  time: 3
+  complexity: 3
+  solids:
+    FoodDonutJellyPlain: 1
+  reagents:
+    Bicaridine: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutJellyApple
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJellyApple
+  time: 3
+  complexity: 2
+  solids:
+    FoodDonutJellyPlain: 1
+  reagents:
+    JuiceApple: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutJellyCaramel
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJellyCaramel
+  time: 3
+  complexity: 2
+  solids:
+    FoodDonutJellyPlain: 1
+  reagents:
+    Caramel: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutJellyChocolate
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJellyChocolate
+  time: 3
+  complexity: 3
+  solids:
+    FoodSnackChocolate: 1
+    FoodDonutJellyPlain: 1
+
+- type: mealRecipe
+  id: MealAssembleDonutJellyBluePumpkin
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJellyBluePumpkin
+  time: 3
+  complexity: 3
+  solids:
+    FoodDonutJellyPlain: 1
+  reagents:
+    JuiceBlumpkin: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutJellyBungo
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJellyBungo
+  time: 3
+  complexity: 2
+  solids:
+    FoodDonutJellyPlain: 1
+  reagents:
+    JuiceBungo: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutJelly
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJelly
+  time: 3
+  complexity: 2
+  solids:
+    FoodDonutJellyPlain: 1
+  reagents:
+    TeaPowder: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutJellySweetpea
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJellySweetpea
+  time: 3
+  complexity: 3
+  solids:
+    FoodDonutJellyPlain: 1
+  reagents:
+    LaughSyrup: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutJellyPink2
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJellyPink
+  time: 3
+  complexity: 2
+  solids:
+    FoodDonutJellyPlain: 1
+  reagents:
+    JuiceBerry: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutJellySpaceman2
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJellySpaceman
+  time: 3
+  complexity: 3
+  solids:
+    FoodDonutJellyPlain: 1
+  reagents:
+    Bicaridine: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutJellyApple2
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJellyApple
+  time: 3
+  complexity: 2
+  solids:
+    FoodDonutJellyPlain: 1
+  reagents:
+    JuiceApple: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutJellyCaramel2
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJellyCaramel
+  time: 3
+  complexity: 2
+  solids:
+    FoodDonutJellyPlain: 1
+  reagents:
+    Caramel: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutJellyChocolate2
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJellyChocolate
+  time: 3
+  complexity: 3
+  solids:
+    FoodSnackChocolate: 1
+    FoodDonutJellyPlain: 1
+
+- type: mealRecipe
+  id: MealAssembleDonutJellyBluePumpkin2
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJellyBluePumpkin
+  time: 3
+  complexity: 3
+  solids:
+    FoodDonutJellyPlain: 1
+  reagents:
+    JuiceBlumpkin: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutJellyBungo2
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJellyBungo
+  time: 3
+  complexity: 2
+  solids:
+    FoodDonutJellyPlain: 1
+  reagents:
+    JuiceBungo: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutJelly2
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJelly
+  time: 3
+  complexity: 2
+  solids:
+    FoodDonutJellyPlain: 1
+  reagents:
+    TeaPowder: 3
+
+- type: mealRecipe
+  id: MealAssembleDonutJellySweetpea2
+  method: Assemble
+  group: Pastries
+  result: FoodDonutJellySweetpea
+  time: 3
+  complexity: 3
+  solids:
+    FoodDonutJellyPlain: 1
+  reagents:
+    LaughSyrup: 3
+
+- type: mealRecipe
+  id: MealAssembleSoylenviridians
+  method: Assemble
+  group: Pastries
+  result: FoodSoylenviridians
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 2
+    FoodSoybeans: 1
+
+- type: mealRecipe
+  id: MealAssembleSoylentgreen
+  method: Assemble
+  group: Pastries
+  result: FoodSoylentgreen
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 2
+    FoodMeatHuman: 2
+
+- type: mealRecipe
+  id: MealAssembleDonkpocket
+  method: Assemble
+  group: Pastries
+  result: FoodDonkpocket
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughSlice: 1
+    FoodMeatMeatballCooked: 1
+
+- type: mealRecipe
+  id: MealAssembleDonkpocketDank
+  method: Assemble
+  group: Pastries
+  result: FoodDonkpocketDank
+  time: 3
+  complexity: 2
+  solids:
+    FoodDoughSlice: 1
+    LeavesCannabis: 1
+
+- type: mealRecipe
+  id: MealAssembleDonkpocketSpicy
+  method: Assemble
+  group: Pastries
+  result: FoodDonkpocketSpicy
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughSlice: 1
+    FoodMeatMeatballCooked: 1
+  groups:
+    Chili: 1
+
+- type: mealRecipe
+  id: MealAssembleDonkpocketTeriyaki
+  method: Assemble
+  group: Pastries
+  result: FoodDonkpocketTeriyaki
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughSlice: 1
+    FoodMeatMeatballCooked: 1
+  reagents:
+    Soysauce: 3
+
+- type: mealRecipe
+  id: MealAssembleDonkpocketPizza
+  method: Assemble
+  group: Pastries
+  result: FoodDonkpocketPizza
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughSlice: 1
+    FoodCheeseSlice: 1
+  groups:
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssembleDonkpocketHonk
+  method: Assemble
+  group: Pastries
+  result: FoodDonkpocketHonk
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughSlice: 1
+  groups:
+    Banana: 1
+  reagents:
+    Sugar: 3
+
+- type: mealRecipe
+  id: MealAssembleDonkpocketBerry
+  method: Assemble
+  group: Pastries
+  result: FoodDonkpocketBerry
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughSlice: 1
+    FoodBerries: 1
+
+- type: mealRecipe
+  id: MealAssembleDonkpocketDeluxe
+  method: Assemble
+  group: Pastries
+  result: FoodDonkpocketDeluxe
+  time: 3
+  complexity: 4
+  solids:
+    FoodDoughSlice: 1
+    FoodMeatMeatballCooked: 1
+    FoodMeatBaconCooked: 1
+    FoodOnionRedSlice: 1
+
+- type: mealRecipe
+  id: MealAssembleDonkpocketDeluxeNocarb
+  method: Assemble
+  group: Pastries
+  result: FoodDonkpocketDeluxeNocarb
+  time: 3
+  complexity: 4
+  solids:
+    OrganHumanHeart: 1
+    FoodMeatMeatballCooked: 1
+    FoodHerbs: 1
+  groups:
+    RawMeat: 1
+
+- type: mealRecipe
+  id: MealAssembleDonkpocketDeluxeVegan
+  method: Assemble
+  group: Pastries
+  result: FoodDonkpocketDeluxeVegan
+  time: 3
+  complexity: 4
+  solids:
+    FoodDoughSlice: 1
+    FoodRiceBoiled: 1
+    FoodBellPepper: 1
+    FoodTofu: 2
+
+- type: mealRecipe
+  id: MealAssembleBakedMuffin
+  method: Assemble
+  group: Pastries
+  result: FoodBakedMuffin
+  time: 3
+  complexity: 2
+  solids:
+    FoodDoughPastryBase: 1
+  reagents:
+    Milk: 5
+
+- type: mealRecipe
+  id: MealAssembleBakedMuffinBerry
+  method: Assemble
+  group: Pastries
+  result: FoodBakedMuffinBerry
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 1
+    FoodBerries: 1
+  reagents:
+    Milk: 5
+
+- type: mealRecipe
+  id: MealAssembleMuffinBooberry
+  method: Assemble
+  group: Pastries
+  result: FoodMuffinBooberry
+  time: 3
+  complexity: 4
+  solids:
+    FoodDoughPastryBase: 1
+    FoodBerries: 1
+    Ectoplasm: 1
+  reagents:
+    Milk: 5
+
+- type: mealRecipe
+  id: MealAssembleBakedPretzel
+  method: Assemble
+  group: Pastries
+  result: FoodBakedPretzel
+  time: 3
+  complexity: 3
+  solids:
+    PoppySeeds: 1
+    FoodDoughPastryBase: 1
+
+- type: mealRecipe
+  id: MealAssemblePlumphelmetbiscuit
+  method: Assemble
+  group: Pastries
+  result: FoodPlumphelmetbiscuit
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 1
+    FoodPlumpHelmet: 1
+
+- type: mealRecipe
+  id: MealAssembleCracker
+  method: Assemble
+  group: Pastries
+  result: FoodCracker
+  time: 3
+  complexity: 2
+  solids:
+    FoodDoughSlice: 1
+  reagents:
+    TableSalt: 1
+
+- type: mealRecipe
+  id: MealAssembleChococornet
+  method: Assemble
+  group: Pastries
+  result: FoodChococornet
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 1
+    FoodSnackChocolate: 1
+  reagents:
+    TableSalt: 1
+
+- type: mealRecipe
+  id: MealAssembleCherrycupcake
+  method: Assemble
+  group: Pastries
+  result: FoodCherrycupcake
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 1
+    FoodCherry: 1
+
+- type: mealRecipe
+  id: MealAssembleCherrycupcakeBlue
+  method: Assemble
+  group: Pastries
+  result: FoodCherrycupcakeBlue
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 1
+    FoodBlueCherry: 1
+
+- type: mealRecipe
+  id: MealAssembleJupitercupcake
+  method: Assemble
+  group: Pastries
+  result: FoodJupitercupcake
+  time: 3
+  complexity: 3
+  buff: StatusEffectFoodGrounded
+  solids:
+    FoodDoughPastryBase: 1
+    FoodJupiterCup: 1
+  reagents:
+    Caramel: 3
+
+- type: mealRecipe
+  id: MealAssembleBakedBunHoney
+  method: Assemble
+  group: Pastries
+  result: FoodBakedBunHoney
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 1
+  reagents:
+    Honey: 5
+
+- type: mealRecipe
+  id: MealAssembleBakedCannoli
+  method: Assemble
+  group: Pastries
+  result: FoodBakedCannoli
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 1
+  reagents:
+    Milk: 1
+    Sugar: 3
+
+- type: mealRecipe
+  id: MealAssembleCrunchyPeanutButterTart
+  method: Assemble
+  group: Pastries
+  result: FoodCrunchyPeanutButterTart
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 1
+    FoodPeanut: 1
+  reagents:
+    PeanutButter: 5
+    Cream: 5
+
+- type: mealRecipe
+  id: MealAssembleAppleFritter
+  method: Assemble
+  group: Pastries
+  result: FoodAppleFritter
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 1
+    FoodApple: 1
+
+- type: mealRecipe
+  id: MealOvenBakedBrownieBatch
+  method: Oven
+  group: Pastries
+  result: FoodBakedBrownieBatch
+  time: 25
+  complexity: 2
+  solids:
+    FoodRawBrownieBatter: 1
+
+- type: mealRecipe
+  id: MealOvenPeanutButterBrownieSheet
+  method: Oven
+  group: Pastries
+  result: FoodPeanutButterBrownieSheet
+  time: 25
+  complexity: 3
+  solids:
+    FoodPeanutButterBrownieBatter: 1

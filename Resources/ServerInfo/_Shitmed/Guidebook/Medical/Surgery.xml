@@ -16,11 +16,11 @@ If they are not sedated, they will be in a lot of pain, which decreases their mo
 <GuideEntityEmbed Entity="ClothingMaskBreathMedical" Caption="any breathing tool"/>
 </Box>
 
-You also need to wear protective gear such as a mask and gloves to prevent harming the patient due to contamination.
+Dirty hands, tools and rooms give your patients infections. Wear a fresh mask and gloves, use sterile tools, and read [textlink="Infection Control" link="InfectionControl"] before your first operation.
 
 <Box>
-<GuideEntityEmbed Entity="ClothingMaskSterile" Caption="any mask"/>
-<GuideEntityEmbed Entity="ClothingHandsGlovesNitrile" Caption="any gloves"/>
+<GuideEntityEmbed Entity="ClothingMaskSterile" Caption="sterile mask"/>
+<GuideEntityEmbed Entity="ClothingHandsGlovesLatex" Caption="latex gloves"/>
 </Box>
 
 ## Getting Started

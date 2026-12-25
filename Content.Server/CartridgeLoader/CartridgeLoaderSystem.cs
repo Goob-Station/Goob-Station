@@ -170,6 +170,9 @@ public sealed class CartridgeLoaderSystem : SharedCartridgeLoaderSystem
         if (!TryComp(cartridgeUid, out CartridgeComponent? loadedCartridge))
             return false;
 
+        if (loader.CartridgeSlot.Item != cartridgeUid)
+            return false;
+
         foreach (var program in GetInstalled(loaderUid))
         {
             if (TryComp(program, out CartridgeComponent? installedCartridge) && installedCartridge.ProgramName == loadedCartridge.ProgramName)

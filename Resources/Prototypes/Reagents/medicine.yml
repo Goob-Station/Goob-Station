@@ -10,8 +10,6 @@
   - Medical
   flavor: medicine
   color: "#081a80"
-  puddleSpriteSet: Acid # Goob
-  puddleColor: "#081a8080" # Goob
   metabolisms:
     Medicine:
       effects:
@@ -30,7 +28,6 @@
   physicalDesc: reagent-physical-desc-translucent
   flavor: medicine
   color: "#3a1d8a"
-  puddleSpriteSet: Shiny # Goob
   metabolisms:
     Medicine:
       effects:
@@ -91,7 +88,6 @@
   physicalDesc: reagent-physical-desc-chalky
   flavor: medicine
   color: "#64ffe6"
-  puddleSpriteSet: Splotchy # Goob
   metabolisms:
     Medicine:
       effects:
@@ -228,8 +224,6 @@
   physicalDesc: reagent-physical-desc-fizzy
   flavor: medicine
   color: "#0091ff"
-  puddleSpriteSet: Acid # Goob
-  puddleColor: "#0091ffCC" # Goob
   plantMetabolism:
   - !type:PlantAdjustToxins
     amount: -5
@@ -252,11 +246,10 @@
           damage:
           # todo scale with temp like SS13
           # Goob - Cryo buff till temp scaling is implemented
-            Airloss: -9 # Goob - Cryobuff
-            Brute: -9 # Goob - Cryobuff
-            Burn: -9 # Goob - Cryobuff
-            Toxin: -6 # Goob - Cryobuff
-          # Omu Start -- add bloddloss back to cryox
+            Airloss: -3 # Goob - Cryobuff
+            Brute: -6 # Goob - Cryobuff
+            Burn: -6 # Goob - Cryobuff
+            Toxin: -3 # Goob - Cryobuff
         - !type:ModifyBloodLevel
           conditions:
           - !type:TemperatureCondition
@@ -270,8 +263,6 @@
           #Omu End
         - !type:ModifyStatusEffect # goob
           conditions:
-          - !type:MetabolizerTypeCondition # Fuck you
-            type: [Hydrakin]
           - !type:TemperatureCondition
             max: 213.0
           effectProto: StatusEffectForcedSleeping
@@ -304,8 +295,6 @@
                 Brute: 1 # Frontier
         - !type:ModifyStatusEffect # goob
           conditions:
-          - !type:MetabolizerTypeCondition # Fuck you
-            type: [Hydrakin]
           - !type:TemperatureCondition
             max: 213.0
           effectProto: StatusEffectForcedSleeping
@@ -319,8 +308,6 @@
   physicalDesc: reagent-physical-desc-translucent
   flavor: medicine
   color: "#215263"
-  puddleSpriteSet: Shiny # Goob
-  puddleColor: "#21526370" # Goob
   metabolisms:
     Medicine:
       effects:
@@ -469,7 +456,6 @@
   physicalDesc: reagent-physical-desc-odorless
   flavor: medicine
   color: "#d2fffa"
-  puddleSpriteSet: Shiny # Goob
   metabolisms:
     Medicine:
       effects:
@@ -663,7 +649,6 @@
   physicalDesc: reagent-physical-desc-strong-smelling
   flavor: medicine
   color: "#bf3d19"
-  puddleSpriteSet: Splotchy # Goob
   metabolisms:
     Medicine:
       effects:
@@ -699,7 +684,6 @@
   physicalDesc: reagent-physical-desc-pungent
   flavor: medicine
   color: "#ff7db5"
-  puddleSpriteSet: Splotchy # Goob
   metabolisms:
     Medicine:
       effects:
@@ -953,7 +937,6 @@
   physicalDesc: reagent-physical-desc-salty
   flavor: salty
   color: "#0064C8"
-  puddleSpriteSet: Water # Goob
   metabolisms:
     Drink:
       effects:
@@ -1030,7 +1013,6 @@
   physicalDesc: reagent-physical-desc-pungent
   flavor: medicine
   color: "#d49a2f"
-  puddleSpriteSet: Splotchy # Goob
   metabolisms:
     Poison:
       effects:
@@ -1062,7 +1044,6 @@
   physicalDesc: reagent-physical-desc-viscous
   flavor: medicine
   color: "#ba7d7d"
-  puddleSpriteSet: Acid # Goob
   metabolisms:
     Medicine:
       effects:
@@ -1129,7 +1110,6 @@
   physicalDesc: reagent-physical-desc-soothing
   flavor: medicine
   color: "#fcf7f9"
-  puddleSpriteSet: Shiny # Goob
   metabolisms:
     Medicine:
       effects:
@@ -1221,8 +1201,6 @@
   physicalDesc: reagent-physical-desc-translucent
   flavor: medicine
   color: "#404040"
-  puddleSpriteSet: Shiny # Goob
-  puddleColor: "#40404050" # Goob
   metabolisms:
     Medicine:
       effects:
@@ -1468,7 +1446,6 @@
   physicalDesc: reagent-physical-desc-holy
   flavor: holy
   color: "#91C3F7"
-  puddleSpriteSet: Water # Goob
   metabolisms:
     Drink:
       effects:
@@ -1641,15 +1618,24 @@
   metabolisms:
     Medicine:
       effects:
+      # Goob - start slown healing whit no damage limit-
       - !type:EvenHealthChange
         conditions:
         - !type:TemperatureCondition
           max: 213.0
+        damage:
+          Brute: -3
+          Burn: -3
+      - !type:EvenHealthChange
+        conditions:
+        - !type:TemperatureCondition
+          max: 213.0
+        #goob end
         - !type:TotalDamageCondition
           min: 199.9
         damage:
-          Brute: -2
-          Burn: -2
+          Brute: -6 #Goob - balance
+          Burn: -6 #Goob - balance
       - !type:EvenHealthChange
         conditions:
         - !type:TemperatureCondition
@@ -1657,8 +1643,14 @@
         - !type:TotalDamageCondition
           min: 500
         damage:
-          Brute: -4
-          Burn: -4
+          Brute: -9 #Goob - balance
+          Burn: -9 #Goob - balance
+      - !type:ModifyStatusEffect # goob
+        conditions:
+        - !type:TemperatureCondition
+          max: 213.0
+        effectProto: StatusEffectForcedSleeping
+        type: Add
 
 - type: reagent
   id: Necrosol
@@ -1706,8 +1698,6 @@
               Toxin: -5.0
         - !type:ModifyStatusEffect # goob
           conditions:
-          - !type:MetabolizerTypeCondition # Fuck you
-            type: [Hydrakin]
           - !type:TemperatureCondition
             max: 213.0
           effectProto: StatusEffectForcedSleeping
@@ -1744,8 +1734,6 @@
             Caustic: -10.0 # Goob end
       - !type:ModifyStatusEffect # goob
         conditions:
-        - !type:MetabolizerTypeCondition # Fuck you
-          type: [Hydrakin]
         - !type:TemperatureCondition
           max: 213.0
         effectProto: StatusEffectForcedSleeping
@@ -1827,7 +1815,6 @@
   physicalDesc: reagent-physical-desc-grainy
   flavor: medicine
   color: "#baa15d"
-  puddleSpriteSet: Powder # Goob
   metabolisms:
     Medicine:
       effects:
@@ -1860,8 +1847,6 @@
   physicalDesc: reagent-physical-desc-crystalline
   flavor: medicine
   color: "#27870a"
-  puddleSpriteSet: Powder # Goob
-  puddleColor: "#27870a50" # Goob
   metabolisms:
     Medicine:
       effects:

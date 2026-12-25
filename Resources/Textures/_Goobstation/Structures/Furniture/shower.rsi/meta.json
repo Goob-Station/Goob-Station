@@ -1,0 +1,15 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from Shiptest at https://github.com/shiptest-ss13/Shiptest/blob/60893c46f3263976d0ae4f0e5d6603b72aa576d4/icons/obj/watercloset.dmi",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "shower",
+            "directions": 4
+        }
+    ]
+}

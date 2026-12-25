@@ -166,10 +166,37 @@ public sealed partial class GameDirectorComponent : Component
     public float MinThreatPurchase = 1.5f;
 
     [DataField]
+    public float MaxThreatPerPurchase = 8f;
+
+    [DataField]
+    public float MaxRoundstartAntagShare = 0.25f;
+
+    [DataField]
+    public float MinReadyShare = 0.5f;
+
+    [DataField]
+    public ProtoId<AntagPoolPrototype> RoundstartFallback = "CrewAntags";
+
+    [DataField]
+    public ProtoId<AntagPoolPrototype> MidroundFallback = "InfiltratorMidrounds";
+
+    [DataField]
+    public bool FeedbackVote = true;
+
+    [DataField]
+    public TimeSpan FeedbackVoteDuration = TimeSpan.FromSeconds(60);
+
+    [DataField]
+    public Dictionary<ProtoId<StoryPrototype>, float> StoryThreat = new();
+
+    [DataField]
     public TimeSpan PendingThreatTime = TimeSpan.FromMinutes(5);
 
     [DataField]
     public TimeSpan RoundstartPendingTime = TimeSpan.FromMinutes(20);
+
+    [DataField]
+    public TimeSpan MidroundEarliestStart = TimeSpan.FromMinutes(15);
 
     [DataField]
     public float CountStretch = 2f;
@@ -233,6 +260,21 @@ public sealed partial class GameDirectorComponent : Component
     public TimeSpan RelaxUntil;
 
     [DataField]
+    public TimeSpan RelaxCooldown = TimeSpan.FromMinutes(10);
+
+    [DataField]
+    public float RelaxReferenceRate = 0.25f;
+
+    [ViewVariables]
+    public Dictionary<ChaosMetric, float> RelaxReference = new();
+
+    [ViewVariables]
+    public Dictionary<ChaosMetric, TimeSpan> RelaxCooldowns = new();
+
+    [ViewVariables]
+    public bool RelaxEnded;
+
+    [DataField]
     public Dictionary<ChaosMetric, ProtoId<DepartmentPrototype>> SpotlightDepartments = new()
     {
         { ChaosMetric.Atmos, "Engineering" },
@@ -268,7 +310,6 @@ public sealed partial class GameDirectorComponent : Component
     public List<EntProtoId> ArmedResponses = new()
     {
         "UnknownShuttleNTIncorporation",
-        "SpawnERTSecurity",
     };
 
     [DataField]
@@ -281,7 +322,7 @@ public sealed partial class GameDirectorComponent : Component
     public TimeSpan ArmedResponseCooldown = TimeSpan.FromMinutes(20);
 
     [DataField]
-    public int MaxArmedResponses = 2;
+    public int MaxArmedResponses = 1;
 
     [DataField]
     public int ArmedResponseGhosts = 3;

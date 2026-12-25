@@ -31,7 +31,7 @@ public sealed class JumpSystem : EntitySystem
     private void OnJumpStartup(EntityUid uid, JumpComponent component, ComponentStartup args) =>
         _actions.AddAction(uid, ref component.JumpActionEntity, component.JumpAction);
 
-    private void OnJumpShutdown(EntityUid uid, JumpComponent component, ComponentShutdown args) =>
+    private void OnJumpShutdown(EntityUid uid, JumpComponent component, ref ComponentShutdown args) =>
         _actions.RemoveAction(uid, component.JumpActionEntity);
 
     private void OnJump(EntityUid uid, JumpComponent component, JumpActionEvent args)
