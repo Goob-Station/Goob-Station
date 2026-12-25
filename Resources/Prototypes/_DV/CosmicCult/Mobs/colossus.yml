@@ -10,7 +10,6 @@
     speaks:
     - Universal
     understands:
-    - Universal
     - TauCetiBasic
   - type: FTLSmashImmune
   - type: CosmicCultExamine
