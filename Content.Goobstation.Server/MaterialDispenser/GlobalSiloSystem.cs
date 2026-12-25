@@ -42,6 +42,7 @@ public sealed partial class GlobalSiloSystem : EntitySystem
         SubscribeLocalEvent<GlobalSiloComponent, BeforeActivatableUIOpenEvent>(OnSiloOpen);
         SubscribeLocalEvent<GlobalSiloComponent, MaterialAmountChangedEvent>(OnSiloMaterialsChanged);
         SubscribeLocalEvent<GlobalSiloComponent, GlobalSiloSetPriceMessage>(OnSetPrice);
+        SubscribeLocalEvent<GlobalSiloComponent, GlobalSiloEjectMessage>(OnEject);
 
         SubscribeLocalEvent<MaterialDispenserComponent, BeforeActivatableUIOpenEvent>(OnDispenserOpen);
         SubscribeLocalEvent<MaterialDispenserComponent, CashCreditChangedEvent>(OnCreditChanged);
@@ -131,6 +132,32 @@ public sealed partial class GlobalSiloSystem : EntitySystem
         ent.Comp.Prices[args.Material] = price;
         _adminLog.Add(LogType.Action, LogImpact.Low, $"{ToPrettyString(args.Actor):actor} set the silo price of {args.Material} to {price}");
         UpdateAll(ent);
+    }
+
+    private void OnEject(Entity<GlobalSiloComponent> ent, ref GlobalSiloEjectMessage args)
+    {
+        if (args.Sheets <= 0 || args.Sheets > ent.Comp.MaxEjectSheets || !_proto.HasIndex(args.Material)
+            || !TryComp<MaterialStorageComponent>(ent, out var storage))
+            return;
+
+        var tags = _access.FindAccessTags(args.Actor);
+        if (!ent.Comp.EjectAccess.Any(tags.Contains))
+        {
+            _popup.PopupEntity(Loc.GetString("global-silo-eject-denied"), ent, args.Actor);
+            return;
+        }
+
+        var volume = GetSheetVolume(args.Material);
+        var sheets = Math.Min(args.Sheets, storage.Storage.GetValueOrDefault(args.Material) / volume);
+        if (sheets <= 0)
+            return;
+
+        var spawned = _materialStorage.EjectMaterial(ent, args.Material, sheets * volume, component: storage);
+        if (spawned.Count == 0)
+            return;
+
+        _hands.PickupOrDrop(args.Actor, spawned[0]);
+        _adminLog.Add(LogType.Action, LogImpact.Low, $"{ToPrettyString(args.Actor):actor} ejected {sheets} sheets of {args.Material} from {ToPrettyString(ent):silo}");
     }
 
     private void UpdateAll(Entity<GlobalSiloComponent> silo)

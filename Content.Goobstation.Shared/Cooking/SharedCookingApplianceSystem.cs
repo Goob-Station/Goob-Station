@@ -9,7 +9,6 @@ using Content.Shared.Popups;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Verbs;
 using Content.Shared.Whitelist;
-using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 
@@ -18,7 +17,7 @@ namespace Content.Goobstation.Shared.Cooking;
 public abstract partial class SharedCookingApplianceSystem : EntitySystem
 {
     [Dependency] protected SharedAppearanceSystem Appearance = default!;
-    [Dependency] protected SharedAudioSystem Audio = default!;
+    [Dependency] protected CookingAudioSystem CookingAudio = default!;
     [Dependency] protected SharedContainerSystem Container = default!;
     [Dependency] protected SharedPopupSystem Popup = default!;
     [Dependency] protected SharedPowerReceiverSystem Power = default!;
@@ -67,7 +66,7 @@ public abstract partial class SharedCookingApplianceSystem : EntitySystem
         ent.Comp.Enabled = enabled;
         Dirty(ent);
         Appearance.SetData(ent, CookingApplianceVisuals.State, enabled ? CookingApplianceState.On : CookingApplianceState.Off);
-        Audio.PlayPredicted(enabled ? ent.Comp.ToggleSound : ent.Comp.ToggleOffSound ?? ent.Comp.ToggleSound, ent, user);
+        CookingAudio.PlayReplacing(ref ent.Comp.ToggleStream, enabled ? ent.Comp.ToggleSound : ent.Comp.ToggleOffSound ?? ent.Comp.ToggleSound, ent, user);
     }
 
     [SubscribeLocalEvent]
@@ -106,7 +105,7 @@ public abstract partial class SharedCookingApplianceSystem : EntitySystem
         }
 
         if (_hands.TryDropIntoContainer(args.User, args.Used, container))
-            Audio.PlayPredicted(ent.Comp.InsertSound, ent, args.User);
+            CookingAudio.PlayReplacing(ref ent.Comp.ItemStream, ent.Comp.InsertSound, ent, args.User);
     }
 
     [SubscribeLocalEvent]
@@ -135,7 +134,7 @@ public abstract partial class SharedCookingApplianceSystem : EntitySystem
             Act = () =>
             {
                 Container.EmptyContainer(container);
-                Audio.PlayPredicted(ent.Comp.EjectSound, ent, user);
+                CookingAudio.PlayReplacing(ref ent.Comp.ItemStream, ent.Comp.EjectSound, ent, user);
             },
             Priority = 2,
         });

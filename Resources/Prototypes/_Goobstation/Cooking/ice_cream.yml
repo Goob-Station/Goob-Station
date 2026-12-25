@@ -14,7 +14,7 @@
   - type: FoodSequenceStartPoint
     key: IceCream
     maxLayers: 2
-    startPosition: 0, 0.125
+    startPosition: 0, -0.03125
     offset: 0, 0.15625
     allowHorizontalFlip: false
     nameGeneration: food-sequence-ice-cream-gen

@@ -82,6 +82,15 @@ public sealed partial class CookingApplianceComponent : Component
     [DataField]
     public SoundSpecifier? EjectSound;
 
+    [ViewVariables]
+    public EntityUid? ToggleStream;
+
+    [ViewVariables]
+    public EntityUid? ItemStream;
+
+    [ViewVariables]
+    public EntityUid? CookedStream;
+
     [DataField]
     public bool ShakeWhileCooking;
 

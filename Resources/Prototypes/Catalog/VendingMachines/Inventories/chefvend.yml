@@ -17,6 +17,11 @@
     ReagentContainerSalt: 1
     ReagentContainerPepper: 1
     CuttingBoard: 2 # Goob
+    FoodPlate: 10 # Goob
+    FoodPlateSmall: 10 # Goob
+    CoffeeCartridgeBasic: 4 # Goob
+    CoffeeCartridgeMocha: 2 # Goob
+    CoffeeCartridgeDecaf: 2 # Goob
     FoodSeaweedsheet: 4 # Goob
     FoodFishmeatOctopus: 3 # Goob
     FoodCondimentBottleSprinkles: 2 # Goob

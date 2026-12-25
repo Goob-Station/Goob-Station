@@ -4,6 +4,7 @@ uniform highp vec4 stainColor;
 uniform highp vec2 stainSeed;
 uniform highp float stainSize;
 uniform highp float stainGrain;
+uniform highp float stainTurn;
 uniform highp float displaced;
 uniform sampler2D displacementMap;
 uniform highp float displacementSize;
@@ -76,7 +77,7 @@ void fragment() {
     highp float light = dot(cloth.rgb, vec3(0.3, 0.59, 0.11));
     highp float amount = 0.0;
     if (cloth.a * mask > 0.0)
-        amount = soakAt(floor((UV2 - 0.5) * stainSize) + stainSeed, stain.a);
+        amount = soakAt(floor((UV2 - 0.5) * stainSize) + vec2(stainTurn, 0.0) + stainSeed, stain.a);
 
     highp vec3 glow = stain.rgb * mix(0.72, 1.08, amount) * mix(0.8, 1.05, light);
 

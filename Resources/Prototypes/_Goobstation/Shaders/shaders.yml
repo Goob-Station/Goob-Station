@@ -85,6 +85,7 @@
     displaced: 0
     stainSize: 32
     stainGrain: 1
+    stainTurn: 0
 
 - type: shader
   id: StainUV
@@ -95,6 +96,7 @@
     displaced: 0
     stainSize: 32
     stainGrain: 1
+    stainTurn: 0
 
 - type: shader
   id: PaiHologram

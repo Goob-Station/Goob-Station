@@ -29,6 +29,9 @@ public sealed partial class FoodSequenceDispenserComponent : Component
 
     [DataField]
     public SoundSpecifier? Sound;
+
+    [ViewVariables]
+    public EntityUid? SoundStream;
 }
 
 [DataDefinition]

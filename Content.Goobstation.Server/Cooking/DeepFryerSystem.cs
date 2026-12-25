@@ -5,7 +5,6 @@ using Content.Shared.Chemistry.Components;
 using Content.Shared.FixedPoint;
 using Content.Shared.NameModifier.EntitySystems;
 using Content.Shared.Nutrition.Components;
-using Robust.Shared.Audio.Systems;
 
 namespace Content.Goobstation.Server.Cooking;
 
@@ -15,7 +14,7 @@ public sealed partial class DeepFryerSystem : SharedDeepFryerSystem
     [Dependency] private ContaminationSystem _contamination = default!;
     [Dependency] private MealRecipeSystem _recipes = default!;
     [Dependency] private NameModifierSystem _name = default!;
-    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private CookingAudioSystem _audio = default!;
 
     [Dependency] private EntityQuery<CookingApplianceComponent> _applianceQuery;
     [Dependency] private EntityQuery<EdibleComponent> _edibleQuery;
@@ -55,7 +54,7 @@ public sealed partial class DeepFryerSystem : SharedDeepFryerSystem
             if (stage >= ent.Comp.Stages.Count)
             {
                 _recipes.ReplaceItem(item, appliance.BurntResult);
-                _audio.PlayPvs(appliance.BurntSound, ent);
+                _audio.PlayReplacing(ref appliance.CookedStream, appliance.BurntSound, ent);
                 continue;
             }
 

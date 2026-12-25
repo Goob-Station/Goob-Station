@@ -199,6 +199,6 @@ public sealed partial class CookingApplianceSystem : SharedCookingApplianceSyste
                 Container.Remove(result, container);
         }
 
-        Audio.PlayPvs(recipe != null ? ent.Comp.CookedSound : ent.Comp.BurntSound, ent);
+        CookingAudio.PlayReplacing(ref ent.Comp.CookedStream, recipe != null ? ent.Comp.CookedSound : ent.Comp.BurntSound, ent);
     }
 }

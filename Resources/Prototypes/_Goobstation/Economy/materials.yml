@@ -19,6 +19,7 @@
   - type: Appearance
   - type: MaterialStorage
     ignoreColor: true
+    canEjectStoredMaterials: false
     whitelist:
       tags:
       - Sheet

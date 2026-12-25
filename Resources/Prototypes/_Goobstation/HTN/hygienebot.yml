@@ -62,6 +62,8 @@
       operator: !type:ChaseTargetOperator
         targetKey: Target
         rangeKey: WashRange
+        loseSightAfter: 5
+        forgetLostTarget: true
         tickEvent: !type:HygienebotChaseEvent
         tickInterval: 4
 

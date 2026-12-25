@@ -23,6 +23,12 @@ public sealed partial class GlobalSiloComponent : Component
 
     [DataField]
     public List<ProtoId<AccessLevelPrototype>> PriceEditAccess = new() { "Quartermaster" };
+
+    [DataField]
+    public List<ProtoId<AccessLevelPrototype>> EjectAccess = new() { "Cargo", "Quartermaster" };
+
+    [DataField]
+    public int MaxEjectSheets = 30;
 }
 
 [RegisterComponent]
@@ -65,6 +71,13 @@ public sealed class GlobalSiloSetPriceMessage(ProtoId<MaterialPrototype> materia
 {
     public readonly ProtoId<MaterialPrototype> Material = material;
     public readonly int Price = price;
+}
+
+[Serializable, NetSerializable]
+public sealed class GlobalSiloEjectMessage(ProtoId<MaterialPrototype> material, int sheets) : BoundUserInterfaceMessage
+{
+    public readonly ProtoId<MaterialPrototype> Material = material;
+    public readonly int Sheets = sheets;
 }
 
 [Serializable, NetSerializable]

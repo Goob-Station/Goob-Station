@@ -38,6 +38,9 @@ public sealed partial class ChaseTargetOperator : HTNOperator, IHtnConditionalSh
     public float LoseSightAfter = 1.5f;
 
     [DataField]
+    public bool ForgetLostTarget;
+
+    [DataField]
     public float Prediction = 1.5f;
 
     [DataField]
@@ -115,6 +118,9 @@ public sealed partial class ChaseTargetOperator : HTNOperator, IHtnConditionalSh
             return HTNOperatorStatus.Continuing;
 
         Remember(blackboard, targetPos, now);
+        if (ForgetLostTarget)
+            blackboard.Remove<EntityUid>(TargetKey);
+
         return HTNOperatorStatus.Failed;
     }
 

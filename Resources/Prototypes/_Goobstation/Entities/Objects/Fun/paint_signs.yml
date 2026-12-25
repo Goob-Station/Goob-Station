@@ -37,11 +37,13 @@
       - sprite: _Goobstation/Objects/Fun/picket_sign_paint.rsi
         state: inhand-left
         map: [ "paint-inhand-left" ]
+        shader: PaintInhand
       right:
       - state: inhand-right
       - sprite: _Goobstation/Objects/Fun/picket_sign_paint.rsi
         state: inhand-right
         map: [ "paint-inhand-right" ]
+        shader: PaintInhand
   - type: PaintSurface
     size: 74, 56
     background: "#cbcdd1"

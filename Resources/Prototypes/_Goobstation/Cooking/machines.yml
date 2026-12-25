@@ -359,6 +359,7 @@
   components:
   - type: Sprite
     sprite: _Goobstation/Structures/Machines/Kitchen/processor.rsi
+    offset: 0, 0.125
     snapCardinals: true
     state: off
   - type: CookingAppliance
@@ -562,6 +563,7 @@
   components:
   - type: Sprite
     sprite: _Goobstation/Structures/Machines/Kitchen/coffeemaker.rsi
+    offset: 0, 0.125
     drawdepth: SmallObjects
     snapCardinals: true
     layers:

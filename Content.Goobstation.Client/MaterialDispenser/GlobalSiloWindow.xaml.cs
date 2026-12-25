@@ -12,6 +12,9 @@ namespace Content.Goobstation.Client.MaterialDispenser;
 public sealed partial class GlobalSiloWindow : FancyWindow
 {
     public event Action<ProtoId<MaterialPrototype>, int>? OnSetPrice;
+    public event Action<ProtoId<MaterialPrototype>, int>? OnEject;
+
+    private static readonly int[] EjectAmounts = { 1, 10, 30 };
 
     private readonly Dictionary<ProtoId<MaterialPrototype>, (MaterialStockRow Row, LineEdit Edit)> _rows = new();
     private int _maxPrice;
@@ -65,6 +68,19 @@ public sealed partial class GlobalSiloWindow : FancyWindow
         edit.OnTextEntered += _ => Submit();
         row.AddControl(edit);
         row.AddControl(set);
+
+        foreach (var amount in EjectAmounts)
+        {
+            var eject = new Button
+            {
+                Text = Loc.GetString("global-silo-eject", ("sheets", amount)),
+                MinWidth = 40,
+                Margin = new Thickness(amount == EjectAmounts[0] ? 12 : 2, 0, 0, 0),
+            };
+            eject.OnPressed += _ => OnEject?.Invoke(material, amount);
+            row.AddControl(eject);
+        }
+
         return (row, edit);
     }
 }

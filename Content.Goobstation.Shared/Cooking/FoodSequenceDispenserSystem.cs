@@ -9,7 +9,6 @@ using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Popups;
 using Content.Shared.Verbs;
-using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 
@@ -19,7 +18,7 @@ public sealed partial class FoodSequenceDispenserSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
     [Dependency] private FoodSequenceSystem _sequence = default!;
-    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private CookingAudioSystem _audio = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedSolutionContainerSystem _solution = default!;
@@ -73,7 +72,7 @@ public sealed partial class FoodSequenceDispenserSystem : EntitySystem
 
         var spawned = SpawnAtPosition(product.Entity, Transform(ent).Coordinates);
         _hands.PickupOrDrop(user, spawned);
-        _audio.PlayPvs(ent.Comp.Sound, ent);
+        _audio.PlayReplacing(ref ent.Comp.SoundStream, ent.Comp.Sound, ent);
     }
 
     [SubscribeLocalEvent]
@@ -112,7 +111,7 @@ public sealed partial class FoodSequenceDispenserSystem : EntitySystem
             return;
         }
 
-        _audio.PlayPvs(ent.Comp.Sound, ent);
+        _audio.PlayReplacing(ref ent.Comp.SoundStream, ent.Comp.Sound, ent);
         if (ent.Comp.ComplexityPerElement <= 0 && ent.Comp.Buff == null)
             return;
 

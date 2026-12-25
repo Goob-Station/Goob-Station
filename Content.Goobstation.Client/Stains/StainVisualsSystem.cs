@@ -9,14 +9,18 @@ using Content.Shared.Humanoid;
 using Content.Shared.Item;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
+using Robust.Client.Utility;
+using Robust.Shared.Graphics.RSI;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 
 namespace Content.Goobstation.Client.Stains;
 
 public sealed partial class StainVisualsSystem : EntitySystem
 {
+    [Dependency] private IEyeManager _eye = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SpriteSystem _sprite = default!;
@@ -30,6 +34,8 @@ public sealed partial class StainVisualsSystem : EntitySystem
     private const string SizeParameter = "stainSize";
     private const string GrainParameter = "stainGrain";
     private const string DisplacedParameter = "displaced";
+    private const string TurnParameter = "stainTurn";
+    private const float QuarterTurn = 0.25f;
 
     private static readonly ProtoId<ShaderPrototype> DisplacedDraw = "DisplacedDraw";
     private static readonly Color UvColor = Color.FromHex("#9CF4FF");
@@ -69,12 +75,20 @@ public sealed partial class StainVisualsSystem : EntitySystem
     private readonly List<(MapCoordinates Position, Vector2 Facing, UvLightComponent Light)> _lights = new();
     private readonly HashSet<int> _stainIndices = new();
     private readonly List<(string, PrototypeLayerData)> _layerScratch = new();
-    private readonly Dictionary<(EntityUid, string), ShaderInstance> _instances = new();
-    private readonly List<(EntityUid, string)> _staleInstances = new();
+    private readonly Dictionary<EntityUid, StainedSprite> _stained = new();
+    private readonly List<EntityUid> _staleStained = new();
     private TimeSpan _nextSync;
     private TimeSpan _nextReveal;
 
     private readonly record struct StainFit(float Grain, float Curve);
+
+    private readonly record struct StainFacing(RsiDirection Cardinal, RsiDirection Diagonal);
+
+    private sealed class StainedSprite
+    {
+        public readonly Dictionary<string, ShaderInstance> Instances = new();
+        public StainFacing Facing;
+    }
 
     private sealed class LayerKind(string shader, string prefix)
     {
@@ -93,6 +107,12 @@ public sealed partial class StainVisualsSystem : EntitySystem
 
             return ItemKeys[index];
         }
+    }
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        UpdatesAfter.Add(typeof(TransformSystem));
     }
 
     [SubscribeLocalEvent]
@@ -149,6 +169,7 @@ public sealed partial class StainVisualsSystem : EntitySystem
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
+        UpdateFacing();
 
         var now = _timing.RealTime;
         if (now >= _nextReveal)
@@ -171,17 +192,79 @@ public sealed partial class StainVisualsSystem : EntitySystem
             SyncLayers((uid, stain, sprite));
         }
 
-        _staleInstances.Clear();
-        foreach (var key in _instances.Keys)
+        _staleStained.Clear();
+        foreach (var uid in _stained.Keys)
         {
-            if (TerminatingOrDeleted(key.Item1))
-                _staleInstances.Add(key);
+            if (TerminatingOrDeleted(uid))
+                _staleStained.Add(uid);
         }
 
-        foreach (var key in _staleInstances)
+        foreach (var uid in _staleStained)
         {
-            _instances.Remove(key);
+            _stained.Remove(uid);
         }
+    }
+
+    private void UpdateFacing()
+    {
+        foreach (var (uid, stained) in _stained)
+        {
+            if (!TryComp<SpriteComponent>(uid, out var sprite) || !sprite.Visible)
+                continue;
+
+            var facing = GetFacing((uid, sprite));
+            if (stained.Facing == facing)
+                continue;
+
+            stained.Facing = facing;
+            foreach (var (key, instance) in stained.Instances)
+            {
+                if (_sprite.LayerMapTryGet((uid, sprite), key, out var index, false)
+                    && sprite[index] is SpriteComponent.Layer layer)
+                    instance.SetParameter(TurnParameter, GetTurn(layer, facing));
+            }
+        }
+    }
+
+    private StainFacing GetFacing(Entity<SpriteComponent> ent)
+    {
+        if (ent.Comp.EnableDirectionOverride)
+        {
+            var direction = ent.Comp.DirectionOverride;
+            return new StainFacing(direction.Convert(RsiDirectionType.Dir4), direction.Convert(RsiDirectionType.Dir8));
+        }
+
+        var angle = (_transform.GetWorldRotation(ent) + _eye.CurrentEye.Rotation).Reduced().FlipPositive();
+        return new StainFacing(
+            SpriteComponent.Layer.GetDirection(RsiDirectionType.Dir4, angle),
+            SpriteComponent.Layer.GetDirection(RsiDirectionType.Dir8, angle));
+    }
+
+    private static float GetTurn(SpriteComponent.Layer layer, StainFacing facing)
+    {
+        if (layer.ActualRsi is not { } rsi || !rsi.TryGetState(layer.State, out var state))
+            return 0f;
+
+        var direction = state.RsiDirections switch
+        {
+            RsiDirectionType.Dir4 => facing.Cardinal,
+            RsiDirectionType.Dir8 => facing.Diagonal,
+            _ => RsiDirection.South,
+        };
+
+        var turns = direction.OffsetRsiDir(layer.DirOffset) switch
+        {
+            RsiDirection.SouthEast => -0.5f,
+            RsiDirection.East => -1f,
+            RsiDirection.NorthEast => -1.5f,
+            RsiDirection.North => -2f,
+            RsiDirection.NorthWest => 1.5f,
+            RsiDirection.West => 1f,
+            RsiDirection.SouthWest => 0.5f,
+            _ => 0f,
+        };
+
+        return MathF.Round(turns * rsi.Size.X * QuarterTurn);
     }
 
     private void UpdateReveal()
@@ -305,6 +388,7 @@ public sealed partial class StainVisualsSystem : EntitySystem
             Visible = data.Visible,
             Shader = kind.Shader,
             Color = data.Color,
+            RenderingStrategy = data.RenderingStrategy,
         };
     }
 
@@ -410,7 +494,9 @@ public sealed partial class StainVisualsSystem : EntitySystem
                 Visible = true,
                 Shader = kind.Shader,
                 Color = source.Color,
+                RenderingStrategy = source.RenderingStrategy,
             });
+            _sprite.LayerSetDirOffset(spriteEnt, index, source.DirOffset);
         }
 
         if ((!matches || layer.AnimationFrame != source.AnimationFrame) && rsi.TryGetState(source.State, out _))
@@ -427,6 +513,8 @@ public sealed partial class StainVisualsSystem : EntitySystem
             && layer.Scale == source.Scale
             && layer.Rotation == source.Rotation
             && layer.Offset == source.Offset
+            && layer.DirOffset == source.DirOffset
+            && layer.RenderingStrategy == source.RenderingStrategy
             && layer.Color == source.Color;
     }
 
@@ -476,14 +564,15 @@ public sealed partial class StainVisualsSystem : EntitySystem
         instance.SetParameter(ColorParameter, color.WithAlpha(MathF.Pow(color.A, fit.Curve)));
         instance.SetParameter(SizeParameter, (float) size);
         instance.SetParameter(GrainParameter, fit.Grain * size / EyeManager.PixelsPerMeter);
+        instance.SetParameter(TurnParameter, GetTurn(layer, GetFacing(owner)));
         instance.SetParameter(DisplacedParameter, layer.ShaderPrototype == DisplacedDraw ? 1f : 0f);
         owner.Comp.LayerSetShader(index, instance, kind.Shader);
     }
 
     private ShaderInstance? GetInstance(EntityUid owner, LayerKind kind, string layerKey)
     {
-        var key = (owner, layerKey);
-        if (_instances.TryGetValue(key, out var instance))
+        var stained = _stained.GetOrNew(owner);
+        if (stained.Instances.TryGetValue(layerKey, out var instance))
             return instance;
 
         if (!_proto.Resolve(kind.Shader, out var proto))
@@ -492,7 +581,7 @@ public sealed partial class StainVisualsSystem : EntitySystem
         instance = proto.InstanceUnique();
         var hash = unchecked((uint) GetNetEntity(owner).Id * 2654435761u);
         instance.SetParameter(SeedParameter, new Vector2(hash % 251, (hash >> 9) % 251));
-        _instances[key] = instance;
+        stained.Instances[layerKey] = instance;
         return instance;
     }
 }

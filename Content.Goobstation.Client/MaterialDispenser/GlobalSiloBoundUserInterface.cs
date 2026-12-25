@@ -17,6 +17,7 @@ public sealed partial class GlobalSiloBoundUserInterface : BoundUserInterface
 
         _window = this.CreateWindow<GlobalSiloWindow>();
         _window.OnSetPrice += (material, price) => SendMessage(new GlobalSiloSetPriceMessage(material, price));
+        _window.OnEject += (material, sheets) => SendMessage(new GlobalSiloEjectMessage(material, sheets));
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
