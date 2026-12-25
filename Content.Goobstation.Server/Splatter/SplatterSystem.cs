@@ -70,11 +70,14 @@ public sealed partial class SplatterSystem : SharedSplatterSystem
         if (TerminatingOrDeleted(ent))
             return;
 
-        if (_solution.TryGetSolution(ent.Owner, ent.Comp.Solution, out _, out var solution)
-            && solution.Volume > FixedPoint2.Zero)
-            _puddle.TrySpillAt(Transform(ent).Coordinates, solution.Clone(), out _, false);
-
         QueueDel(ent);
+
+        if (!_solution.TryGetSolution(ent.Owner, ent.Comp.Solution, out var solutionEnt, out var solution)
+            || solution.Volume <= FixedPoint2.Zero)
+            return;
+
+        var spill = _solution.SplitSolution(solutionEnt.Value, solution.Volume);
+        _puddle.TrySpillAt(Transform(ent).Coordinates, spill, out _, false);
     }
 
     protected override void Dispatch(
