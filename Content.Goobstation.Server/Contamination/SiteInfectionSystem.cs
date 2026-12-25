@@ -61,7 +61,7 @@ public sealed partial class SiteInfectionSystem : EntitySystem
     public const float NecroticThreshold = 95f;
     public const float NecroticFloor = 90f;
 
-    private const float SeedFactor = 0.15f;
+    private const float SeedFactor = 0.05f;
     private const float ClosedSiteFactor = 0.2f;
     private const float OperatingTableFactor = 0.6f;
     private const float PrepFactor = 0.3f;
@@ -79,10 +79,10 @@ public sealed partial class SiteInfectionSystem : EntitySystem
     private const float ClosedSiteStrainChance = 0.15f;
 
     private const float ImmuneClearPerSecond = 0.05f;
-    private const float GrowthTime = 480f;
+    private const float GrowthTime = 1800f;
     private const float SanitizationPerSecond = 0.5f;
-    private const float SpreadPerSecond = 0.01f;
-    private const float WoundSeedPerSecond = 0.001f;
+    private const float SpreadPerSecond = 0.0015f;
+    private const float WoundSeedPerSecond = 0.0006f;
     private const float CryoTemperature = 260f;
 
     private static readonly TimeSpan UpdateInterval = TimeSpan.FromSeconds(2);
@@ -325,7 +325,7 @@ public sealed partial class SiteInfectionSystem : EntitySystem
                 _disease.TryInfect(body, Sepsis, out _);
             }
 
-            var damage = stage == SiteInfectionStage.Necrotic ? 0.5f * dt : 0.1f * dt;
+            var damage = stage == SiteInfectionStage.Necrotic ? 0.2f * dt : 0.05f * dt;
             _damageable.TryChangeDamage(body, new DamageSpecifier(_proto.Index(Poison), FixedPoint2.New(damage)), true, interruptsDoAfters: false);
         }
 

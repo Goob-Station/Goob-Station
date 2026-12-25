@@ -32,12 +32,12 @@ public sealed partial class ContaminationSystem : EntitySystem
     public const float BareHandBaseline = 25f;
     public const float SterileLossThreshold = 2f;
 
-    private const float ContactShare = 0.35f;
+    private const float ContactShare = 0.15f;
     private const float StainBloodTarget = 120f;
     private const float StainResidueTarget = 30f;
-    private const float GrowthPerSecond = 0.25f;
+    private const float GrowthPerSecond = 0.1f;
     private const float DecayPerSecond = 0.05f;
-    private const float WornLeakPerSecond = 0.01f;
+    private const float WornLeakPerSecond = 0.003f;
     private const float WashEfficiency = 0.8f;
     private const float PrepSanitizationPerUnit = 2f;
     private const float SterilizeUnits = 1f;
