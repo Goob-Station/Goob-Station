@@ -28058,3 +28058,16 @@ Entries:
       message: Fixed salvage points
   id: 3103
   time: '2026-12-25T05:16:53.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Remove
+      message: Removed ATM autocorrecting to "at the moment"
+    - type: Fix
+      message: Fixed a few jobs not spawning with nanobank
+    - type: Fix
+      message: >-
+        Fixed jobs on the payroll computer not updating. (NOTE: if its a new ID
+        you need to link it before setting the job, and if its a custom job, you
+        need to set it to the closest job first then change the name)
+  id: 3104
+  time: '2026-12-25T15:11:08.0000000+00:00'

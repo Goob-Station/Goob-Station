@@ -657,6 +657,7 @@
     - NanoTaskCartridge
     - NewsReaderCartridge
     - NanoChatCartridge
+    - BankCartridge # Goob
     - JanitorMapCartridge # Goobstation janitor map cartridge
   - type: Appearance
     appearanceDataInit:
@@ -976,6 +977,7 @@
     state: pda-centcom
   - type: CartridgeLoader
     uiKey: enum.PdaUiKey.Key
+    diskSpace: 10 # Goob
     preinstalled:
       - CrewManifestCartridge
       - NotekeeperCartridge
@@ -986,6 +988,7 @@
       - LogProbeCartridge
       - AstroNavCartridge
       - NanoChatCartridge # DeltaV
+      - BankCartridge # Goob
 
 - type: entity
   parent: CentcomPDA
