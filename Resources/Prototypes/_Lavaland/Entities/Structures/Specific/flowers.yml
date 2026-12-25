@@ -1,0 +1,60 @@
+- type: entity
+  id: DojoSakuraOverlay
+  name: sakura petals
+  description: Cherry blossom petals drifting through the air.
+  components:
+  - type: Sprite
+    sprite: _Lavaland/Structures/Specific/dojo.rsi
+    state: sakura_overlay
+    drawdepth: Overlays
+
+- type: entity
+  id: DojoLotus1
+  name: lotus
+  description: A lotus flower floating gracefully.
+  components:
+  - type: Sprite
+    sprite: _Lavaland/Structures/Specific/dojo.rsi
+    state: lotus_1
+    drawdepth: FloorTiles
+  - type: Icon
+    sprite: _Lavaland/Structures/Specific/dojo.rsi
+    state: lotus_1
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 10
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+  - type: Tag
+    tags:
+    - Carpet
+    - ForceFixRotations
+  - type: Physics
+    canCollide: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 5
+        layer:
+        - DoorPassable
+
+- type: entity
+  parent: DojoLotus1
+  id: DojoLotus2
+  components:
+  - type: Sprite
+    sprite: _Lavaland/Structures/Specific/dojo.rsi
+    state: lotus_2
+    drawdepth: FloorTiles
+  - type: Icon
+    sprite: _Lavaland/Structures/Specific/dojo.rsi
+    state: lotus_2

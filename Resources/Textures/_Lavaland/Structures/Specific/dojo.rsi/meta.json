@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "license": null,
+  "copyright": null,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "lantern",
+      "directions": 4
+    },
+    {
+      "name": "lotus_1"
+    },
+    {
+      "name": "lotus_2"
+    },
+    {
+      "name": "birdhouse"
+    },
+    {
+      "name": "katanastand1"
+    },
+    {
+      "name": "katanastand0"
+    },
+    {
+      "name": "hibachi",
+      "directions": 4
+    },
+    {
+      "name": "tetsubin"
+    },
+    {
+      "name": "wallscroll_1"
+    },
+    {
+      "name": "wallscroll_2"
+    },
+    {
+      "name": "wallscroll_3"
+    },
+    {
+      "name": "wallscroll_fancy"
+    },
+    {
+      "name": "plantpot"
+    },
+    {
+      "name": "sakura_overlay",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "stone_edge"
+    },
+    {
+      "name": "scroll"
+    },
+    {
+      "name": "scroll_open"
+    },
+    {
+      "name": "anvil"
+    },
+    {
+      "name": "bellows"
+    },
+    {
+      "name": "rake"
+    },
+    {
+      "name": "sword_wall_rack"
+    },
+    {
+      "name": "whetstone"
+    }
+  ]
+}

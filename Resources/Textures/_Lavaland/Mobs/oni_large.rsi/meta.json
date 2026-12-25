@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "license": "CC-BY-3.0",
+  "copyright": "Sprited by OnsenCapy",
+  "size": {
+    "x": 64,
+    "y": 64
+  },
+  "states":
+  [
+    {
+      "name": "red_dead"
+    },
+    {
+      "name": "oni_large_red",
+      "directions": 4
+    },
+    {
+      "name": "red_sleeping",
+      "delays": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "dark_dead"
+    },
+    {
+      "name": "oni_large_dark",
+      "directions": 4
+    },
+    {
+      "name": "dark_sleeping",
+      "delays": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

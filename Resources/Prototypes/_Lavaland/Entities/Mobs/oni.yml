@@ -1,0 +1,148 @@
+- type: entity
+  name: primitive oni
+  id: MobSmallOni
+  parent: LavalandMobBase
+  description: A rude reminder of what oni once were, before their paths diverged.
+  components:
+  - type: Physics
+    bodyType: KinematicController
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 300
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: NpcFactionMember
+    factions:
+    - Lavafauna
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _Lavaland/Mobs/oni_small.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: primitive_oni
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: primitive_oni
+      Dead:
+        Base: primitive_oni_dead
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    soundHit:
+      collection: MetalThud
+    animation: WeaponArcPunch
+    damage:
+        types:
+          Blunt: 8
+          Structural: 10
+  - type: Tag
+    tags:
+    - CannotSuicide
+  - type: CombatMode
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.8
+    baseSprintSpeed: 4.7
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      40: Dead
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: Dragon
+  - type: CombatPower
+    factor: 0.4 # times more dangerous than a crew-member
+
+- type: entity
+  name: large red oni
+  id: MobLargeOniRed
+  parent: MobSmallOni
+  description: A terrifying reminder of what oni could've been, had their paths not diverged.
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-1,-1,1,1"
+        density: 800
+        mask:
+        - LargeMobMask
+        layer:
+        - MobLayer
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _Lavaland/Mobs/oni_large.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: oni_large_red
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: oni_large_red
+      Dead:
+        Base: red_dead
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    soundHit:
+      collection: AlienClaw
+    animation: WeaponArcPunch
+    damage:
+        types:
+          Slash: 10
+          Piercing: 10
+          Structural: 50
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 3
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      180: Dead
+  - type: CombatPower
+    factor: 1 # times more dangerous than a crew-member
+
+- type: entity
+  name: large dark oni
+  id: MobLargeOniDark
+  parent: MobLargeOniRed
+  description: A terrifying reminder of what oni could've been, had their paths not diverged. This one holds a massive club.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _Lavaland/Mobs/oni_large.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: oni_large_dark
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: oni_large_dark
+      Dead:
+        Base: dark_dead
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    soundHit:
+      collection: MetalThud
+    animation: WeaponArcPunch
+    damage:
+        types:
+          Blunt: 30
+          Structural: 70
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      220: Dead

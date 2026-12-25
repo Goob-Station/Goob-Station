@@ -1,0 +1,114 @@
+- type: entity
+  id: BaseOniSpawner
+  abstract: true
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-1,-1,1,1"
+        density: 800
+        hard: true
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Damageable
+
+- type: entity
+  name: kabuki drums
+  id: OniRedDrumming
+  parent: BaseOniSpawner
+  description: Looks like that oni is enjoying himself.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _Lavaland/Structures/Specific/kabukidrums.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: kabukidrummer
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MobLargeOniRed:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+
+- type: entity
+  name: large red oni
+  id: OniRedSleeping
+  parent: BaseOniSpawner
+  description: Appears to be knocked out drunk. Don't wake it.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _Lavaland/Mobs/oni_large.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: red_sleeping
+  - type: AmbientSound
+    enabled: true
+    range: 6
+    volume: 2
+    sound:
+      path: /Audio/_Lavaland/Effects/monster_growl.ogg
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MobLargeOniRed:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+
+- type: entity
+  name: large dark oni
+  id: OniDarkSleeping
+  parent: BaseOniSpawner
+  description: Appears to be knocked out drunk. Don't wake it.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _Lavaland/Mobs/oni_large.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: dark_sleeping
+  - type: AmbientSound
+    enabled: true
+    range: 6
+    volume: 2
+    sound:
+      path: /Audio/_Lavaland/Effects/monster_growl.ogg
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MobLargeOniDark:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts:
+        - Destruction

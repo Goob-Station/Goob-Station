@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "https://github.com/goonstation/goonstation/blob/f3736951944069dd2592b746965fb6f4f770fbda/icons/obj/dojo_rail.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "dojo_support"
+    },
+    {
+      "name": "dojo_rail",
+      "directions": 4
+    },
+    {
+      "name": "dojo_rail_corner",
+      "directions": 4
+    },
+    {
+      "name": "dojo_rail_corner_small",
+      "directions": 4
+    }
+  ]
+}

@@ -12,3 +12,8 @@
   license: "CC-BY-SA-3.0"
   copyright: "Taken from /tg/station"
   source: "https://github.com/tgstation/tgstation/blob/master/sound/effects/meteorimpact.ogg"
+
+- files: ["monster_growl.ogg"]
+  license: "Custom"
+  copyright: "Made by JonCon_Library"
+  source: "https://pixabay.com/sound-effects/horror-monster-growl-6311/"
