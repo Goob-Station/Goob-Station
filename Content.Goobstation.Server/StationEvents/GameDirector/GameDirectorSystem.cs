@@ -37,6 +37,7 @@ public sealed partial class GameDirectorSystem : GameRuleSystem<GameDirectorComp
     [Dependency] private IConfigurationManager _configManager = default!;
     [Dependency] private EntityTableSystem _entityTable = default!;
     [Dependency] private RoundEndSystem _roundEnd = default!;
+    [Dependency] private AntagSelectionSystem _antagSelection = default!;
     private int _gameDirectorDebugPlayerCount;
 
     public override void Initialize()
@@ -45,6 +46,7 @@ public sealed partial class GameDirectorSystem : GameRuleSystem<GameDirectorComp
         Subs.CVar(_configManager, GoobCVars.GameDirectorDebugPlayerCount, x => _gameDirectorDebugPlayerCount = x, true);
         SubscribeLocalEvent<RulePlayerSpawningEvent>(OnRulePlayerSpawning, before: new[] { typeof(AntagSelectionSystem) });
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
+        SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
     }
 
     [SubscribeLocalEvent]
@@ -101,7 +103,7 @@ public sealed partial class GameDirectorSystem : GameRuleSystem<GameDirectorComp
             return;
 
         if (GameTicker.RunLevel == GameRunLevel.PreRoundLobby)
-            PlanRoundstart(scheduler, _prototypeManager.Index(scheduler.CurrentStoryName), EstimateRoundstartPlayers(connected));
+            PlanRoundstart(scheduler, _prototypeManager.Index(scheduler.CurrentStoryName), connected);
     }
 
     protected override void Ended(EntityUid uid, GameDirectorComponent scheduler, GameRuleComponent gameRule, GameRuleEndedEvent args)

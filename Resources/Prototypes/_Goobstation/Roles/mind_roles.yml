@@ -132,6 +132,15 @@
     subtype: role-subtype-gemini
   - type: GeminiRole
 
+- type: entity
+  parent: [ MindRoleGhostRoleNeutral ]
+  id: MindRoleGhostRoleSanta
+  name: Ghost Role (Santa)
+  components:
+  - type: MindRole
+    roleType: FreeAgent
+    subtype: role-subtype-santa-name
+
 # Other shit but idc this codebase is dying.
 
 - type: entity

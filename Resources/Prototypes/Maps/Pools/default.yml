@@ -1,36 +1,20 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: gameMapPool
   id: DefaultMapPool
   maps:
-  - Atlas
-  #- Amber kil by upstream we still have ours but it testfails oh well.
+  #- Amber # goob we dont have the map definition
   - Bagel
   - Box
-  - Cluster
-  - Core # Goobstation - where have you been all my life
+  - Cog
+  - Core
+  #- Elkridge # goob we dont have the map definition
   - Fland
-  #- Loop Goobstation - I love maintenance!!!
+  #- Gate
+  - Loop
   - Marathon
   - Meta
   - Oasis
   - Omega
-  - Origin
-  - Saltern
   - Packed
-  #- Train # Goobstation - all my friends hate train
-  - FlandHighPop
-  - OasisHighPop
-  # Barratry # Goobstation - Re-move barratry
-  - Kettle # Goobstation - Re-add kettle (before it was gemini!)
-  - Submarine # WE'RE BACK BABY
-  - Leonid # Goobstation - for goob by goob
-  - Delta # Goobstation - ported from Corvax
-  - Chloris # Goobstation - also Corvax because we love goidamaps
-  - Cog # those who forget to clear their multitool
-  - Serpentcrest # Goobstation when contra
-  - Shoukou # Goobstation - more deadpop slop :D
-  #- Plasma # Goob - No. Leave it to the mappers.
-  #- Reach
-  #- Exo # Goobstation - Just no
-  #- Snowball # Goobstation - Another no
+  #- Plasma # goob we dont have the map definition
+  - Reach
+  #- Train

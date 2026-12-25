@@ -412,6 +412,24 @@
   - type: Sprite
     layers:
     - state: plain-slice
+    - map: ["foodSequenceLayers"] # Goob
+  - type: FoodSequenceStartPoint # Goob
+    key: CustomSandwich
+    fallbackKeys:
+    - Burger
+    acceptAnyFood: true
+    useItemNames: true
+    anythingScale: 0.8, 0.8
+    maxLayers: 8
+    startPosition: 0, 0.0625
+    offset: 0, 0.046875
+    minLayerOffset: -0.0625, -0.015625
+    maxLayerOffset: 0.0625, 0.015625
+    nameGeneration: food-sequence-custom-sandwich-gen
+    contentSeparator: food-sequence-custom-separator
+  - type: FoodSequenceElement # Goob
+    entries:
+      CustomSandwich: SandwichBreadTop
 
 - type: entity
   name: sausage bread

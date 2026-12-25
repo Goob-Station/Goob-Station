@@ -1,0 +1,35 @@
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: BaseDisposableDispenserBox
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Medical/disposable_box.rsi
+  - type: Item
+    sprite: Objects/Storage/boxes.rsi
+    size: Small
+    shape:
+    - 0,0,1,1
+  - type: Bin
+    maxItems: 12
+  - type: BinUseInHand
+  - type: ContainerContainer
+    containers:
+      bin-container: !type:Container
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/handling/cardboardbox_pickup.ogg
+      params:
+        volume: -3
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/_Goobstation/Items/handling/cardboardbox_drop.ogg
+      params:
+        volume: -3
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/handling/cardboardbox_drop.ogg
+      params:
+        volume: -3
+  - type: StaticPrice
+    price: 10

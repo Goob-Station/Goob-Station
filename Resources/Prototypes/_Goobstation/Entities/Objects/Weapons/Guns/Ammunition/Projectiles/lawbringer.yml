@@ -147,8 +147,8 @@
     impactEffect: BulletImpactEffectOrangeDisabler
     damage:
       types:
-        Heat: 17
-        Radiation: 2
+        Heat: 20
+        Radiation: 4
 
 - type: entity
   id: BulletHotshot
@@ -262,5 +262,5 @@
       types:
         Blunt: 2
         Heat: 2
-        Structural: 100
+        Structural: 50
     ignoreResistances: true # This needs ProjectileDamageWhitelistComponent

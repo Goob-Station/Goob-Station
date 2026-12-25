@@ -1,0 +1,114 @@
+- type: cookingGroup
+  id: Pizza
+  name: cooking-group-pizza
+  guide: PizzaRecipes
+
+- type: cookingGroup
+  id: Savory
+  name: cooking-group-savory
+  guide: SavoryRecipes
+
+- type: cookingGroup
+  id: Breads
+  name: cooking-group-breads
+  guide: BreadRecipes
+
+- type: cookingGroup
+  id: Breakfast
+  name: cooking-group-breakfast
+  guide: BreakfastRecipes
+
+- type: cookingGroup
+  id: Moth
+  name: cooking-group-moth
+  guide: MothRecipes
+
+- type: cookingGroup
+  id: Pasta
+  name: cooking-group-pasta
+  guide: PastaRecipes
+
+- type: cookingGroup
+  id: Dessert
+  name: cooking-group-dessert
+  guide: DessertRecipes
+
+- type: cookingGroup
+  id: Soup
+  name: cooking-group-soup
+  guide: SoupRecipes
+
+- type: cookingGroup
+  id: Pie
+  name: cooking-group-pie
+  guide: PieRecipes
+
+- type: cookingGroup
+  id: BarsAndCookies
+  name: cooking-group-bars-and-cookies
+  guide: BarsAndCookiesRecipes
+
+- type: cookingGroup
+  id: Cake
+  name: cooking-group-cake
+  guide: CakeRecipes
+
+- type: cookingGroup
+  id: Salad
+  name: cooking-group-salad
+  guide: SaladRecipes
+
+- type: cookingGroup
+  id: Other
+  name: cooking-group-other
+  guide: OtherRecipes
+
+- type: cookingGroup
+  id: Medicinal
+  name: cooking-group-medicinal
+  guide: MedicinalRecipes
+
+- type: cookingGroup
+  id: Secret
+  name: cooking-group-secret
+  guide: SecretRecipes
+
+- type: cookingGroup
+  id: Basics
+  name: cooking-group-basics
+  guide: CookingBasicsRecipes
+
+- type: cookingGroup
+  id: Burgers
+  name: cooking-group-burgers
+  guide: BurgerRecipes
+
+- type: cookingGroup
+  id: Sandwiches
+  name: cooking-group-sandwiches
+  guide: SandwichRecipes
+
+- type: cookingGroup
+  id: Pastries
+  name: cooking-group-pastries
+  guide: PastryRecipes
+
+- type: cookingGroup
+  id: Frozen
+  name: cooking-group-frozen
+  guide: FrozenRecipes
+
+- type: cookingGroup
+  id: Mexican
+  name: cooking-group-mexican
+  guide: MexicanRecipes
+
+- type: cookingGroup
+  id: Lizard
+  name: cooking-group-lizard
+  guide: LizardRecipes
+
+- type: cookingGroup
+  id: Martian
+  name: cooking-group-martian
+  guide: MartianRecipes

@@ -9,6 +9,7 @@ using Content.Shared.Fluids.Components;
 using Robust.Shared.Map;
 using System.Linq;
 using Content.Goobstation.Common.Footprints;
+using Content.Goobstation.Shared.Splatter; // Goob
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.Chemistry.TileReactions;
@@ -61,7 +62,7 @@ public sealed partial class CleanTileReaction : ITileReaction
             solutionContainerSystem.TryAddSolution(puddleSolution.Value, new Solution(ReplacementReagent, purgeable.Volume));
 
             // Corvax-Next-Footprints-Start
-            if (entityManager.HasComponent<FootprintComponent>(entity))
+            if (entityManager.HasComponent<FootprintComponent>(entity) || entityManager.HasComponent<SplatterComponent>(entity)) // Goob
                 entityManager.EventBus.RaiseLocalEvent(entity, new FootprintCleanEvent());
             // Corvax-Next-Footprints-End
 

@@ -27,10 +27,7 @@ public sealed partial class ParticleOverlay : Overlay
     // Engine cap on quads per <c>DrawPrimitives</c> call, we never want to feed more than this in a single submit.
     private const int MaxQuadsPerDraw = 16383;
 
-    private static readonly Vector2 Uv2BL = new(0f, 0f);
-    private static readonly Vector2 Uv2BR = new(1f, 0f);
-    private static readonly Vector2 Uv2TR = new(1f, 1f);
-    private static readonly Vector2 Uv2TL = new(0f, 1f);
+    private const float CullMargin = 3f;
 
     private readonly DrawVertexUV2DColor[] _vertexScratch = new DrawVertexUV2DColor[MaxQuadsPerDraw * 4];
     private readonly ushort[] _indexScratch;
@@ -39,39 +36,7 @@ public sealed partial class ParticleOverlay : Overlay
     {
         IoCManager.InjectDependencies(this);
         _system = system;
-        _indexScratch = BuildQuadIndices(MaxQuadsPerDraw);
-    }
-
-    private static ushort[] BuildQuadIndices(int quadCount)
-    {
-        var indices = new ushort[quadCount * 6];
-        for (var q = 0; q < quadCount; q++)
-        {
-            var v = (ushort)(q * 4);
-            var i = q * 6;
-            indices[i + 0] = v;
-            indices[i + 1] = (ushort)(v + 1);
-            indices[i + 2] = (ushort)(v + 2);
-            indices[i + 3] = v;
-            indices[i + 4] = (ushort)(v + 2);
-            indices[i + 5] = (ushort)(v + 3);
-        }
-        return indices;
-    }
-
-
-    /// <c>DrawPrimitives</c> rejects atlased textures, so we gotta resolve them manually here to get the correct UVs.
-    private static (Texture src, Box2 uv) ResolveAtlas(Texture tex)
-    {
-        if (tex is AtlasTexture atlas)
-        {
-            var w = (float) atlas.SourceTexture.Width;
-            var h = (float) atlas.SourceTexture.Height;
-            var sr = atlas.SubRegion;
-            return (atlas.SourceTexture,
-                new Box2(sr.Left / w, (h - sr.Bottom) / h, sr.Right / w, (h - sr.Top) / h));
-        }
-        return (tex, new Box2(0f, 0f, 1f, 1f));
+        _indexScratch = ParticleRendering.BuildQuadIndices(MaxQuadsPerDraw);
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -89,18 +54,18 @@ public sealed partial class ParticleOverlay : Overlay
         _sortBuffer.Sort(RenderLayerComparison);
 
         string? activeShader = null;
+        var cullBounds = args.WorldBounds.Enlarged(CullMargin);
 
         foreach (var emitter in _sortBuffer)
         {
             if (emitter.MapCoords.MapId != mapId) continue;
-            if (!args.WorldBounds.Contains(emitter.MapCoords.Position)) continue;
+            if (!cullBounds.Contains(emitter.MapCoords.Position)) continue;
             if (emitter.Frames.Length == 0) continue;
 
             var proto = emitter.Proto;
             var ovr = emitter.Overrides;
-            var rawTex = emitter.Frames[emitter.AnimFrame];
-            var (drawTex, uv) = ResolveAtlas(rawTex);
-            var baseHalfSize = (ovr?.ParticleSize ?? proto.ParticleSize) * 0.5f;
+            var randomFrame = proto.RandomFrame && emitter.Frames.Length > 1;
+            var (drawTex, uv) = ParticleRendering.ResolveAtlas(emitter.Frames[emitter.AnimFrame]);
 
             var wantedShader = ovr?.Shader ?? (string.IsNullOrEmpty(proto.Shader) ? null : proto.Shader);
             if (wantedShader != activeShader)
@@ -124,25 +89,13 @@ public sealed partial class ParticleOverlay : Overlay
 
             var screenOrigin = emitter.MapCoords.Position;
             var stretchFactor = ovr?.StretchFactor ?? proto.StretchFactor;
-            var startColor = ovr?.StartColor ?? proto.StartColor;
-            var endColor = ovr?.EndColor ?? proto.EndColor;
-            var tintColor = ovr?.ColorOverride ?? emitter.ColorOverride;
-
-            var hasColorCurve = proto.ColorOverLifetime.Count > 0;
-            var hasAlphaCurve = proto.AlphaOverLifetime.Count > 0;
-            var hasSizeCurve = proto.SizeOverLifetime.Count > 0;
-
-            var uvBL = uv.BottomLeft;
-            var uvBR = uv.BottomRight;
-            var uvTR = uv.TopRight;
-            var uvTL = uv.TopLeft;
 
             var verts = _vertexScratch.AsSpan();
             var quadCount = 0;
 
             foreach (var particle in emitter.Particles)
             {
-                if (!particle.Alive) continue;
+                if (!particle.Alive || ParticleRendering.OnFloor(emitter, particle)) continue;
 
                 if (quadCount >= MaxQuadsPerDraw)
                 {
@@ -154,28 +107,14 @@ public sealed partial class ParticleOverlay : Overlay
                     quadCount = 0;
                 }
 
-                var t = particle.AgeRatio;
+                if (randomFrame)
+                    uv = ParticleRendering.ResolveAtlas(ParticleRendering.GetFrame(emitter, particle)).UV;
 
-                Color color;
-                if (hasColorCurve)
-                    color = ParticleSystem.SampleColorCurve(proto.ColorOverLifetime, t);
-                else
-                    color = Color.InterpolateBetween(startColor, endColor, t);
-
-                if (tintColor is { } tint)
-                    color = new Color(color.R * tint.R, color.G * tint.G, color.B * tint.B, color.A * tint.A);
-
-                if (hasAlphaCurve)
-                {
-                    var alpha = ParticleSystem.SampleCurve(proto.AlphaOverLifetime, t);
-                    color = color.WithAlpha(color.A * alpha);
-                }
-
-                var halfSize = baseHalfSize * particle.SpawnIntensity * particle.SizeMultiplier;
-                if (hasSizeCurve)
-                    halfSize *= ParticleSystem.SampleCurve(proto.SizeOverLifetime, t);
+                var color = ParticleRendering.GetColor(emitter, particle);
+                var halfSize = ParticleRendering.GetHalfSize(emitter, particle);
 
                 var local = particle.LocalOffset;
+                local.Y += particle.Height;
                 var worldOffset = new Vector2(local.X * cosR - local.Y * sinR,
                                               local.X * sinR + local.Y * cosR);
                 var origin = proto.WorldSpace ? particle.SpawnOrigin : screenOrigin;
@@ -184,14 +123,16 @@ public sealed partial class ParticleOverlay : Overlay
                 float halfX = halfSize;
                 float halfY = halfSize;
                 float cos, sin;
-                var velSq = particle.Velocity.LengthSquared();
+                var velocity = particle.Velocity;
+                velocity.Y += particle.HeightVelocity;
+                var velSq = velocity.LengthSquared();
                 if (stretchFactor > 0f && velSq > 0.000001f)
                 {
                     var velLen = MathF.Sqrt(velSq);
                     halfY = halfSize * (1f + velLen * stretchFactor);
                     var invLen = 1f / velLen;
-                    var cosVel = particle.Velocity.Y * invLen;
-                    var sinVel = particle.Velocity.X * invLen;
+                    var cosVel = velocity.Y * invLen;
+                    var sinVel = -velocity.X * invLen;
                     cos = cosR * cosVel - sinR * sinVel;
                     sin = sinR * cosVel + cosR * sinVel;
                 }
@@ -202,28 +143,7 @@ public sealed partial class ParticleOverlay : Overlay
                     sin = MathF.Sin(totalRot);
                 }
 
-                var hxC = halfX * cos;
-                var hxS = halfX * sin;
-                var hyC = halfY * cos;
-                var hyS = halfY * sin;
-                var tx = worldPos.X;
-                var ty = worldPos.Y;
-
-                var blX = -hxC + hyS + tx;
-                var blY = -hxS - hyC + ty;
-                var brX = hxC + hyS + tx;
-                var brY = hxS - hyC + ty;
-                var trX = hxC - hyS + tx;
-                var trY = hxS + hyC + ty;
-                var tlX = -hxC - hyS + tx;
-                var tlY = -hxS + hyC + ty;
-
-                var v = quadCount * 4;
-                verts[v + 0] = new DrawVertexUV2DColor(new Vector2(blX, blY), uvBL, color) { UV2 = Uv2BL };
-                verts[v + 1] = new DrawVertexUV2DColor(new Vector2(brX, brY), uvBR, color) { UV2 = Uv2BR };
-                verts[v + 2] = new DrawVertexUV2DColor(new Vector2(trX, trY), uvTR, color) { UV2 = Uv2TR };
-                verts[v + 3] = new DrawVertexUV2DColor(new Vector2(tlX, tlY), uvTL, color) { UV2 = Uv2TL };
-
+                ParticleRendering.WriteQuad(verts, quadCount, worldPos, new Vector2(halfX, halfY), cos, sin, uv, color);
                 quadCount++;
             }
 

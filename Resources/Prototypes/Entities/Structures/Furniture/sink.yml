@@ -10,6 +10,7 @@
   components:
   - type: Clickable
   - type: InteractionOutline
+  - type: WashingSink # Goob
   - type: Sprite
     sprite: Structures/Furniture/sink.rsi
     layers:

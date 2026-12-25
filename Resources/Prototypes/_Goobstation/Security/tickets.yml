@@ -1,0 +1,208 @@
+- type: ticketableCrime
+  id: Disturbance
+  name: ticket-crime-disturbance
+  code: I-I
+  tier: 1
+  fine: 75
+
+- type: ticketableCrime
+  id: PettyTheft
+  name: ticket-crime-petty-theft
+  code: I-II
+  tier: 1
+  fine: 75
+
+- type: ticketableCrime
+  id: IllegalSubstances
+  name: ticket-crime-illegal-substances
+  code: I-III
+  tier: 1
+  fine: 75
+
+- type: ticketableCrime
+  id: Trespass
+  name: ticket-crime-trespass
+  code: I-IV
+  tier: 1
+  fine: 75
+
+- type: ticketableCrime
+  id: Vandalism
+  name: ticket-crime-vandalism
+  code: I-V
+  tier: 1
+  fine: 75
+
+- type: ticketableCrime
+  id: AnimalCruelty
+  name: ticket-crime-animal-cruelty
+  code: II-I
+  tier: 2
+  fine: 150
+
+- type: ticketableCrime
+  id: PropertyDamage
+  name: ticket-crime-property-damage
+  code: II-II
+  tier: 2
+  fine: 150
+
+- type: ticketableCrime
+  id: Endangerment
+  name: ticket-crime-endangerment
+  code: II-III
+  tier: 2
+  fine: 150
+
+- type: ticketableCrime
+  id: FailureToComply
+  name: ticket-crime-failure-to-comply
+  code: II-IV
+  tier: 2
+  fine: 150
+
+- type: ticketableCrime
+  id: RestrictedGear
+  name: ticket-crime-restricted-gear
+  code: II-V
+  tier: 2
+  fine: 150
+
+- type: ticketableCrime
+  id: Rioting
+  name: ticket-crime-rioting
+  code: II-VI
+  tier: 2
+  fine: 150
+
+- type: entity
+  parent: [ BaseItem, BaseSecurityContraband ]
+  id: SecurityTicketPrinter
+  name: ticket printer
+  description: A handheld printer for writing up citations on the spot.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Devices/ticket_printer.rsi
+    layers:
+    - state: icon
+      map: ["printer"]
+    - state: scanner
+      map: ["scanner"]
+      shader: unshaded
+      visible: false
+  - type: Item
+    sprite: _Goobstation/Objects/Devices/ticket_printer.rsi
+  - type: Appearance
+  - type: TimedVisuals
+    duration: 2.7
+  - type: GenericVisualizer
+    visuals:
+      enum.TimedVisualsKey.Active:
+        printer:
+          True: { state: printing }
+          False: { state: icon }
+        scanner:
+          True: { visible: true }
+          False: { visible: false }
+  - type: TicketPrinter
+  - type: ActivatableUI
+    key: enum.TicketPrinterUiKey.Key
+    inHandsOnly: true
+  - type: ActivatableUIRequiresAccess
+  - type: AccessReader
+    access: [["Security"]]
+  - type: UserInterface
+    interfaces:
+      enum.TicketPrinterUiKey.Key:
+        type: TicketPrinterBoundUserInterface
+  - type: Tag
+    tags:
+    - Sidearm
+
+- type: entity
+  parent: Paper
+  id: SecurityTicket
+  name: ticket
+  description: A security citation. Fines are payable at the ticket console in the security lobby.
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _Goobstation/Objects/Misc/security_ticket.rsi
+      state: ticket
+    - sprite: _Goobstation/Objects/Misc/security_ticket.rsi
+      state: ticket_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+  - type: Ticket
+  - type: Paper
+    editingDisabled: true
+
+- type: entity
+  parent: BaseComputerAiAccess
+  id: ComputerTicketConsole
+  name: ticket console
+  description: Settles security citations.
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerScreen"]
+      sprite: _Goobstation/Structures/Machines/ticket_console.rsi
+      state: screen
+    - map: ["computerLayerKeys"]
+      sprite: _Goobstation/Structures/Machines/ticket_console.rsi
+      state: keys
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: TicketConsole
+  - type: CashCredit
+  - type: ItemSlots
+    slots:
+      ticket_slot:
+        name: ticket-console-ticket-slot
+        insertSound: /Audio/Machines/terminal_insert_disc.ogg
+        ejectSound: /Audio/Machines/terminal_insert_disc.ogg
+        whitelist:
+          components:
+          - Ticket
+      id_slot:
+        name: ticket-console-id-slot
+        insertSound: /Audio/Machines/id_insert.ogg
+        ejectSound: /Audio/Machines/id_swipe.ogg
+        whitelist:
+          components:
+          - IdCard
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+      ticket_slot: !type:ContainerSlot
+      id_slot: !type:ContainerSlot
+  - type: ActivatableUI
+    key: enum.TicketConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.TicketConsoleUiKey.Key:
+        type: TicketConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#d6b4b4"
+  - type: Computer
+    board: TicketConsoleComputerCircuitboard
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: TicketConsoleComputerCircuitboard
+  name: ticket console board
+  description: A computer printed circuit board for a ticket console.
+  components:
+  - type: Sprite
+    state: cpu_security
+  - type: ComputerBoard
+    prototype: ComputerTicketConsole

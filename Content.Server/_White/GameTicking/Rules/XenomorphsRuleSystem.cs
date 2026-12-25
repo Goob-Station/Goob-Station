@@ -22,7 +22,8 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
-using Robust.Server.Audio; // Goobstation - Play music on announcement
+using Content.Server.Audio; // Goobstation - Play music on announcement
+using Content.Shared.Audio; // Goobstation - Play music on announcement
 using Content.Server.Ghost.Roles.Components;
 using Content.Shared.Station.Components;
 
@@ -44,7 +45,7 @@ public sealed class XenomorphsRuleSystem : GameRuleSystem<XenomorphsRuleComponen
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly RoundEndSystem _roundEnd = default!;
     [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly AudioSystem _audioSystem = default!; // Goobstation - Play music on announcement
+    [Dependency] private readonly ServerGlobalSoundSystem _globalSound = default!; // Goobstation - Play music on announcement
 
     public override void Initialize()
     {
@@ -251,7 +252,7 @@ public sealed class XenomorphsRuleSystem : GameRuleSystem<XenomorphsRuleComponen
             if (!string.IsNullOrEmpty(component.Announcement))
                 _chat.DispatchGlobalAnnouncement(Loc.GetString(component.Announcement), component.Sender != null ? Loc.GetString(component.Sender) : null, colorOverride: component.AnnouncementColor);
 
-            _audioSystem.PlayGlobal(component.XenomorphInfestationSound, Filter.Broadcast(), true); // Goobstation - Play music on announcement
+            _globalSound.DispatchEventMusic(Filter.Broadcast(), component.XenomorphInfestationSound, StationEventMusicType.Xenomorph); // Goobstation - Play music on announcement
         }
 
         CheckRoundEnd(uid, component, gameRule);
@@ -306,7 +307,7 @@ public sealed class XenomorphsRuleSystem : GameRuleSystem<XenomorphsRuleComponen
             component.RoundEndTextShuttleCall,
             component.RoundEndTextAnnouncement
         );
-        _audioSystem.PlayGlobal(component.XenomorphTakeoverSound, Filter.Broadcast(), true); // Goobstation - Play music on announcement
+        _globalSound.DispatchEventMusic(Filter.Broadcast(), component.XenomorphTakeoverSound, StationEventMusicType.XenomorphTakeover); // Goobstation - Play music on announcement
 
         component.WinType = WinType.XenoMinor;
         component.WinConditions.Add(WinCondition.XenoTakeoverStation);

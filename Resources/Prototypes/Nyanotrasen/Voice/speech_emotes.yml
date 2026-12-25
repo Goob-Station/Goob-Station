@@ -42,6 +42,9 @@
     - nyas
     - mraow
     - mraows
+  effects: # Goob
+  - !type:SpreadEmote
+    emote: Meow
 
 - type: emote
   id: Mew

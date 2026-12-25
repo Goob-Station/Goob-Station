@@ -1,0 +1,259 @@
+- type: emote
+  id: Wave
+  name: chat-emote-name-wave
+  category: Hands
+  icon:
+    sprite: _Goobstation/Interface/Emotes/emote_menu.rsi
+    state: wave
+  whitelist:
+    components:
+    - HumanoidAppearance
+  chatMessages: ["chat-emote-msg-wave"]
+  chatTriggers:
+    - wave
+    - waves
+    - waving
+
+- type: emote
+  id: Nod
+  name: chat-emote-name-nod
+  category: Face
+  icon: Interface/Emotes/laugh.png
+  whitelist:
+    components:
+    - HumanoidAppearance
+  chatMessages: ["chat-emote-msg-nod"]
+  chatTriggers:
+    - nod
+    - nods
+    - nodding
+
+- type: emote
+  id: Shrug
+  name: chat-emote-name-shrug
+  category: Body
+  icon: _Goobstation/Interface/Emotes/general.png
+  whitelist:
+    components:
+    - HumanoidAppearance
+  chatMessages: ["chat-emote-msg-shrug"]
+  chatTriggers:
+    - shrug
+    - shrugs
+    - shrugging
+
+- type: emote
+  id: Bow
+  name: chat-emote-name-bow
+  category: Body
+  icon: Interface/Emotes/salute.png
+  whitelist:
+    components:
+    - HumanoidAppearance
+  chatMessages: ["chat-emote-msg-bow"]
+  chatTriggers:
+    - bow
+    - bows
+    - bowing
+
+- type: emote
+  id: Wink
+  name: chat-emote-name-wink
+  category: Face
+  icon: _Goobstation/Interface/Emotes/wink.png
+  whitelist:
+    components:
+    - HumanoidAppearance
+  chatMessages: ["chat-emote-msg-wink"]
+  chatTriggers:
+    - wink
+    - winks
+    - winking
+
+- type: emote
+  id: Facepalm
+  name: chat-emote-name-facepalm
+  category: Hands
+  icon: Interface/Emotes/sigh.png
+  whitelist:
+    components:
+    - HumanoidAppearance
+  chatMessages: ["chat-emote-msg-facepalm"]
+  chatTriggers:
+    - facepalm
+    - facepalms
+    - facepalming
+
+- type: emote
+  id: ThumbsUp
+  name: chat-emote-name-thumbs-up
+  category: Hands
+  icon: Interface/Emotes/snap.png
+  whitelist:
+    components:
+    - HumanoidAppearance
+  chatMessages: ["chat-emote-msg-thumbs-up"]
+  chatTriggers:
+    - thumbsup
+    - thumbs up
+    - gives a thumbs up
+
+- type: emote
+  id: ThumbsDown
+  name: chat-emote-name-thumbs-down
+  category: Hands
+  icon: Interface/Emotes/snap.png
+  whitelist:
+    components:
+    - HumanoidAppearance
+  chatMessages: ["chat-emote-msg-thumbs-down"]
+  chatTriggers:
+    - thumbsdown
+    - thumbs down
+    - gives a thumbs down
+
+- type: emote
+  id: Beckon
+  name: chat-emote-name-beckon
+  category: Hands
+  icon: _Goobstation/Interface/Emotes/wave.png
+  whitelist:
+    components:
+    - HumanoidAppearance
+  chatMessages: ["chat-emote-msg-beckon"]
+  chatTriggers:
+    - beckon
+    - beckons
+    - beckoning
+
+- type: emote
+  id: Shush
+  name: chat-emote-name-shush
+  category: Hands
+  icon: Interface/Emotes/yawn.png
+  whitelist:
+    components:
+    - HumanoidAppearance
+  chatMessages: ["chat-emote-msg-shush"]
+  chatTriggers:
+    - shush
+    - shushes
+    - shushing
+
+- type: emote
+  id: Airquote
+  name: chat-emote-name-airquote
+  category: Hands
+  icon: _Goobstation/Interface/Emotes/hand.png
+  whitelist:
+    components:
+    - HumanoidAppearance
+  chatMessages: ["chat-emote-msg-airquote"]
+  chatTriggers:
+    - airquote
+    - airquotes
+    - air quote
+    - air quotes
+
+- type: emote
+  id: EyebrowRaise
+  name: chat-emote-name-eyebrow-raise
+  category: Face
+  icon: _Goobstation/Interface/Emotes/look.png
+  whitelist:
+    components:
+    - HumanoidAppearance
+  chatMessages: ["chat-emote-msg-eyebrow-raise"]
+  chatTriggers:
+    - eyebrow
+    - raises an eyebrow
+    - raises eyebrow
+
+- type: emote
+  id: Glare
+  name: chat-emote-name-glare
+  category: Face
+  icon: Interface/Actions/eyeopen.png
+  whitelist:
+    components:
+    - HumanoidAppearance
+  chatMessages: ["chat-emote-msg-glare"]
+  chatTriggers:
+    - glare
+    - glares
+    - glaring
+
+- type: emote
+  id: Think
+  name: chat-emote-name-think
+  category: Hands
+  icon: _Goobstation/Interface/Emotes/general.png
+  whitelist:
+    components:
+    - HumanoidAppearance
+  chatMessages: ["chat-emote-msg-think"]
+  chatTriggers:
+    - think
+    - thinks
+    - thinking
+
+- type: emote
+  id: CheckTime
+  name: chat-emote-name-check-time
+  category: Hands
+  icon: Interface/VerbIcons/clock.svg.192dpi.png
+  whitelist:
+    components:
+    - HumanoidAppearance
+  chatMessages: ["chat-emote-msg-check-time"]
+  chatTriggers:
+    - time
+    - checks the time
+    - checktime
+
+- type: emote
+  id: TapFoot
+  name: chat-emote-name-tap-foot
+  category: Body
+  icon: Interface/Emotes/click.png
+  whitelist:
+    components:
+    - HumanoidAppearance
+  chatMessages: ["chat-emote-msg-tap-foot"]
+  chatTriggers:
+    - tap
+    - taps
+    - taps foot
+    - taps their foot
+
+- type: emote
+  id: SighRelief
+  name: chat-emote-name-sigh-relief
+  category: Vocal
+  soundEmote: Sigh
+  icon: Interface/Emotes/sigh.png
+  whitelist:
+    components:
+    - HumanoidAppearance
+  chatMessages: ["chat-emote-msg-sigh-relief"]
+  chatTriggers:
+    - relief
+    - sigh of relief
+    - sighs in relief
+    - sighs with relief
+
+- type: emote
+  id: Surrender
+  name: chat-emote-name-surrender
+  category: Body
+  icon: _Goobstation/Interface/Emotes/surrender.png
+  whitelist:
+    components:
+    - HumanoidAppearance
+  chatMessages: ["chat-emote-msg-surrender"]
+  chatTriggers:
+    - surrender
+    - surrenders
+    - surrendering
+  effects:
+  - !type:Surrender

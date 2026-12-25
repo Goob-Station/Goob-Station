@@ -49,9 +49,15 @@ SPDX-License-Identifier: MIT
         </GridContainer>
         <Control VerticalExpand="True"/>
         <PanelContainer StyleClasses="LowDivider" Margin="0 6 0 2"/>
-        <Button Name="SubmitButton"
-                Access="Public"
-                Text="{Loc 'cargo-console-order-menu-submit-button'}"
-                VerticalAlignment="Bottom" />
+        <BoxContainer Orientation="Horizontal" VerticalAlignment="Bottom"> <!-- Goob -->
+            <Button Name="SubmitButton"
+                    Access="Public"
+                    HorizontalExpand="True"
+                    Text="{Loc 'cargo-console-order-menu-submit-button'}" />
+            <Button Name="PrepayButton"
+                    Access="Public"
+                    HorizontalExpand="True"
+                    Text="{Loc 'cargo-console-order-menu-prepay-button'}" />
+        </BoxContainer>
     </BoxContainer>
 </DefaultWindow>

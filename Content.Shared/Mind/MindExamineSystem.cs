@@ -7,7 +7,7 @@ using Robust.Shared.Player;
 
 namespace Content.Shared.Mind;
 
-public sealed class MindExamineSystem : EntitySystem
+public sealed partial class MindExamineSystem : EntitySystem // Goob
 {
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly SharedMindSystem _mind = default!;
@@ -39,6 +39,9 @@ public sealed class MindExamineSystem : EntitySystem
     private void OnExamined(Entity<MindExaminableComponent> ent, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange)
+            return;
+
+        if (IsDeadState(ent.Comp.State) && !HasMedHud(args.Examiner)) // Goob
             return;
 
         var message = ent.Comp.State switch

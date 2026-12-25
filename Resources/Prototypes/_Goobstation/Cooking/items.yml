@@ -1,0 +1,157 @@
+- type: entity
+  parent: BaseItem
+  id: CookingSoupPot
+  name: soup pot
+  description: A big steel pot. Put it on a stove with water and ingredients to make soup.
+  components:
+  - type: Item
+    size: Large
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Kitchen/soup_pot.rsi
+    state: icon
+  - type: SolutionContainerManager
+    solutions:
+      pot:
+        maxVol: 200
+  - type: RefillableSolution
+    solution: pot
+  - type: DrainableSolution
+    solution: pot
+  - type: ExaminableSolution
+    solution: pot
+  - type: MixableSolution
+    solution: pot
+  - type: SolutionTransfer
+    canChangeTransferAmount: true
+  - type: UserInterface
+    interfaces:
+      enum.TransferAmountUiKey.Key:
+        type: TransferAmountBoundUserInterface
+  - type: CookingPot
+  - type: ContainerContainer
+    containers:
+      pot_ingredients: !type:Container
+  - type: Tag
+    tags:
+    - CookingPot
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 300
+
+- type: entity
+  parent: Pitcher
+  id: CookingCoffeePot
+  name: coffee pot
+  description: Slots into a coffeemaker. Keeps the coffee warm, the mornings bearable.
+  components:
+  - type: Tag
+    tags:
+    - CoffeePot
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: CoffeeCartridgeBase
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Kitchen/coffee_cartridge.rsi
+  - type: PhysicalComposition
+    materialComposition:
+      Plastic: 50
+
+- type: entity
+  parent: CoffeeCartridgeBase
+  id: CoffeeCartridgeBasic
+  name: coffee cartridge
+  description: Generic grounds for the generic coffeemaker.
+  components:
+  - type: Sprite
+    state: basic
+  - type: CoffeeCartridge
+    reagents:
+      Coffee: 60
+
+- type: entity
+  parent: CoffeeCartridgeBase
+  id: CoffeeCartridgeMocha
+  name: mocha coffee cartridge
+  description: Coffee with a bit of chocolate already in it.
+  components:
+  - type: Sprite
+    state: mocha
+  - type: CoffeeCartridge
+    reagents:
+      Coffee: 45
+      CocoaPowder: 10
+      Milk: 5
+
+- type: entity
+  parent: CoffeeCartridgeBase
+  id: CoffeeCartridgeDecaf
+  name: decaf coffee cartridge
+  description: For people who want the taste and none of the point.
+  components:
+  - type: Sprite
+    state: decaf
+  - type: CoffeeCartridge
+    reagents:
+      Coffee: 20
+      Water: 40
+
+- type: entity
+  parent: FoodBadRecipe
+  id: FoodMoldyMess
+  name: moldy mess
+  description: It was food once. Now it's mostly fur.
+  components:
+  - type: Sprite
+    state: badrecipe
+    color: "#8FA35A"
+  - type: FlavorProfile
+    flavors:
+    - terrible
+
+- type: entity
+  parent: BaseItem
+  id: CuttingBoard
+  name: cutting board
+  description: Lay ingredients on it, then put them together.
+  components:
+  - type: Item
+    size: Normal
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Kitchen/cutting_board.rsi
+    state: icon
+    drawdepth: SmallObjects
+  - type: FoodPrepSurface
+  - type: UserInterface
+    interfaces:
+      enum.FoodPrepUiKey.Key:
+        type: FoodPrepBoundUserInterface
+  - type: PhysicalComposition
+    materialComposition:
+      Wood: 100
+  - type: GuideHelp
+    guides:
+    - Cooking
+
+- type: entity
+  abstract: true
+  id: FoodPlateHolderBase
+  components:
+  - type: ItemSlots
+    slots:
+      plate_food:
+        name: plate-slot-food
+        ejectOnUse: true
+        whitelist:
+          components:
+          - Edible
+  - type: ContainerContainer
+    containers:
+      plate_food: !type:ContainerSlot
+  - type: DisplayContainedSprite
+    container: plate_food
+    offset: 0, 0.0625

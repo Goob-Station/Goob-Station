@@ -22,6 +22,7 @@
     fireCost: 1
   - type: BatterySelfRecharger
     autoRechargeRate: 1000
+  - type: IllegalItem # Goob
 
 - type: entity
   name: bang hitscan gibber
@@ -71,6 +72,7 @@
         whitelist:
           tags:
             - CartridgeDebug
+  - type: IllegalItem # Goob
 
 - type: entity
   id: MagazinePistolDebug
@@ -128,6 +130,7 @@
   - type: Item
     size: Tiny
     sprite: Objects/Weapons/Melee/debug.rsi
+  - type: IllegalItem # Goob
 
 - type: entity
   name: goob stick 100dmg # Goobstation edit

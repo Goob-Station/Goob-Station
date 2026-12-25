@@ -1,0 +1,15 @@
+- type: entity
+  id: PaiHostScanner
+  name: host health scan
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: PaiHostScanner
+  - type: HealthAnalyzer
+    silent: true
+  - type: UserInterface
+    interfaces:
+      enum.HealthAnalyzerUiKey.Key:
+        type: HealthAnalyzerBoundUserInterface
+        requireInputValidation: false
+        interactionRange: 0
