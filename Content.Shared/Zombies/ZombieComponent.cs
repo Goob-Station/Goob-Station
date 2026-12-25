@@ -57,7 +57,7 @@ public sealed partial class ZombieComponent : Component
     };
 
     [ViewVariables(VVAccess.ReadWrite)]
-    public float ZombieMovementSpeedDebuff = 0.95f; ///Goobchange
+    public float ZombieMovementSpeedDebuff = 0.9f; ///Goobchange
 
     /// <summary>
     /// The skin color of the zombie
@@ -124,11 +124,11 @@ public sealed partial class ZombieComponent : Component
     {
         DamageDict = new () ///Changed to be higher for goob
         {
-            { "Blunt", -2 },
-            { "Slash", -1 },
-            { "Piercing", -1 },
-            { "Heat", -1 },
-            { "Shock", -1 }
+            { "Blunt", -0.5 },
+            { "Slash", -0.25 },
+            { "Piercing", -0.25 },
+            { "Heat", -0.1 },
+            { "Shock", -0.1 }
         }
     };
 
@@ -136,7 +136,7 @@ public sealed partial class ZombieComponent : Component
     /// A multiplier applied to <see cref="PassiveHealing"/> when the entity is in critical condition.
     /// </summary>
     [DataField("passiveHealingCritMultiplier")]
-    public float PassiveHealingCritMultiplier = 5f; ///Goobchange
+    public float PassiveHealingCritMultiplier = 2f; ///Goobchange
 
     /// <summary>
     /// Healing given when a zombie bites a living being.

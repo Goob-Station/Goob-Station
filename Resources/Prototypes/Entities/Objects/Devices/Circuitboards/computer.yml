@@ -186,8 +186,8 @@
 - type: entity
   parent: BaseComputerCircuitboard
   id: FundingAllocationComputerCircuitboard
-  name: funding allocation computer board
-  description: A computer printed circuit board for a funding allocation card console.
+  name: payroll computer board # Goobstation
+  description: A computer printed circuit board for a payroll console. # Goobstation
   components:
   - type: Sprite
     state: cpu_command

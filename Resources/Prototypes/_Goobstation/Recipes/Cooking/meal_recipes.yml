@@ -2,7 +2,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeLollypop
-  name: lollypop recipe
   result: FoodSnackLollypop
   time: 5
   solids:
@@ -12,7 +11,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeFreedomCheeseBlock
-  name: freedom cheese recipe
   result: FoodFreedomCheeseBlock
   time: 5
   solids:
@@ -21,7 +19,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeFriedVoxL
-  name: 'fried "chicken" recipe'
   result: FoodMeatVoxFried
   time: 10
   solids:
@@ -29,7 +26,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeFriedVoxR
-  name: 'fried "chicken" recipe'
   result: FoodMeatVoxFried
   time: 10
   solids:
@@ -37,7 +33,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeChudBurger
-  name: nothing burger recipe
   result: FoodBurgerChud
   time: 10
   group: Savory
@@ -49,7 +44,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeMothdog
-  name: mothdog recipe
   result: FoodSnackMothdog
   time: 5
   group: Savory
@@ -58,7 +52,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeCottonPizzaHot
-  name: flamin hot cotton pizza recipe
   result: FoodPizzaCottonHot
   time: 30
   group: Moth
@@ -68,7 +61,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeColdBurger
-  name: five below burger recipe
   result: FoodBurgerCold
   time: 10
   group: Savory
@@ -79,7 +71,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeHotColdBurger
-  name: five below burger recipe
   result: FoodBurgerHotCold
   time: 10
   group: Savory
@@ -91,7 +82,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeColdChiliAlt
-  name: cold chili recipe
   result: FoodSoupChiliCold
   time: 20
   group: Soup
@@ -104,7 +94,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeHotColdChili
-  name: hellfire chili recipe
   result: FoodSoupChiliHotCold
   time: 20
   group: Soup
@@ -117,22 +106,7 @@
     FoodTomato: 1
 
 - type: microwaveMealRecipe
-  id: RecipeGappleTartAlt
-  name: golden apple streusel tart recipe
-  result: FoodTartGapple
-  time: 15
-  group: Pie
-  reagents:
-    Sugar: 5
-    Milk: 5
-  solids:
-    FoodDoughPie: 1
-    FoodGoldenApple: 2
-    FoodPlateTin: 1
-
-- type: microwaveMealRecipe
   id: RecipeNuggetBox
-  name: Chicken Nuggets
   result: FoodBoxNugget
   time: 15
   group: Savory
@@ -143,15 +117,3 @@
     Fat: 9
     Flour: 5
     TableSalt: 2.5
-
-- type: microwaveMealRecipe
-  id: RecipeNugget
-  name: Chicken Nugget
-  result: FoodBakedNugget
-  time: 5
-  group: Savory
-  reagents:
-    UncookedAnimalProteins: 2.5
-    Fat: 2.5
-    Flour: 1
-    TableSalt: 1

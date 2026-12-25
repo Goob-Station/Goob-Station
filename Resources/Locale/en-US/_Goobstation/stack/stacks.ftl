@@ -27,3 +27,5 @@ stack-canvas-tile = {$amount ->
     [1] canvas tile
     *[other] canvas tiles
 }
+
+stack-counterfeit-credit = speso

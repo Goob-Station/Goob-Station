@@ -1,0 +1,50 @@
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCannedEnvirochow
+  name: dog eat dog envirochow
+  description: The first pet food product that is made fully sustainable by employing ancient British animal husbandry techniques.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/canned.rsi
+    layers:
+    - state: envirochow
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Protein
+          Quantity: 9
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - dogfood
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCannedSquidInk
+  name: canned squid ink
+  description: "An odd ingredient in typical cooking, squid ink lends a taste of the sea to any dish- while also dyeing it jet black in the process."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/canned.rsi
+    layers:
+    - state: squidinkcan
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: TableSalt
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - seafood
+    - tin
+  - type: Item
+    size: Small

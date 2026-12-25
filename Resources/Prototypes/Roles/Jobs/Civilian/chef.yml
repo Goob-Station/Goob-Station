@@ -30,6 +30,7 @@
       - type: GrantCqc
         startingStage: Hard
         isBlocked: true
+      - type: ChefKiss # Goob
   - !type:AddImplantSpecial # Chefs speak space italian
     implants: [ SpaceItalianTranslatorImplant ]
 

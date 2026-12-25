@@ -171,3 +171,47 @@
         doAfter: 2
   - node: frame
     entity: PaintingFrameDiamond
+
+- type: constructionGraph
+  id: PicketSignGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: sign
+      steps:
+      - material: MetalRod
+        amount: 1
+        doAfter: 1
+      - material: WoodPlank
+        amount: 1
+        doAfter: 1
+      - material: Cloth
+        amount: 1
+        doAfter: 1
+  - node: sign
+    entity: PicketSign
+
+- type: constructionGraph
+  id: SandwichBoardGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: board
+      steps:
+      - material: WoodPlank
+        amount: 2
+        doAfter: 2
+  - node: board
+    entity: SandwichBoard
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 2
+      - !type:DeleteEntity
+      steps:
+      - tool: Screwing
+        doAfter: 2

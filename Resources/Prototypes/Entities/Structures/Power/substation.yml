@@ -93,6 +93,8 @@
   - type: Battery
     maxCharge: 2500000
     startingCharge: 0
+  - type: StaticPrice # Goob
+    price: 75
   - type: PointLight
     radius: 1.5
     energy: 1

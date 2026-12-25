@@ -40,6 +40,7 @@
     incoming:
       powerModifiers:
         Blood: -1 # immune to plague mice
+        Contact: -1
       chanceMultipliers:
         Blood: 0.5
 

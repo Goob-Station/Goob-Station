@@ -1,0 +1,26 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "wood, rock, glass and snow taken from Monkestation at https://github.com/Monkestation/Monkestation2.0/blob/e7b6feaea48d3e4877d392d6920bea66822e60df/icons/effects/particles/generic_particles.dmi, spark_streak made for Goob Station",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "spark_streak"
+        },
+        {
+            "name": "wood"
+        },
+        {
+            "name": "rock"
+        },
+        {
+            "name": "glass"
+        },
+        {
+            "name": "snow"
+        }
+    ]
+}

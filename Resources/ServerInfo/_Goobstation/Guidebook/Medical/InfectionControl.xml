@@ -1,0 +1,67 @@
+<Document>
+# Infection Control
+Every surgery step can push germs into the part you're working on. They come from your hands or gloves, the tool, the patient's skin, mess on the floor nearby, and your breath if you aren't masked.
+
+## Sterile and used
+Surgical tools, latex gloves, nitrile gloves and sterile masks start out sterile. Anything that isn't sterile takes that away the moment it touches them, so picking up a sterile scalpel with bare hands ruins it. You can examine an item to see whether it's still sterile.
+
+Once a tool or glove has been used on a patient, it carries that patient's germs and any disease they have. Use it on the next patient and you pass both on.
+
+## Disposable gloves and masks
+Latex gloves and sterile masks are single use, and when they stop being sterile they're marked as used, and washing can't undo it. Throw them out and get fresh ones.
+
+<Box>
+<GuideEntityEmbed Entity="BoxLatexGloves" Caption="glove box"/>
+<GuideEntityEmbed Entity="BoxSterileMask" Caption="mask box"/>
+<GuideEntityEmbed Entity="ClothingHandsGlovesNitrile" Caption="nitrile gloves"/>
+</Box>
+
+Nitrile gloves are reusable, but they will still carry germs and disease after being used or by touching non-sterile things. You can wash or autoclave them to make them sterile again.
+
+## The autoclave
+Put dirty tools inside, close the door and start a cycle from the right-click menu. Thirty seconds later everything inside comes out clean and sterile, including the contents of a bag or toolbox put in whole.
+
+<GuideEntityEmbed Entity="Autoclave" Caption="autoclave"/>
+
+The board is printed at the medical techfab.
+
+## Before you cut
+- Wash your hands at a sink, then glove up before you touch your tools.
+- Put on a fresh sterile mask.
+- Strap the patient to an operating table.
+- Splash or spray the patient with sterilizine. This is the most important step on the list, and helps the most, especially if the patient is covered in blood or is actively bleeding.
+- Get blood and puddles cleaned up around the table.
+
+<Box>
+<GuideEntityEmbed Entity="Sink" Caption="sink"/>
+<GuideEntityEmbed Entity="OperatingTable" Caption="operating table"/>
+<GuideEntityEmbed Entity="MegaSprayBottleSterilizine" Caption="sterilizine spray"/>
+</Box>
+
+<GuideReagentEmbed Reagent="Sterilizine"/>
+
+Sterilizine also disinfects and sterilizes. Lay tools out on a table and spray them to make them sterile again. Ethanol, bleach and space cleaner disinfect too, although weaker than sterilizine, and they don't make anything sterile.
+
+Surgical duffel bags and the surgical supplies crate come with a large sterilizine spray bottle.
+
+Infections don't only come from surgery. A bleeding wound or a bad wound left open picks up germs from dirty clothes or skin over it.
+Try to stop bleeds early, and get people out of dirty clothes quickly.
+
+An infection goes through stages:
+- Colonized: no symptoms. The body will clear it on its own.
+- Localised: the part hurts and feels hot.
+- Spreading: the pain gets worse and the infection moves into neighbouring parts.
+- Septic: the infection reaches the blood. The patient catches sepsis, runs a fever and takes toxin damage.
+- Necrotic: the tissue is dying. Medicine can't fix this, and the dead tissue has to be cut out.
+
+Past the localised stage an infection grows faster the longer it's left, so treat it early.
+
+A health analyzer lists infected body parts under the patient's conditions.
+
+## Treatment
+- Spaceacilin fights infection in every body part at once and treats sepsis. Early infections can be cleared with a small dose.
+- Sterilizine on the patient holds an infection back for a while and helps prevents new infections.
+- Debridement surgery clears an infected part completely, and it's the only fix for necrosis. See [textlink="Utility Surgeries" link="UtilitySurgeries"].
+
+<GuideReagentEmbed Reagent="Spaceacilin"/>
+</Document>

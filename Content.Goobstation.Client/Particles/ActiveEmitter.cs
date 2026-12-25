@@ -62,6 +62,10 @@ public sealed class ActiveEmitter
     /// </summary>
     public ParticleRuntimeOverrides? Overrides;
 
+    public EntityUid? Frame;
+
+    public Vector2 FramePosition;
+
     #region Velocity tracking
 
     public Vector2 PreviousPosition;

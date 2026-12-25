@@ -11,6 +11,13 @@
   abstract: true
   components:
     - type: StationBankAccount
+      # Goobstation start - crew economy
+      accounts:
+        Cargo: 10000
+      revenueDistribution:
+        Cargo: 1.0
+      increasePerSecond: 8
+      # Goobstation end
     - type: StationCargoOrderDatabase
       orders:
         Cargo: [ ]

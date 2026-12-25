@@ -1,0 +1,98 @@
+- type: entity
+  id: Autoclave
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  name: autoclave
+  description: Pressurised steam sterilises whatever's inside. Surgical tools, mostly.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Structures/Machines/autoclave.rsi
+    drawdepth: SmallObjects
+    noRot: true
+    layers:
+    - state: autoclave
+      map: [ "enum.StorageVisualLayers.Base" ]
+    - state: door-closed
+      map: [ "enum.StorageVisualLayers.Door" ]
+    - state: lights-red
+      map: [ "enum.AutoclaveVisualLayers.Lights" ]
+    - state: lights-red-emi
+      map: [ "enum.AutoclaveVisualLayers.LightsUnshaded" ]
+      shader: unshaded
+    - state: lights-off
+      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+      visible: false
+  - type: Appearance
+  - type: EntityStorageVisuals
+    stateBaseClosed: autoclave
+    stateDoorOpen: door-open
+    stateDoorClosed: door-closed
+  - type: GenericVisualizer
+    visuals:
+      enum.AutoclaveVisuals.Running:
+        enum.AutoclaveVisualLayers.Lights:
+          True: { state: lights-green }
+          False: { state: lights-red }
+        enum.AutoclaveVisualLayers.LightsUnshaded:
+          True: { state: lights-green-emi }
+          False: { state: lights-red-emi }
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: false }
+          False: { visible: true }
+        enum.AutoclaveVisualLayers.LightsUnshaded:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Autoclave
+  - type: EntityStorage
+    capacity: 10
+    whitelist:
+      components:
+      - Item
+    openSound:
+      path: /Audio/Machines/machine_switch.ogg
+    closeSound:
+      path: /Audio/Machines/machine_switch.ogg
+  - type: ContainerContainer
+    containers:
+      entity_storage: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: Machine
+    board: AutoclaveMachineCircuitboard
+  - type: Construction
+    graph: Machine
+    node: machine
+    containers:
+    - machine_parts
+    - machine_board
+    - entity_storage
+  - type: ApcPowerReceiver
+    powerLoad: 1500
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        density: 190
+        mask:
+        - TabletopMachineMask
+        layer:
+        - TabletopMachineLayer
+
+- type: entity
+  id: AutoclaveMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  name: autoclave machine board
+  description: A machine printed circuit board for an autoclave.
+  components:
+  - type: Sprite
+    state: medical
+  - type: MachineBoard
+    prototype: Autoclave
+    stackRequirements:
+      Manipulator: 1
+      Steel: 5
+      Cable: 2

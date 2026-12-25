@@ -703,22 +703,8 @@ public abstract partial class SharedSurgerySystem
     #region Helper Methods
     private void HandleSanitization(SurgeryStepEvent args)
     {
-        if (_inventory.TryGetSlotEntity(args.User, "gloves", out var _)
-            && _inventory.TryGetSlotEntity(args.User, "mask", out var _))
-            return;
-
-        var sepsisEv = new SurgerySanitizationEvent();
-        RaiseLocalEvent(args.User, sepsisEv);
-        if (sepsisEv.Handled)
-            return;
-
-        if (TryComp<SurgeryTargetComponent>(args.Body, out var surgeryTargetComponent) &&
-            surgeryTargetComponent.SepsisImmune)
-            return;
-
-        var sepsis = new DamageSpecifier(_prototypes.Index<DamageTypePrototype>("Poison"), 5);
-        var ev = new SurgeryStepDamageEvent(args.User, args.Body, args.Part, args.Surgery, sepsis, 0.5f);
-        RaiseLocalEvent(args.Body, ref ev);
+        var ev = new SurgeryStepContaminationEvent(args.User, args.Body, args.Part, args.Tool); // Goob
+        RaiseLocalEvent(args.Body, ref ev); // Goob
     }
 
     private bool TryToolAudio(Entity<SurgeryStepComponent> ent, SurgeryStepEvent args)

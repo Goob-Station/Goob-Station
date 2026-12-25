@@ -2,6 +2,7 @@ using System.Numerics;
 using Content.Server.NPC;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.HTN.PrimitiveTasks;
+using Content.Server.NPC.HTN.PrimitiveTasks.Operators.Specific;
 using Content.Server.NPC.Systems;
 using Content.Shared.Examine;
 using Robust.Shared.Map;
@@ -22,6 +23,7 @@ public sealed partial class ChaseTargetOperator : HTNOperator, IHtnConditionalSh
     private const string LastSeenTimeKey = "ChaseLastSeenTime";
     private const string LastSeenPositionKey = "ChaseLastSeenPosition";
     private const string LastSeenVelocityKey = "ChaseLastSeenVelocity";
+    private const string NextTickKey = "ChaseNextTick";
 
     [DataField]
     public HTNPlanState ShutdownState { get; private set; } = HTNPlanState.TaskFinished;
@@ -34,6 +36,9 @@ public sealed partial class ChaseTargetOperator : HTNOperator, IHtnConditionalSh
 
     [DataField]
     public float LoseSightAfter = 1.5f;
+
+    [DataField]
+    public bool ForgetLostTarget;
 
     [DataField]
     public float Prediction = 1.5f;
@@ -49,6 +54,12 @@ public sealed partial class ChaseTargetOperator : HTNOperator, IHtnConditionalSh
 
     [DataField]
     public string? LostFreshKey;
+
+    [DataField]
+    public EntityEventArgs? TickEvent;
+
+    [DataField]
+    public TimeSpan TickInterval = TimeSpan.FromSeconds(4);
 
     public override void Initialize(IEntitySystemManager sysManager)
     {
@@ -69,6 +80,8 @@ public sealed partial class ChaseTargetOperator : HTNOperator, IHtnConditionalSh
         var steering = _steering.Register(owner, new EntityCoordinates(target, Vector2.Zero));
         steering.Range = blackboard.GetValueOrDefault<float>(RangeKey, _entManager);
         blackboard.SetValue(LastSeenTimeKey, _timing.CurTime);
+        if (blackboard.GetValueOrDefault<TimeSpan>(NextTickKey, _entManager) < _timing.CurTime)
+            blackboard.SetValue(NextTickKey, _timing.CurTime + TickInterval);
     }
 
     public override HTNOperatorStatus Update(NPCBlackboard blackboard, float frameTime)
@@ -81,6 +94,8 @@ public sealed partial class ChaseTargetOperator : HTNOperator, IHtnConditionalSh
 
         var owner = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
         var now = _timing.CurTime;
+        Tick(blackboard, owner, target, now);
+
         var vision = blackboard.GetValueOrDefault<float>(blackboard.GetVisionRadiusKey(_entManager), _entManager);
         var targetPos = _transform.GetMapCoordinates(target, targetXform);
 
@@ -103,7 +118,19 @@ public sealed partial class ChaseTargetOperator : HTNOperator, IHtnConditionalSh
             return HTNOperatorStatus.Continuing;
 
         Remember(blackboard, targetPos, now);
+        if (ForgetLostTarget)
+            blackboard.Remove<EntityUid>(TargetKey);
+
         return HTNOperatorStatus.Failed;
+    }
+
+    private void Tick(NPCBlackboard blackboard, EntityUid owner, EntityUid target, TimeSpan now)
+    {
+        if (TickEvent == null || now < blackboard.GetValueOrDefault<TimeSpan>(NextTickKey, _entManager))
+            return;
+
+        blackboard.SetValue(NextTickKey, now + TickInterval);
+        _entManager.EventBus.RaiseLocalEvent(owner, new HTNRaisedEvent(owner, target, TickEvent));
     }
 
     private void Remember(NPCBlackboard blackboard, MapCoordinates fallback, TimeSpan now)
