@@ -28026,3 +28026,13 @@ Entries:
       message: fixed drone t-ray
   id: 3100
   time: '2026-12-25T02:32:10.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: Heavily lowered the values for infections/sepsis/necrosis
+    - type: Fix
+      message: Fixed remove necrotic tissue surgery only showing on non-necrotic limbs
+    - type: Fix
+      message: Fixed cleanades/space cleaner crashing the server
+  id: 3101
+  time: '2026-12-25T03:30:34.0000000+00:00'
