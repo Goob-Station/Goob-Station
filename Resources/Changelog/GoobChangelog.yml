@@ -27697,3 +27697,9 @@ Entries:
       message: Ai power fixed on submarine (guys I swear)
   id: 3095
   time: '2026-12-24T21:17:25.0000000+00:00'
+- author: IvanKuvalda
+  changes:
+    - type: Tweak
+      message: Secborg resprite by yummi
+  id: 3096
+  time: '2026-12-25T02:08:09.0000000+00:00'
