@@ -1,10 +1,10 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 297.0.1
+  engineVersion: 297.0.4
   forkId: ""
   forkVersion: ""
-  time: 12/14/2026 16:20:17
+  time: 12/25/2026 20:51:16
   entityCount: 18617
 maps:
 - 1793
@@ -6604,6 +6604,7 @@ entities:
     - type: TileHistory
       chunkHistory: {}
     - type: FTLDrive
+    - type: GridSplitNode
   - uid: 1793
     components:
     - type: MetaData
@@ -9573,7 +9574,7 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 99.5,89.5
-- proto: AirlockExternalGlassShuttleMining
+- proto: AirlockExternalGlassShuttleMiningFilled
   entities:
   - uid: 100
     components:
@@ -9581,8 +9582,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 86.5,104.5
-    - type: AccessReader
-      accessListsOriginal: []
 - proto: AirlockExternalLocked
   entities:
   - uid: 9741
