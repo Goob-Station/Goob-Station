@@ -1,5 +1,6 @@
 using Content.Goobstation.Shared.Cooking.Components;
 using Content.Goobstation.Shared.Cooking.Prototypes;
+using Content.Shared.Construction.EntitySystems;
 using Content.Shared.Examine;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
@@ -88,7 +89,7 @@ public abstract partial class SharedCookingApplianceSystem : EntitySystem
         args.Handled = true;
     }
 
-    [SubscribeLocalEvent]
+    [SubscribeLocalEvent(after: [typeof(AnchorableSystem)])]
     private void OnInteractUsing(Entity<CookingApplianceComponent> ent, ref InteractUsingEvent args)
     {
         if (args.Handled || ent.Comp.Container is not { } id || !Container.TryGetContainer(ent, id, out var container))
