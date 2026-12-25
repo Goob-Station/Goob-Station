@@ -10,6 +10,7 @@ using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Standing;
 using Robust.Shared.Containers;
+using Robust.Shared.Network;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
@@ -26,6 +27,7 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
     [Dependency] protected StandingStateSystem Standing = default!;
     [Dependency] protected MobStateSystem MobState = default!;
     [Dependency] protected SharedSplatterSystem Splatter = default!;
+    [Dependency] private INetManager _net = default!;
     [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private SharedBloodstreamSystem _bloodstream = default!;
 
@@ -36,17 +38,26 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
     private const float MinFall = 0.05f;
     private const float MinBloodLevel = 0.01f;
     private const float MinBloodFactor = 0.5f;
+    private const float FullSizeBlood = 300f;
+    private const float MinVolumeFactor = 0.1f;
     private const int MaxDripsPerTick = 2;
     private const float StillRateBase = 0.2f;
     private const float StillRatePerBleed = 0.28f;
     private const float PerTileBase = 0.12f;
     private const float PerTilePerBleed = 0.24f;
+    private const float LyingPerTileScale = 0.5f;
     private const float SmearMinBleed = 1.5f;
     private const float SmearMinSpeed = 0.3f;
     private const float SmearSpacingLight = 0.5f;
     private const float SmearSpacingHeavy = 0.38f;
-    private const float SmearAlphaLight = 225f;
+    private const float SmearAlphaLight = 90f;
     private const float SmearAlphaHeavy = 250f;
+    private const float SmearCapacityLight = 7f;
+    private const float SmearCapacityHeavy = 20f;
+    private const float SmearRefillLight = 0.2f;
+    private const float SmearRefillHeavy = 14f;
+    private const float SmearCutoff = 0.25f;
+    private const float SmearFadeFloor = 0.4f;
     private const float ArterialFraction = 0.6f;
     private const float Heartbeat = 1.05f;
     private const float CritHeartbeat = 1.6f;
@@ -67,6 +78,7 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
     private EntityQuery<WoundableComponent> _woundableQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery;
     private EntityQuery<PullableComponent> _pullableQuery;
+    private EntityQuery<DragSmearComponent> _smearQuery;
 
     public override void Initialize()
     {
@@ -77,6 +89,7 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
         _woundableQuery = GetEntityQuery<WoundableComponent>();
         _physicsQuery = GetEntityQuery<PhysicsComponent>();
         _pullableQuery = GetEntityQuery<PullableComponent>();
+        _smearQuery = GetEntityQuery<DragSmearComponent>();
     }
 
     public override void Update(float frameTime)
@@ -128,6 +141,16 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
         return MinBloodFactor + (1f - MinBloodFactor) * level;
     }
 
+    protected static float VolumeFactor(BloodstreamComponent blood)
+    {
+        return Math.Clamp(Reference(blood).Volume.Float() / FullSizeBlood, MinVolumeFactor, 1f);
+    }
+
+    protected static float DropScale(BloodstreamComponent blood)
+    {
+        return MathF.Sqrt(VolumeFactor(blood));
+    }
+
     protected EntityUid PredictorCandidate(EntityUid uid)
     {
         return _pullableQuery.TryComp(uid, out var pullable) && pullable.Puller is { } puller ? puller : uid;
@@ -142,7 +165,8 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
         var speed = velocity.Length();
         var bloodFactor = BloodFactor(uid);
 
-        var rate = (StillRateBase + bleed * StillRatePerBleed + (PerTileBase + bleed * PerTilePerBleed) * speed) * bloodFactor;
+        var perTile = (PerTileBase + bleed * PerTilePerBleed) * (standing ? 1f : LyingPerTileScale);
+        var rate = (StillRateBase + bleed * StillRatePerBleed + perTile * speed) * bloodFactor * VolumeFactor(blood);
         var expected = rate * dt;
         var drips = (int) expected;
         if (Hash01(tick, net, SaltDripCount) < expected - drips)
@@ -153,10 +177,12 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
         var smearVariant = Math.Clamp((int) (smearStrength * SplatterShapes.SmearStrengths), 0, SplatterShapes.SmearStrengths - 1);
         var smearOffset = Vector2.Zero;
         var smearSpacing = 0f;
+        var smearIntensity = 0f;
         var smear = !standing
             && smearStrength >= 0f
             && speed > SmearMinSpeed
-            && CrossedSmearLine(xform, velocity / speed, speed * dt, smearVariant, out smearOffset, out smearSpacing);
+            && CrossedSmearLine(xform, velocity / speed, speed * dt, smearVariant, out smearOffset, out smearSpacing)
+            && TryUseSmear(uid, smearStrength, DropScale(blood), out smearIntensity);
 
         var crit = MobState.IsCritical(uid);
         var spurt = CanSpurt(uid, blood) && IsHeartbeat(tick, net, crit, dt);
@@ -176,6 +202,7 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
             {
                 spray.Predictor = predictor;
                 spray.Inherit = 1f;
+                spray.Scale = DropScale(blood);
                 for (var i = 0; i < drips; i++)
                 {
                     AddDrip(spray, standing, facing, bleed);
@@ -183,7 +210,8 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
 
                 if (smear)
                 {
-                    var alpha = (byte) (SmearAlphaLight + (SmearAlphaHeavy - SmearAlphaLight) * smearStrength);
+                    var fade = SmearFadeFloor + (1f - SmearFadeFloor) * smearIntensity;
+                    var alpha = (byte) ((SmearAlphaLight + (SmearAlphaHeavy - SmearAlphaLight) * smearStrength) * fade);
                     spray.Add(smearOffset, 0f, spray.Origin + smearOffset, 0f, SplatterShape.Smear, 1.5f, alpha, smearVariant, smearSpacing * 2f);
                     spray.Direction = velocity / speed;
                 }
@@ -198,11 +226,43 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
 
     private float SmearStrength(BloodstreamComponent blood)
     {
-        if (blood.BleedAmount < SmearMinBleed)
+        var bleed = blood.BleedAmount * VolumeFactor(blood);
+        if (bleed < SmearMinBleed)
             return -1f;
 
         var heavy = MathF.Max(SmearMinBleed + 0.01f, blood.MaxBleedAmount * 0.8f);
-        return Math.Clamp((blood.BleedAmount - SmearMinBleed) / (heavy - SmearMinBleed), 0f, 1f);
+        return Math.Clamp((bleed - SmearMinBleed) / (heavy - SmearMinBleed), 0f, 1f);
+    }
+
+    private bool TryUseSmear(EntityUid uid, float strength, float scale, out float intensity)
+    {
+        var now = Timing.CurTime;
+        var capacity = (SmearCapacityLight + (SmearCapacityHeavy - SmearCapacityLight) * strength) * scale;
+        var wetness = capacity;
+
+        if (_smearQuery.TryComp(uid, out var smear))
+        {
+            var refill = (SmearRefillLight + (SmearRefillHeavy - SmearRefillLight) * strength * strength * strength) * scale;
+            var elapsed = MathF.Max(0f, (float) (now - smear.LastSmear).TotalSeconds);
+            wetness = MathF.Min(capacity, smear.Wetness + refill * elapsed);
+        }
+        else if (_net.IsServer)
+        {
+            smear = EnsureComp<DragSmearComponent>(uid);
+        }
+
+        intensity = wetness / capacity;
+        if (intensity < SmearCutoff)
+            return false;
+
+        if (smear == null)
+            return true;
+
+        wetness -= intensity;
+        smear.Wetness = wetness < capacity * SmearCutoff ? 0f : wetness;
+        smear.LastSmear = now;
+        Dirty(uid, smear);
+        return true;
     }
 
     private bool CrossedSmearLine(
@@ -304,13 +364,16 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
     {
         var threshold = blood.MaxBleedAmount * ArterialFraction;
         var strength = Math.Clamp((blood.BleedAmount - threshold) / MathF.Max(0.01f, blood.MaxBleedAmount - threshold), 0f, 1f);
-        var count = Math.Max(3, (int) MathF.Round((4f + strength * 3f) * (crit ? 0.6f : 1f) * bloodFactor));
+        var volume = VolumeFactor(blood);
+        var scale = DropScale(blood);
+        var count = Math.Max((int) MathF.Ceiling(3f * volume), (int) MathF.Round((4f + strength * 3f) * (crit ? 0.6f : 1f) * bloodFactor * volume));
         var pool = TakeSpurtBlood(uid, blood, count);
 
         if (!Splatter.TryCreateSpray(uid, BloodStyle, color, pool, Seed(tick, net, SaltSpurt), out var spray))
             return;
 
         spray.Predictor = predictor;
+        spray.Scale = scale;
 
         var part = PickPart(spray);
         var anchor = standing ? Anchor(part, facing) : LyingAnchor(spray);
@@ -324,7 +387,7 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
             : Hash01(0, net, SaltSpurtAngle) * MathF.Tau;
         var wobble = (Hash01(beat, net, SaltSpurtAngle) * 2f - 1f) * (outward != null ? LimbSpurtWobble : WoundSpurtWobble);
         var angle = new Angle(baseAngle + wobble);
-        var reach = (crit ? 0.9f : 1.5f) * (0.7f + 0.3f * bloodFactor);
+        var reach = (crit ? 0.9f : 1.5f) * (0.7f + 0.3f * bloodFactor) * scale;
 
         for (var i = 0; i < count; i++)
         {
@@ -338,7 +401,7 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
         spray.Direction = angle.ToVec();
         spray.EmitOffset = ground;
         spray.EmitHeight = height;
-        spray.Mist = 0.2f;
+        spray.Mist = 0.2f * volume;
         Splatter.Launch(spray);
     }
 

@@ -153,18 +153,21 @@ public sealed partial class BleedingSplatterSystem : SharedBleedingSplatterSyste
             || !_solution.TryGetSolution(ent.Owner, ent.Comp.BloodSolutionName, out var bloodEnt, out _))
             return;
 
-        var count = Math.Clamp((int) (damage * 0.3f * BloodFactor(ent)), 2, 10);
+        var volume = VolumeFactor(ent.Comp);
+        var dropScale = DropScale(ent.Comp);
+        var count = Math.Clamp((int) (damage * 0.3f * BloodFactor(ent) * volume), (int) MathF.Ceiling(2f * volume), 10);
         var pool = TakeBlood(ent, ent.Comp, bloodEnt.Value, MathF.Min(damage * 0.035f, 1.6f), count);
         if (!Splatter.TryCreateSpray(ent, BloodStyle, BloodColor(ent.Comp), pool, _random.Next(), out var spray))
             return;
 
+        spray.Scale = dropScale;
         var standing = !Standing.IsDown(ent.Owner);
         var anchor = standing
             ? new Vector2(spray.NextFloat(-0.08f, 0.08f), spray.NextFloat(0f, 0.14f))
             : LyingAnchor(spray);
         var (localGround, height) = WoundOrigin(anchor, standing);
         var ground = spray.ToWorld(localGround);
-        var reach = MathF.Min(0.4f + damage * 0.03f, 1.8f);
+        var reach = MathF.Min(0.4f + damage * 0.03f, 1.8f) * dropScale;
         var scale = HitMinScale + (HitMaxScale - HitMinScale) * MathF.Min(damage / HitMaxScaleDamage, 1f);
 
         if (ranged)
@@ -182,7 +185,7 @@ public sealed partial class BleedingSplatterSystem : SharedBleedingSplatterSyste
         spray.Direction = direction;
         spray.EmitOffset = ground;
         spray.EmitHeight = height;
-        spray.Mist = Math.Clamp(damage / 40f, 0.15f, 0.9f);
+        spray.Mist = Math.Clamp(damage / 40f, 0.15f, 0.9f) * volume;
         Splatter.Launch(spray);
     }
 
@@ -211,6 +214,7 @@ public sealed partial class BleedingSplatterSystem : SharedBleedingSplatterSyste
 
         if (Splatter.TryCreateSpray(ent, BloodStyle, color, pool, _random.Next(), out var spray))
         {
+            spray.Scale = DropScale(ent.Comp);
             var anchor = standing ? Anchor(key, facing) : LyingAnchor(spray);
             var (localGround, height) = WoundOrigin(anchor, standing);
             var ground = spray.ToWorld(localGround);
@@ -255,6 +259,7 @@ public sealed partial class BleedingSplatterSystem : SharedBleedingSplatterSyste
         if (!Splatter.TryCreateSpray(ent, BloodStyle, BloodColor(ent.Comp), pool, _random.Next(), out var spray))
             return;
 
+        spray.Scale = DropScale(ent.Comp);
         var ground = spray.ToWorld(new Vector2(0f, -0.1f));
         const float height = 0.32f;
         AddCone(spray, ground, height, _random.NextAngle().ToVec(), MathF.PI, count, 0.3f, 2.4f, 0.2f, 0.2f, 0.3f, BurstScale);
@@ -275,6 +280,7 @@ public sealed partial class BleedingSplatterSystem : SharedBleedingSplatterSyste
         else if (now - state.IdleSince > IdleTimeout)
         {
             RemCompDeferred<BleedingSplatterComponent>(uid);
+            RemCompDeferred<DragSmearComponent>(uid);
             return;
         }
 
@@ -327,21 +333,24 @@ public sealed partial class BleedingSplatterSystem : SharedBleedingSplatterSyste
     {
         var direction = RecentHitDirection(state, now) ?? _random.NextAngle().ToVec();
         var factor = BloodFactor(uid);
-        var count = Math.Clamp((int) (amount * 1.7f * factor), 3, 12);
+        var volume = VolumeFactor(blood);
+        var dropScale = DropScale(blood);
+        var count = Math.Clamp((int) (amount * 1.7f * factor * volume), (int) MathF.Ceiling(3f * volume), 12);
         var pool = TakeBlood(uid, blood, reservoir, amount * 0.85f, count);
         if (!Splatter.TryCreateSpray(uid, BloodStyle, BloodColor(blood), pool, _random.Next(), out var spray))
             return;
 
+        spray.Scale = dropScale;
         var standing = !Standing.IsDown(uid);
         var anchor = standing ? new Vector2(0f, 0.06f) : LyingAnchor(spray);
         var (localGround, height) = WoundOrigin(anchor, standing);
         var ground = spray.ToWorld(localGround);
 
-        AddCone(spray, ground, height, direction, 0.8f, count, 0.2f, MathF.Min(0.45f + amount * 0.08f, 1.4f) * (0.7f + 0.3f * factor), 0.18f, 0.22f, 0.12f);
+        AddCone(spray, ground, height, direction, 0.8f, count, 0.2f, MathF.Min(0.45f + amount * 0.08f, 1.4f) * (0.7f + 0.3f * factor) * dropScale, 0.18f, 0.22f, 0.12f);
         spray.Direction = direction;
         spray.EmitOffset = ground;
         spray.EmitHeight = height;
-        spray.Mist = Math.Clamp(amount / 7f, 0.2f, 0.9f);
+        spray.Mist = Math.Clamp(amount / 7f, 0.2f, 0.9f) * volume;
         Splatter.Launch(spray);
     }
 
@@ -414,6 +423,7 @@ public sealed partial class BleedingSplatterSystem : SharedBleedingSplatterSyste
 
     private void StainAttacker(EntityUid attacker, BloodstreamComponent blood, float damage)
     {
+        damage *= VolumeFactor(blood);
         var weapon = _hands.GetActiveItem(attacker);
         if (weapon == null)
         {

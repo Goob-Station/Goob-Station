@@ -29,6 +29,7 @@ public sealed class SplatterSpray(
     public EntityUid? Predictor;
     public Vector2 Velocity;
     public float Inherit;
+    public float Scale = 1f;
     public Vector2 Direction;
     public Vector2 EmitOffset;
     public float EmitHeight;
@@ -70,7 +71,7 @@ public sealed class SplatterSpray(
     {
         var variants = SplatterShapes.Variants(shape);
         var rolled = Random.Next(variants);
-        var size = shape == SplatterShape.Smear ? scale : scale * NextFloat(MinJitter, MaxJitter);
+        var size = shape == SplatterShape.Smear ? scale : scale * Scale * NextFloat(MinJitter, MaxJitter);
         Shots.Add(new SplatterShot(start,
             height,
             target,
