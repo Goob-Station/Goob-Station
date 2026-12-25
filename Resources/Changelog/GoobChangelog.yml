@@ -28099,3 +28099,11 @@ Entries:
         rotting.
   id: 3106
   time: '2026-12-25T23:12:40.0000000+00:00'
+- author: OnsenCapy
+  changes:
+    - type: Add
+      message: >-
+        Changed the sprites of the bulletproof vest and security helmet to
+        better match the color pallet of the current security gear.
+  id: 3107
+  time: '2026-12-25T23:48:19.0000000+00:00'
