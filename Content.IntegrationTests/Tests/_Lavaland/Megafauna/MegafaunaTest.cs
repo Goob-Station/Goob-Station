@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Shared._Lavaland.Megafauna.Components;
-using Content.Shared._Lavaland.Megafauna.Systems;
+using Content.Goobstation.Shared.Lavaland.Megafauna.Components;
+using Content.Goobstation.Shared.Lavaland.Megafauna.Systems;
 using Robust.Shared.GameObjects;
 
 namespace Content.IntegrationTests.Tests._Lavaland.Megafauna;

@@ -1,0 +1,11 @@
+- type: mobSpeechTopic
+  id: MobSpeechIdle
+
+- type: mobSpeechTopic
+  id: MobSpeechPhaseChange
+
+- type: mobSpeechTopic
+  id: MobSpeechWitnessCrit
+
+- type: mobSpeechTopic
+  id: MobSpeechWitnessDeath
