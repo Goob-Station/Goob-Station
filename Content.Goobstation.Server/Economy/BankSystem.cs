@@ -8,6 +8,8 @@ using Content.Shared.Mind;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Jobs;
 using Content.Server.Administration.Logs;
+using Content.Server.StationRecords.Systems;
+using Content.Shared.StationRecords;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -23,6 +25,7 @@ public sealed partial class BankSystem : EntitySystem
     [Dependency] private SharedIdCardSystem _idCard = default!;
     [Dependency] private SharedJobSystem _job = default!;
     [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private StationRecordsSystem _records = default!;
 
     public override void Initialize()
     {
@@ -156,18 +159,37 @@ public sealed partial class BankSystem : EntitySystem
         if (account.Card is not { } card || !TryComp<IdCardComponent>(card, out var id))
             return;
 
-        if (!string.IsNullOrWhiteSpace(id.FullName))
-            account.OwnerName = id.FullName;
+        var name = string.IsNullOrWhiteSpace(id.FullName) ? account.OwnerName : id.FullName;
+        var title = id.LocalizedJobTitle ?? string.Empty;
+        var job = GetCardJob((card, id)) ?? account.Job;
 
-        account.JobTitle = id.LocalizedJobTitle ?? string.Empty;
-
-        if (id.JobPrototype is not { } job || job == account.Job)
+        if (name == account.OwnerName && title == account.JobTitle && job == account.Job)
             return;
 
-        var profile = _proto.Index(station.Comp.Profile);
-        account.Job = job;
-        account.Department = GetPayrollDepartment(profile, job);
-        account.JobWeight = profile.JobWeights.GetValueOrDefault(job, profile.DefaultWeight);
+        account.OwnerName = name;
+        account.JobTitle = title;
+
+        if (job is { } newJob && newJob != account.Job)
+        {
+            var profile = _proto.Index(station.Comp.Profile);
+            account.Job = newJob;
+            account.Department = GetPayrollDepartment(profile, newJob);
+            account.JobWeight = profile.JobWeights.GetValueOrDefault(newJob, profile.DefaultWeight);
+        }
+
+        var ev = new BankAccountChangedEvent(station, account);
+        RaiseLocalEvent(ref ev);
+    }
+
+    private ProtoId<JobPrototype>? GetCardJob(Entity<IdCardComponent> card)
+    {
+        if (TryComp<StationRecordKeyStorageComponent>(card, out var storage)
+            && storage.Key is { } key
+            && _records.TryGetRecord<GeneralStationRecord>(key, out var record)
+            && _proto.HasIndex<JobPrototype>(record.JobPrototype))
+            return record.JobPrototype;
+
+        return card.Comp.JobPrototype;
     }
 
     public bool TryGetAccount(Entity<BankCardComponent?> card, [NotNullWhen(true)] out BankAccount? account)
