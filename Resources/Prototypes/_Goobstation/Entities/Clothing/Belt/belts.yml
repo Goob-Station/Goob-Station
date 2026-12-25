@@ -462,18 +462,41 @@
       - Wirecutter
       - Crowbar
       - Screwdriver
+      - Flashlight
       - Wrench
+      - GeigerCounter
+      - Flare
+      - CableCoil
+      - CigPack
+      - Radio
       - HolofanProjector
+      - Multitool
+      - AppraisalTool
+      - JawsOfLifea
+      - GPS
+      - WeldingMask
+      - RemoteSignaller
+      - UtilityKnife
       components:
+      - StationMap
+      - SprayPainter
+      - SprayPainterAmmo
       - NetworkConfigurator
       - RCD
       - RCDAmmo
       - Welder
+      - PowerCell
+      - Geiger
       - TrayScanner
       - GasAnalyzer
+      - HandLabeler
   - type: ItemMapper
     sprite: &BeltOverlay Clothing/Belt/belt_overlay.rsi
     mapLayers:
+      drill:
+        whitelist:
+          tags:
+          - Powerdrill
       cutters_red:
         whitelist:
           tags:
@@ -486,6 +509,10 @@
         whitelist:
           tags:
           - CrowbarRed
+      jaws:
+        whitelist:
+          tags:
+          - JawsOfLife
       screwdriver_nuke:
         whitelist:
           tags:
@@ -494,6 +521,10 @@
         whitelist:
           tags:
           - Wrench
+      multitool:
+        whitelist:
+          tags:
+          - Multitool
   - type: Appearance
   - type: Tag
     tags:
