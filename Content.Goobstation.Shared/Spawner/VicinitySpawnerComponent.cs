@@ -2,7 +2,7 @@ using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
-namespace Content.Goobstation.Shared.Spawners;
+namespace Content.Goobstation.Shared.Spawner;
 
 /// <summary>
 /// This handles spawning one, or multiple entities in the general vicinity of the entity it is attached to.
