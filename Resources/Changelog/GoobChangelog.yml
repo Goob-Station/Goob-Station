@@ -27703,3 +27703,15 @@ Entries:
       message: Secborg resprite by yummi
   id: 3096
   time: '2026-12-25T02:08:09.0000000+00:00'
+- author: rivermyth
+  changes:
+    - type: Fix
+      message: Maybe probably fixed multiple santas spawning at once
+    - type: Tweak
+      message: Most santa equipment is now unremovable.
+    - type: Tweak
+      message: Santa now spawns inside vents instead of on top of them.
+    - type: Tweak
+      message: Santa can no longer open unsafe presents.
+  id: 3097
+  time: '2026-12-25T02:30:10.0000000+00:00'
