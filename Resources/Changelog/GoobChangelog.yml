@@ -28036,3 +28036,13 @@ Entries:
       message: Fixed cleanades/space cleaner crashing the server
   id: 3101
   time: '2026-12-25T03:30:34.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Fix
+      message: >-
+        Fixed food processors and deep fryers being not being able to be
+        wrenched and unachored.
+    - type: Fix
+      message: Fixed food processors and autoclaves appearing below tables.
+  id: 3102
+  time: '2026-12-25T03:59:44.0000000+00:00'
