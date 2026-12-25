@@ -16,12 +16,11 @@ public sealed partial class MarkingPoints
     public bool Required;
 
     /// <summary>
-    ///     If the user of this marking point set is only allowed to
-    ///     use whitelisted markings, and not globally usable markings.
-    ///     Only used for validation and profile construction. Ignored anywhere else.
+    ///     Overrides the marking point prototype's whitelist setting for this category.
+    ///     If null, the prototype-level setting is used.
     /// </summary>
     [DataField]
-    public bool OnlyWhitelisted;
+    public bool? OnlyWhitelisted;
 
     // Default markings for this layer.
     [DataField]
@@ -61,4 +60,11 @@ public sealed partial class MarkingPointsPrototype : IPrototype
 
     [DataField(required: true)]
     public Dictionary<MarkingCategories, MarkingPoints> Points { get; private set; } = default!;
+
+    public bool IsOnlyWhitelisted(MarkingCategories category)
+    {
+        return Points.TryGetValue(category, out var points)
+            ? points.OnlyWhitelisted ?? OnlyWhitelisted
+            : OnlyWhitelisted;
+    }
 }

@@ -44,6 +44,15 @@
   id: MobChitinidMarkingLimits
   onlyWhitelisted: true
   points:
+    LeftHand:
+      points: 3
+      required: false
+    Overlay:
+      points: 2
+      required: false
+    RightHand:
+      points: 3
+      required: false
     Hair:
       points: 0
       required: false

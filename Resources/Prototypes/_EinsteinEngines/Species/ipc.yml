@@ -33,6 +33,7 @@
     Face: MobHumanoidAnyMarking
     HeadTop: MobHumanoidAnyMarking
     HeadSide: MobHumanoidAnyMarking
+    Snout: MobHumanoidAnyMarking
     Tail: MobHumanoidAnyMarking
     Hair: MobHumanoidMarkingMatchSkin
     Chest: MobIPCChest
@@ -54,10 +55,25 @@
       points: 1
       required: true
       defaultMarkings: [ MobIPCHeadDefault ]
+    HeadTop:
+      points: 1
+      required: false
     Hair:
       points: 1
       required: false
     Face:
+      points: 1
+      required: false
+    Overlay:
+      points: 2
+      required: false
+    Snout:
+      points: 1
+      required: false
+    Tail:
+      points: 1
+      required: false
+    Wings:
       points: 1
       required: false
     Chest:

@@ -153,7 +153,7 @@ public sealed partial class MarkingSet
 
         var toRemove = new List<(MarkingCategories category, string id)>();
         var speciesProto = prototypeManager.Index<SpeciesPrototype>(species);
-        var onlyWhitelisted = prototypeManager.Index(speciesProto.MarkingPoints).OnlyWhitelisted;
+        var markingPoints = prototypeManager.Index(speciesProto.MarkingPoints);
 
         foreach (var (category, list) in Markings)
         {
@@ -165,7 +165,7 @@ public sealed partial class MarkingSet
                     continue;
                 }
 
-                if (onlyWhitelisted && prototype.SpeciesRestrictions == null)
+                if (markingPoints.IsOnlyWhitelisted(category) && prototype.SpeciesRestrictions == null)
                 {
                     toRemove.Add((category, marking.MarkingId));
                 }
