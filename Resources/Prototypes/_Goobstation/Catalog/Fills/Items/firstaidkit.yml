@@ -36,7 +36,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: ClothingEyesGlassesMeson
+    - id: ClothingHeadHatWeldingMaskFlameBlue
     - id: WelderIndustrial
     - id: CableApcStack
     - id: PowerCellHigh
@@ -64,7 +64,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: ClothingEyesGlassesMeson
+    - id: ClothingHeadHatWelding
     - id: WelderIndustrial
     - id: CableApcStack
     - id: PowerCellHigh
