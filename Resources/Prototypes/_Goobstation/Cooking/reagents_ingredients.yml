@@ -1,0 +1,495 @@
+- type: reagent
+  id: Sprinkles
+  name: reagent-name-sprinkles
+  group: Foods
+  desc: reagent-desc-sprinkles
+  physicalDesc: reagent-physical-desc-sugary
+  flavor: sweet
+  color: "#FF8FD8"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Sugar
+        amount: 0.4
+
+- type: reagent
+  id: Caramel
+  name: reagent-name-caramel
+  group: Foods
+  desc: reagent-desc-caramel
+  physicalDesc: reagent-physical-desc-sugary
+  flavor: caramel
+  color: "#C47B2A"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Sugar
+        amount: 0.4
+
+- type: reagent
+  id: PeanutButter
+  name: reagent-name-peanut-butter
+  group: Foods
+  desc: reagent-desc-peanut-butter
+  physicalDesc: reagent-physical-desc-thick
+  flavor: nutty
+  color: "#C88A42"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Nutriment
+        amount: 0.2
+
+- type: reagent
+  id: Vanilla
+  name: reagent-name-vanilla
+  group: Foods
+  desc: reagent-desc-vanilla
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: vanilla
+  color: "#F3E5AB"
+
+- type: reagent
+  id: CherryJelly
+  name: reagent-name-cherry-jelly
+  group: Foods
+  desc: reagent-desc-cherry-jelly
+  physicalDesc: reagent-physical-desc-syrupy
+  flavor: jelly
+  color: "#B3243F"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Sugar
+        amount: 0.4
+
+- type: reagent
+  id: BlueCherryJelly
+  name: reagent-name-blue-cherry-jelly
+  group: Foods
+  desc: reagent-desc-blue-cherry-jelly
+  physicalDesc: reagent-physical-desc-syrupy
+  flavor: jelly
+  color: "#3B5BD6"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Sugar
+        amount: 0.4
+
+- type: reagent
+  id: Honey
+  name: reagent-name-honey
+  group: Foods
+  desc: reagent-desc-honey
+  physicalDesc: reagent-physical-desc-syrupy
+  flavor: honey
+  color: "#E8A317"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Sugar
+        amount: 0.4
+
+- type: reagent
+  id: KortaFlour
+  name: reagent-name-korta-flour
+  group: Foods
+  desc: reagent-desc-korta-flour
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: nutty
+  color: "#B08854"
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateThirst
+        factor: -0.2
+      - !type:AdjustReagent
+        reagent: Nutriment
+        amount: 0.1
+
+- type: reagent
+  id: KortaNectar
+  name: reagent-name-korta-nectar
+  group: Foods
+  desc: reagent-desc-korta-nectar
+  physicalDesc: reagent-physical-desc-syrupy
+  flavor: sweet
+  color: "#D9B46B"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Sugar
+        amount: 0.4
+
+- type: reagent
+  id: KortaMilk
+  name: reagent-name-korta-milk
+  group: Foods
+  desc: reagent-desc-korta-milk
+  physicalDesc: reagent-physical-desc-milky
+  flavor: milk
+  color: "#EDE0C4"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Nutriment
+        amount: 0.2
+
+- type: reagent
+  id: Char
+  name: reagent-name-char
+  group: Foods
+  desc: reagent-desc-char
+  physicalDesc: reagent-physical-desc-coarse
+  flavor: smokey
+  color: "#2B1D14"
+
+- type: reagent
+  id: MartianBatter
+  name: reagent-name-martian-batter
+  group: Foods
+  desc: reagent-desc-martian-batter
+  physicalDesc: reagent-physical-desc-thick
+  flavor: batter
+  color: "#D6C29A"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Nutriment
+        amount: 0.2
+
+- type: reagent
+  id: JuiceBlumpkin
+  name: reagent-name-juice-blumpkin
+  group: Foods
+  desc: reagent-desc-juice-blumpkin
+  physicalDesc: reagent-physical-desc-pulpy
+  flavor: bluepumpkin
+  color: "#1C4DA8"
+
+- type: reagent
+  id: Yoghurt
+  name: reagent-name-yoghurt
+  group: Foods
+  desc: reagent-desc-yoghurt
+  physicalDesc: reagent-physical-desc-thick
+  flavor: creamy
+  color: "#F2F0E6"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Nutriment
+        amount: 0.2
+
+- type: reagent
+  id: Worcestershire
+  name: reagent-name-worcestershire
+  group: Foods
+  desc: reagent-desc-worcestershire
+  physicalDesc: reagent-physical-desc-saucey
+  flavor: savory
+  color: "#4A2312"
+
+- type: reagent
+  id: PancakeBatter
+  name: reagent-name-pancake-batter
+  group: Foods
+  desc: reagent-desc-pancake-batter
+  physicalDesc: reagent-physical-desc-thick
+  flavor: batter
+  color: "#EBD9A8"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Nutriment
+        amount: 0.2
+
+- type: reagent
+  id: RedBay
+  name: reagent-name-red-bay
+  group: Foods
+  desc: reagent-desc-red-bay
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: spicy
+  color: "#B8432F"
+
+- type: reagent
+  id: Gravy
+  name: reagent-name-gravy
+  group: Foods
+  desc: reagent-desc-gravy
+  physicalDesc: reagent-physical-desc-saucey
+  flavor: savory
+  color: "#7A4A26"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Nutriment
+        amount: 0.2
+
+- type: reagent
+  id: Dashi
+  name: reagent-name-dashi
+  group: Foods
+  desc: reagent-desc-dashi
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: fishy
+  color: "#D9C58A"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Nutriment
+        amount: 0.2
+
+- type: reagent
+  id: CornmealBatter
+  name: reagent-name-cornmeal-batter
+  group: Foods
+  desc: reagent-desc-cornmeal-batter
+  physicalDesc: reagent-physical-desc-thick
+  flavor: batter
+  color: "#E3C26B"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Nutriment
+        amount: 0.2
+
+- type: reagent
+  id: LaughSyrup
+  name: reagent-name-laugh-syrup
+  group: Foods
+  desc: reagent-desc-laugh-syrup
+  physicalDesc: reagent-physical-desc-syrupy
+  flavor: funny
+  color: "#E06AB0"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Sugar
+        amount: 0.4
+
+- type: reagent
+  id: Teriyaki
+  name: reagent-name-teriyaki
+  group: Foods
+  desc: reagent-desc-teriyaki
+  physicalDesc: reagent-physical-desc-saucey
+  flavor: savory
+  color: "#5C2E14"
+
+- type: reagent
+  id: CurryPowder
+  name: reagent-name-curry-powder
+  group: Foods
+  desc: reagent-desc-curry-powder
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: curry
+  color: "#D19A2A"
+
+- type: reagent
+  id: CornStarch
+  name: reagent-name-corn-starch
+  group: Foods
+  desc: reagent-desc-corn-starch
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: chalky
+  color: "#F5F2E6"
+
+- type: reagent
+  id: CurrySauce
+  name: reagent-name-curry-sauce
+  group: Foods
+  desc: reagent-desc-curry-sauce
+  physicalDesc: reagent-physical-desc-saucey
+  flavor: curry
+  color: "#C2731F"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Nutriment
+        amount: 0.2
+
+- type: reagent
+  id: ChocolatePudding
+  name: reagent-name-chocolate-pudding
+  group: Foods
+  desc: reagent-desc-chocolate-pudding
+  physicalDesc: reagent-physical-desc-thick
+  flavor: chocolate
+  color: "#5C3A21"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Sugar
+        amount: 0.4
+
+- type: reagent
+  id: VanillaPudding
+  name: reagent-name-vanilla-pudding
+  group: Foods
+  desc: reagent-desc-vanilla-pudding
+  physicalDesc: reagent-physical-desc-thick
+  flavor: vanilla
+  color: "#F1E3B0"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Sugar
+        amount: 0.4
+
+- type: reagent
+  id: RiceFlour
+  name: reagent-name-rice-flour
+  group: Foods
+  desc: reagent-desc-rice-flour
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: rice
+  color: "#F4F1E8"
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateThirst
+        factor: -0.2
+      - !type:AdjustReagent
+        reagent: Nutriment
+        amount: 0.1
+
+- type: reagent
+  id: OlivePaste
+  name: reagent-name-olive-paste
+  group: Foods
+  desc: reagent-desc-olive-paste
+  physicalDesc: reagent-physical-desc-thick
+  flavor: oily
+  color: "#6B7B2A"
+
+- type: reagent
+  id: CoconutMilk
+  name: reagent-name-coconut-milk
+  group: Foods
+  desc: reagent-desc-coconut-milk
+  physicalDesc: reagent-physical-desc-milky
+  flavor: coconut
+  color: "#F7F3EA"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Nutriment
+        amount: 0.2
+
+- type: reagent
+  id: JuicePeach
+  name: reagent-name-juice-peach
+  group: Foods
+  desc: reagent-desc-juice-peach
+  physicalDesc: reagent-physical-desc-pulpy
+  flavor: peach
+  color: "#F7B26B"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Sugar
+        amount: 0.4
+
+- type: reagent
+  id: Menthol
+  name: reagent-name-menthol
+  group: Foods
+  desc: reagent-desc-menthol
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: minty
+  color: "#C8F2DD"
+
+- type: reagent
+  id: MintExtract
+  name: reagent-name-mint-extract
+  group: Foods
+  desc: reagent-desc-mint-extract
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: minty
+  color: "#7ED6A8"
+
+- type: reagent
+  id: LiquidGibs
+  name: reagent-name-liquid-gibs
+  group: Foods
+  desc: reagent-desc-liquid-gibs
+  physicalDesc: reagent-physical-desc-thick
+  flavor: meaty
+  color: "#8A1D1D"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Nutriment
+        amount: 0.2
+
+- type: reagent
+  id: PickleJuice
+  name: reagent-name-pickle-juice
+  group: Foods
+  desc: reagent-desc-pickle-juice
+  physicalDesc: reagent-physical-desc-salty
+  flavor: pickle
+  color: "#B5C25A"
+
+- type: reagent
+  id: WhippedCream
+  name: reagent-name-whipped-cream
+  group: Foods
+  desc: reagent-desc-whipped-cream
+  physicalDesc: reagent-physical-desc-fluffy
+  flavor: creamy
+  color: "#FFFFFF"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Sugar
+        amount: 0.4
+
+- type: reagent
+  id: CornSyrup
+  name: reagent-name-corn-syrup
+  group: Foods
+  desc: reagent-desc-corn-syrup
+  physicalDesc: reagent-physical-desc-syrupy
+  flavor: syrupy
+  color: "#F2E3A8"
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Sugar
+        amount: 0.4
+
+- type: reagent
+  id: LiquidElectricity
+  name: reagent-name-liquid-electricity
+  group: Foods
+  desc: reagent-desc-liquid-electricity
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: shocking
+  color: "#C7F7FF"

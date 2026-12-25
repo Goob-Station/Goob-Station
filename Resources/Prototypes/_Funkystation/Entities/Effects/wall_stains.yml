@@ -9,6 +9,7 @@
     sprite: _Funkystation/Effects/wallstain.rsi
     state: splatter
   - type: WallStain
+  - type: WallSplatter # Goob
   - type: SolutionContainerManager
     solutions:
       stain:

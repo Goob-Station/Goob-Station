@@ -19,7 +19,7 @@ using Robust.Shared.Utility;
 namespace Content.Client.UserInterface.Systems.Emotes;
 
 [UsedImplicitly]
-public sealed class EmotesUIController : UIController, IOnStateChanged<GameplayState>
+public sealed partial class EmotesUIController : UIController, IOnStateChanged<GameplayState>
 {
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly IPlayerManager _playerManager = default!;
@@ -30,15 +30,14 @@ public sealed class EmotesUIController : UIController, IOnStateChanged<GameplayS
     private static readonly Dictionary<EmoteCategory, (string Tooltip, SpriteSpecifier Sprite)> EmoteGroupingInfo =
         new()
         {
-            [EmoteCategory.General] = ("emote-menu-category-general",
-                new SpriteSpecifier.Rsi(new ResPath("/Textures/Clothing/Head/Soft/mimesoft.rsi"), "icon")),
-            [EmoteCategory.Hands] = ("emote-menu-category-hands",
-                new SpriteSpecifier.Rsi(new ResPath("/Textures/Clothing/Hands/Gloves/latex.rsi"), "icon")),
-            [EmoteCategory.Vocal] = ("emote-menu-category-vocal",
-                new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/Emotes/vocal.png"))),
+            [EmoteCategory.General] = ("emote-menu-category-general", GeneralCategoryIcon), // Goob
+            [EmoteCategory.Hands] = ("emote-menu-category-hands", HandsCategoryIcon), // Goob
+            [EmoteCategory.Vocal] = ("emote-menu-category-vocal", VocalCategoryIcon), // Goob
 
             [EmoteCategory.Farts] = ("emote-menu-category-farts",
                 new SpriteSpecifier.Texture(new ResPath("/Textures/_Goobstation/Interface/Emotes/fart.png"))), // Goobstation (obviously)
+            [EmoteCategory.Face] = ("emote-menu-category-face", FaceCategoryIcon), // Goob
+            [EmoteCategory.Body] = ("emote-menu-category-body", BodyCategoryIcon), // Goob
     };
 
     public void OnStateEntered(GameplayState state)
@@ -64,6 +63,7 @@ public sealed class EmotesUIController : UIController, IOnStateChanged<GameplayS
 
             _menu = new SimpleRadialMenu();
             _menu.SetButtons(models);
+            SetupInteractions(centered); // Goob
 
             _menu.Open();
 
@@ -134,6 +134,7 @@ public sealed class EmotesUIController : UIController, IOnStateChanged<GameplayS
         if (_menu == null)
             return;
 
+        ClearInteractions(); // Goob
         _menu.Dispose();
         _menu = null;
     }

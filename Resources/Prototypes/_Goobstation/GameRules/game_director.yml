@@ -356,9 +356,12 @@
   - pool: CrewAntagsMinor
     share: 0.15
     prob: 0.5
+  midround:
+  - InfiltratorMidrounds
   beats:
     - Peace
     - PowerIssues
+    - FollowUp
     - RepairStation
     - Peace
 
@@ -374,9 +377,12 @@
   - pool: CrewAntagsMinor
     share: 0.2
     prob: 0.5
+  midround:
+  - InfiltratorMidrounds
   beats:
     - Peace
     - Vermin
+    - FollowUp
     - RepairStation
     - Peace
 
@@ -392,10 +398,12 @@
   - pool: CrewAntagsMinor
     share: 0.2
     prob: 0.5
+  midround:
+  - InfiltratorMidrounds
   beats:
     - Peace
     - Brownout
-    - Peace
+    - FollowUp
     - RepairStation
     - Peace
 
@@ -420,6 +428,28 @@
 - type: storyBeat
   id: Peace
   description: Minor chaos across a wide range
+  goal:
+    Anomaly: 40
+    Atmos: 100
+    Fire: 0
+    Power: 30
+    Infestation: 40
+    Medical: 80
+    Hunger: 50
+    Thirst: 50
+  minSecs: 600
+  maxSecs: 900
+  eventDelayMin: 180
+  eventDelayMax: 420
+  maxDestruction: 1
+  allowReinforcements: true
+  blockedEventTypes:
+  - HostilesSpawn
+
+- type: storyBeat
+  id: FollowUp
+  description: Step in if the main threat never got going
+  threat: 0.45
   goal:
     Anomaly: 40
     Atmos: 100

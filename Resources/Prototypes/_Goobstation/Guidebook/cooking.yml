@@ -1,0 +1,52 @@
+- type: guideEntry
+  id: Cooking
+  name: guide-entry-cooking
+  text: "/ServerInfo/_Goobstation/Guidebook/Service/Cooking.xml"
+
+- type: guideEntry
+  id: CookingBasicsRecipes
+  name: guide-entry-cooking-basics-recipes
+  text: "/ServerInfo/_Goobstation/Guidebook/Service/CookingBasicsRecipes.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: BurgerRecipes
+  name: guide-entry-burger-recipes
+  text: "/ServerInfo/_Goobstation/Guidebook/Service/BurgerRecipes.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: SandwichRecipes
+  name: guide-entry-sandwich-recipes
+  text: "/ServerInfo/_Goobstation/Guidebook/Service/SandwichRecipes.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: PastryRecipes
+  name: guide-entry-pastry-recipes
+  text: "/ServerInfo/_Goobstation/Guidebook/Service/PastryRecipes.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: FrozenRecipes
+  name: guide-entry-frozen-recipes
+  text: "/ServerInfo/_Goobstation/Guidebook/Service/FrozenRecipes.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: MexicanRecipes
+  name: guide-entry-mexican-recipes
+  text: "/ServerInfo/_Goobstation/Guidebook/Service/MexicanRecipes.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: LizardRecipes
+  name: guide-entry-lizard-recipes
+  text: "/ServerInfo/_Goobstation/Guidebook/Service/LizardRecipes.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: MartianRecipes
+  name: guide-entry-martian-recipes
+  text: "/ServerInfo/_Goobstation/Guidebook/Service/MartianRecipes.xml"
+  filterEnabled: True

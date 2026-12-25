@@ -1,0 +1,183 @@
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodBonbonCaramelTruffle
+  name: caramel truffle
+  description: A bite-sized chocolate truffle with a chewy caramel filling.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: caramel_truffle
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - chocolate
+    - chewycaramel
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodBonbonChocolateTruffle
+  name: chocolate truffle
+  description: A bite-sized chocolate truffle with a rich chocolate mousse filling.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: chocolate_truffle
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - chocolate
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodBonbonPeanutButterCup
+  name: peanut butter cup
+  description: An ultra-sweet chocolate treat with a savory peanut butter filling.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: peanut_butter_cup
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - chocolate
+    - peanutbutter
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodBonbonPeanutTruffle
+  name: peanut truffle
+  description: A bite-sized chocolate truffle with crunchy peanuts mixed in.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: peanut_truffle
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - chocolate
+    - peanuts
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCandiedapple
+  name: candied apple
+  description: An apple coated in sugary sweetness.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: candiedapple
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Sugar
+          Quantity: 3
+        - ReagentId: Caramel
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - caramel
+    - apple
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodChococoin
+  name: chocolate coin
+  description: A completely edible but non-flippable festive coin.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: chococoin
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: CocoaPowder
+          Quantity: 1
+        - ReagentId: Sugar
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - chocolate
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodChocoorange
+  name: chocolate orange
+  description: A festive chocolate orange.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: chocoorange
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Sugar
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - chocolate
+    - orange
+  - type: Item
+    size: Small

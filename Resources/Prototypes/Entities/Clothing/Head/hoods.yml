@@ -7,6 +7,10 @@
   suffix: Generic
   description: A hood that protects the head and face from biological contaminants.
   components:
+  - type: StainCover # Goob
+    slots: # Goob
+    - mask # Goob
+    - eyes # Goob
   - type: Sprite
     sprite: Clothing/Head/Hoods/Bio/general.rsi
   - type: Clothing

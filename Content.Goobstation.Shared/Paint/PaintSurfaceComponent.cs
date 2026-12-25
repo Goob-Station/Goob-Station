@@ -20,6 +20,9 @@ public sealed partial class PaintSurfaceComponent : Component
     public bool Finished;
 
     [DataField]
+    public LocId FinishedName = "paint-finished-name";
+
+    [DataField]
     public string? Title;
 
     [DataField]

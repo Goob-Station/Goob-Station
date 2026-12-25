@@ -1,0 +1,69 @@
+- type: entity
+  parent: BaseWallmountMachine
+  id: GuestPassTerminal
+  name: guest pass terminal
+  description: Lets command staff hand out temporary guest passes using the access on their own ID.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Structures/Wallmounts/guest_pass_terminal.rsi
+    layers:
+    - state: terminal
+    - state: screen
+      shader: unshaded
+      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+  - type: Icon
+    sprite: _Goobstation/Structures/Wallmounts/guest_pass_terminal.rsi
+    state: terminal
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: GuestPassTerminal
+    accessGroups:
+    - Cargo
+    - Command
+    - Engineering
+    - General
+    - Medical
+    - Research
+    - Security
+    - Service
+  - type: ItemSlots
+    slots:
+      GuestPassTerminal-id:
+        name: guest-pass-terminal-id-slot
+        ejectSound: /Audio/Machines/id_swipe.ogg
+        insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+        ejectOnBreak: true
+        swap: false
+        whitelist:
+          components:
+          - IdCard
+        blacklist:
+          components:
+          - GuestPass
+  - type: ContainerContainer
+    containers:
+      GuestPassTerminal-id: !type:ContainerSlot
+  - type: ActivatableUIRequiresPower
+  - type: ActivatableUI
+    key: enum.GuestPassTerminalUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.GuestPassTerminalUiKey.Key:
+        type: GuestPassTerminalBoundUserInterface
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+      - !type:EmptyAllContainersBehaviour
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

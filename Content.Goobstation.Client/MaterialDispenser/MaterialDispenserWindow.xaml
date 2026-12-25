@@ -1,0 +1,18 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+                      Title="{Loc 'material-dispenser-title'}"
+                      MinSize="520 380"
+                      SetSize="560 460">
+    <BoxContainer Orientation="Vertical" Margin="10" VerticalExpand="True">
+        <Label Name="UnlinkedLabel" Text="{Loc 'material-dispenser-unlinked'}" StyleClasses="LabelSubText" Visible="False"/>
+        <Label Name="EmptyLabel" Text="{Loc 'material-dispenser-empty'}" StyleClasses="LabelSubText" Visible="False"/>
+        <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+            <BoxContainer Name="StockContainer" Orientation="Vertical" HorizontalExpand="True"/>
+        </ScrollContainer>
+        <PanelContainer StyleClasses="LowDivider" Margin="0 6 0 6"/>
+        <BoxContainer Orientation="Horizontal">
+            <RichTextLabel Name="CreditLabel" HorizontalExpand="True" VerticalAlignment="Center"/>
+            <Button Name="ReturnButton" Text="{Loc 'material-dispenser-return-cash'}"/>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>
