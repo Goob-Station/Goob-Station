@@ -28010,3 +28010,11 @@ Entries:
       message: Updated all maps currently in rotation, i think
   id: 3098
   time: '2026-12-25T02:30:34.0000000+00:00'
+- author: TurboTrackerss14
+  changes:
+    - type: Fix
+      message: BSO monitor implanter now correctly shows the injection text.
+    - type: Fix
+      message: VoiceMask uplink text returned.
+  id: 3099
+  time: '2026-12-25T02:31:23.0000000+00:00'
