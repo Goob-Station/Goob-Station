@@ -28046,3 +28046,15 @@ Entries:
       message: Fixed food processors and autoclaves appearing below tables.
   id: 3102
   time: '2026-12-25T03:59:44.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: Nerfed blood stains from dragging bodies
+    - type: Tweak
+      message: >-
+        Blood spurts are based off of bloodstream size (no massive blood sprays
+        from mice anymore)
+    - type: Fix
+      message: Fixed salvage points
+  id: 3103
+  time: '2026-12-25T05:16:53.0000000+00:00'
