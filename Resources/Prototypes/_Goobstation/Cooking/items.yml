@@ -106,6 +106,8 @@
   name: moldy mess
   description: It was food once. Now it's mostly fur.
   components:
+  - type: FoodMold
+    enabled: false
   - type: Sprite
     state: badrecipe
     color: "#8FA35A"
