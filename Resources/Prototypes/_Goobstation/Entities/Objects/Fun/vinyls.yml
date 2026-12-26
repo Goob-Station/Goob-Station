@@ -1154,6 +1154,17 @@
     sprite: _Goobstation/Objects/Misc/RadioStation/vinyls.rsi
     state: broken-vinyl-disk
 
+- type: entity
+  name: vinyl disk : Jeffersons Way
+  id: VinylDiskJeffersonsWay
+  parent: BaseVinylDisk
+  components:
+  - type: Sprite
+    state: blue-vinyl-disk
+  - type: Vinyl
+    song:
+      path: /Audio/_Goobstation/RadioStation/music/JeffersonsWay.ogg
+
 # Sleeves
 
 - type: entity
