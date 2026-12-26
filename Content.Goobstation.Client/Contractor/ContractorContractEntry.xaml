@@ -1,0 +1,37 @@
+<PanelContainer xmlns="https://spacestation14.io"
+                xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+                HorizontalExpand="True">
+    <PanelContainer.PanelOverride>
+        <gfx:StyleBoxFlat BackgroundColor="#24161A" BorderColor="#4A1A20" BorderThickness="1"/>
+    </PanelContainer.PanelOverride>
+    <BoxContainer Orientation="Vertical" Margin="10 6 10 8">
+        <BoxContainer Orientation="Horizontal">
+            <Label Name="TargetLabel" StyleClasses="LabelHeading" HorizontalExpand="True" ClipText="True" MouseFilter="Pass"/>
+            <Label Name="StatusLabel" Margin="8 0 0 0"/>
+        </BoxContainer>
+        <Label Name="JobLabel" StyleClasses="LabelSubText"/>
+        <RichTextLabel Name="ReasonLabel" HorizontalExpand="True" Margin="0 4 0 0"/>
+        <Label Name="ZoneLabel" Margin="0 6 0 0" ClipText="True" Visible="False"/>
+        <RichTextLabel Name="PenaltyLabel" HorizontalExpand="True" Margin="0 4 0 0" Visible="False"/>
+        <BoxContainer Name="ZonesContainer"
+                      Orientation="Vertical"
+                      SeparationOverride="4"
+                      Margin="0 6 0 0"
+                      Visible="False"/>
+        <BoxContainer Name="ExtractionContainer" Orientation="Vertical" Margin="0 6 0 0" Visible="False">
+            <Label Name="DistanceLabel" StyleClasses="LabelSubText"/>
+            <RichTextLabel Name="ExtractionLabel" HorizontalExpand="True" Margin="0 4 0 6"/>
+            <Button Name="ExtractButton"
+                    Text="{Loc 'contractor-hub-ui-extract'}"
+                    StyleClasses="negative"
+                    HorizontalExpand="True"/>
+        </BoxContainer>
+        <controls:ConfirmButton Name="AbandonButton"
+                                Text="{Loc 'contractor-hub-ui-abandon'}"
+                                StyleClasses="negative"
+                                HorizontalAlignment="Right"
+                                Margin="0 6 0 0"
+                                Visible="False"/>
+    </BoxContainer>
+</PanelContainer>

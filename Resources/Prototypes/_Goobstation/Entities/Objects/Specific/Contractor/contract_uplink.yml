@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: [ BaseItem, BaseSyndicateContraband ]
+  id: ContractorContractUplink
+  name: contractor contract uplink
+  description: A Syndicate terminal that offers kidnapping contracts and tracks the reputation of its owner.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Devices/contractoruplink.rsi
+    layers:
+    - state: icon
+      scale: 0.75, 0.75
+    - state: contracts
+      scale: 0.75, 0.75
+  - type: Item
+    size: Small
+  - type: UserInterface
+    interfaces:
+      enum.ContractorHubUiKey.Key:
+        type: ContractorHubBoundUserInterface
+  - type: ActivatableUI
+    key: enum.ContractorHubUiKey.Key
+    inHandsOnly: true
+    requireActiveHand: false
+    blockSpectators: true
+  - type: Store
+    currencyWhitelist:
+    - ContractorReputation
+    balance:
+      ContractorReputation: 0
+  - type: ContractorHub
+    targetFilters:
+    - !type:JobMindFilter
+      job: Captain
