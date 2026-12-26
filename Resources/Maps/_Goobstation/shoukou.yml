@@ -4,7 +4,7 @@ meta:
   engineVersion: 297.0.4
   forkId: ""
   forkVersion: ""
-  time: 12/26/2026 01:29:52
+  time: 12/26/2026 18:31:56
   entityCount: 15207
 maps:
 - 1
@@ -2920,15 +2920,15 @@ entities:
         - temperature: 293.15
           volume: 2500
           moles:
+            Plasma: 6666.982
+        - temperature: 293.15
+          volume: 2500
+          moles:
             Nitrogen: 6666.982
         - temperature: 293.15
           volume: 2500
           moles:
             Oxygen: 6666.982
-        - temperature: 293.15
-          volume: 2500
-          moles:
-            Plasma: 6666.982
         tiles:
           -4,-4:
             0: 65262
@@ -3589,7 +3589,7 @@ entities:
             0: 40960
             3: 17
             2: 20480
-            6: 68
+            4: 68
           -13,-13:
             0: 65520
           -11,-15:
@@ -3598,11 +3598,11 @@ entities:
             3: 17
             2: 20480
             0: 40960
-            4: 68
+            5: 68
           -10,-15:
             2: 53143
           -10,-14:
-            5: 17
+            6: 17
             2: 23756
             0: 8192
           -10,-16:
@@ -3658,7 +3658,7 @@ entities:
           -15,-9:
             0: 14
             3: 57568
-            4: 3584
+            5: 3584
           -15,-8:
             0: 61678
           -14,-11:
@@ -37310,11 +37310,6 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: -24.5,-0.5
-  - uid: 5095
-    components:
-    - type: Transform
-      parent: 2
-      pos: -5.5,-34.5
   - uid: 5109
     components:
     - type: Transform
@@ -39704,6 +39699,12 @@ entities:
       pos: 6.5,-19.5
 - proto: DisposalYJunction
   entities:
+  - uid: 5095
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -5.5,-34.5
   - uid: 5098
     components:
     - type: Transform
