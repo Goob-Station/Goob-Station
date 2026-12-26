@@ -51,15 +51,18 @@ public sealed partial class GlobalSiloSystem : EntitySystem
 
     public int GetSheetVolume(ProtoId<MaterialPrototype> material)
     {
-        if (!_proto.TryIndex(material, out var proto)
-            || proto.StackEntity is not { } stack
-            || !_proto.TryIndex(stack, out var stackProto)
-            || !stackProto.TryComp<PhysicalCompositionComponent>(out var composition, _factory)
-            || !composition.MaterialComposition.TryGetValue(material, out var volume)
-            || volume <= 0)
-            return DefaultSheetVolume;
+        return TryGetSheetVolume(material, out var volume) ? volume : DefaultSheetVolume;
+    }
 
-        return volume;
+    private bool TryGetSheetVolume(ProtoId<MaterialPrototype> material, out int volume)
+    {
+        volume = 0;
+        return _proto.TryIndex(material, out var proto)
+               && proto.StackEntity is { } stack
+               && _proto.TryIndex(stack, out var stackProto)
+               && stackProto.TryComp<PhysicalCompositionComponent>(out var composition, _factory)
+               && composition.MaterialComposition.TryGetValue(material, out volume)
+               && volume > 0;
     }
 
     public int GetPrice(Entity<GlobalSiloComponent> silo, ProtoId<MaterialPrototype> material)
@@ -95,7 +98,10 @@ public sealed partial class GlobalSiloSystem : EntitySystem
         var stock = new List<MaterialStockEntry>();
         foreach (var (material, amount) in silo.Comp2.Storage)
         {
-            var sheets = amount / GetSheetVolume(material);
+            if (!TryGetSheetVolume(material, out var volume))
+                continue;
+
+            var sheets = amount / volume;
             if (sheets <= 0)
                 continue;
 
@@ -147,7 +153,9 @@ public sealed partial class GlobalSiloSystem : EntitySystem
             return;
         }
 
-        var volume = GetSheetVolume(args.Material);
+        if (!TryGetSheetVolume(args.Material, out var volume))
+            return;
+
         var sheets = Math.Min(args.Sheets, storage.Storage.GetValueOrDefault(args.Material) / volume);
         if (sheets <= 0)
             return;
@@ -201,10 +209,10 @@ public sealed partial class GlobalSiloSystem : EntitySystem
 
     private void OnBuy(Entity<MaterialDispenserComponent> ent, ref MaterialDispenserBuyMessage args)
     {
-        if (args.Sheets <= 0 || args.Sheets > ent.Comp.MaxSheets || FindSilo(ent) is not { } silo)
+        if (args.Sheets <= 0 || args.Sheets > ent.Comp.MaxSheets || FindSilo(ent) is not { } silo
+            || !TryGetSheetVolume(args.Material, out var volume))
             return;
 
-        var volume = GetSheetVolume(args.Material);
         var units = volume * args.Sheets;
         if (silo.Comp2.Storage.GetValueOrDefault(args.Material) < units)
         {
