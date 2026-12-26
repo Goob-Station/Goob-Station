@@ -712,6 +712,12 @@ public sealed partial class GoobCVars
     public static readonly CVarDef<int> SpaceWhaleSpawnDistance =
         CVarDef.Create("misc.space_whale_spawn_distance", 1965, CVar.SERVER);
 
+    /// <summary>
+    /// Whether to play the cool end credits.
+    /// </summary>
+    public static readonly CVarDef<bool> PlayMovieEndCredits =
+        CVarDef.Create("misc.play_credits", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
     #endregion
     /// <summary>
     /// Enables or disables contraband icons.
