@@ -171,11 +171,26 @@
     unequipRequireConscious: false
 
 - type: entity
-  parent: ClothingUniformJumpsuitColorGrey
+  parent: [UnsensoredClothingUniformBase, ClothingUniformFoldableBase]
   id: ClothingUniformSlasher
   name: grey jumpsuit
   description: A grey jumpsuit that smells faintly of blood.
   components:
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Uniforms/Jumpsuit/color/color.rsi
+    layers:
+    - state: icon
+      color: "#b3b3b3"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#b3b3b3"
+      right:
+      - state: inhand-right
+        color: "#b3b3b3"
+  - type: Clothing
+    sprite: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi
   - type: SelfUnremovableClothing
   - type: SelfEquipOnly
     unequipRequireConscious: false
