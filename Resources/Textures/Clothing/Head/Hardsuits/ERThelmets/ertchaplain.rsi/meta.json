@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "created by IProduceWidgets.",
+  "copyright": "created by IProduceWidgets. Anom sprite by Doop",
   "size": {
     "x": 32,
     "y": 32
@@ -35,6 +35,14 @@
     },
     {
       "name": "on-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "off-equipped-HELMET-anomalocarid",
+      "directions": 4
+    },
+    {
+      "name": "on-equipped-HELMET-anomalocarid",
       "directions": 4
     }
   ]

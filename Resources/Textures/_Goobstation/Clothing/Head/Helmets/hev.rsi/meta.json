@@ -29,6 +29,10 @@
     {
       "name": "equipped-HELMET-feroxi",
       "directions": 4
+    },
+    {
+      "name": "equipped-HELMET-anomalocarid",
+      "directions": 4
     }
   ]
 }

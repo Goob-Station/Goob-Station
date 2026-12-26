@@ -44,6 +44,14 @@
     {
       "name": "equipped-FEET-reptilian",
       "directions": 4
+    },
+    {
+      "name": "equipped-FEET-sealed-anomalocarid",
+      "directions": 4
+    },
+    {
+      "name": "equipped-FEET-anomalocarid",
+      "directions": 4
     }
   ]
 }
