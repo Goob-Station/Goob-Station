@@ -70,6 +70,8 @@
   suffix: Plastic
   description: A plastic banana.
   components:
+  - type: FoodMold # Goob
+    enabled: false
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/banana.rsi
   - type: FlavorProfile
