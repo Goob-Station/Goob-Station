@@ -122,6 +122,9 @@
         canReact: false
   - type: Tag # Goobstation
     tags:
+    - Sheet
+    - ConstructionMaterial
+    - DroneUsable # Goobstation
     - SheetPlasma # Goobstation
 
 - type: entity

@@ -20,9 +20,9 @@ At which point then you can close the incision with a Cautery.
 This surgery performs best the more damaged your patient is, especially if they are still alive. And allows you to bring otherwise unrecoverable
 patients, such as the dumb Technical Assistant that just walked into the burn chamber.
 
-## Debride Infected Tissue
+## Debride Necrotic Tissue
 
-Debridement cuts infected tissue out of a body part. It will clear an infection at any stage, and it's the only way to treat one that has gone necrotic.
+Debridement cuts dead tissue out of a body part. It's only available once an infection has gone necrotic, and it's the only way to treat one that has. Use medicine for anything earlier.
 
 <Box>
 <GuideEntityEmbed Entity="Scalpel" Caption="scalpel"/>

@@ -28077,3 +28077,33 @@ Entries:
       message: Added the bongle. Which side are you on?
   id: 3105
   time: '2026-12-25T22:07:47.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: >-
+        Slightly increased chances of getting wound infections, specifically
+        during non-sterile surgery
+    - type: Tweak
+      message: >-
+        You can only surgically clear necrotic tissue now, you have to use
+        spaceacillin to cure infections otherwise.
+    - type: Fix
+      message: Fixed surgery? Hopefully actually this time?
+    - type: Fix
+      message: >-
+        Fixed material silo not taking plasma and some other non-sheet
+        materials.
+    - type: Fix
+      message: >-
+        Fixed lots of random shit like cloth, clothes, spesos, soap, etc
+        rotting.
+  id: 3106
+  time: '2026-12-25T23:12:40.0000000+00:00'
+- author: OnsenCapy
+  changes:
+    - type: Add
+      message: >-
+        Changed the sprites of the bulletproof vest and security helmet to
+        better match the color pallet of the current security gear.
+  id: 3107
+  time: '2026-12-25T23:48:19.0000000+00:00'
