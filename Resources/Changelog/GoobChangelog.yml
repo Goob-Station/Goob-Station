@@ -28107,3 +28107,13 @@ Entries:
         better match the color pallet of the current security gear.
   id: 3107
   time: '2026-12-25T23:48:19.0000000+00:00'
+- author: mrs
+  changes:
+    - type: Add
+      message: >-
+        Shoukou: ATMs, autoclaves, material dispensers, cooking appliances,
+        showers, washing machines, ticket terminals, and guest pass terminals.
+    - type: Remove
+      message: 'Shoukou: The ore silo, it''s over.'
+  id: 3108
+  time: '2026-12-26T21:55:16.0000000+00:00'
