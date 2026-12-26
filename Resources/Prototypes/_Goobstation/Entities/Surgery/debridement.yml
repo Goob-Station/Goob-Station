@@ -1,26 +1,25 @@
 - type: entity
   parent: BasePartSurgery
   id: SurgeryDebridement
-  name: Debride Infected Tissue
+  name: Debride Necrotic Tissue
   components:
   - type: Surgery
     steps:
     - SurgeryStepCarefulIncisionScalpel
     - SurgeryStepDebride
     - SurgeryStepSealTendWound
-  - type: SurgeryPartComponentCondition
-    inverse: false
-    components:
-    - type: SiteInfection
+  - type: SurgeryNecroticCondition
 
 - type: entity
   parent: SurgeryStepBase
   id: SurgeryStepDebride
-  name: Cut away the infected tissue
+  name: Cut away the necrotic tissue
   components:
   - type: SurgeryStep
     tool:
     - type: Scalpel
+    add:
+    - type: DebridedTissue
     duration: 5
   - type: Sprite
     sprite: _Shitmed/Objects/Specific/Medical/Surgery/scalpel.rsi
