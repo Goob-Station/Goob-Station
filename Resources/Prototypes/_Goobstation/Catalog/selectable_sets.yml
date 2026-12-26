@@ -480,7 +480,7 @@
 
 - type: selectableSet
   id: KravMagGloves
-  name: krav-maga-gloves-selector
+  name: krav-maga-gloves-selector-name
   description: krav-maga-gloves-selector-description
   sprite:
     sprite: _Goobstation/Clothing/Hands/Gloves/kravgloves.rsi
@@ -490,7 +490,7 @@
 
 - type: selectableSet
   id: KravMagaEnvirogloves
-  name: krav-maga-envirogloves-selector
+  name: krav-maga-envirogloves-selector-name
   description: krav-maga-envirogloves-selector-description
   sprite:
     sprite: _Goobstation/Clothing/Hands/Gloves/kravenvirogloves.rsi

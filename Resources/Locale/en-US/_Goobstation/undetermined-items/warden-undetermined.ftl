@@ -4,5 +4,5 @@ krav-maga-gloves-selector-description =
 
 krav-maga-envirogloves-selector-name = Krav Maga Envirogloves
 krav-maga-envirogloves-selector-description =
-    hese gloves can teach you to perform Krav Maga using nanochips for as long as you're wearing them. Now available to Plasmamen!
+    These gloves can teach you to perform Krav Maga using nanochips for as long as you're wearing them. Now available to Plasmamen!
 
