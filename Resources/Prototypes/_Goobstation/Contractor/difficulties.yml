@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Quiet places that are rarely visited.
+- type: contractorDifficulty
+  id: ContractorEasy
+  name: contractor-difficulty-easy
+  order: 0
+  totalReward: 100
+  beacons:
+  - DefaultStationBeaconChapel
+  - DefaultStationBeaconDisposals
+  - DefaultStationBeaconDockingArm
+  - DefaultStationBeaconEscapePod
+  - DefaultStationBeaconEscapePodE
+  - DefaultStationBeaconEscapePodN
+  - DefaultStationBeaconEscapePodNE
+  - DefaultStationBeaconEscapePodNW
+  - DefaultStationBeaconEscapePodS
+  - DefaultStationBeaconEscapePodSE
+  - DefaultStationBeaconEscapePodSW
+  - DefaultStationBeaconEscapePodW
+  - DefaultStationBeaconJanitorsCloset
+  - DefaultStationBeaconLibrary
+  - DefaultStationBeaconMorgue
+  - DefaultStationBeaconPsychology
+  - DefaultStationBeaconSolars
+  - DefaultStationBeaconSolarsE
+  - DefaultStationBeaconSolarsN
+  - DefaultStationBeaconSolarsNE
+  - DefaultStationBeaconSolarsNW
+  - DefaultStationBeaconSolarsS
+  - DefaultStationBeaconSolarsSE
+  - DefaultStationBeaconSolarsSW
+  - DefaultStationBeaconSolarsW
+  - DefaultStationBeaconTheater
+  - DefaultStationBeaconToolRoom
+
+# Public places and departments with free access or little staff.
+- type: contractorDifficulty
+  id: ContractorMedium
+  name: contractor-difficulty-medium
+  order: 1
+  totalReward: 150
+  beacons:
+  - DefaultStationBeaconAME
+  - DefaultStationBeaconAnomalyGenerator
+  - DefaultStationBeaconArrivals
+  - DefaultStationBeaconArtifactLab
+  - DefaultStationBeaconAtmospherics
+  - DefaultStationBeaconBotany
+  - DefaultStationBeaconCargoBay
+  - DefaultStationBeaconCargoReception
+  - DefaultStationBeaconCourtroom
+  - DefaultStationBeaconCryosleep
+  - DefaultStationBeaconDorms
+  - DefaultStationBeaconEngineering
+  - DefaultStationBeaconEvac
+  - DefaultStationBeaconLawOffice
+  - DefaultStationBeaconPowerBank
+  - DefaultStationBeaconReporter
+  - DefaultStationBeaconSalvage
+  - DefaultStationBeaconScience
+  - DefaultStationBeaconSecurityCheckpoint
+  - DefaultStationBeaconService
+  - DefaultStationBeaconSingularity
+  - DefaultStationBeaconSupply
+  - DefaultStationBeaconTEG
+
+# Crowded or restricted places. The bridge, the brig, the armory, the vault and the AI core
+# are left out on purpose: extraction there is close to impossible.
+- type: contractorDifficulty
+  id: ContractorHard
+  name: contractor-difficulty-hard
+  order: 2
+  totalReward: 200
+  beacons:
+  - DefaultStationBeaconAISatellite
+  - DefaultStationBeaconBar
+  - DefaultStationBeaconCERoom
+  - DefaultStationBeaconChemistry
+  - DefaultStationBeaconCMORoom
+  - DefaultStationBeaconCryonics
+  - DefaultStationBeaconDetectiveRoom
+  - DefaultStationBeaconEVAStorage
+  - DefaultStationBeaconGateway
+  - DefaultStationBeaconGravGen
+  - DefaultStationBeaconHOPOffice
+  - DefaultStationBeaconKitchen
+  - DefaultStationBeaconMedbay
+  - DefaultStationBeaconMedical
+  - DefaultStationBeaconQMRoom
+  - DefaultStationBeaconRDRoom
+  - DefaultStationBeaconRND
+  - DefaultStationBeaconRobotics
+  - DefaultStationBeaconServerRoom
+  - DefaultStationBeaconSurgery
+  - DefaultStationBeaconTechVault
+  - DefaultStationBeaconTelecoms
