@@ -7,6 +7,7 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Popups;
 using Content.Shared.Roles.Components;
 using Content.Shared.Store.Components;
+using Robust.Shared.Map;
 
 namespace Content.Goobstation.Server.Contractor.Systems;
 
@@ -20,6 +21,8 @@ public sealed partial class ContractorHubSystem
                 subs.Event<ContractorHubRequestUpdateMessage>(OnRequestUpdate);
                 subs.Event<ContractorHubAcceptMessage>(OnAccept);
                 subs.Event<ContractorHubAbandonMessage>(OnAbandon);
+                subs.Event<ContractorHubExtractMessage>(OnExtract);
+                subs.Event<ContractorHubClaimMessage>(OnClaim);
             });
     }
 
@@ -70,6 +73,18 @@ public sealed partial class ContractorHubSystem
         }
 
         SendContracts(ent, args.Actor);
+    }
+
+    private void OnExtract(Entity<ContractorHubComponent> ent, ref ContractorHubExtractMessage args)
+    {
+        if (IsOwner(ent, args.Actor))
+            TryCallExtraction(ent.AsNullable(), args.Actor);
+    }
+
+    private void OnClaim(Entity<ContractorHubComponent> ent, ref ContractorHubClaimMessage args)
+    {
+        if (IsOwner(ent, args.Actor))
+            ClaimTelecrystals(ent, args.Actor);
     }
 
     /// <summary>
@@ -132,6 +147,35 @@ public sealed partial class ContractorHubSystem
         return new ContractorHubUpdateMessage(contracts,
             ent.Comp.MaxContracts,
             ent.Comp.UnclaimedTelecrystals,
-            reputation);
+            reputation,
+            GetExtractionInfo(ent));
+    }
+
+    private ContractorExtractionInfo? GetExtractionInfo(Entity<ContractorHubComponent> ent)
+    {
+        if (!TryGetActiveContract(ent.AsNullable(), out var contract)
+            || contract.ChosenDifficulty is not { } difficulty)
+            return null;
+
+        var phase = ContractorExtractionPhase.None;
+        var phaseEndTime = TimeSpan.Zero;
+
+        if (TryComp<ContractorFlareComponent>(ent.Comp.Extraction, out var flare))
+        {
+            phase = ContractorExtractionPhase.Flare;
+            phaseEndTime = flare.OpenTime;
+        }
+        else if (ent.Comp.Extraction != null)
+        {
+            phase = ContractorExtractionPhase.Portal;
+            phaseEndTime = ent.Comp.ExtractionEndTime;
+        }
+
+        // The grid with the zone could have been destroyed.
+        var zone = contract.Zones[difficulty].Coordinates;
+        return new ContractorExtractionInfo(phase,
+            phaseEndTime,
+            zone.IsValid(EntityManager) ? GetNetCoordinates(zone) : NetCoordinates.Invalid,
+            ent.Comp.ExtractionRange);
     }
 }

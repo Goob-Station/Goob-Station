@@ -5,6 +5,7 @@ using Content.Goobstation.Shared.Contractor;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mind.Filters;
 using Content.Shared.Store;
+using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
@@ -126,4 +127,52 @@ public sealed partial class ContractorHubComponent : Component
     /// </summary>
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan NextTargetCheck;
+
+    /// <summary>
+    /// How long it takes to send the extraction signal.
+    /// </summary>
+    [DataField]
+    public TimeSpan ExtractionCallDelay = TimeSpan.FromSeconds(5);
+
+    /// <summary>
+    /// How much time the contractor has to deliver the target once the flare is lit.
+    /// </summary>
+    [DataField]
+    public TimeSpan ExtractionDuration = TimeSpan.FromMinutes(5);
+
+    /// <summary>
+    /// The flare that marks the place for the portal.
+    /// </summary>
+    [DataField]
+    public EntProtoId Flare = "ContractorExtractionFlare";
+
+    /// <summary>
+    /// The flare or the portal of the current extraction.
+    /// </summary>
+    [DataField]
+    public EntityUid? Extraction;
+
+    /// <summary>
+    /// When the current extraction ends and the portal closes.
+    /// </summary>
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan ExtractionEndTime;
+
+    /// <summary>
+    /// Played to the contractor on good news.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier ConfirmSound = new SoundPathSpecifier("/Audio/Machines/high_tech_confirm.ogg");
+
+    /// <summary>
+    /// Played to the contractor on bad news.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier DenySound = new SoundPathSpecifier("/Audio/Machines/custom_deny.ogg");
+
+    /// <summary>
+    /// Played to the contractor when they claim the telecrystals.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier ClaimSound = new SoundPathSpecifier("/Audio/Effects/kaching.ogg");
 }

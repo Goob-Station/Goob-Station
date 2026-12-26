@@ -25,10 +25,21 @@ public sealed partial class ContractorHubWindow : FancyWindow
     /// </summary>
     public event Action<int>? OnAbandon;
 
+    /// <summary>
+    /// Raised when the contractor calls for an extraction.
+    /// </summary>
+    public event Action? OnExtract;
+
+    /// <summary>
+    /// Raised when the contractor takes the earned telecrystals.
+    /// </summary>
+    public event Action? OnClaim;
+
     public ContractorHubWindow()
     {
         RobustXamlLoader.Load(this);
 
+        ClaimButton.OnPressed += _ => OnClaim?.Invoke();
         ShowNotice(Loc.GetString("contractor-hub-ui-connecting"));
     }
 
@@ -52,6 +63,7 @@ public sealed partial class ContractorHubWindow : FancyWindow
         var hasActive = state.Contracts.Any(c => c.Status == ContractorContractStatus.Active);
 
         TelecrystalsLabel.Text = state.UnclaimedTelecrystals.ToString();
+        ClaimButton.Visible = state.UnclaimedTelecrystals > 0;
         ReputationLabel.Text = state.Reputation.ToString();
         CompletedLabel.Text = Loc.GetString("contractor-hub-ui-completed-count",
             ("completed", completed),
@@ -60,9 +72,11 @@ public sealed partial class ContractorHubWindow : FancyWindow
         ContractsContainer.RemoveAllChildren();
         foreach (var contract in state.Contracts.OrderBy(c => c.Status))
         {
-            var entry = new ContractorContractEntry(contract, !hasActive);
+            var extraction = contract.Status == ContractorContractStatus.Active ? state.Extraction : null;
+            var entry = new ContractorContractEntry(contract, extraction, !hasActive);
             entry.OnAccept += difficulty => OnAccept?.Invoke(contract.Id, difficulty);
             entry.OnAbandon += () => OnAbandon?.Invoke(contract.Id);
+            entry.OnExtract += () => OnExtract?.Invoke();
             ContractsContainer.AddChild(entry);
         }
 

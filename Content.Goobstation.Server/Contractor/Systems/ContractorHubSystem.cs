@@ -53,6 +53,7 @@ public sealed partial class ContractorHubSystem : EntitySystem
         base.Initialize();
 
         InitializeUi();
+        InitializeExtraction();
     }
 
     public override void Update(float frameTime)
@@ -62,12 +63,17 @@ public sealed partial class ContractorHubSystem : EntitySystem
         var query = EntityQueryEnumerator<ContractorHubComponent>();
         while (query.MoveNext(out var uid, out var hub))
         {
+            CheckExtraction((uid, hub));
+
             if (hub.OwnerMind == null || _timing.CurTime < hub.NextTargetCheck)
                 continue;
 
             hub.NextTargetCheck = _timing.CurTime + hub.TargetCheckDelay;
             CheckTargets((uid, hub));
         }
+
+        UpdateFlares();
+        UpdatePortals();
     }
 
     /// <summary>
@@ -128,6 +134,7 @@ public sealed partial class ContractorHubSystem : EntitySystem
             return false;
 
         contract.Status = ContractorContractStatus.Failed;
+        StopExtraction((ent, ent.Comp));
         UpdateUi((ent, ent.Comp));
         return true;
     }
@@ -149,6 +156,7 @@ public sealed partial class ContractorHubSystem : EntitySystem
         if (targetDead)
             reward = (int) MathF.Ceiling(reward * ent.Comp.DeadTargetMultiplier);
 
+        StopExtraction((ent, ent.Comp));
         contract.Status = ContractorContractStatus.Completed;
         contract.TargetExtractedDead = targetDead;
         ent.Comp.UnclaimedTelecrystals += reward;
@@ -178,6 +186,18 @@ public sealed partial class ContractorHubSystem : EntitySystem
 
         contract = ent.Comp.Contracts.FirstOrDefault(c => c.Status == ContractorContractStatus.Active);
         return contract != null;
+    }
+
+    /// <summary>
+    /// Whether the contractor completed the full set of contracts. A failed one spoils the record for good.
+    /// </summary>
+    /// <param name="ent">The hub.</param>
+    [PublicAPI]
+    public bool HasCompletedAllContracts(Entity<ContractorHubComponent?> ent)
+    {
+        return Resolve(ent, ref ent.Comp, false)
+               && ent.Comp.Contracts.Count >= ent.Comp.MaxContracts
+               && ent.Comp.Contracts.All(contract => contract.Status == ContractorContractStatus.Completed);
     }
 
     /// <summary>
@@ -291,6 +311,8 @@ public sealed partial class ContractorHubSystem : EntitySystem
 
             if (contract.Status == ContractorContractStatus.Active)
             {
+                StopExtraction(ent);
+
                 // Cryostorage keeps the body, so the target was not just someone who left the round.
                 var destroyed = TerminatingOrDeleted(contract.TargetBody);
                 if (destroyed)

@@ -19,6 +19,8 @@ public sealed class ContractorHubBoundUserInterface(EntityUid owner, Enum uiKey)
         _window = this.CreateWindow<ContractorHubWindow>();
         _window.OnAccept += (id, difficulty) => SendMessage(new ContractorHubAcceptMessage(id, difficulty));
         _window.OnAbandon += id => SendMessage(new ContractorHubAbandonMessage(id));
+        _window.OnExtract += () => SendMessage(new ContractorHubExtractMessage());
+        _window.OnClaim += () => SendMessage(new ContractorHubClaimMessage());
 
         // Has to be predicted: a regular message is handled before the input that opens the interface and gets dropped.
         SendPredictedMessage(new ContractorHubRequestUpdateMessage());

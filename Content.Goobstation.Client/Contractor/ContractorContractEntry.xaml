@@ -19,6 +19,14 @@
                       SeparationOverride="4"
                       Margin="0 6 0 0"
                       Visible="False"/>
+        <BoxContainer Name="ExtractionContainer" Orientation="Vertical" Margin="0 6 0 0" Visible="False">
+            <Label Name="DistanceLabel" StyleClasses="LabelSubText"/>
+            <RichTextLabel Name="ExtractionLabel" HorizontalExpand="True" Margin="0 4 0 6"/>
+            <Button Name="ExtractButton"
+                    Text="{Loc 'contractor-hub-ui-extract'}"
+                    StyleClasses="negative"
+                    HorizontalExpand="True"/>
+        </BoxContainer>
         <controls:ConfirmButton Name="AbandonButton"
                                 Text="{Loc 'contractor-hub-ui-abandon'}"
                                 StyleClasses="negative"

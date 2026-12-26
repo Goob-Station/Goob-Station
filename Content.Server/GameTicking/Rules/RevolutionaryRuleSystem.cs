@@ -43,6 +43,7 @@ using Content.Server.Chat.Systems;
 using Content.Shared._EinsteinEngines.Revolutionary;
 using Robust.Shared.Player;
 using Content.Goobstation.Shared.Changeling.Components;
+using Content.Goobstation.Common.Contractor;
 using Content.Goobstation.Common.Conversion;
 using Content.Shared._EinsteinEngines.Revolutionary.Components;
 
@@ -409,7 +410,8 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
                     continue;
                 }
 
-                if (checkOffStation && _stationSystem.GetOwningStation(entity) == null && !_emergencyShuttle.EmergencyShuttleArrived)
+                if (checkOffStation && _stationSystem.GetOwningStation(entity) == null && !_emergencyShuttle.EmergencyShuttleArrived
+                    && !HasComp<ContractorPrisonerComponent>(entity)) // Goobstation - kidnapped heads come back in a few minutes
                 {
                     gone++;
                     continue;

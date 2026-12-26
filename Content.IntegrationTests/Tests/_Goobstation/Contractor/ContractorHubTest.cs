@@ -332,6 +332,7 @@ public sealed class ContractorHubTest
             Assert.That(hub.Station, Is.Null);
             Assert.That(hub.Contracts, Is.Empty);
             Assert.That(hub.SpareRewards, Has.Count.EqualTo(hub.MaxContracts));
+            Assert.That(hubs.HasCompletedAllContracts(setup.Hub), Is.False);
 
             SpawnCrew(entMan, setup.Center, "Passenger");
         });

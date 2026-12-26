@@ -14,7 +14,14 @@
                 <Label Text="{Loc 'contractor-hub-ui-telecrystals'}" StyleClasses="LabelSubText" HorizontalExpand="True"/>
                 <Label Text="{Loc 'contractor-hub-ui-reputation'}" StyleClasses="LabelSubText" HorizontalExpand="True"/>
                 <Label Text="{Loc 'contractor-hub-ui-completed'}" StyleClasses="LabelSubText" HorizontalExpand="True"/>
-                <Label Name="TelecrystalsLabel" StyleClasses="LabelHeading"/>
+                <BoxContainer Orientation="Horizontal">
+                    <Label Name="TelecrystalsLabel" StyleClasses="LabelHeading"/>
+                    <Button Name="ClaimButton"
+                            Text="{Loc 'contractor-hub-ui-claim'}"
+                            StyleClasses="negative"
+                            Margin="8 0 0 0"
+                            Visible="False"/>
+                </BoxContainer>
                 <Label Name="ReputationLabel" StyleClasses="LabelHeading"/>
                 <Label Name="CompletedLabel" StyleClasses="LabelHeading"/>
             </GridContainer>
