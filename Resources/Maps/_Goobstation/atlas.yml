@@ -4,8 +4,8 @@ meta:
   engineVersion: 297.0.4
   forkId: ""
   forkVersion: ""
-  time: 12/26/2026 16:13:18
-  entityCount: 9592
+  time: 12/26/2026 16:21:51
+  entityCount: 9594
 maps:
 - 1
 grids:
@@ -4610,7 +4610,7 @@ entities:
       pos: -32.5,-2.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -147800.94
+      secondsUntilStateChange: -147886.69
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -4645,7 +4645,7 @@ entities:
       pos: 27.5,18.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -75511.55
+      secondsUntilStateChange: -75597.3
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -4885,7 +4885,7 @@ entities:
       pos: 6.5,29.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -26316.258
+      secondsUntilStateChange: -26402.006
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -7120,6 +7120,11 @@ entities:
     - type: Transform
       parent: 2
       pos: 15.5,-0.5
+  - uid: 9594
+    components:
+    - type: Transform
+      parent: 2
+      pos: 5.5,25.5
 - proto: Autolathe
   entities:
   - uid: 3456
@@ -52286,6 +52291,12 @@ entities:
     - type: Transform
       parent: 2
       pos: 6.5,25.5
+  - uid: 9593
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -29.5,-14.5
 - proto: SlimeGrinder
   entities:
   - uid: 3524
