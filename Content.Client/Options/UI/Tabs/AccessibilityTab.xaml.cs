@@ -26,8 +26,7 @@ public sealed partial class AccessibilityTab : Control
         Control.AddOptionCheckBox(CCVars.ChatAutoFillHighlights, AutoFillHighlightsCheckBox);
         // <Goob>
         Control.AddOptionCheckBox(CCVars.ChatHighlightSound, HighlightSoundCheckBox);
-        Control.AddOptionColorSlider(CCVars.ChatHighlightsColor, HighlightsColorSlider);
-        Control.AddOptionCheckBox(TraumaCVars.PlayMovieEndCredits, MovieCreditsCheckBox);
+        Control.AddOptionCheckBox(GoobCVars.PlayMovieEndCredits, MovieCreditsCheckBox);
         // </Goob>
 
         Control.AddOptionCheckBox(CCVars.AccessibilityClientCensorNudity, CensorNudityCheckBox);

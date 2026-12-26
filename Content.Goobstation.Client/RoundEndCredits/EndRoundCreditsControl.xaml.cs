@@ -13,12 +13,12 @@ using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
-namespace Content.Trauma.Client.RoundEndCredits;
+namespace Content.Goobstation.Client.RoundEndCredits;
 
 [GenerateTypedNameReferences]
 public sealed partial class EndRoundCreditsControl : ScrollContainer
 {
-    [Dependency] private readonly IEntitySystemManager _entitySystem = default!;
+    [Dependency] private IEntitySystemManager _entitySystem = default!;
     private readonly ClientGameTicker _gameTicker;
 
     private static readonly ResPath Logo = new("/Textures/Logo/logo.png");
@@ -37,7 +37,7 @@ public sealed partial class EndRoundCreditsControl : ScrollContainer
         _gameTicker = _entitySystem.GetEntitySystem<ClientGameTicker>();
     }
 
-    public void Populate(RoundEndMessageEvent message, IResourceCache cache, IPrototypeManager proto, string shoutout, bool debug = false)
+    public void Populate(RoundEndMessageEvent message, IResourceCache cache, IPrototypeManager proto, string shoutout)
     {
 
         var stationName = "Unknown";
@@ -97,7 +97,7 @@ public sealed partial class EndRoundCreditsControl : ScrollContainer
         // Add each department
         foreach (var department in sortedDepartments)
         {
-            MainCreditVBox.AddChild(MakeDepartmentContainer(department, headerFont, playerNameFont, message.AllPlayersEndInfo, debug));
+            MainCreditVBox.AddChild(MakeDepartmentContainer(department, headerFont, playerNameFont, message.AllPlayersEndInfo));
         }
 
         var antags = proto.EnumeratePrototypes<AntagPrototype>()
@@ -169,7 +169,7 @@ public sealed partial class EndRoundCreditsControl : ScrollContainer
         return box;
     }
 
-    private BoxContainer MakeDepartmentContainer(DepartmentPrototype department, VectorFont fontHeader, VectorFont smallFont, RoundEndMessageEvent.RoundEndPlayerInfo[] players, bool debug)
+    private BoxContainer MakeDepartmentContainer(DepartmentPrototype department, VectorFont fontHeader, VectorFont smallFont, RoundEndMessageEvent.RoundEndPlayerInfo[] players)
     {
         var text = new Label
         {
@@ -203,13 +203,12 @@ public sealed partial class EndRoundCreditsControl : ScrollContainer
             if (belongsToDepartment)
                 boxH.AddChild(MakePlayerInfoBox(playerInfo, smallFont, Color.White));
 
-            if (debug)
+#if DEBUG
+            for (var i = 0; i < 35; i++)
             {
-                for (var i = 0; i < 35; i++)
-                {
-                    boxH.AddChild(MakePlayerInfoBox(playerInfo, smallFont, Color.White));
-                }
+                boxH.AddChild(MakePlayerInfoBox(playerInfo, smallFont, Color.White));
             }
+#endif
         }
 
         return boxV;

@@ -2,9 +2,9 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-<roundEndCredits:EndRoundCreditsControl
+<roundEndCredits1:EndRoundCreditsControl
     xmlns="https://spacestation14.io"
-    xmlns:roundEndCredits="clr-namespace:Content.Trauma.Client.RoundEndCredits"
+    xmlns:roundEndCredits1="clr-namespace:Content.Goobstation.Client.RoundEndCredits"
     MouseFilter="Ignore"
     ReserveScrollbarSpace="False"
     HScrollEnabled="False"
@@ -64,4 +64,4 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
     </BoxContainer>
 
-</roundEndCredits:EndRoundCreditsControl>
+</roundEndCredits1:EndRoundCreditsControl>
