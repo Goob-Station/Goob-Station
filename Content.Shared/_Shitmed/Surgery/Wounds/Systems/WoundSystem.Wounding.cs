@@ -67,8 +67,11 @@ public sealed partial class WoundSystem
 
     private void OnWoundInserted(EntityUid uid, WoundComponent comp, EntGotInsertedIntoContainerMessage args)
     {
-        if (comp.HoldingWoundable == EntityUid.Invalid)
+        if (args.Container.ID != WoundContainerId)
             return;
+
+        if (comp.HoldingWoundable == EntityUid.Invalid)
+            comp.HoldingWoundable = args.Container.Owner;
 
         var parentWoundable = Comp<WoundableComponent>(comp.HoldingWoundable);
 
@@ -100,6 +103,7 @@ public sealed partial class WoundSystem
         RaiseLocalEvent(oldHoldingWoundable, ref ev1);
 
         wound.HoldingWoundable = EntityUid.Invalid;
+        Dirty(woundEntity, wound);
 
         PredictedQueueDel(woundEntity);
     }

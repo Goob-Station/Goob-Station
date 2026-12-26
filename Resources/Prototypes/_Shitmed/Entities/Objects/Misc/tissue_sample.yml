@@ -4,6 +4,8 @@
   name: tissue sample
   description: A chunk of alien flesh, leaking a caustic goop.
   components:
+  - type: FoodMold
+    enabled: false
   - type: Sprite
     sprite: _Shitmed/Objects/Misc/tissue_sample.rsi
     state: xeno

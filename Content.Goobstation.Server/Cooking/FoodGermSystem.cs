@@ -2,6 +2,7 @@ using Content.Goobstation.Server.Contamination;
 using Content.Goobstation.Shared.Contamination;
 using Content.Goobstation.Shared.Disease;
 using Content.Goobstation.Shared.Disease.Systems;
+using Content.Shared.Body.Organ;
 using Content.Shared.Nutrition;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
@@ -24,6 +25,8 @@ public sealed partial class FoodGermSystem : EntitySystem
     [Dependency] private SharedDiseaseSystem _disease = default!;
 
     [Dependency] private EntityQuery<PlaceableSurfaceComponent> _surfaceQuery;
+    [Dependency] private EntityQuery<FoodMoldComponent> _moldQuery;
+    [Dependency] private EntityQuery<OrganComponent> _organQuery;
 
     public static readonly EntProtoId FoodPoisoning = "DiseaseFoodPoisoning";
     public static readonly EntProtoId MoldResult = "FoodMoldyMess";
@@ -101,6 +104,9 @@ public sealed partial class FoodGermSystem : EntitySystem
 
                 exposure.Exposed = true;
                 _contamination.Contaminate(uid, FloorGerms);
+                if (!CanMold(uid))
+                    RemCompDeferred<FoodFloorExposureComponent>(uid);
+
                 continue;
             }
 
@@ -112,6 +118,11 @@ public sealed partial class FoodGermSystem : EntitySystem
             _contamination.Contaminate(mold, ContaminationSystem.MaxGerms);
             QueueDel(uid);
         }
+    }
+
+    private bool CanMold(EntityUid uid)
+    {
+        return _moldQuery.TryComp(uid, out var mold) && mold.Enabled && !_organQuery.HasComp(uid);
     }
 
     private bool IsProtected(EntityUid food)
