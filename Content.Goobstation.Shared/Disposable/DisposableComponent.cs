@@ -1,4 +1,5 @@
 using Robust.Shared.GameStates;
+using Robust.Shared.Timing;
 
 namespace Content.Goobstation.Shared.Disposable;
 
@@ -13,4 +14,10 @@ public sealed partial class DisposableComponent : Component
 
     [DataField]
     public TimeSpan WornTime;
+
+    [ViewVariables]
+    public GameTick EquippedTick;
+
+    [ViewVariables]
+    public GameTick LeftHandTick;
 }
