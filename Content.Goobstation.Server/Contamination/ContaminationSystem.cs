@@ -14,7 +14,6 @@ using Content.Shared.Examine;
 using Content.Shared.Hands.Components;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Inventory;
-using Content.Shared.Inventory.Events;
 using Content.Shared.Mobs.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -293,6 +292,9 @@ public sealed partial class ContaminationSystem : EntitySystem
             return;
         }
 
+        if (amount > SterileLossThreshold)
+            RemComp<WashedHandsComponent>(mob);
+
         var comp = EnsureComp<ContaminationComponent>(mob);
         comp.HandGerms = Math.Min(MaxGerms, comp.HandGerms + amount);
         if (source != comp.Patient)
@@ -343,6 +345,7 @@ public sealed partial class ContaminationSystem : EntitySystem
             return;
         }
 
+        RemComp<WashedHandsComponent>(mob);
         var comp = EnsureComp<ContaminationComponent>(mob);
         if (comp.Patient != patient)
         {
@@ -404,6 +407,8 @@ public sealed partial class ContaminationSystem : EntitySystem
 
     public void WashHands(EntityUid mob, float fraction)
     {
+        SetHandsWashed(mob, fraction);
+
         if (!_query.TryComp(mob, out var comp))
             return;
 
@@ -445,6 +450,7 @@ public sealed partial class ContaminationSystem : EntitySystem
         if (load < StrainMin)
             return;
 
+        RemComp<WashedHandsComponent>(mob);
         var comp = EnsureComp<ContaminationComponent>(mob);
         comp.HandStrains[genotype] = Math.Min(1f, Math.Max(comp.HandStrains.GetValueOrDefault(genotype), load));
     }
@@ -573,12 +579,6 @@ public sealed partial class ContaminationSystem : EntitySystem
             AddStrain(uid, genotype, load);
     }
 
-    [SubscribeLocalEvent]
-    private void OnDisposableEquipped(Entity<DisposableComponent> ent, ref GotEquippedEvent args)
-    {
-        ent.Comp.EquippedTick = _timing.CurTick;
-    }
-
     private bool IsWrapped(EntityUid uid)
     {
         return TryComp<DisposableComponent>(uid, out var disposable)
@@ -592,7 +592,7 @@ public sealed partial class ContaminationSystem : EntitySystem
 
     private float EffectiveGerms(EntityUid uid)
     {
-        return _handsQuery.HasComp(uid) ? GetHandGerms(uid) : GetGerms(uid);
+        return _handsQuery.HasComp(uid) ? GetContactHandGerms(uid) : GetGerms(uid);
     }
 
     private float RawGerms(EntityUid uid)

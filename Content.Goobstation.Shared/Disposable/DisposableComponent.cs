@@ -17,4 +17,7 @@ public sealed partial class DisposableComponent : Component
 
     [ViewVariables]
     public GameTick EquippedTick;
+
+    [ViewVariables]
+    public GameTick LeftHandTick;
 }
