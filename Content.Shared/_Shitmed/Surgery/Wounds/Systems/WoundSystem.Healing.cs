@@ -6,7 +6,7 @@ using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Systems;
 using Content.Shared._Shitmed.Medical.Surgery.Pain.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Pain.Systems;
@@ -68,7 +68,10 @@ public sealed partial class WoundSystem
             if (!TryComp<BleedInflicterComponent>(wound, out var bleeds))
                 continue;
 
+            bleeds.BleedingAmountRaw = 0;
+            bleeds.Scaling = 0;
             bleeds.IsBleeding = false;
+            Dirty(wound, bleeds);
         }
 
         return true;
@@ -137,7 +140,7 @@ public sealed partial class WoundSystem
     public bool TryHealBleedingWounds(EntityUid woundable, float bleedStopAbility, out FixedPoint2 modifiedBleed, WoundableComponent? component = null)
     {
         modifiedBleed = FixedPoint2.Zero;
-        if (!Resolve(woundable, ref component))
+        if (!Resolve(woundable, ref component, false))
             return false;
 
         var remaining = FixedPoint2.New(-bleedStopAbility);
@@ -383,13 +386,15 @@ public sealed partial class WoundSystem
         return false;
     }
 
-    public bool HasDamageOfGroup(
+    public bool HasHealableDamageOfGroup(
         EntityUid woundable,
         string damageGroup)
     {
         foreach (var wound in GetWoundableWounds(woundable))
         {
-            if (wound.Comp.DamageGroup == damageGroup)
+            if (wound.Comp.DamageGroup == damageGroup
+                && CanHealWound(wound, out var floor, wound)
+                && wound.Comp.WoundSeverityPoint > floor)
                 return true;
         }
         return false;
@@ -450,6 +455,8 @@ public sealed partial class WoundSystem
             return false;
 
         var holdingWoundable = comp.HoldingWoundable;
+        if (!TryComp<WoundableComponent>(holdingWoundable, out var woundable))
+            return false;
 
         var ev = new WoundHealAttemptOnWoundableEvent((wound, comp));
         RaiseLocalEvent(holdingWoundable, ref ev);
@@ -457,7 +464,7 @@ public sealed partial class WoundSystem
         if (ev.Cancelled)
             return false;
 
-        var ev1 = new WoundHealAttemptEvent((holdingWoundable, Comp<WoundableComponent>(holdingWoundable)), ignoreBlockers);
+        var ev1 = new WoundHealAttemptEvent((holdingWoundable, woundable), ignoreBlockers);
         RaiseLocalEvent(wound, ref ev1);
 
         severityFloor = ev1.SeverityFloor;

@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/mob/inhands/items/food_lefthand.dmi | Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/mob/inhands/items/food_righthand.dmi | Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/obj/food/piecake.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "asdfpie"
+    },
+    {
+      "name": "bacid_pie"
+    },
+    {
+      "name": "bacid_pie_slice"
+    },
+    {
+      "name": "bearypie"
+    },
+    {
+      "name": "berrytart"
+    },
+    {
+      "name": "blackbarry_strawberries_cake_vanilla_cake"
+    },
+    {
+      "name": "blackbarry_strawberries_cake_vanilla_slice"
+    },
+    {
+      "name": "blumpkinpie"
+    },
+    {
+      "name": "blumpkinpieslice"
+    },
+    {
+      "name": "dulcedebatata"
+    },
+    {
+      "name": "dulcedebatataslice"
+    },
+    {
+      "name": "energycake",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "energycakeslice",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "frenchsilkpie"
+    },
+    {
+      "name": "frenchsilkpieslice"
+    },
+    {
+      "name": "fruitcake"
+    },
+    {
+      "name": "fruitcake_slice1"
+    },
+    {
+      "name": "holy_cake"
+    },
+    {
+      "name": "holy_cake_slice"
+    },
+    {
+      "name": "liars_cake"
+    },
+    {
+      "name": "liars_slice"
+    },
+    {
+      "name": "meatpie"
+    },
+    {
+      "name": "meatpie_slice"
+    },
+    {
+      "name": "pavlova"
+    },
+    {
+      "name": "pavlova_slice"
+    },
+    {
+      "name": "pie-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "pie-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "pineapple_cream_cake"
+    },
+    {
+      "name": "pineapple_cream_cake_slice"
+    },
+    {
+      "name": "plaincake"
+    },
+    {
+      "name": "plaincake_slice"
+    },
+    {
+      "name": "plumcake"
+    },
+    {
+      "name": "plumcakeslice"
+    },
+    {
+      "name": "pound_cake"
+    },
+    {
+      "name": "pound_cake_slice"
+    },
+    {
+      "name": "shepherds_pie"
+    },
+    {
+      "name": "shepherds_pie_slice"
+    },
+    {
+      "name": "weddingcake"
+    },
+    {
+      "name": "weddingcake_slice"
+    }
+  ]
+}

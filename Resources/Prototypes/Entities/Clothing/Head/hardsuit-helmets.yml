@@ -34,6 +34,9 @@
       head-dog:
       - state: equipped-head-light-dog
         shader: unshaded
+      head-synth: # Goob - Afterlight synths
+      - state: equipped-head-light-synth
+        shader: unshaded
   - type: Clothing
     clothingVisuals:
       head:
@@ -47,6 +50,10 @@
       head-dog:
       - state: equipped-head-dog
       - state: equipped-head-unshaded-dog
+        shader: unshaded
+      head-synth: # Goob - Afterlight synths
+      - state: equipped-head-synth
+      - state: equipped-head-unshaded-synth
         shader: unshaded
   - type: PointLight
     color: "#adffe6"
@@ -501,6 +508,19 @@
     tags:
     - CorgiWearable
     - WhitelistChameleon
+  # Goobstation, cmo helmet acts as a biohood now :D
+  - type: DiseaseProtection
+    # full prot with even a normal mask
+    incoming:
+      powerModifiers:
+        Aerial: -0.8
+      chanceMultipliers:
+        Aerial: 0.5
+    outgoing:
+      powerModifiers:
+        Aerial: -0.8
+      chanceMultipliers:
+        Aerial: 0.5
 
 #Research Director's Hardsuit
 - type: entity
@@ -959,6 +979,15 @@
   - type: PointLight
     color: "#f4ffad"
   - type: EyeProtection # goob
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+        Heat: 0.5
+        Radiation: 0.0 # Goobstation
+        Caustic: 0.5
 
 #ERT Medical Hardsuit
 - type: entity

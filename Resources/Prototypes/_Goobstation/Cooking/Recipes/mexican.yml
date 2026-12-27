@@ -1,0 +1,311 @@
+- type: mealRecipe
+  id: MealAssembleEggwrap
+  method: Assemble
+  group: Mexican
+  result: FoodEggwrap
+  time: 3
+  complexity: 3
+  solids:
+    FoodMealFriedegg: 1
+    FoodCabbage: 1
+  reagents:
+    Soysauce: 10
+
+- type: mealRecipe
+  id: MealAssembleBurrito
+  method: Assemble
+  group: Mexican
+  result: FoodBurrito
+  time: 3
+  complexity: 2
+  solids:
+    FoodTortilla: 1
+    FoodSoybeans: 2
+
+- type: mealRecipe
+  id: MealAssembleCheesyburrito
+  method: Assemble
+  group: Mexican
+  result: FoodCheesyburrito
+  time: 3
+  complexity: 3
+  solids:
+    FoodCheeseSlice: 2
+    FoodTortilla: 1
+    FoodSoybeans: 1
+
+- type: mealRecipe
+  id: MealAssembleCarneburrito
+  method: Assemble
+  group: Mexican
+  result: FoodCarneburrito
+  time: 3
+  complexity: 3
+  solids:
+    FoodTortilla: 1
+    FoodSoybeans: 1
+  groups:
+    Cutlet: 2
+
+- type: mealRecipe
+  id: MealAssembleFuegoburrito
+  method: Assemble
+  group: Mexican
+  result: FoodFuegoburrito
+  time: 3
+  complexity: 3
+  solids:
+    FoodTortilla: 1
+    FoodChillyPepper: 2
+    FoodSoybeans: 1
+
+- type: mealRecipe
+  id: MealAssembleMealNachos
+  method: Assemble
+  group: Mexican
+  result: FoodMealNachos
+  time: 3
+  complexity: 1
+  solids:
+    FoodTortilla: 1
+  reagents:
+    TableSalt: 1
+
+- type: mealRecipe
+  id: MealAssembleMealNachosCheesy
+  method: Assemble
+  group: Mexican
+  result: FoodMealNachosCheesy
+  time: 3
+  complexity: 2
+  solids:
+    FoodCheeseSlice: 1
+    FoodTortilla: 1
+  reagents:
+    TableSalt: 1
+
+- type: mealRecipe
+  id: MealAssembleMealNachosCuban
+  method: Assemble
+  group: Mexican
+  result: FoodMealNachosCuban
+  time: 3
+  complexity: 2
+  solids:
+    FoodTortilla: 1
+  groups:
+    Chili: 2
+  reagents:
+    Ketchup: 5
+
+- type: mealRecipe
+  id: MealAssembleTaco
+  method: Assemble
+  group: Mexican
+  result: FoodTaco
+  time: 3
+  complexity: 3
+  solids:
+    FoodTortilla: 1
+    FoodCheeseSlice: 1
+    FoodCabbage: 1
+  groups:
+    Cutlet: 1
+
+- type: mealRecipe
+  id: MealAssembleTacoPlain
+  method: Assemble
+  group: Mexican
+  result: FoodTacoPlain
+  time: 3
+  complexity: 2
+  solids:
+    FoodTortilla: 1
+    FoodCheeseSlice: 1
+  groups:
+    Cutlet: 1
+
+- type: mealRecipe
+  id: MealAssembleMealEnchiladas
+  method: Assemble
+  group: Mexican
+  result: FoodMealEnchiladas
+  time: 3
+  complexity: 3
+  solids:
+    FoodTortilla: 2
+  groups:
+    Cutlet: 2
+    Chili: 2
+
+- type: mealRecipe
+  id: MealAssembleChipsandsalsa
+  method: Assemble
+  group: Mexican
+  result: FoodChipsandsalsa
+  time: 3
+  complexity: 3
+  solids:
+    FoodSnackBoritos: 1
+    FoodBowlBig: 1
+  groups:
+    Chili: 1
+    Onion: 1
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssembleClassicChimichanga
+  method: Assemble
+  group: Mexican
+  result: FoodClassicChimichanga
+  time: 3
+  complexity: 3
+  solids:
+    FoodTortilla: 1
+    FoodCheeseSlice: 1
+  groups:
+    Cutlet: 2
+    Onion: 1
+
+- type: mealRecipe
+  id: MealAssembleVegetarianChimichanga
+  method: Assemble
+  group: Mexican
+  result: FoodVegetarianChimichanga
+  time: 3
+  complexity: 3
+  solids:
+    FoodTortilla: 1
+    FoodCabbage: 1
+  groups:
+    Onion: 1
+    Chili: 1
+
+- type: mealRecipe
+  id: MealAssembleClassicHardShellTaco
+  method: Assemble
+  group: Mexican
+  result: FoodClassicHardShellTaco
+  time: 3
+  complexity: 4
+  solids:
+    FoodTacoShell: 1
+    FoodCheeseSlice: 1
+    FoodCabbage: 1
+  groups:
+    Cutlet: 1
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssemblePlainHardShellTaco
+  method: Assemble
+  group: Mexican
+  result: FoodPlainHardShellTaco
+  time: 3
+  complexity: 2
+  solids:
+    FoodTacoShell: 1
+  groups:
+    Cutlet: 1
+
+- type: mealRecipe
+  id: MealAssembleRefriedBeans
+  method: Assemble
+  group: Mexican
+  result: FoodRefriedBeans
+  time: 3
+  complexity: 2
+  solids:
+    FoodBowlBig: 1
+    FoodSoybeans: 2
+  groups:
+    Onion: 1
+  reagents:
+    Water: 5
+
+- type: mealRecipe
+  id: MealAssembleSpanishRice
+  method: Assemble
+  group: Mexican
+  result: FoodSpanishRice
+  time: 3
+  complexity: 2
+  solids:
+    FoodBowlBig: 1
+    FoodRiceBoiled: 1
+  groups:
+    Tomato: 1
+  reagents:
+    TableSalt: 1
+    Blackpepper: 1
+
+- type: mealRecipe
+  id: MealAssemblePineappleSalsa
+  method: Assemble
+  group: Mexican
+  result: FoodPineappleSalsa
+  time: 3
+  complexity: 3
+  solids:
+    FoodPineappleSlice: 2
+    FoodBowlBig: 1
+  groups:
+    Tomato: 1
+    Onion: 1
+    Chili: 1
+
+- type: mealRecipe
+  id: MealAssembleGrilledBeefGyro
+  method: Assemble
+  group: Mexican
+  result: FoodGrilledBeefGyro
+  time: 3
+  complexity: 4
+  solids:
+    FoodTzatzikiSauce: 1
+    FoodPitaBread: 1
+    FoodCabbage: 1
+  groups:
+    Cutlet: 2
+    Tomato: 1
+    Onion: 1
+
+- type: mealRecipe
+  id: MealAssembleVegetarianGyro
+  method: Assemble
+  group: Mexican
+  result: FoodVegetarianGyro
+  time: 3
+  complexity: 4
+  solids:
+    FoodTzatzikiSauce: 1
+    FoodPitaBread: 1
+    FoodCucumber: 1
+    FoodCabbage: 1
+  groups:
+    Tomato: 1
+    Onion: 1
+
+- type: mealRecipe
+  id: MealAssembleTacoFish
+  method: Assemble
+  group: Mexican
+  result: FoodTacoFish
+  time: 3
+  complexity: 3
+  solids:
+    FoodTortilla: 1
+    FoodCheeseSlice: 1
+    FoodCabbage: 1
+  groups:
+    RawFish: 1
+
+- type: mealRecipe
+  id: MealGriddleTacoShell
+  method: Griddle
+  group: Mexican
+  result: FoodTacoShell
+  time: 22
+  complexity: 1
+  solids:
+    FoodTortilla: 1

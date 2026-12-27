@@ -28,7 +28,7 @@ public sealed class CurseOfByondSystem : EntitySystem
             _cfg.SetCVar(CVars.NetPredict, false);
     }
 
-    private void OnShutdown(EntityUid uid, CurseOfByondComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, CurseOfByondComponent component, ref ComponentShutdown args)
     {
         if (uid == _player.LocalEntity)
             _cfg.SetCVar(CVars.NetPredict, InitPredict);

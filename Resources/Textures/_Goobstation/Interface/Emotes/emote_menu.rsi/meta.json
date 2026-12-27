@@ -1,0 +1,98 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Made by Rouge2t7 (discord)",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "vocal"
+        },
+        {
+            "name": "general"
+        },
+        {
+            "name": "hands"
+        },
+        {
+            "name": "body"
+        },
+        {
+            "name": "face"
+        },
+        {
+            "name": "duo"
+        },
+        {
+            "name": "rps"
+        },
+        {
+            "name": "stare"
+        },
+        {
+            "name": "slap"
+        },
+        {
+            "name": "force-down"
+        },
+        {
+            "name": "shake"
+        },
+        {
+            "name": "carry"
+        },
+        {
+            "name": "hug"
+        },
+        {
+            "name": "piggyback"
+        },
+        {
+            "name": "wave"
+        },
+        {
+            "name": "fist-bump"
+        },
+        {
+            "name": "handshake"
+        },
+        {
+            "name": "rock"
+        },
+        {
+            "name": "paper"
+        },
+        {
+            "name": "scissors"
+        },
+        {
+            "name": "knock"
+        },
+        {
+            "name": "lean"
+        },
+        {
+            "name": "help-up"
+        },
+        {
+            "name": "put-to-sleep"
+        },
+        {
+            "name": "offer-item"
+        },
+        {
+            "name": "pinch-self"
+        },
+        {
+            "name": "sleep"
+        },
+        {
+            "name": "check-pulse"
+        },
+        {
+            "name": "high-five"
+        }
+    ]
+}

@@ -162,6 +162,9 @@ public sealed partial class ParticleEffectPrototype : IPrototype, IInheritingPro
     [DataField]
     public int RenderLayer { get; private set; }
 
+    [DataField]
+    public bool RandomFrame { get; private set; }
+
     /// <summary>
     /// When true, this particle effect always renders at full quality regardless of user settings.
     /// Use this ONLY for gameplay-critical particles.
@@ -298,6 +301,39 @@ public sealed partial class ParticleEffectPrototype : IPrototype, IInheritingPro
     public float InheritVelocity { get; private set; }
 
     #endregion
+    #region Height
+
+    [DataField]
+    public float HeightGravity { get; private set; }
+
+    [DataField]
+    public float StartHeight { get; private set; }
+
+    [DataField]
+    public float StartHeightVariance { get; private set; }
+
+    [DataField]
+    public float HeightSpeed { get; private set; }
+
+    [DataField]
+    public float HeightSpeedVariance { get; private set; }
+
+    [DataField]
+    public bool KillOnLand { get; private set; } = true;
+
+    [DataField]
+    public float Bounce { get; private set; }
+
+    [DataField]
+    public float GroundDrag { get; private set; } = 8f;
+
+    [DataField]
+    public float GroundShadow { get; private set; }
+
+    [DataField]
+    public bool SettleOnFloor { get; private set; }
+
+    #endregion
     #region Rotation
 
     /// <summary>
@@ -413,5 +449,14 @@ public sealed partial class ParticleEffectPrototype : IPrototype, IInheritingPro
     /// </summary>
     [DataField]
     public ProtoId<ParticleEffectPrototype>? SubEmitterOnSpawn { get; private set; }
+
+    [DataField]
+    public ProtoId<ParticleEffectPrototype>? SubEmitterOnLand { get; private set; }
+
+    [DataField]
+    public ProtoId<ParticleEffectPrototype>? SubEmitterOnBounce { get; private set; }
+
+    [DataField]
+    public bool InheritColor { get; private set; }
     #endregion
 }

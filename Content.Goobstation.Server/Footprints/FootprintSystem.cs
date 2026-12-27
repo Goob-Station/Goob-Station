@@ -3,9 +3,11 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Goobstation.Common.Footprints;
+using Content.Goobstation.Server.Stains;
+using Content.Goobstation.Shared.Stains;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Fluids;
 using Content.Shared.Fluids.Components;
 using Content.Shared.Standing;
@@ -21,15 +23,16 @@ using Robust.Shared.Configuration;
 
 namespace Content.Goobstation.Server.Footprints;
 
-public sealed class FootprintSystem : EntitySystem
+public sealed partial class FootprintSystem : EntitySystem
 {
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private readonly SharedPuddleSystem _puddle = default!;
-    [Dependency] private readonly GravitySystem _gravity = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IConfigurationManager _configuration = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
+    [Dependency] private SharedPuddleSystem _puddle = default!;
+    [Dependency] private GravitySystem _gravity = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IConfigurationManager _configuration = default!;
+    [Dependency] private StainSystem _stains = default!;
 
     private EntityQuery<NoFootprintsComponent> _noFootprintsQuery = default!;
 
@@ -151,6 +154,7 @@ public sealed class FootprintSystem : EntitySystem
         }
 
         _solution.TryTransferSolution(solution.Value, puddleSolSol, FixedPoint2.Max(0, (standing ? entity.Comp.MaxFootVolume : entity.Comp.MaxBodyVolume) - solution.Value.Comp.Solution.Volume));
+        _stains.StainMob(entity, solution.Value.Comp.Solution, standing ? 0.4f : 1f, standing ? StainRegion.Feet : StainRegion.Body);
 
         // add back whatever we temporarily took out
         puddleSolSol.AddSolution(addBack, _prototype);

@@ -102,3 +102,23 @@
   license: "CC-BY-SA-3.0"
   copyright: "Made by Rouge2t7"
   source: "https://github.com/Sarahon"
+
+- files: ["wave.png", "wink.png", "look.png"]
+  license: "CC-BY-SA-4.0"
+  copyright: "Created by Kandiyaki for Impstation, taken from https://github.com/impstation/imp-station-14/tree/42ee0672b1358d6b437055fa79f83a5732bf6e29/Resources/Textures/_Impstation/Interface/Emotes"
+  source: "https://github.com/impstation/imp-station-14"
+
+- files: ["hand.png", "knucklecrack.png", "general.png"]
+  license: "CC-BY-SA-4.0"
+  copyright: "Created by crocodilecarousel (github) for Impstation, taken from https://github.com/impstation/imp-station-14/tree/42ee0672b1358d6b437055fa79f83a5732bf6e29/Resources/Textures/_Impstation/Interface/Emotes"
+  source: "https://github.com/impstation/imp-station-14"
+
+- files: ["surrender.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation at https://github.com/tgstation/tgstation/blob/e17788d28d792da693260bd845ab953dc6b2a91e/icons/hud/screen_alert.dmi"
+  source: "https://github.com/tgstation/tgstation"
+
+- files: ["slapglove.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation at https://github.com/tgstation/tgstation/blob/3eaa8af493fd4c1abfa057265f026aafa658c97a/icons/effects/effects.dmi"
+  source: "https://github.com/tgstation/tgstation"

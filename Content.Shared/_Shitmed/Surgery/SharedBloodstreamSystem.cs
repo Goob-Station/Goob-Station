@@ -6,7 +6,7 @@ using Content.Shared._Shitmed.Medical.Surgery.Wounds;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 using Content.Shared.Body.Part;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Popups;
 using JetBrains.Annotations;
 using Robust.Shared.Configuration;
@@ -275,7 +275,8 @@ public abstract partial class SharedBloodstreamSystem
 
     private void OnWoundAdded(EntityUid uid, BleedInflicterComponent component, ref WoundAddedEvent args)
     {
-        if (!CanWoundBleed(uid, component)
+        if (_timing.ApplyingState
+            || !CanWoundBleed(uid, component)
             || args.Component.WoundSeverityPoint < component.SeverityThreshold
             || !args.Woundable.CanBleed)
             return;
@@ -304,11 +305,12 @@ public abstract partial class SharedBloodstreamSystem
         BleedInflicterComponent component,
         ref WoundSeverityPointChangedEvent args)
     {
-        if (!CanWoundBleed(uid, component)
+        if (_timing.ApplyingState
+            || !CanWoundBleed(uid, component)
             || !TryComp<WoundableComponent>(args.Component.HoldingWoundable, out var woundable)
             || !woundable.CanBleed
             || args.NewSeverity < component.SeverityThreshold
-            || args.NewSeverity < args.OldSeverity)
+            || args.NewSeverity <= args.OldSeverity)
             return;
 
         component.BleedingAmountRaw = args.NewSeverity * _cfg.GetCVar(SurgeryCVars.BleedingSeverityTrade);

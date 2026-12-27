@@ -443,6 +443,8 @@
   name: cheese omelette
   description: Cheesy.
   components:
+  - type: LoveFoodBuff # Goob
+    buff: StatusEffectFoodFrench
   - type: Item
     storedOffset: 0,-1
   - type: FlavorProfile

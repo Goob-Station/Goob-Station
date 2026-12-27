@@ -1,0 +1,76 @@
+<controls:FancyWindow
+    xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+    MinSize="440 360"
+    SetSize="460 660"
+    Title="{Loc 'ptl-ui-title'}">
+    <ScrollContainer VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
+        <BoxContainer Orientation="Vertical" Margin="10 6" SeparationOverride="6" HorizontalExpand="True">
+            <Label Text="{Loc 'ptl-ui-status'}" StyleClasses="LabelHeading" />
+            <BoxContainer Orientation="Horizontal">
+                <Label Text="{Loc 'ptl-ui-reserve'}" HorizontalExpand="True" />
+                <Label Name="ReserveLabel" />
+            </BoxContainer>
+            <ProgressBar Name="ReserveBar" MinValue="0" MaxValue="1" MinHeight="16" HorizontalExpand="True" />
+            <BoxContainer Orientation="Horizontal">
+                <Label Text="{Loc 'ptl-ui-saturation'}" HorizontalExpand="True" />
+                <Label Name="SaturationLabel" />
+            </BoxContainer>
+            <ProgressBar Name="SaturationBar" MinValue="0" MaxValue="1" MinHeight="16" HorizontalExpand="True" />
+            <BoxContainer Orientation="Horizontal">
+                <Label Text="{Loc 'ptl-ui-surplus'}" HorizontalExpand="True" />
+                <Label Name="SurplusLabel" />
+            </BoxContainer>
+
+            <controls:HLine Color="#404040" Thickness="1" Margin="0 4" />
+
+            <Label Text="{Loc 'ptl-ui-input-controls'}" StyleClasses="LabelHeading" />
+            <BoxContainer Orientation="Horizontal">
+                <Label Text="{Loc 'ptl-ui-input-circuit'}" HorizontalExpand="True" />
+                <Label Name="InputStatusLabel" Margin="0 0 6 0" />
+                <Button Name="InputToggle" MinWidth="90" />
+            </BoxContainer>
+            <BoxContainer Orientation="Horizontal">
+                <Label Text="{Loc 'ptl-ui-input-level'}" HorizontalExpand="True" />
+                <Label Name="InputLevelLabel" />
+            </BoxContainer>
+            <SpinBox Name="InputSpin" HorizontalExpand="True" />
+            <BoxContainer Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Name="InputW" Text="W" MinWidth="48" StyleClasses="OpenRight" ToggleMode="True" />
+                <Button Name="InputKW" Text="kW" MinWidth="48" StyleClasses="OpenBoth" ToggleMode="True" />
+                <Button Name="InputMW" Text="MW" MinWidth="48" StyleClasses="OpenBoth" ToggleMode="True" />
+                <Button Name="InputGW" Text="GW" MinWidth="48" StyleClasses="OpenLeft" ToggleMode="True" />
+            </BoxContainer>
+
+            <controls:HLine Color="#404040" Thickness="1" Margin="0 4" />
+
+            <Label Text="{Loc 'ptl-ui-output-controls'}" StyleClasses="LabelHeading" />
+            <BoxContainer Orientation="Horizontal">
+                <Label Text="{Loc 'ptl-ui-laser-circuit'}" HorizontalExpand="True" />
+                <Label Name="OutputStatusLabel" Margin="0 0 6 0" />
+                <Button Name="OutputToggle" MinWidth="90" />
+            </BoxContainer>
+            <BoxContainer Orientation="Horizontal">
+                <Label Text="{Loc 'ptl-ui-output-level'}" HorizontalExpand="True" />
+                <Label Name="OutputLevelLabel" />
+            </BoxContainer>
+            <SpinBox Name="OutputSpin" HorizontalExpand="True" />
+            <BoxContainer Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Name="OutputMW" Text="MW" MinWidth="48" StyleClasses="OpenRight" ToggleMode="True" />
+                <Button Name="OutputGW" Text="GW" MinWidth="48" StyleClasses="OpenLeft" ToggleMode="True" />
+            </BoxContainer>
+            <Label Name="ObstructedLabel" Text="{Loc 'ptl-ui-obstructed'}" FontColorOverride="#e03c3c" Visible="False" />
+
+            <controls:HLine Color="#404040" Thickness="1" Margin="0 4" />
+
+            <BoxContainer Orientation="Horizontal">
+                <Label Text="{Loc 'ptl-ui-earnings'}" HorizontalExpand="True" />
+                <Label Name="EarningsLabel" FontColorOverride="#7ec850" />
+            </BoxContainer>
+            <BoxContainer Orientation="Horizontal">
+                <Label Text="{Loc 'ptl-ui-energy-sold'}" HorizontalExpand="True" />
+                <Label Name="EnergyLabel" FontColorOverride="#7ec850" />
+            </BoxContainer>
+        </BoxContainer>
+    </ScrollContainer>
+</controls:FancyWindow>

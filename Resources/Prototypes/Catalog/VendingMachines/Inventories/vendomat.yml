@@ -4,6 +4,7 @@
   id: VendomatInventory
   startingInventory:
     RemoteSignaller: 1
+    PaymentTerminal: 6 # Goobstation
     Igniter: 2
     Wirecutter: 2
     Screwdriver: 2

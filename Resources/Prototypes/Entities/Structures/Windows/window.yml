@@ -10,6 +10,8 @@
     snap:
     - Window
   components:
+  - type: ImpactDebris # Goob
+    debris: ImpactDebrisGlass
   - type: Anchorable
     flags:
     - Anchorable
@@ -153,11 +155,14 @@
     snap:
     - Window
   components:
+  - type: ImpactDebris # Goob
+    debris: ImpactDebrisGlass
   - type: WallMount
     arc: 360 # interact despite grilles
   - type: Tag
     tags:
       - Window
+      - DirectionalWindow # Goob
   - type: MeleeSound
     soundGroups:
       Brute:

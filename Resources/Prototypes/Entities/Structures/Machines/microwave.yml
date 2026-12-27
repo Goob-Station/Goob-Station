@@ -36,6 +36,7 @@
         enum.MicrowaveVisualizerLayers.BaseUnlit:
           True: { visible: true }
           False: { visible: false }
+  - type: ESForcedFacingUi # Goob
   - type: ActivatableUI
     key: enum.MicrowaveUiKey.Key
   - type: DeviceLinkSink
@@ -94,6 +95,7 @@
       behaviors:
       - !type:DoActsBehavior
         acts: ["Breakage"]
+  - type: ExplosionEffect # Goob
   - type: Explosive
     explosionType: Default
     maxIntensity: 5
@@ -102,7 +104,10 @@
     canCreateVacuum: false
     deleteAfterExplosion: true
   - type: ApcPowerReceiver
-    powerLoad: 400
+    powerLoad: 5
+  - type: PowerState
+    idlePowerDraw: 5
+    workingPowerDraw: 1000
   - type: Machine
     board: MicrowaveMachineCircuitboard
   - type: ContainerContainer
@@ -165,7 +170,7 @@
   components:
   - type: Microwave
     cookTimeMultiplier: 0.5
-    baseHeatMultiplier: 200
+    objectHeatMultiplier: 200
     capacity: 10
     canMicrowaveIdsSafely: false
     explosionChance: 0.10 # Goobstation

@@ -1,0 +1,219 @@
+- type: mealRecipe
+  id: MealAssembleNoodles
+  method: Assemble
+  group: Pasta
+  result: FoodNoodles
+  time: 3
+  complexity: 2
+  solids:
+    FoodNoodlesBoiled: 1
+  groups:
+    Tomato: 2
+
+- type: mealRecipe
+  id: MealAssembleNoodlesCopy
+  method: Assemble
+  group: Pasta
+  result: FoodNoodlesCopy
+  time: 3
+  complexity: 2
+  solids:
+    FoodNoodles: 2
+
+- type: mealRecipe
+  id: MealAssembleNoodlesMeatball
+  method: Assemble
+  group: Pasta
+  result: FoodNoodlesMeatball
+  time: 3
+  complexity: 2
+  solids:
+    FoodNoodlesBoiled: 1
+    FoodMeatMeatballCooked: 2
+
+- type: mealRecipe
+  id: MealAssembleNoodlesSpesslaw
+  method: Assemble
+  group: Pasta
+  result: FoodNoodlesSpesslaw
+  time: 3
+  complexity: 2
+  solids:
+    FoodNoodlesBoiled: 1
+    FoodMeatMeatballCooked: 4
+
+- type: mealRecipe
+  id: MealAssembleSpaghettiBeefnoodle
+  method: Assemble
+  group: Pasta
+  result: FoodSpaghettiBeefnoodle
+  time: 3
+  complexity: 3
+  solids:
+    FoodBowlBig: 1
+    FoodNoodlesBoiled: 1
+    FoodCabbage: 1
+  groups:
+    Cutlet: 2
+
+- type: mealRecipe
+  id: MealAssembleNoodlesChowmein
+  method: Assemble
+  group: Pasta
+  result: FoodNoodlesChowmein
+  time: 3
+  complexity: 3
+  solids:
+    FoodNoodlesBoiled: 1
+    FoodCabbage: 2
+    FoodCarrot: 1
+  groups:
+    Cutlet: 1
+
+- type: mealRecipe
+  id: MealAssembleNoodlesButter
+  method: Assemble
+  group: Pasta
+  result: FoodNoodlesButter
+  time: 3
+  complexity: 2
+  solids:
+    FoodNoodlesBoiled: 1
+    FoodButterSlice: 1
+
+- type: mealRecipe
+  id: MealAssembleSpaghettiMacNCheese
+  method: Assemble
+  group: Pasta
+  result: FoodSpaghettiMacNCheese
+  time: 3
+  complexity: 4
+  solids:
+    FoodNoodlesBoiled: 1
+    FoodBechamelSauce: 1
+    FoodCheeseSlice: 2
+    FoodBreadPlainSlice: 1
+  reagents:
+    Blackpepper: 2
+
+- type: mealRecipe
+  id: MealAssembleSpaghettiShoyuTonkotsuRamen
+  method: Assemble
+  group: Pasta
+  result: FoodSpaghettiShoyuTonkotsuRamen
+  time: 3
+  complexity: 4
+  solids:
+    FoodBowlBig: 1
+    FoodNoodlesBoiled: 1
+    FoodEggBoiled: 1
+    FoodSeaweedsheet: 1
+  groups:
+    Cutlet: 1
+    Onion: 1
+
+- type: mealRecipe
+  id: MealAssembleSpaghettiKitakataRamen
+  method: Assemble
+  group: Pasta
+  result: FoodSpaghettiKitakataRamen
+  time: 3
+  complexity: 4
+  solids:
+    FoodBowlBig: 1
+    FoodNoodlesBoiled: 1
+    FoodMushroom: 1
+    FoodGarlic: 1
+  groups:
+    Cutlet: 2
+    Onion: 1
+
+- type: mealRecipe
+  id: MealAssembleSpaghettiKitsuneUdon
+  method: Assemble
+  group: Pasta
+  result: FoodSpaghettiKitsuneUdon
+  time: 3
+  complexity: 4
+  solids:
+    FoodBowlBig: 1
+    FoodNoodlesBoiled: 1
+    FoodTofu: 2
+  groups:
+    Onion: 1
+  reagents:
+    Soysauce: 5
+    Sugar: 5
+
+- type: mealRecipe
+  id: MealAssembleSpaghettiNikujaga
+  method: Assemble
+  group: Pasta
+  result: FoodSpaghettiNikujaga
+  time: 3
+  complexity: 4
+  solids:
+    FoodBowlBig: 1
+    FoodNoodlesBoiled: 1
+    FoodCarrot: 1
+    FoodPeaPod: 1
+  groups:
+    Cutlet: 2
+    Potato: 1
+
+- type: mealRecipe
+  id: MealAssembleSpaghettiPho
+  method: Assemble
+  group: Pasta
+  result: FoodSpaghettiPho
+  time: 3
+  complexity: 4
+  solids:
+    FoodBowlBig: 1
+    FoodNoodlesBoiled: 1
+    FoodCabbage: 1
+  groups:
+    Cutlet: 1
+    Onion: 1
+
+- type: mealRecipe
+  id: MealAssembleSpaghettiPadThai
+  method: Assemble
+  group: Pasta
+  result: FoodSpaghettiPadThai
+  time: 3
+  complexity: 4
+  solids:
+    FoodBowlBig: 1
+    FoodNoodlesBoiled: 1
+    FoodTofu: 1
+    FoodPeanut: 1
+    FoodLime: 1
+  groups:
+    Onion: 1
+
+- type: mealRecipe
+  id: MealAssembleSpaghettiCarbonara
+  method: Assemble
+  group: Pasta
+  result: FoodSpaghettiCarbonara
+  time: 3
+  complexity: 4
+  solids:
+    FoodNoodlesBoiled: 1
+    FoodCheeseFirmCheeseSlice: 1
+    FoodMeatBaconCooked: 1
+  groups:
+    Egg: 1
+  reagents:
+    Blackpepper: 2
+
+- type: mealRecipe
+  id: MealOvenNoodlesBoiled
+  method: Oven
+  group: Pasta
+  result: FoodNoodlesBoiled
+  time: 18
+  complexity: 1
+  solids:
+    FoodSpaghettiRaw: 1

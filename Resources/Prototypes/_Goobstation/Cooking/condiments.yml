@@ -1,0 +1,241 @@
+- type: entity
+  parent: BaseFoodCondimentBottle
+  id: FoodCondimentBottleSprinkles
+  name: sprinkles
+  description: Makes anything look like a party.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: Sprinkles
+          Quantity: 30
+  - type: Sprite
+    layers:
+    - state: bottle-empty
+      map: ["enum.OpenableVisuals.Layer"]
+    - state: bottle-alpha-6
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: true
+  - type: Icon
+    state: bottle-empty
+
+- type: entity
+  parent: BaseFoodCondimentBottle
+  id: FoodCondimentBottleHoney
+  name: honey bottle
+  description: A squeezy bear full of honey.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: Honey
+          Quantity: 30
+  - type: Sprite
+    layers:
+    - state: bottle-empty
+      map: ["enum.OpenableVisuals.Layer"]
+    - state: bottle-alpha-6
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: true
+  - type: Icon
+    state: bottle-empty
+
+- type: entity
+  parent: BaseFoodCondimentBottle
+  id: FoodCondimentBottleWorcestershire
+  name: worcestershire sauce
+  description: Nobody knows how to pronounce it.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: Worcestershire
+          Quantity: 30
+  - type: Sprite
+    layers:
+    - state: bottle-empty
+      map: ["enum.OpenableVisuals.Layer"]
+    - state: bottle-alpha-6
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: true
+  - type: Icon
+    state: bottle-empty
+
+- type: entity
+  parent: BaseFoodCondimentBottle
+  id: FoodCondimentBottleRedBay
+  name: red bay seasoning
+  description: A spicy seasoning blend.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: RedBay
+          Quantity: 30
+  - type: Sprite
+    layers:
+    - state: bottle-empty
+      map: ["enum.OpenableVisuals.Layer"]
+    - state: bottle-alpha-6
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: true
+  - type: Icon
+    state: bottle-empty
+
+- type: entity
+  parent: BaseFoodCondimentBottle
+  id: FoodCondimentBottleTeriyaki
+  name: teriyaki sauce
+  description: Sweet, savoury and sticky.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: Teriyaki
+          Quantity: 30
+  - type: Sprite
+    layers:
+    - state: bottle-empty
+      map: ["enum.OpenableVisuals.Layer"]
+    - state: bottle-alpha-6
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: true
+  - type: Icon
+    state: bottle-empty
+
+- type: entity
+  parent: BaseFoodCondimentBottle
+  id: FoodCondimentBottleCurryPowder
+  name: curry powder
+  description: A warm blend of ground spices.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: CurryPowder
+          Quantity: 30
+  - type: Sprite
+    layers:
+    - state: bottle-empty
+      map: ["enum.OpenableVisuals.Layer"]
+    - state: bottle-alpha-6
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: true
+  - type: Icon
+    state: bottle-empty
+
+- type: entity
+  parent: BaseFoodCondimentBottle
+  id: FoodCondimentBottleCornStarch
+  name: corn starch
+  description: A box of fine white starch.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: CornStarch
+          Quantity: 30
+  - type: Sprite
+    layers:
+    - state: bottle-empty
+      map: ["enum.OpenableVisuals.Layer"]
+    - state: bottle-alpha-6
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: true
+  - type: Icon
+    state: bottle-empty
+
+- type: entity
+  parent: BaseFoodCondimentBottle
+  id: FoodCondimentBottleChar
+  name: char seasoning
+  description: Grill flavour, bottled.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: Char
+          Quantity: 30
+  - type: Sprite
+    layers:
+    - state: bottle-empty
+      map: ["enum.OpenableVisuals.Layer"]
+    - state: bottle-alpha-6
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: true
+  - type: Icon
+    state: bottle-empty
+
+- type: entity
+  parent: BaseFoodCondimentBottle
+  id: FoodCondimentBottleVanilla
+  name: vanilla extract
+  description: Sweet, fragrant vanilla.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: Vanilla
+          Quantity: 30
+  - type: Sprite
+    layers:
+    - state: bottle-empty
+      map: ["enum.OpenableVisuals.Layer"]
+    - state: bottle-alpha-6
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: true
+  - type: Icon
+    state: bottle-empty
+
+- type: entity
+  parent: BaseFoodCondimentBottle
+  id: FoodCondimentBottleMintExtract
+  name: mint extract
+  description: Concentrated mint flavouring.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: MintExtract
+          Quantity: 30
+  - type: Sprite
+    layers:
+    - state: bottle-empty
+      map: ["enum.OpenableVisuals.Layer"]
+    - state: bottle-alpha-6
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: true
+  - type: Icon
+    state: bottle-empty
+
+- type: entity
+  parent: BaseFoodCondimentBottle
+  id: FoodCondimentBottleWhippedCream
+  name: whipped cream can
+  description: Spray it on desserts. Or straight into your mouth.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: WhippedCream
+          Quantity: 30
+  - type: Sprite
+    layers:
+    - state: bottle-empty
+      map: ["enum.OpenableVisuals.Layer"]
+    - state: bottle-alpha-6
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: true
+  - type: Icon
+    state: bottle-empty

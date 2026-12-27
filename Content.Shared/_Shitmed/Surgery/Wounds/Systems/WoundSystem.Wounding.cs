@@ -7,7 +7,9 @@ using Content.Shared._Shitmed.Weapons.Melee.Events;
 using Content.Shared._Shitmed.Weapons.Ranged.Events;
 using Content.Shared.Body.Part;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Gibbing.Events;
 using Robust.Shared.Audio;
 using Robust.Shared.Containers;
@@ -65,8 +67,11 @@ public sealed partial class WoundSystem
 
     private void OnWoundInserted(EntityUid uid, WoundComponent comp, EntGotInsertedIntoContainerMessage args)
     {
-        if (comp.HoldingWoundable == EntityUid.Invalid)
+        if (args.Container.ID != WoundContainerId)
             return;
+
+        if (comp.HoldingWoundable == EntityUid.Invalid)
+            comp.HoldingWoundable = args.Container.Owner;
 
         var parentWoundable = Comp<WoundableComponent>(comp.HoldingWoundable);
 
@@ -98,6 +103,7 @@ public sealed partial class WoundSystem
         RaiseLocalEvent(oldHoldingWoundable, ref ev1);
 
         wound.HoldingWoundable = EntityUid.Invalid;
+        Dirty(woundEntity, wound);
 
         PredictedQueueDel(woundEntity);
     }

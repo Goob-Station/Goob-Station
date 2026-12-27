@@ -50,35 +50,47 @@
 
 - type: entity
   name: sterile mask box
-  parent: BoxCardboard
+  parent: BaseDisposableDispenserBox # Goobstation
   id: BoxSterileMask
-  description: This box contains sterile medical masks.
+  description: A dispenser box of disposable sterile masks.
   components:
+  # Goobstation start
   - type: EntityTableContainerFill
     containers:
-      storagebase:
+      bin-container:
         id: ClothingMaskSterile
-        amount: 4
+        amount: 12
   - type: Sprite
-    layers:
-      - state: box
-      - state: sterile
+    state: mask
+  - type: Bin
+    whitelist:
+      requireAll: true
+      components:
+      - Disposable
+      - IngestionBlocker
+  # Goobstation end
 
 - type: entity
   name: latex gloves box
-  parent: BoxCardboard
+  parent: BaseDisposableDispenserBox # Goobstation
   id: BoxLatexGloves
-  description: Contains sterile latex gloves.
+  description: A dispenser box of disposable latex gloves.
   components:
+  # Goobstation start
   - type: EntityTableContainerFill
     containers:
-      storagebase:
+      bin-container:
         id: ClothingHandsGlovesLatex
-        amount: 4
+        amount: 12
   - type: Sprite
-    layers:
-      - state: box
-      - state: latex
+    state: latex
+  - type: Bin
+    whitelist:
+      requireAll: true
+      components:
+      - Disposable
+      - FingerprintMask
+  # Goobstation end
 
 - type: entity
   name: nitrile gloves box

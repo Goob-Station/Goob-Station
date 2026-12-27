@@ -1,4 +1,4 @@
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Alert;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
@@ -104,7 +104,7 @@ public sealed partial class BloodstreamComponent : Component
     /// How much blood needs to be in the temporary solution in order to create a puddle?
     /// </summary>
     [DataField, AutoNetworkedField]
-    public FixedPoint2 BleedPuddleThreshold = 1.0f;
+    public FixedPoint2 BleedPuddleThreshold = 12.0f; // Goob
 
     /// <summary>
     /// A modifier set prototype ID corresponding to how damage should be modified

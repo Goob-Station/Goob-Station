@@ -3,12 +3,11 @@ using System.Linq;
 using Content.Shared._EinsteinEngines.Contests;
 using Content.Shared.ActionBlocker;
 using Content.Shared.DoAfter;
-using Content.Shared.Ghost;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.InteractionVerbs.Events;
+using Content.Goobstation.Common.Emoting; // Goob
 using Content.Shared.Popups;
-using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Network;
@@ -22,7 +21,7 @@ using static Content.Shared.InteractionVerbs.InteractionVerbPrototype.EffectTarg
 
 namespace Content.Shared.InteractionVerbs;
 
-public abstract class SharedInteractionVerbsSystem : EntitySystem
+public abstract partial class SharedInteractionVerbsSystem : EntitySystem // Goob
 {
     private readonly InteractionAction.VerbDependencies _verbDependencies = new();
     private List<InteractionVerbPrototype> _globalPrototypes = default!;
@@ -45,8 +44,8 @@ public abstract class SharedInteractionVerbsSystem : EntitySystem
         LoadGlobalVerbs();
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
 
-        SubscribeLocalEvent<InteractionVerbsComponent, GetVerbsEvent<InteractionVerb>>(OnGetOthersVerbs);
-        SubscribeLocalEvent<OwnInteractionVerbsComponent, GetVerbsEvent<InnateVerb>>(OnGetOwnVerbs);
+        SubscribeLocalEvent<InteractionVerbsComponent, GetEmoteInteractionsEvent>(OnGetTargetEmoteInteractions); // Goob
+        SubscribeLocalEvent<GetEmoteInteractionsEvent>(OnGetEmoteInteractions); // Goob
         SubscribeLocalEvent<InteractionVerbDoAfterEvent>(OnDoAfterFinished);
     }
 
@@ -65,23 +64,6 @@ public abstract class SharedInteractionVerbsSystem : EntitySystem
             return;
 
         LoadGlobalVerbs();
-    }
-
-    private void OnGetOthersVerbs(Entity<InteractionVerbsComponent> entity, ref GetVerbsEvent<InteractionVerb> args)
-    {
-        // Global verbs are not added here since OnGetOwnVerbs already adds them
-        AddAll(entity.Comp.AllowedVerbs.Select(_protoMan.Index), args, () => new InteractionVerb());
-    }
-
-    private void OnGetOwnVerbs(Entity<OwnInteractionVerbsComponent> entity, ref GetVerbsEvent<InnateVerb> args)
-    {
-        var allVerbs = entity.Comp.AllowedVerbs;
-
-        var getVerbsEv = new GetInteractionVerbsEvent(allVerbs);
-        RaiseLocalEvent(entity, ref getVerbsEv);
-
-        // Global verbs are added here because they should be allowed even on entities that do not define any interactions
-        AddAll(allVerbs.Select(_protoMan.Index).Union(_globalPrototypes), args, () => new InnateVerb());
     }
 
     private void OnDoAfterFinished(InteractionVerbDoAfterEvent ev)
@@ -195,49 +177,6 @@ public abstract class SharedInteractionVerbsSystem : EntitySystem
     #region private api
 
     /// <summary>
-    ///     Creates verbs for all listed prototypes that match their own requirements. Uses the provided factory to create new verb instances.
-    /// </summary>
-    // Note: using `where T : Verb, new()` here results in a sandbox violation... Yea we peasants don't get OOP in ss14.
-    private void AddAll<T>(IEnumerable<InteractionVerbPrototype> verbs, GetVerbsEvent<T> args, Func<T> factory) where T : Verb
-    {
-        // Don't add verbs to ghosts. Ghost system will also cancel all verbs by/on non-admin ghosts.
-        if (TryComp<GhostComponent>(args.User, out var ghost) && !ghost.CanGhostInteract)
-            return;
-
-        var ownInteractions = EnsureComp<OwnInteractionVerbsComponent>(args.User);
-        foreach (var proto in verbs)
-        {
-            DebugTools.AssertNotEqual(proto.Abstract, true, "Attempted to add a verb with an abstract prototype.");
-
-            var name = proto.Name;
-            if (args.Verbs.Any(v => v.Text == name))
-                continue;
-
-            var verbArgs = InteractionArgs.From(args);
-            var isEnabled = PerformChecks(proto, ref verbArgs, out var skipAdding, out var errorLocale);
-
-            if (skipAdding)
-                continue;
-
-            var verb = factory.Invoke();
-            CopyVerbData(proto, verb);
-            verb.Act = () => StartVerb(proto, verbArgs);
-            verb.Disabled = !isEnabled;
-
-            if (!isEnabled)
-                verb.Message = Loc.GetString(errorLocale!);
-
-            if (isEnabled && !CheckVerbCooldown(proto, verbArgs, out var remainingTime, ownInteractions))
-            {
-                verb.Disabled = true;
-                verb.Message = Loc.GetString("interaction-verb-cooldown", ("seconds", remainingTime.TotalSeconds));
-            }
-
-            args.Verbs.Add(verb);
-        }
-    }
-
-    /// <summary>
     ///     Performs all requirement/action checks on the verb. Returns true if the verb can be executed right now.
     ///     The skipAdding output param indicates whether the caller should skip adding this verb to the verb list, if applicable.
     /// </summary>
@@ -317,16 +256,6 @@ public abstract class SharedInteractionVerbsSystem : EntitySystem
 
         canPerform = proto.ContestAdvantageRange?.IsInRange(args.ContestAdvantage.Value) ?? true;
         args.ContestAdvantage = proto.ContestAdvantageLimit.Clamp(args.ContestAdvantage.Value);
-    }
-
-    private void CopyVerbData(InteractionVerbPrototype proto, Verb verb)
-    {
-        verb.Text = proto.Name;
-        verb.Message = proto.Description;
-        verb.DoContactInteraction = proto.DoContactInteraction;
-        verb.Priority = proto.Priority;
-        verb.Icon = proto.Icon;
-        verb.Category = VerbCategory.Interaction;
     }
 
     /// <summary>

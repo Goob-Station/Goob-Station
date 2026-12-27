@@ -42,6 +42,7 @@
     interfaces:
       enum.BatteryUiKey.Key:
         type: BatteryBoundUserInterface
+  - type: ESForcedFacingUi # Goob
   - type: ActivatableUI
     key: enum.BatteryUiKey.Key
 
@@ -92,6 +93,8 @@
   - type: Battery
     maxCharge: 2500000
     startingCharge: 0
+  - type: StaticPrice # Goob
+    price: 75
   - type: PointLight
     radius: 1.5
     energy: 1
@@ -129,8 +132,9 @@
           moles:
             CarbonDioxide: 340.5701689 # carbon dioxide
           temperature: 373.15
+  - type: ExplosionEffect # Goob
   - type: Explosive
-    explosionType: Default
+    explosionType: Transparent # Goob
     maxIntensity: 100
     intensitySlope: 2
     totalIntensity: 200

@@ -4,15 +4,30 @@
   id: MachinePowerTransmissionLaser
   parent: [ BaseMachine ]
   name: power transmission laser
-  description: Sends power over a giant laser beam to an NT power processing facility. Simply plug it in and come back tomorrow for a big stack of cash (that is if you have power running). Also don't step in front of the firing line please.
+  description: Stores excess grid power and sells it to Central Command over a continuous high-energy laser beam. Do not step into the beam, and do not stare into the bore.
   placement:
     mode: SnapgridCenter
   components:
   - type: PTL
-    active: false
-    baseBeamDamage:
+  - type: ContinuousBeam
+    offset: 1.5
+    range: 30
+    penetrateMobs: true
+    tickInterval: 0.5
+    damage:
       types:
         Heat: 5
+    sprite:
+      sprite: /Textures/_Goobstation/Structures/Machines/PTL/pt_beam.rsi
+      state: ptl_beam
+    width: 1
+    startSound:
+      path: /Audio/_Goobstation/Heretic/stargazer/beam_open.ogg
+    loopSound:
+      path: /Audio/_Goobstation/Heretic/stargazer/beam_loop_one.ogg
+      params:
+        volume: -2
+        maxDistance: 12
   - type: PTLVisuals
   - type: Sprite
     sprite: _Goobstation/Structures/Machines/PTL/pt_laser.rsi
@@ -23,6 +38,18 @@
       shader: unshaded
       visible: true
       map: ["enum.PTLVisualLayers.Unpowered"]
+    - state: green_light
+      shader: unshaded
+      visible: false
+      map: ["enum.PTLVisualLayers.DrawLight"]
+    - state: red_light
+      shader: unshaded
+      visible: false
+      map: ["enum.PTLVisualLayers.EnabledLight"]
+    - state: firing
+      shader: unshaded
+      visible: false
+      map: ["enum.PTLVisualLayers.Firing"]
     - state: charge-1
       shader: unshaded
       visible: false
@@ -31,14 +58,13 @@
     anchored: true
     noRot: false
   - type: RadiationSource
+    intensity: 0
+    enabled: false
   - type: Appearance
   - type: PowerNetworkBattery
-    maxChargeRate: 5000000 # 5MJ
-  - type: Battery
-    netsync: false
-    startingCharge: 0
-    maxCharge: 100000000 # 100MJ
-  - type: ExaminableBattery
+    maxChargeRate: 0
+    maxSupply: 0
+    canDischarge: false
   - type: BatteryCharger
     voltage: High
     node: input
@@ -48,23 +74,9 @@
       input:
         !type:CableDeviceNode
         nodeGroupID: HVPower
-  - type: StationInfiniteBatteryTarget
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallicStrong
-  - type: BatterySensor
-  - type: Gun
-    showExamineText: false
-    fireRate: 10
-    selectedMode: SemiAuto
-    availableModes:
-      - SemiAuto
-    soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
-  - type: BatteryAmmoProvider
-    examinable: false
-    proto: PTL
-    fireCost: 1000
   - type: Physics
     bodyType: Static
   - type: Rotatable # or people end up trying to rotate it by edging on solid ents in space, which never works
@@ -80,34 +92,15 @@
         layer:
         - WallLayer
   - type: StationAiWhitelist
-  # ui todo
-  #- type: ActivatableUI
-  #  key: enum.PTLUiKey.Key
-  #- type: ActivatableUIRequiresPower
-  #- type: UserInterface
-  #  interfaces:
-  #    enum.PTLUiKey.Key:
-  #      type: PTLBoundUserInterface
+  - type: ActivatableUI
+    key: enum.PTLUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.PTLUiKey.Key:
+        type: PTLBoundUserInterface
   - type: AmbientSound
+    enabled: false
     range: 5
     sound:
       path: /Audio/Ambience/Objects/engine_hum.ogg
 
-- type: entity
-  parent: BasicHitscan
-  id: PTL
-  components:
-  - type: HitscanBasicDamage
-    damage:
-      types:
-        Heat: 30
-  - type: HitscanBasicVisuals
-    muzzleFlash:
-      sprite: _Goobstation/Structures/Machines/PTL/pt_beam.rsi
-      state: ptl_beam
-    travelFlash:
-      sprite: _Goobstation/Structures/Machines/PTL/pt_beam.rsi
-      state: ptl_beam
-    impactFlash:
-      sprite: _Goobstation/Structures/Machines/PTL/pt_beam.rsi
-      state: ptl_beam

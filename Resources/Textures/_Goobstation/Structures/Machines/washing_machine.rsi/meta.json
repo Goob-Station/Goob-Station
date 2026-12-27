@@ -1,0 +1,58 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from Bubberstation at https://github.com/Bubberstation/Bubberstation/blob/9065b811726ae52be5d1889f436c01a24efbf47a/icons/obj/machines/washing_machine.dmi",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "wm_0_0"
+        },
+        {
+            "name": "wm_1_0"
+        },
+        {
+            "name": "wm_0_1"
+        },
+        {
+            "name": "wm_1_1"
+        },
+        {
+            "name": "wm_0_blood"
+        },
+        {
+            "name": "wm_1_blood"
+        },
+        {
+            "name": "wm_running_0",
+            "delays": [
+                [
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1
+                ]
+            ]
+        },
+        {
+            "name": "wm_running_1",
+            "delays": [
+                [
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1
+                ]
+            ]
+        },
+        {
+            "name": "wm_panel"
+        }
+    ]
+}

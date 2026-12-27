@@ -8,7 +8,6 @@
   whitelist:
     tags:
     - FelinidEmotes
-    - HarpyEmotes
     - ReptilianEmotes
   blacklist:
     components:
@@ -28,7 +27,6 @@
   whitelist:
     tags:
     - FelinidEmotes
-    - HarpyEmotes
   blacklist:
     components:
     - BorgChassis
@@ -44,6 +42,9 @@
     - nyas
     - mraow
     - mraows
+  effects: # Goob
+  - !type:SpreadEmote
+    emote: Meow
 
 - type: emote
   id: Mew
@@ -53,7 +54,6 @@
   whitelist:
     tags:
     - FelinidEmotes
-    - HarpyEmotes
   blacklist:
     components:
     - BorgChassis
@@ -72,7 +72,6 @@
   whitelist:
     tags:
     - FelinidEmotes
-    - HarpyEmotes
   blacklist:
     components:
     - BorgChassis
@@ -91,7 +90,7 @@
   whitelist:
     tags:
     - FelinidEmotes
-    - HarpyEmotes
+    - ReptilianEmotes # Omu
   blacklist:
     components:
     - BorgChassis

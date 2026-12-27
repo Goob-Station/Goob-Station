@@ -1,0 +1,17 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from Polaris at https://github.com/PolarisSS13/Polaris/blob/4506582aa71125d6ffe5b28657c877dc9801935a/icons/obj/computer.dmi",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "terminal"
+        },
+        {
+            "name": "screen"
+        }
+    ]
+}

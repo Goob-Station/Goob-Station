@@ -1,0 +1,495 @@
+- type: mealRecipe
+  id: MealAssembleHerbyCheese
+  method: Assemble
+  group: Moth
+  result: FoodHerbyCheese
+  time: 3
+  complexity: 3
+  solids:
+    FoodCheeseCurdCheese: 1
+    FoodHerbs: 4
+    FoodBowlBig: 1
+
+- type: mealRecipe
+  id: MealAssembleMothicSalad
+  method: Assemble
+  group: Moth
+  result: FoodMothicSalad
+  time: 3
+  complexity: 2
+  solids:
+    FoodCabbage: 1
+    FoodOnionRedSlice: 2
+  groups:
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssembleSqueakingStirFry
+  method: Assemble
+  group: Moth
+  result: FoodSqueakingStirFry
+  time: 3
+  complexity: 4
+  solids:
+    FoodBowlBig: 1
+    FoodCheeseCheeseCurds: 1
+    FoodTofu: 1
+    FoodRiceBoiled: 1
+    FoodCarrot: 1
+  groups:
+    Chili: 1
+    OnionSlice: 1
+
+- type: mealRecipe
+  id: MealAssembleSweetChiliCabbageWrap
+  method: Assemble
+  group: Moth
+  result: FoodSweetChiliCabbageWrap
+  time: 3
+  complexity: 5
+  solids:
+    FoodGrilledCheese: 1
+    FoodMothicSalad: 1
+    FoodCabbage: 1
+  groups:
+    Chili: 1
+  reagents:
+    Honey: 5
+
+- type: mealRecipe
+  id: MealAssembleLoadedCurds
+  method: Assemble
+  group: Moth
+  result: FoodLoadedCurds
+  time: 3
+  complexity: 5
+  solids:
+    FoodCheeseCheeseCurds: 1
+    FoodCheeseSlice: 1
+    FoodMealFries: 1
+  groups:
+    OnionSlice: 1
+  reagents:
+    SoupChiliSinCarne: 10
+
+- type: mealRecipe
+  id: MealAssembleBakedCheesePlatter
+  method: Assemble
+  group: Moth
+  result: FoodBakedCheesePlatter
+  time: 3
+  complexity: 3
+  solids:
+    FoodBakedCheese: 1
+    FoodGriddleToast: 3
+
+- type: mealRecipe
+  id: MealAssembleRawGreenLasagne
+  method: Assemble
+  group: Moth
+  result: FoodRawGreenLasagne
+  time: 3
+  complexity: 5
+  solids:
+    FoodPesto: 1
+    FoodNoodlesBoiled: 2
+    FoodBechamelSauce: 1
+    FoodCheeseFirmCheeseSlice: 1
+
+- type: mealRecipe
+  id: MealAssembleRawBakedRice
+  method: Assemble
+  group: Moth
+  result: FoodRawBakedRice
+  time: 3
+  complexity: 5
+  solids:
+    FoodRiceBoiled: 2
+    FoodHerbs: 1
+  groups:
+    Chili: 1
+    Potato: 2
+  reagents:
+    SoupVegetable: 10
+
+- type: mealRecipe
+  id: MealAssembleButteredBakedCorn
+  method: Assemble
+  group: Moth
+  result: FoodButteredBakedCorn
+  time: 3
+  complexity: 2
+  solids:
+    FoodOvenBakedCorn: 1
+    FoodButterSlice: 1
+
+- type: mealRecipe
+  id: MealAssembleFiestaCornSkillet
+  method: Assemble
+  group: Moth
+  result: FoodFiestaCornSkillet
+  time: 3
+  complexity: 4
+  solids:
+    FoodOvenBakedCorn: 1
+    FoodSnackBoritos: 1
+    FoodCheeseSlice: 1
+  groups:
+    Chili: 2
+    Tomato: 1
+    OnionSlice: 2
+
+- type: mealRecipe
+  id: MealAssembleRawRatatouille
+  method: Assemble
+  group: Moth
+  result: FoodRawRatatouille
+  time: 3
+  complexity: 3
+  solids:
+    FoodOnionRed: 1
+    FoodEggplant: 1
+    FoodRoastedBellPepper: 1
+  groups:
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssembleRawStuffedPeppers
+  method: Assemble
+  group: Moth
+  result: FoodRawStuffedPeppers
+  time: 3
+  complexity: 3
+  solids:
+    FoodBellPepper: 1
+    FoodHerbyCheese: 1
+  groups:
+    OnionSlice: 2
+
+- type: mealRecipe
+  id: MealAssembleFueljacksLunch
+  method: Assemble
+  group: Moth
+  result: FoodFueljacksLunch
+  time: 3
+  complexity: 4
+  solids:
+    FoodCabbage: 1
+    FoodCheeseFirmCheeseSlice: 1
+  groups:
+    Potato: 1
+    OnionSlice: 2
+    Chili: 1
+
+- type: mealRecipe
+  id: MealAssembleBowledFriedEggplantPolenta
+  method: Assemble
+  group: Moth
+  result: FoodBowledFriedEggplantPolenta
+  time: 3
+  complexity: 5
+  solids:
+    FoodEggplant: 1
+    FoodBreadPlainSlice: 2
+    FoodTomatoSauce: 1
+    FoodCheeseMozzarella: 1
+    FoodBowlBig: 1
+  reagents:
+    SoupCornmealPorridge: 10
+
+- type: mealRecipe
+  id: MealAssembleCapreseSalad
+  method: Assemble
+  group: Moth
+  result: FoodCapreseSalad
+  time: 3
+  complexity: 3
+  solids:
+    FoodCheeseMozzarella: 1
+    FoodHerbs: 1
+  groups:
+    Tomato: 1
+  reagents:
+    OilOlive: 2
+    Vinegar: 2
+
+- type: mealRecipe
+  id: MealAssembleSaladFleetSalad
+  method: Assemble
+  group: Moth
+  result: FoodSaladFleetSalad
+  time: 3
+  complexity: 5
+  solids:
+    FoodBreadPlainSlice: 1
+    FoodGrilledCheese: 1
+    FoodCarrot: 1
+    FoodMothicSalad: 1
+    FoodBowlBig: 1
+  reagents:
+    OilOlive: 2
+    Vinegar: 2
+
+- type: mealRecipe
+  id: MealAssembleSaladMothKachumbari
+  method: Assemble
+  group: Moth
+  result: FoodSaladMothKachumbari
+  time: 3
+  complexity: 3
+  solids:
+    FoodHerbs: 1
+    FoodOnionRed: 1
+    FoodOvenBakedCorn: 1
+    FoodBowlBig: 1
+  groups:
+    Chili: 1
+    Tomato: 1
+  reagents:
+    JuiceLime: 2
+
+- type: mealRecipe
+  id: MealAssembleRawMothicMargherita
+  method: Assemble
+  group: Moth
+  result: FoodRawMothicMargherita
+  time: 3
+  complexity: 5
+  solids:
+    FoodMothicPizzaDough: 1
+    FoodTomatoSauce: 1
+    FoodCheeseMozzarella: 1
+    FoodCheeseFirmCheeseSlice: 1
+    FoodHerbs: 1
+
+- type: mealRecipe
+  id: MealAssembleRawMothicFirecracker
+  method: Assemble
+  group: Moth
+  result: FoodRawMothicFirecracker
+  time: 3
+  complexity: 5
+  solids:
+    FoodMothicPizzaDough: 1
+    FoodCheeseFirmCheeseSlice: 1
+    FoodOvenBakedCorn: 1
+    FoodChillyPepper: 1
+  reagents:
+    BbqSauce: 10
+
+- type: mealRecipe
+  id: MealAssembleRawMothicFiveCheese
+  method: Assemble
+  group: Moth
+  result: FoodRawMothicFiveCheese
+  time: 3
+  complexity: 5
+  solids:
+    FoodMothicPizzaDough: 1
+    FoodTomatoSauce: 1
+    FoodCheeseFirmCheeseSlice: 1
+    FoodCheeseSlice: 1
+    FoodCheeseMozzarella: 1
+    FoodHerbyCheese: 1
+    FoodCheeseCheeseCurds: 1
+
+- type: mealRecipe
+  id: MealAssembleRawMothicWhitePie
+  method: Assemble
+  group: Moth
+  result: FoodRawMothicWhitePie
+  time: 3
+  complexity: 5
+  solids:
+    FoodMothicPizzaDough: 1
+    FoodBechamelSauce: 1
+    FoodCheeseFirmCheeseSlice: 1
+    FoodGarlic: 1
+    FoodCheeseMozzarella: 1
+    FoodHerbs: 1
+
+- type: mealRecipe
+  id: MealAssembleRawMothicPesto
+  method: Assemble
+  group: Moth
+  result: FoodRawMothicPesto
+  time: 3
+  complexity: 5
+  solids:
+    FoodMothicPizzaDough: 1
+    FoodPesto: 1
+    FoodCheeseMozzarella: 1
+  groups:
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssembleRawMothicGarlic
+  method: Assemble
+  group: Moth
+  result: FoodRawMothicGarlic
+  time: 3
+  complexity: 4
+  solids:
+    FoodMothicPizzaDough: 1
+    FoodButterSlice: 1
+    FoodGarlic: 1
+    FoodHerbs: 1
+
+- type: mealRecipe
+  id: MealAssembleMothCheeseCakes
+  method: Assemble
+  group: Moth
+  result: FoodMothCheeseCakes
+  time: 3
+  complexity: 4
+  solids:
+    FoodCheeseCurdCheese: 1
+    FoodSnackChocolate: 1
+  reagents:
+    Flour: 5
+    Sugar: 5
+    Honey: 5
+
+- type: mealRecipe
+  id: MealAssembleCakeMothmallow
+  method: Assemble
+  group: Moth
+  result: FoodCakeMothmallow
+  time: 3
+  complexity: 2
+  solids:
+    FoodSoybeans: 1
+  reagents:
+    Vanilla: 5
+    Sugar: 15
+    Rum: 5
+
+- type: mealRecipe
+  id: MealOvenBakedCheese
+  method: Oven
+  group: Moth
+  result: FoodBakedCheese
+  time: 22
+  complexity: 1
+  solids:
+    FoodCheese: 1
+
+- type: mealRecipe
+  id: MealGriddleGrilledCheese
+  method: Griddle
+  group: Moth
+  result: FoodGrilledCheese
+  time: 30
+  complexity: 4
+  solids:
+    FoodCheeseFirmCheeseSlice: 1
+
+- type: mealRecipe
+  id: MealOvenGreenLasagne
+  method: Oven
+  group: Moth
+  result: FoodGreenLasagne
+  time: 20
+  complexity: 5
+  solids:
+    FoodRawGreenLasagne: 1
+
+- type: mealRecipe
+  id: MealOvenBigBakedRice
+  method: Oven
+  group: Moth
+  result: FoodBigBakedRice
+  time: 20
+  complexity: 5
+  solids:
+    FoodRawBakedRice: 1
+
+- type: mealRecipe
+  id: MealOvenRatatouille
+  method: Oven
+  group: Moth
+  result: FoodRatatouille
+  time: 20
+  complexity: 3
+  solids:
+    FoodRawRatatouille: 1
+
+- type: mealRecipe
+  id: MealOvenStuffedPeppers
+  method: Oven
+  group: Moth
+  result: FoodStuffedPeppers
+  time: 15
+  complexity: 3
+  solids:
+    FoodRawStuffedPeppers: 1
+
+- type: mealRecipe
+  id: MealOvenPizzaMothicMargherita
+  method: Oven
+  group: Moth
+  result: FoodPizzaMothicMargherita
+  time: 20
+  complexity: 5
+  solids:
+    FoodRawMothicMargherita: 1
+
+- type: mealRecipe
+  id: MealOvenPizzaMothicFirecracker
+  method: Oven
+  group: Moth
+  result: FoodPizzaMothicFirecracker
+  time: 20
+  complexity: 5
+  solids:
+    FoodRawMothicFirecracker: 1
+
+- type: mealRecipe
+  id: MealOvenPizzaMothicFiveCheese
+  method: Oven
+  group: Moth
+  result: FoodPizzaMothicFiveCheese
+  time: 20
+  complexity: 5
+  solids:
+    FoodRawMothicFiveCheese: 1
+
+- type: mealRecipe
+  id: MealOvenPizzaMothicWhitePie
+  method: Oven
+  group: Moth
+  result: FoodPizzaMothicWhitePie
+  time: 20
+  complexity: 5
+  solids:
+    FoodRawMothicWhitePie: 1
+
+- type: mealRecipe
+  id: MealOvenPizzaMothicPesto
+  method: Oven
+  group: Moth
+  result: FoodPizzaMothicPesto
+  time: 20
+  complexity: 5
+  solids:
+    FoodRawMothicPesto: 1
+
+- type: mealRecipe
+  id: MealOvenPizzaMothicGarlic
+  method: Oven
+  group: Moth
+  result: FoodPizzaMothicGarlic
+  time: 20
+  complexity: 4
+  solids:
+    FoodRawMothicGarlic: 1
+
+- type: mealRecipe
+  id: MealOvenOvenBakedCorn
+  method: Oven
+  group: Moth
+  result: FoodOvenBakedCorn
+  time: 30
+  complexity: 1
+  solids:
+    FoodCorn: 1

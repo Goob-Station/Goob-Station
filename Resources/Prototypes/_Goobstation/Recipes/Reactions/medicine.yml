@@ -461,3 +461,16 @@
       amount: 1
   products:
     Devirate: 2
+
+- type: reaction
+  id: Sterilizine
+  priority: 1
+  reactants:
+    Ethanol:
+      amount: 1
+    Charcoal:
+      amount: 1
+    Chlorine:
+      amount: 1
+  products:
+    Sterilizine: 3

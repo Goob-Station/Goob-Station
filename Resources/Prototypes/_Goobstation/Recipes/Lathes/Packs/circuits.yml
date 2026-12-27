@@ -11,11 +11,13 @@
   id: MedicalBoardsStaticGoob
   recipes:
   - OperatingTableCircuitboard
+  - AutoclaveMachineCircuitboard
 
 - type: latheRecipePack
   id: ServiceBoardsStaticGoob
   recipes:
   - StationRadioCircuitboard
+  - PhotocopierMachineCircuitboard
 
 - type: latheRecipePack
   id: CargoBoardsStaticGoob

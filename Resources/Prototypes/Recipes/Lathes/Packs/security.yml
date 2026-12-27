@@ -18,6 +18,9 @@
   recipes:
   - BoxShotgunPractice
   # - MagazineBoxLightRiflePractice # Goobstation - remove light rifle
+  - MagazineShotgun
+  - MagazineShotgunEmpty
+  - MagazineShotgunSlug
   - MagazineBoxMagnumPractice
   - MagazineBoxPistolPractice
   - MagazineBoxRiflePractice

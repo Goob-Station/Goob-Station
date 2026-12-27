@@ -1,0 +1,310 @@
+- type: mealRecipe
+  id: MealAssembleMealEggplantParm
+  method: Assemble
+  group: Salad
+  result: FoodMealEggplantParm
+  time: 3
+  complexity: 2
+  solids:
+    FoodCheeseSlice: 2
+    FoodEggplant: 1
+
+- type: mealRecipe
+  id: MealAssembleSaladRisotto
+  method: Assemble
+  group: Salad
+  result: FoodSaladRisotto
+  time: 3
+  complexity: 3
+  solids:
+    FoodBowlBig: 1
+    FoodCheeseSlice: 1
+    FoodRiceBoiled: 1
+    FoodMushroom: 1
+  reagents:
+    Wine: 5
+
+- type: mealRecipe
+  id: MealAssembleStuffedCabbage
+  method: Assemble
+  group: Salad
+  result: FoodStuffedCabbage
+  time: 3
+  complexity: 3
+  solids:
+    FoodRiceBoiled: 1
+    FoodCabbage: 1
+  groups:
+    Cutlet: 2
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssembleStuffedEggplant
+  method: Assemble
+  group: Salad
+  result: FoodStuffedEggplant
+  time: 3
+  complexity: 3
+  solids:
+    FoodEggplant: 1
+    FoodGarlic: 1
+    FoodCabbage: 1
+    FoodCheeseSlice: 1
+  groups:
+    Cutlet: 1
+
+- type: mealRecipe
+  id: MealAssembleSaladHerb
+  method: Assemble
+  group: Salad
+  result: FoodSaladHerb
+  time: 3
+  complexity: 2
+  solids:
+    FoodBowlBig: 1
+    FoodAmbrosiaVulgaris: 3
+  groups:
+    Apple: 1
+
+- type: mealRecipe
+  id: MealAssembleSaladAesir
+  method: Assemble
+  group: Salad
+  result: FoodSaladAesir
+  time: 3
+  complexity: 3
+  solids:
+    FoodBowlBig: 1
+    FoodAmbrosiaDeus: 3
+    FoodGoldenApple: 1
+
+- type: mealRecipe
+  id: MealAssembleSaladValid
+  method: Assemble
+  group: Salad
+  result: FoodSaladValid
+  time: 3
+  complexity: 2
+  solids:
+    FoodBowlBig: 1
+    FoodAmbrosiaVulgaris: 3
+    FoodMeatMeatballCooked: 1
+  groups:
+    Potato: 1
+
+- type: mealRecipe
+  id: MealAssembleSaladWatermelonFruitBowl
+  method: Assemble
+  group: Salad
+  result: FoodSaladWatermelonFruitBowl
+  time: 3
+  complexity: 4
+  solids:
+    FoodWatermelon: 1
+    FoodOrange: 1
+    FoodLemon: 1
+  groups:
+    Apple: 1
+    Banana: 1
+    Ambrosia: 1
+
+- type: mealRecipe
+  id: MealAssembleSaladFruit
+  method: Assemble
+  group: Salad
+  result: FoodSaladFruit
+  time: 3
+  complexity: 3
+  solids:
+    FoodBowlBig: 1
+    FoodGrape: 1
+    FoodOrange: 1
+    FoodWatermelonSlice: 2
+  groups:
+    Apple: 1
+
+- type: mealRecipe
+  id: MealAssembleSaladJungle
+  method: Assemble
+  group: Salad
+  result: FoodSaladJungle
+  time: 3
+  complexity: 3
+  solids:
+    FoodBowlBig: 1
+    FoodGrape: 2
+  groups:
+    Apple: 2
+    Banana: 2
+
+- type: mealRecipe
+  id: MealAssembleSaladCitrusdelight
+  method: Assemble
+  group: Salad
+  result: FoodSaladCitrusdelight
+  time: 3
+  complexity: 3
+  solids:
+    FoodBowlBig: 1
+    FoodLime: 1
+    FoodLemon: 1
+    FoodOrange: 1
+
+- type: mealRecipe
+  id: MealAssembleSaladKaleSalad
+  method: Assemble
+  group: Salad
+  result: FoodSaladKaleSalad
+  time: 3
+  complexity: 3
+  solids:
+    FoodBowlBig: 1
+    FoodCarrot: 1
+    FoodOnionRedSlice: 2
+    FoodCabbage: 1
+  reagents:
+    OilOlive: 2
+
+- type: mealRecipe
+  id: MealAssembleSaladGreekSalad
+  method: Assemble
+  group: Salad
+  result: FoodSaladGreekSalad
+  time: 3
+  complexity: 4
+  solids:
+    FoodBowlBig: 1
+    FoodOlive: 1
+    FoodOnionRedSlice: 2
+    FoodCheeseSlice: 1
+    FoodCucumber: 1
+  groups:
+    Tomato: 1
+  reagents:
+    OilOlive: 5
+
+- type: mealRecipe
+  id: MealAssembleSaladCaesar
+  method: Assemble
+  group: Salad
+  result: FoodSaladCaesar
+  time: 3
+  complexity: 4
+  solids:
+    FoodBowlBig: 1
+    FoodCabbage: 2
+    FoodOnionRedSlice: 1
+    FoodCheeseSlice: 1
+    FoodBreadPlainSlice: 1
+  reagents:
+    OilOlive: 5
+
+- type: mealRecipe
+  id: MealAssembleSaladSpringSalad
+  method: Assemble
+  group: Salad
+  result: FoodSaladSpringSalad
+  time: 3
+  complexity: 3
+  solids:
+    FoodBowlBig: 1
+    FoodCabbage: 2
+    FoodCarrot: 1
+    FoodPeaPod: 1
+  reagents:
+    OilOlive: 5
+
+- type: mealRecipe
+  id: MealAssembleSaladPotatoSalad
+  method: Assemble
+  group: Salad
+  result: FoodSaladPotatoSalad
+  time: 3
+  complexity: 3
+  solids:
+    FoodBowlBig: 1
+    FoodEggBoiled: 2
+  groups:
+    Potato: 2
+    Onion: 1
+  reagents:
+    Mayo: 5
+
+- type: mealRecipe
+  id: MealAssembleSaladSpinachFruitSalad
+  method: Assemble
+  group: Salad
+  result: FoodSaladSpinachFruitSalad
+  time: 3
+  complexity: 3
+  solids:
+    FoodBowlBig: 1
+    FoodHerbs: 3
+    FoodBerries: 2
+    FoodPineappleSlice: 2
+  reagents:
+    OilOlive: 2
+
+- type: mealRecipe
+  id: MealAssembleSaladAntipastoSalad
+  method: Assemble
+  group: Salad
+  result: FoodSaladAntipastoSalad
+  time: 3
+  complexity: 4
+  solids:
+    FoodBowlBig: 1
+    FoodCabbage: 2
+    FoodOlive: 1
+    FoodCheeseMozzarella: 1
+  groups:
+    Tomato: 1
+    Cutlet: 1
+
+- type: mealRecipe
+  id: MealAssembleMeatPoke
+  method: Assemble
+  group: Salad
+  result: FoodMeatPoke
+  time: 3
+  complexity: 4
+  solids:
+    FoodBowlBig: 1
+    FoodSeaweedsheet: 1
+    FoodRiceBoiled: 1
+    FoodCabbage: 1
+    FoodTofu: 1
+    FoodCucumber: 1
+  groups:
+    Cutlet: 3
+  reagents:
+    Soysauce: 1
+
+- type: mealRecipe
+  id: MealAssembleFishPoke
+  method: Assemble
+  group: Salad
+  result: FoodFishPoke
+  time: 3
+  complexity: 4
+  solids:
+    FoodBowlBig: 1
+    FoodSeaweedsheet: 1
+    FoodRiceBoiled: 1
+    FoodCabbage: 1
+    FoodTofu: 1
+    FoodCucumber: 1
+  groups:
+    RawFish: 1
+  reagents:
+    Soysauce: 1
+
+- type: mealRecipe
+  id: MealOvenRiceBoiled
+  method: Oven
+  group: Salad
+  result: FoodRiceBoiled
+  time: 18
+  complexity: 1
+  solids:
+    FoodUncookedRice: 1

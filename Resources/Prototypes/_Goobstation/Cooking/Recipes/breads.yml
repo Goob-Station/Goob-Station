@@ -1,0 +1,333 @@
+- type: mealRecipe
+  id: MealAssembleBreadMeat
+  method: Assemble
+  group: Breads
+  result: FoodBreadMeat
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadPlain: 1
+    FoodMeatCutletCooked: 3
+    FoodCheeseSlice: 3
+
+- type: mealRecipe
+  id: MealAssembleBreadMeatXeno
+  method: Assemble
+  group: Breads
+  result: FoodBreadMeatXeno
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadPlain: 1
+    FoodMeatXenoCutletCooked: 3
+    FoodCheeseSlice: 3
+
+- type: mealRecipe
+  id: MealAssembleBreadMeatSpider
+  method: Assemble
+  group: Breads
+  result: FoodBreadMeatSpider
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadPlain: 1
+    FoodMeatSpiderCutletCooked: 3
+    FoodCheeseSlice: 3
+
+- type: mealRecipe
+  id: MealAssembleBreadSausage
+  method: Assemble
+  group: Breads
+  result: FoodBreadSausage
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadPlain: 1
+    FoodSausage: 2
+
+- type: mealRecipe
+  id: MealAssembleBreadBanana
+  method: Assemble
+  group: Breads
+  result: FoodBreadBanana
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadPlain: 1
+    FoodEggBoiled: 3
+  groups:
+    Banana: 1
+  reagents:
+    Milk: 5
+
+- type: mealRecipe
+  id: MealAssembleBreadTofu
+  method: Assemble
+  group: Breads
+  result: FoodBreadTofu
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadPlain: 1
+    FoodTofu: 3
+    FoodCheeseSlice: 3
+
+- type: mealRecipe
+  id: MealAssembleBreadCreamcheese
+  method: Assemble
+  group: Breads
+  result: FoodBreadCreamcheese
+  time: 3
+  complexity: 2
+  solids:
+    FoodBreadPlain: 1
+    FoodCheeseSlice: 2
+  reagents:
+    Milk: 5
+
+- type: mealRecipe
+  id: MealAssembleBreadMimana
+  method: Assemble
+  group: Breads
+  result: FoodBreadMimana
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadPlain: 1
+    FoodTofu: 3
+    FoodMimana: 1
+  reagents:
+    MilkSoy: 5
+
+- type: mealRecipe
+  id: MealAssembleBreadGarlicSlice
+  method: Assemble
+  group: Breads
+  result: FoodBreadGarlicSlice
+  time: 3
+  complexity: 2
+  solids:
+    FoodGarlic: 1
+    FoodBreadPlainSlice: 1
+    FoodButterSlice: 1
+
+- type: mealRecipe
+  id: MealAssembleButterbiscuit
+  method: Assemble
+  group: Breads
+  result: FoodButterbiscuit
+  time: 3
+  complexity: 2
+  solids:
+    FoodBreadBun: 1
+    FoodButterSlice: 1
+
+- type: mealRecipe
+  id: MealAssembleBreadBaguette
+  method: Assemble
+  group: Breads
+  result: FoodBreadBaguette
+  time: 3
+  complexity: 2
+  solids:
+    FoodDoughSlice: 2
+  reagents:
+    TableSalt: 1
+    Blackpepper: 1
+
+- type: mealRecipe
+  id: MealAssembleRawBreadstick
+  method: Assemble
+  group: Breads
+  result: FoodRawBreadstick
+  time: 3
+  complexity: 1
+  solids:
+    FoodDoughSlice: 1
+    FoodButterSlice: 1
+  reagents:
+    TableSalt: 1
+
+- type: mealRecipe
+  id: MealAssembleCroissantRaw
+  method: Assemble
+  group: Breads
+  result: FoodCroissantRaw
+  time: 3
+  complexity: 1
+  solids:
+    FoodDoughSlice: 1
+    FoodButterSlice: 1
+  reagents:
+    Sugar: 1
+
+- type: mealRecipe
+  id: MealAssembleBreadJellySlice
+  method: Assemble
+  group: Breads
+  result: FoodBreadJellySlice
+  time: 3
+  complexity: 2
+  solids:
+    FoodBreadPlainSlice: 1
+  reagents:
+    Slime: 5
+
+- type: mealRecipe
+  id: MealAssembleBreadJellySlice2
+  method: Assemble
+  group: Breads
+  result: FoodBreadJellySlice
+  time: 3
+  complexity: 2
+  solids:
+    FoodBreadPlainSlice: 1
+  reagents:
+    CherryJelly: 5
+
+- type: mealRecipe
+  id: MealAssembleBreadButteredToast
+  method: Assemble
+  group: Breads
+  result: FoodBreadButteredToast
+  time: 3
+  complexity: 2
+  solids:
+    FoodBreadPlainSlice: 1
+    FoodButterSlice: 1
+
+- type: mealRecipe
+  id: MealAssembleTwobread
+  method: Assemble
+  group: Breads
+  result: FoodTwobread
+  time: 3
+  complexity: 2
+  solids:
+    FoodBreadPlainSlice: 2
+  reagents:
+    Wine: 5
+
+- type: mealRecipe
+  id: MealAssembleBreadMoldySlice
+  method: Assemble
+  group: Breads
+  result: FoodBreadMoldySlice
+  time: 3
+  complexity: 2
+  solids:
+    FoodBreadPlainSlice: 1
+    FoodFlyAmanita: 1
+
+- type: mealRecipe
+  id: MealAssembleRawFrenchtoast
+  method: Assemble
+  group: Breads
+  result: FoodRawFrenchtoast
+  time: 3
+  complexity: 2
+  solids:
+    FoodBreadPlainSlice: 1
+  groups:
+    Egg: 2
+  reagents:
+    Milk: 5
+
+- type: mealRecipe
+  id: MealAssembleTzatzikiAndPitaBread
+  method: Assemble
+  group: Breads
+  result: FoodTzatzikiAndPitaBread
+  time: 3
+  complexity: 3
+  solids:
+    FoodTzatzikiSauce: 1
+    FoodPitaBread: 1
+
+- type: mealRecipe
+  id: MealAssembleRawPitaBread
+  method: Assemble
+  group: Breads
+  result: FoodRawPitaBread
+  time: 3
+  complexity: 1
+  reagents:
+    Flour: 10
+    Water: 5
+    OilOlive: 2
+    Sugar: 2
+
+- type: mealRecipe
+  id: MealAssembleBakedWaffle
+  method: Assemble
+  group: Breads
+  result: FoodBakedWaffle
+  time: 3
+  complexity: 2
+  solids:
+    FoodDoughPastryBase: 2
+
+- type: mealRecipe
+  id: MealAssembleBakedWaffleRoffle
+  method: Assemble
+  group: Breads
+  result: FoodBakedWaffleRoffle
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 2
+  reagents:
+    SpaceDrugs: 5
+
+- type: mealRecipe
+  id: MealAssembleKhachapuri
+  method: Assemble
+  group: Breads
+  result: FoodKhachapuri
+  time: 3
+  complexity: 3
+  solids:
+    FoodCheeseSlice: 1
+    FoodBreadPlain: 1
+  reagents:
+    Egg: 6
+
+- type: mealRecipe
+  id: MealGriddleBreadFrenchToast
+  method: Griddle
+  group: Breads
+  result: FoodBreadFrenchToast
+  time: 25
+  complexity: 2
+  solids:
+    FoodRawFrenchtoast: 1
+
+- type: mealRecipe
+  id: MealOvenBreadstick
+  method: Oven
+  group: Breads
+  result: FoodBreadstick
+  time: 18
+  complexity: 2
+  solids:
+    FoodRawBreadstick: 1
+
+- type: mealRecipe
+  id: MealOvenBakedCroissant
+  method: Oven
+  group: Breads
+  result: FoodBakedCroissant
+  time: 18
+  complexity: 2
+  solids:
+    FoodCroissantRaw: 1
+
+- type: mealRecipe
+  id: MealOvenBreadPlain
+  method: Oven
+  group: Breads
+  result: FoodBreadPlain
+  time: 38
+  complexity: 1
+  solids:
+    FoodDough: 1

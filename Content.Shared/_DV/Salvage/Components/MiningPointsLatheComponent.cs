@@ -7,5 +7,9 @@ namespace Content.Shared._DV.Salvage.Components;
 /// <summary>
 /// Adds points to <see cref="MiningPointsComponent"/> when making a recipe that has miningPoints set.
 /// </summary>
-[RegisterComponent, NetworkedComponent]
-public sealed partial class MiningPointsLatheComponent : Component;
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState] // Goob
+public sealed partial class MiningPointsLatheComponent : Component
+{
+    [ViewVariables, AutoNetworkedField]
+    public bool StationSilo; // Goob
+}

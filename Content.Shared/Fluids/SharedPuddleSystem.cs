@@ -9,7 +9,7 @@ using Content.Shared.Chemistry.Reaction;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Fluids.Components;
 using Content.Shared.Friction;
 using Content.Shared.Movement.Components;
@@ -126,8 +126,11 @@ public abstract partial class SharedPuddleSystem : EntitySystem
         }
 
         _deletionQueue.Remove(entity);
-        UpdateSlip((entity, entity.Comp), args.Solution);
-        UpdateSlow(entity, args.Solution);
+        if (entity.Comp.AffectsMovement) // Goob
+        {
+            UpdateSlip((entity, entity.Comp), args.Solution);
+            UpdateSlow(entity, args.Solution);
+        }
         UpdateEvaporation(entity, args.Solution);
         UpdateAppearance((entity, entity.Comp));
     }

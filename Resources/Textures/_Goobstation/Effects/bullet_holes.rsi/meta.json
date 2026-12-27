@@ -1,0 +1,26 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "bullet_hole and impact1-3 taken from Monkestation at https://github.com/Monkestation/Monkestation2.0/blob/15e02e4963e76369755adda9015a6cb4a3956515/icons/effects/effects.dmi, scorch based on bullet_hole",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "bullet_hole"
+        },
+        {
+            "name": "scorch"
+        },
+        {
+            "name": "impact1"
+        },
+        {
+            "name": "impact2"
+        },
+        {
+            "name": "impact3"
+        }
+    ]
+}

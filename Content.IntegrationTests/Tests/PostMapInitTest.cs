@@ -29,6 +29,7 @@ using Robust.Shared.Utility;
 namespace Content.IntegrationTests.Tests
 {
     [TestFixture]
+    [Category("MapTests")]
     public sealed class PostMapInitTest
     {
         private const bool SkipTestMaps = true;
@@ -87,6 +88,7 @@ namespace Content.IntegrationTests.Tests
             "/Maps/_Goobstation/cluster.yml",
             "/Maps/_Goobstation/amber.yml",
             "/Maps/_Goobstation/kettle.yml",
+            "/Maps/_Goobstation/submarine.yml",
             "/Maps/_Goobstation/lambda.yml",
             "/Maps/_Goobstation/leonid.yml",
             "/Maps/_Goobstation/Nonstations/wizden.yml", // Obviously
@@ -146,7 +148,9 @@ namespace Content.IntegrationTests.Tests
             "Reach",
             "Saltern",
             "Serpentcrest",
+            "Shoukou",
             "Snowball",
+            "Submarine",
             "TestTeg",        // Dev map
             "Train"           // Not in pool
             // Goob end
@@ -159,12 +163,12 @@ namespace Content.IntegrationTests.Tests
               "Atlas",
               "Bagel",
              //  "Barratry", kill memory concerns
-            //"Box",            // Not in pool
+              "Box",            // Not in pool
               "CentComm",      // CentComm
               "Chloris",
               "Cluster",
               "Cog",
-            //"Core",           // Not in pool.
+              "Core",           // Not in pool.
               "Delta",
               "Dev",            // Dev map
             //"dm01-entryway",  // Deathmatch
@@ -182,6 +186,7 @@ namespace Content.IntegrationTests.Tests
             //"MeteorArena",    // Deathmatch
             //  "Oasis",        // kill due to memory
               "OasisHighPop",
+              "Submarine",
               "Omega",
               "Origin",
             //"OriginHighPop",  //Not in pool
@@ -191,6 +196,8 @@ namespace Content.IntegrationTests.Tests
               "Reach",
               "Saltern",
               "Serpentcrest",
+              "Shoukou",
+              "Submarine",
              // "Snowball", // fuck off not in pool
         };
         // Goobstation edit end
@@ -342,7 +349,7 @@ namespace Content.IntegrationTests.Tests
                 foreach (var yamlEntity in (YamlSequenceNode) yamlEntities)
                 {
                     var protoId = yamlEntity["proto"].AsString();
-                    protoManager.TryIndex(protoId, out var proto, false);
+                    protoManager.TryIndex(protoId, out var proto);
                     if (proto is null || proto.EditorSuffix is null)
                         continue;
                     if (proto.Categories.Contains(dnmCategory) && !DoNotMapWhitelist.Contains(map.ToString()))
@@ -407,7 +414,7 @@ namespace Content.IntegrationTests.Tests
             HashSet<EntProtoId> unusedExemptions = DoNotMapWhitelistSpecific.TryGetValue(map.ToString(), out var exemptions) ? new(exemptions) : [];
             Assert.Multiple(() =>
             {
-                foreach (var yamlEntity in (YamlSequenceNode)yamlEntities)
+                foreach (var yamlEntity in (YamlSequenceNode) yamlEntities)
                 {
                     var protoId = yamlEntity["proto"].AsString();
 
@@ -471,7 +478,7 @@ namespace Content.IntegrationTests.Tests
             });
             var server = pair.Server;
 
-            var mapManager = server.ResolveDependency<IMapManager>();
+            var mapManager = server.System<SharedMapSystem>();
             var entManager = server.ResolveDependency<IEntityManager>();
             var mapLoader = entManager.System<MapLoaderSystem>();
             var mapSystem = entManager.System<SharedMapSystem>();
@@ -594,7 +601,7 @@ namespace Content.IntegrationTests.Tests
 #nullable enable
             while (queryPoint.MoveNext(out T? comp, out var xform))
             {
-                var spawner = (ISpawnPoint)comp;
+                var spawner = (ISpawnPoint) comp;
 
                 if (spawner.SpawnType is not SpawnPointType.LateJoin
                     || xform.GridUid == null

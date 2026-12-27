@@ -1,0 +1,754 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/blob/6edd087e173bda1f2558a9341f9377e9e2b8e226/icons/mob/silicon/pai.dmi, converted to greyscale for tinting; held sprites from icons/mob/inhands/pai_item_lh.dmi and pai_item_rh.dmi at be0e6efdf6b18e953d3dcb1eff584b66a9d3b9e3, head sprites from icons/mob/clothing/head/pai_head.dmi at 8ff4e576afca44f079f73d6534c66348ccae7877; frog, puppy and spider held sprites and puppy and spider head sprites scaled from their mob sprites",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "repairbot",
+      "directions": 4
+    },
+    {
+      "name": "repairbot_moving",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "cat",
+      "directions": 4
+    },
+    {
+      "name": "mouse",
+      "directions": 4
+    },
+    {
+      "name": "monkey",
+      "directions": 4
+    },
+    {
+      "name": "corgi",
+      "directions": 4
+    },
+    {
+      "name": "fox",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "rabbit",
+      "directions": 4
+    },
+    {
+      "name": "bat",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "butterfly",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "hawk",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "lizard",
+      "directions": 4
+    },
+    {
+      "name": "duffel",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "crow",
+      "directions": 4
+    },
+    {
+      "name": "crow_moving",
+      "directions": 4,
+      "delays": [
+        [
+          0.05,
+          0.05,
+          0.1,
+          0.05
+        ],
+        [
+          0.05,
+          0.05,
+          0.1,
+          0.05
+        ],
+        [
+          0.05,
+          0.05,
+          0.1,
+          0.05
+        ],
+        [
+          0.05,
+          0.05,
+          0.1,
+          0.05
+        ]
+      ]
+    },
+    {
+      "name": "chicken",
+      "directions": 4,
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "chicken_moving",
+      "directions": 4,
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "frog",
+      "directions": 4
+    },
+    {
+      "name": "frog_moving",
+      "directions": 4,
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "kitten",
+      "directions": 4
+    },
+    {
+      "name": "puppy",
+      "directions": 4
+    },
+    {
+      "name": "spider",
+      "directions": 4
+    },
+    {
+      "name": "repairbot_rest",
+      "directions": 4
+    },
+    {
+      "name": "cat_rest",
+      "directions": 4,
+      "delays": [
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "mouse_rest"
+    },
+    {
+      "name": "monkey_rest",
+      "directions": 4
+    },
+    {
+      "name": "corgi_rest",
+      "directions": 4
+    },
+    {
+      "name": "fox_rest",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.2,
+          0.1,
+          0.5,
+          0.1,
+          0.2,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.2,
+          0.1,
+          0.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.2,
+          0.1,
+          0.5,
+          0.1,
+          0.2,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.2,
+          0.1,
+          0.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.2,
+          0.1,
+          0.5,
+          0.1,
+          0.2,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.2,
+          0.1,
+          0.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.2,
+          0.1,
+          0.5,
+          0.1,
+          0.2,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.2,
+          0.1,
+          0.2,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "rabbit_rest",
+      "directions": 4
+    },
+    {
+      "name": "bat_rest",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "butterfly_rest",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "hawk_rest",
+      "directions": 4
+    },
+    {
+      "name": "lizard_rest",
+      "directions": 4
+    },
+    {
+      "name": "duffel_rest",
+      "directions": 4
+    },
+    {
+      "name": "crow_rest",
+      "directions": 4
+    },
+    {
+      "name": "chicken_rest",
+      "directions": 4,
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "frog_rest",
+      "directions": 4
+    },
+    {
+      "name": "kitten_rest",
+      "directions": 4,
+      "delays": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "puppy_rest",
+      "directions": 4
+    },
+    {
+      "name": "spider_rest",
+      "directions": 4
+    },
+    {
+      "name": "repairbot-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "cat-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "mouse-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "monkey-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "rabbit-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "duffel-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "crow-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "repairbot-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "cat-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "mouse-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "monkey-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "rabbit-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "duffel-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "crow-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "repairbot-equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "cat-equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "mouse-equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "monkey-equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "rabbit-equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "duffel-equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "crow-equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "frog-equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "frog-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "frog-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "puppy-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "puppy-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "spider-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "spider-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "puppy-equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "spider-equipped-HELMET",
+      "directions": 4
+    }
+  ]
+}

@@ -462,6 +462,11 @@
         Aerial: -0.6
       chanceMultipliers:
         Aerial: 0.4
+  # Goobstation start
+  - type: Disposable
+    wearLimit: 600
+  - type: Sterile
+  # Goobstation end
 
 - type: entity
   parent: ClothingMaskBase
@@ -975,6 +980,8 @@
   - type: IdentityBlocker
   - type: FlashImmunity
   - type: EyeProtection
+  - type: WeldingMaskOverlay # Goob
+    texture: /Textures/_Funkystation/Clothing/Head/Welding/weldingOverlayWeak.png # Goob
   - type: PhysicalComposition #Goobstation - Recycle update
     materialComposition:
       Steel: 150

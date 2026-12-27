@@ -8,3 +8,9 @@ public sealed class GetBloodlossDamageMultiplierEvent(float multiplier = 1f) : E
 {
     public float Multiplier = multiplier;
 }
+
+[ByRefEvent]
+public readonly record struct BleedingHitEvent(float BleedDamage, float Damage, EntityUid? Origin);
+
+[ByRefEvent]
+public readonly record struct BloodBurstEvent(float Volume);

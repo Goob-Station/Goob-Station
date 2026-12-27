@@ -1,0 +1,418 @@
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodMeatCalzone
+  name: meat calzone
+  description: "A calzone filled with cheese, meat, and a tomato sauce. Don't burn your tongue!."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: meat_calzone
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - bakeddough
+    - juicymeat
+    - meltedcheese
+    - tomatosauce
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaDankRaw
+  name: raw dank pizza
+  description: "The hippie's pizza of choice."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/pizza.rsi
+    layers:
+    - state: dankpizza_raw
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 50
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 25
+        - ReagentId: DoctorsDelight
+          Quantity: 5
+        - ReagentId: JuiceTomato
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - crust
+    - tomato
+    - cheese
+    - weed
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaDonkpocketRaw
+  name: raw donkpocket pizza
+  description: Who thought this would be a good idea?
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/pizza.rsi
+    layers:
+    - state: donkpocketpizza_raw
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 65
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 20
+        - ReagentId: Protein
+          Quantity: 15
+        - ReagentId: JuiceTomato
+          Quantity: 6
+        - ReagentId: Omnizine
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - crust
+    - tomato
+    - cheese
+    - umami
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaEnergy
+  name: energy pizza
+  description: "You could probably power a RIPLEY with this. You should avoid eating this if you aren't an Ethereal."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/pizza.rsi
+    layers:
+    - state: energypizza
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 45
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 18
+        - ReagentId: LiquidElectricity
+          Quantity: 18
+  - type: FlavorProfile
+    flavors:
+    - pureelectricity
+    - pizza
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaEnergyRaw
+  name: raw energy pizza
+  description: "You could probably power a RIPLEY with this. You should avoid eating this if you aren't an Ethereal."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/pizza.rsi
+    layers:
+    - state: energypizza_raw
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 45
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 18
+        - ReagentId: LiquidElectricity
+          Quantity: 18
+  - type: FlavorProfile
+    flavors:
+    - pureelectricity
+    - pizza
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaMargheritaRaw
+  name: raw pizza margherita
+  description: The most cheezy pizza in galaxy.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/pizza.rsi
+    layers:
+    - state: pizzamargherita_raw
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 50
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 25
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: JuiceTomato
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - crust
+    - tomato
+    - cheese
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaMeatRaw
+  name: raw meatpizza
+  description: Greasy pizza with delicious meat.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/pizza.rsi
+    layers:
+    - state: meatpizza_raw
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 55
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 25
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: JuiceTomato
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - crust
+    - tomato
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaMushroomRaw
+  name: raw mushroom pizza
+  description: Very special pizza.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/pizza.rsi
+    layers:
+    - state: mushroompizza_raw
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 45
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 28
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - crust
+    - tomato
+    - cheese
+    - mushroom
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaPineappleRaw
+  name: raw Hawaiian pizza
+  description: "The pizza equivalent of Einstein's riddle."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/pizza.rsi
+    layers:
+    - state: pineapplepizza_raw
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 50
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 20
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: JuiceTomato
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: JuicePineapple
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - pineapple
+    - ham
+    - crust
+    - tomato
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaSassysageRaw
+  name: raw sassysage pizza
+  description: You can almost taste the sassiness.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/pizza.rsi
+    layers:
+    - state: sassysagepizza_raw
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 55
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 20
+        - ReagentId: Protein
+          Quantity: 15
+        - ReagentId: JuiceTomato
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - crust
+    - tomato
+    - cheese
+    - meat
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaVegetableRaw
+  name: raw vegetable pizza
+  description: No one of Tomatoes Sapiens were harmed during making this pizza.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/pizza.rsi
+    layers:
+    - state: vegetablepizza_raw
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 45
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 25
+        - ReagentId: JuiceTomato
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - tomato
+    - crust
+    - cheese
+    - carrot
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawMeatCalzone
+  name: raw meat calzone
+  description: "A raw calzone, ready to be put in the oven."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: raw_calzone
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - rawdough
+    - rawmeat
+    - cheese
+    - tomatosauce
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawVegetarianCalzone
+  name: raw vegetarian calzone
+  description: "A raw calzone, ready to be put in the oven."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: raw_calzone
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - rawdough
+    - vegetables
+    - tomatosauce
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodVegetarianCalzone
+  name: vegetarian calzone
+  description: "A calzone filled with mixed vegetables and a tomato sauce. A healthier, yet less satisfying alternative."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: vegetarian_calzone
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - bakeddough
+    - bakedvegetables
+    - tomatosauce
+  - type: Item
+    size: Small

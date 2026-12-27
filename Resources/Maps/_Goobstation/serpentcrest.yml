@@ -133199,7 +133199,8 @@ entities:
       pos: -65.5,38.5
       parent: 2
     - type: PTL
-      active: True
+      inputEnabled: True
+      outputEnabled: True
 - proto: MagazineBoxPistolPractice
   entities:
   - uid: 4820

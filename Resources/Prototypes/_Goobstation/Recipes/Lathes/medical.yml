@@ -200,3 +200,17 @@
     Plastic: 100
     Steel: 150
     Glass: 150
+
+- type: latheRecipe
+  id: BoxLatexGloves
+  result: BoxLatexGloves
+  completetime: 6
+  materials:
+    Plastic: 1800
+
+- type: latheRecipe
+  id: BoxSterileMask
+  result: BoxSterileMask
+  completetime: 6
+  materials:
+    Plastic: 500

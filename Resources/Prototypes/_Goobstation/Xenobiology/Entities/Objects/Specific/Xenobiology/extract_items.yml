@@ -14,7 +14,7 @@
   - type: Item
     size: Normal
   - type: Battery
-    pricePerJoule: 0.15
+    pricePerJoule: 0.01
     maxCharge: 5200
     startingCharge: 5200
   - type: BatterySelfRecharger

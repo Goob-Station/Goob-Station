@@ -30,6 +30,11 @@
     progress: 0.0
 
 - type: shader
+  id: SpeedLines
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/speed_lines.swsl"
+
+- type: shader
   id: SandevistanGlitch
   kind: source
   path: "/Textures/_Goobstation/Shaders/sandevistan_glitch.swsl"
@@ -40,3 +45,93 @@
   id: AiMachineView
   kind: source
   path: "/Textures/_Goobstation/Shaders/ai_machine_view.swsl"
+
+- type: shader
+  id: VoiceCanadian
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/voice_canadian.swsl"
+
+- type: shader
+  id: VoiceGodGlow
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/voice_god_glow.swsl"
+
+- type: shader
+  id: VoiceGodRays
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/voice_god_rays.swsl"
+
+- type: shader
+  id: Jiggle
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/jiggle.swsl"
+
+- type: shader
+  id: ModSphere
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/mod_sphere.swsl"
+
+- type: shader
+  id: ModDampenerField
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/mod_dampener_field.swsl"
+
+- type: shader
+  id: Stain
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/stain.swsl"
+  params:
+    displacementSize: 127
+    displaced: 0
+    stainSize: 32
+    stainGrain: 1
+    stainTurn: 0
+
+- type: shader
+  id: StainUV
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/stain_uv.swsl"
+  params:
+    displacementSize: 127
+    displaced: 0
+    stainSize: 32
+    stainGrain: 1
+    stainTurn: 0
+
+- type: shader
+  id: PaiHologram
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/pai_hologram.swsl"
+
+- type: shader
+  id: PaiProjectionCone
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/pai_projection_cone.swsl"
+
+- type: shader
+  id: PaiProjectionSpot
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/pai_projection_spot.swsl"
+
+- type: shader
+  id: PaintInhand
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/paint_inhand.swsl"
+  params:
+    displacementSize: 127
+    displaced: 0
+
+- type: shader
+  id: SplatterShade
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/splatter_shade.swsl"
+
+- type: shader
+  id: SplatterCut
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/splatter_cut.swsl"
+
+- type: shader
+  id: WetParticle
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/wet_particle.swsl"

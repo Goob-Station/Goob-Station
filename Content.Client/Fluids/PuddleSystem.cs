@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 using Content.Client.IconSmoothing;
+using Content.Goobstation.Shared.Splatter; // Goob
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Fluids;
 using Content.Shared.Fluids.Components;
@@ -24,6 +25,9 @@ public sealed class PuddleSystem : SharedPuddleSystem
     private void OnPuddleAppearance(EntityUid uid, PuddleComponent component, ref AppearanceChangeEvent args)
     {
         if (args.Sprite == null)
+            return;
+
+        if (HasComp<SplatterComponent>(uid)) // Goob
             return;
 
         var volume = 1f;

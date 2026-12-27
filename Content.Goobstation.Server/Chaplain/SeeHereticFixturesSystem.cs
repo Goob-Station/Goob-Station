@@ -5,9 +5,9 @@ using Content.Shared.Eye;
 
 namespace Content.Goobstation.Server.Chaplain;
 
-public sealed class SeeHereticFixturesSystem : EntitySystem
+public sealed partial class SeeHereticFixturesSystem : EntitySystem
 {
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
+    [Dependency] private SharedEyeSystem _eye = default!;
 
     private const int ChaplainVisFlags = (int) VisibilityFlags.EldritchInfluence;
 
@@ -26,7 +26,7 @@ public sealed class SeeHereticFixturesSystem : EntitySystem
             _eye.SetVisibilityMask(uid, eye.VisibilityMask | ChaplainVisFlags, eye);
     }
 
-    private void OnShutdown(EntityUid uid, SeeHereticFixturesComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, SeeHereticFixturesComponent component, ref ComponentShutdown args)
     {
         if (TryComp<EyeComponent>(uid, out var eye))
             _eye.SetVisibilityMask(uid, eye.VisibilityMask & ~ChaplainVisFlags, eye);

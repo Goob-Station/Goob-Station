@@ -1,0 +1,16 @@
+<economy:PayrollDepartmentSection xmlns="https://spacestation14.io"
+                                  xmlns:economy="clr-namespace:Content.Goobstation.Client.Economy"
+                                  Orientation="Vertical"
+                                  HorizontalExpand="True"
+                                  Margin="0 0 0 6">
+    <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+        <PanelContainer Name="Stripe" MinWidth="4" Margin="0 0 6 0"/>
+        <Button Name="CollapseButton" Text="-" MinWidth="24" StyleClasses="OpenBoth"/>
+        <Label Name="NameLabel" MinWidth="150" Margin="6 0 0 0" VerticalAlignment="Center"/>
+        <Label Name="InfoLabel" HorizontalExpand="True" StyleClasses="LabelSubText" VerticalAlignment="Center" ClipText="True"/>
+        <Label Text="{Loc 'payroll-console-wage'}" VerticalAlignment="Center" Margin="0 0 4 0"/>
+        <LineEdit Name="WageEdit" MinWidth="80"/>
+        <Button Name="SetButton" Text="{Loc 'payroll-console-set'}"/>
+    </BoxContainer>
+    <BoxContainer Name="EmployeeContainer" Orientation="Vertical" HorizontalExpand="True" Margin="10 2 0 0"/>
+</economy:PayrollDepartmentSection>

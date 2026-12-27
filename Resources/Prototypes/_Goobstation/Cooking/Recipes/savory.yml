@@ -1,0 +1,575 @@
+- type: mealRecipe
+  id: MealAssembleEggsausage
+  method: Assemble
+  group: Savory
+  result: FoodEggsausage
+  time: 3
+  complexity: 3
+  solids:
+    FoodSausage: 1
+    FoodMealFriedegg: 1
+
+- type: mealRecipe
+  id: MealAssembleMealEggsbenedict
+  method: Assemble
+  group: Savory
+  result: FoodMealEggsbenedict
+  time: 3
+  complexity: 3
+  solids:
+    FoodMealFriedegg: 1
+    FoodBreadPlainSlice: 1
+  groups:
+    Steak: 1
+
+- type: mealRecipe
+  id: MealAssembleSaladEggbowl
+  method: Assemble
+  group: Savory
+  result: FoodSaladEggbowl
+  time: 3
+  complexity: 4
+  solids:
+    FoodBowlBig: 1
+    FoodRiceBoiled: 1
+    FoodEggBoiled: 1
+    FoodCarrot: 1
+    FoodCorn: 1
+
+- type: mealRecipe
+  id: MealAssembleKebabHuman
+  method: Assemble
+  group: Savory
+  result: FoodKebabHuman
+  time: 3
+  complexity: 1
+  solids:
+    FoodMeatCooked: 2
+  stacks:
+    MetalRod: 1
+
+- type: mealRecipe
+  id: MealAssembleKebabMonkey
+  method: Assemble
+  group: Savory
+  result: FoodKebabMonkey
+  time: 3
+  complexity: 1
+  groups:
+    Steak: 2
+  stacks:
+    MetalRod: 1
+
+- type: mealRecipe
+  id: MealAssembleKebabTofu
+  method: Assemble
+  group: Savory
+  result: FoodKebabTofu
+  time: 3
+  complexity: 1
+  solids:
+    FoodTofu: 2
+  stacks:
+    MetalRod: 1
+
+- type: mealRecipe
+  id: MealAssembleKebabFiesta
+  method: Assemble
+  group: Savory
+  result: FoodKebabFiesta
+  time: 3
+  complexity: 3
+  solids:
+    FoodCorn: 1
+  groups:
+    Chili: 1
+    Cutlet: 1
+    Tomato: 1
+  stacks:
+    MetalRod: 1
+
+- type: mealRecipe
+  id: MealAssembleTempehstarter
+  method: Assemble
+  group: Savory
+  result: FoodTempehstarter
+  time: 3
+  complexity: 2
+  solids:
+    FoodSoybeans: 5
+    PlumpHelmetSeeds: 1
+
+- type: mealRecipe
+  id: MealAssembleMealCornedbeef
+  method: Assemble
+  group: Savory
+  result: FoodMealCornedbeef
+  time: 3
+  complexity: 2
+  solids:
+    FoodCabbage: 2
+  groups:
+    Steak: 1
+  reagents:
+    TableSalt: 5
+
+- type: mealRecipe
+  id: MealAssembleMealBearsteak
+  method: Assemble
+  group: Savory
+  result: FoodMealBearsteak
+  time: 3
+  complexity: 2
+  solids:
+    FoodMeatBearCooked: 1
+  reagents:
+    ManlyDorf: 5
+
+- type: mealRecipe
+  id: MealAssembleStewedsoymeat
+  method: Assemble
+  group: Savory
+  result: FoodStewedsoymeat
+  time: 3
+  complexity: 2
+  solids:
+    FoodSoydope: 2
+    FoodCarrot: 1
+  groups:
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssembleRawSausage
+  method: Assemble
+  group: Savory
+  result: FoodRawSausage
+  time: 3
+  complexity: 1
+  solids:
+    FoodMeatMeatball: 1
+  groups:
+    RawCutlet: 2
+
+- type: mealRecipe
+  id: MealAssembleBakedNugget
+  method: Assemble
+  group: Savory
+  result: FoodBakedNugget
+  time: 3
+  complexity: 1
+  groups:
+    Cutlet: 1
+
+- type: mealRecipe
+  id: MealAssembleRawkhinkali
+  method: Assemble
+  group: Savory
+  result: FoodRawkhinkali
+  time: 3
+  complexity: 2
+  solids:
+    FoodDoughSlice: 1
+    FoodGarlic: 1
+    FoodMeatMeatballCooked: 1
+
+- type: mealRecipe
+  id: MealAssembleBakedBunMeat
+  method: Assemble
+  group: Savory
+  result: FoodBakedBunMeat
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadBun: 1
+    FoodMeatMeatballCooked: 1
+    FoodCabbage: 1
+  reagents:
+    Soysauce: 5
+
+- type: mealRecipe
+  id: MealAssembleMealPigblanket
+  method: Assemble
+  group: Savory
+  result: FoodMealPigblanket
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadBun: 1
+    FoodButterSlice: 1
+  groups:
+    Cutlet: 1
+
+- type: mealRecipe
+  id: MealAssembleKebabRat
+  method: Assemble
+  group: Savory
+  result: FoodKebabRat
+  time: 3
+  complexity: 1
+  solids:
+    MobMouse: 1
+  stacks:
+    MetalRod: 1
+
+- type: mealRecipe
+  id: MealAssembleKebabRatDouble
+  method: Assemble
+  group: Savory
+  result: FoodKebabRatDouble
+  time: 3
+  complexity: 1
+  solids:
+    MobMouse: 2
+  stacks:
+    MetalRod: 1
+
+- type: mealRecipe
+  id: MealAssembleRicePork
+  method: Assemble
+  group: Savory
+  result: FoodRicePork
+  time: 3
+  complexity: 2
+  solids:
+    FoodBowlBig: 1
+    FoodRiceBoiled: 1
+  groups:
+    Cutlet: 2
+
+- type: mealRecipe
+  id: MealAssembleMealRibs
+  method: Assemble
+  group: Savory
+  result: FoodMealRibs
+  time: 3
+  complexity: 2
+  groups:
+    Steak: 2
+  stacks:
+    MetalRod: 2
+  reagents:
+    BbqSauce: 5
+
+- type: mealRecipe
+  id: MealAssembleMeatClown
+  method: Assemble
+  group: Savory
+  result: FoodMeatClown
+  time: 3
+  complexity: 2
+  groups:
+    Steak: 1
+    Banana: 1
+
+- type: mealRecipe
+  id: MealAssembleLasagna
+  method: Assemble
+  group: Savory
+  result: FoodLasagna
+  time: 3
+  complexity: 3
+  solids:
+    FoodCheeseSlice: 2
+    FoodSpaghettiRaw: 1
+  groups:
+    Cutlet: 2
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssembleRiceGumbo
+  method: Assemble
+  group: Savory
+  result: FoodRiceGumbo
+  time: 3
+  complexity: 3
+  solids:
+    FoodBowlBig: 1
+    FoodRiceBoiled: 1
+    FoodPeaPod: 1
+  groups:
+    Chili: 1
+    Cutlet: 1
+
+- type: mealRecipe
+  id: MealAssembleMeatChickenFried
+  method: Assemble
+  group: Savory
+  result: FoodMeatChickenFried
+  time: 3
+  complexity: 3
+  solids:
+    FoodMeatChicken: 1
+  reagents:
+    Flour: 5
+    CornStarch: 5
+
+- type: mealRecipe
+  id: MealAssembleBeefStroganoff
+  method: Assemble
+  group: Savory
+  result: FoodBeefStroganoff
+  time: 3
+  complexity: 4
+  solids:
+    FoodBowlBig: 1
+  groups:
+    Mushroom: 2
+    Onion: 1
+    Tomato: 1
+    Steak: 1
+  reagents:
+    Flour: 5
+    Milk: 5
+    TableSalt: 2
+    Blackpepper: 2
+
+- type: mealRecipe
+  id: MealAssembleBeefWellington
+  method: Assemble
+  group: Savory
+  result: FoodBeefWellington
+  time: 3
+  complexity: 5
+  solids:
+    FoodGarlic: 1
+    FoodMeatBaconCooked: 1
+    FoodDoughFlat: 1
+  groups:
+    Steak: 1
+    Mushroom: 1
+  reagents:
+    Cream: 5
+    TableSalt: 2
+    Blackpepper: 2
+
+- type: mealRecipe
+  id: MealAssembleKortaWellington
+  method: Assemble
+  group: Savory
+  result: FoodKortaWellington
+  time: 3
+  complexity: 5
+  solids:
+    FoodGarlic: 1
+    FoodMeatBaconCooked: 1
+    FoodFlatrootdough: 1
+  groups:
+    Steak: 1
+    Mushroom: 1
+  reagents:
+    KortaMilk: 5
+    TableSalt: 2
+    Blackpepper: 2
+
+- type: mealRecipe
+  id: MealAssembleRoastDinner
+  method: Assemble
+  group: Savory
+  result: FoodRoastDinner
+  time: 3
+  complexity: 5
+  solids:
+    FoodMeatChickenCooked: 2
+    FoodRoastparsnip: 1
+    FoodPeaPod: 1
+    FoodCabbage: 1
+    FoodHerbs: 1
+  groups:
+    Onion: 1
+    Potato: 1
+  reagents:
+    Flour: 5
+    Gravy: 15
+    TableSalt: 2
+    Blackpepper: 2
+
+- type: mealRecipe
+  id: MealAssembleRoastDinnerLizzy
+  method: Assemble
+  group: Savory
+  result: FoodRoastDinnerLizzy
+  time: 3
+  complexity: 5
+  solids:
+    FoodMeatChickenCooked: 2
+    FoodRoastparsnip: 1
+    FoodPeaPod: 1
+    FoodCabbage: 1
+    FoodHerbs: 1
+  groups:
+    Onion: 1
+    Potato: 1
+  reagents:
+    KortaFlour: 25
+    Nutriment: 5
+    Blood: 5
+    TableSalt: 2
+    Blackpepper: 2
+
+- type: mealRecipe
+  id: MealAssembleRoastDinnerTofu
+  method: Assemble
+  group: Savory
+  result: FoodRoastDinnerTofu
+  time: 3
+  complexity: 5
+  solids:
+    FoodTofu: 6
+    FoodRoastparsnip: 1
+    FoodPeaPod: 1
+    FoodCabbage: 1
+    FoodHerbs: 1
+  groups:
+    Onion: 1
+    Potato: 1
+  reagents:
+    Flour: 15
+    MilkSoy: 15
+    TableSalt: 2
+    Blackpepper: 2
+
+- type: mealRecipe
+  id: MealAssembleBreakfastEnglish
+  method: Assemble
+  group: Savory
+  result: FoodBreakfastEnglish
+  time: 3
+  complexity: 5
+  solids:
+    FoodSausage: 1
+    FoodMealFriedegg: 2
+    FoodMeatBaconCooked: 1
+    FoodTinBeans: 1
+    FoodBreadButteredToast: 1
+  groups:
+    Mushroom: 1
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssembleCannedEnvirochow
+  method: Assemble
+  group: Savory
+  result: FoodCannedEnvirochow
+  time: 3
+  complexity: 1
+  solids:
+    FoodMeatCorgi: 2
+  reagents:
+    Vitamin: 5
+
+- type: mealRecipe
+  id: MealAssembleRawMeatloaf
+  method: Assemble
+  group: Savory
+  result: FoodRawMeatloaf
+  time: 3
+  complexity: 3
+  solids:
+    FoodGarlic: 1
+  groups:
+    RawMeat: 2
+    Onion: 1
+  reagents:
+    Ketchup: 10
+
+- type: mealRecipe
+  id: MealAssembleSweetAndSourMeatballs
+  method: Assemble
+  group: Savory
+  result: FoodSweetAndSourMeatballs
+  time: 3
+  complexity: 3
+  solids:
+    FoodMeatMeatballCooked: 3
+    FoodPineappleSlice: 1
+    FoodBellPepper: 1
+  reagents:
+    Sugar: 5
+
+- type: mealRecipe
+  id: MealAssembleKebabPineappleSkewer
+  method: Assemble
+  group: Savory
+  result: FoodKebabPineappleSkewer
+  time: 3
+  complexity: 3
+  solids:
+    FoodPineappleSlice: 2
+  groups:
+    Cutlet: 2
+  stacks:
+    MetalRod: 1
+
+- type: mealRecipe
+  id: MealAssembleVegetariansushiroll
+  method: Assemble
+  group: Savory
+  result: FoodVegetariansushiroll
+  time: 3
+  complexity: 3
+  solids:
+    FoodSeaweedsheet: 1
+    FoodRiceBoiled: 1
+    FoodCarrot: 1
+  groups:
+    Potato: 1
+
+- type: mealRecipe
+  id: MealAssembleSpicyfiletsushiroll
+  method: Assemble
+  group: Savory
+  result: FoodSpicyfiletsushiroll
+  time: 3
+  complexity: 3
+  solids:
+    FoodSeaweedsheet: 1
+    FoodRiceBoiled: 1
+  groups:
+    RawFish: 1
+    Chili: 1
+    Onion: 1
+
+- type: mealRecipe
+  id: MealAssembleNigiriSushi
+  method: Assemble
+  group: Savory
+  result: FoodNigiriSushi
+  time: 3
+  complexity: 2
+  solids:
+    FoodSeaweedsheet: 1
+    FoodRiceBoiled: 1
+  groups:
+    RawFish: 1
+  reagents:
+    Soysauce: 2
+
+- type: mealRecipe
+  id: MealAssembleFutomakiSushiRoll
+  method: Assemble
+  group: Savory
+  result: FoodFutomakiSushiRoll
+  time: 3
+  complexity: 3
+  solids:
+    FoodSeaweedsheet: 1
+    FoodRiceBoiled: 1
+    FoodEggBoiled: 1
+    FoodCucumber: 1
+  groups:
+    RawFish: 1
+
+- type: mealRecipe
+  id: MealAssemblePhiladelphiaSushiRoll
+  method: Assemble
+  group: Savory
+  result: FoodPhiladelphiaSushiRoll
+  time: 3
+  complexity: 3
+  solids:
+    FoodSeaweedsheet: 1
+    FoodRiceBoiled: 1
+    FoodCheeseSlice: 1
+    FoodCucumber: 1
+  groups:
+    RawFish: 1

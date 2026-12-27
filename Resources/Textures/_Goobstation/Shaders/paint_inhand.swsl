@@ -1,0 +1,40 @@
+uniform sampler2D paintSurface;
+uniform highp float displaced;
+uniform sampler2D displacementMap;
+uniform highp float displacementSize;
+uniform highp vec4 displacementUV;
+
+varying highp vec2 displacementUVOut;
+
+void vertex() {
+    displacementUVOut = mix(displacementUV.xy, displacementUV.zw, tCoord2);
+}
+
+highp vec2 surfaceCoords(highp vec2 texel)
+{
+    return (texture2D(TEXTURE, texel * TEXTURE_PIXEL_SIZE).xy - vec2(0.25)) * 2.0;
+}
+
+void fragment() {
+    highp vec2 mapUV = UV;
+    highp float mask = 1.0;
+    if (displaced > 0.5)
+    {
+        highp vec4 displacementSample = texture2D(displacementMap, displacementUVOut);
+        highp vec2 displacementValue = (displacementSample.xy - vec2(128.0 / 255.0)) / (1.0 - 128.0 / 255.0);
+        mapUV = UV + displacementValue * TEXTURE_PIXEL_SIZE * displacementSize * vec2(1.0, -1.0);
+        mask = displacementSample.a;
+    }
+
+    mask *= step(0.5, texture2D(TEXTURE, mapUV).a);
+
+    highp vec2 texel = mapUV / TEXTURE_PIXEL_SIZE;
+    highp vec2 corner = floor(texel - vec2(0.5)) + vec2(0.5);
+    highp vec2 weight = texel - corner;
+    highp vec2 lower = mix(surfaceCoords(corner), surfaceCoords(corner + vec2(1.0, 0.0)), weight.x);
+    highp vec2 upper = mix(surfaceCoords(corner + vec2(0.0, 1.0)), surfaceCoords(corner + vec2(1.0, 1.0)), weight.x);
+    highp vec2 coords = clamp(mix(lower, upper, weight.y), vec2(0.0), vec2(1.0));
+
+    COLOR = zTextureSpec(paintSurface, coords);
+    COLOR.a *= mask;
+}

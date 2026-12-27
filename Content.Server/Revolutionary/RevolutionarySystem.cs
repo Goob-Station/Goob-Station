@@ -45,7 +45,7 @@ public sealed class RevolutionarySystem : SharedRevolutionarySystem  // Goob Sta
         }
     }
 
-    private void OnRevolutionaryComponentShutdown<T>(EntityUid uid, T component, ComponentShutdown args)
+    private void OnRevolutionaryComponentShutdown<T>(EntityUid uid, T component, ref ComponentShutdown args)
     {
         switch (component)
         {

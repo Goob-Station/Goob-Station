@@ -1,0 +1,156 @@
+- type: cookingIngredientGroup
+  id: RawMeat
+  name: cooking-ingredient-group-raw-meat
+  entities:
+  - FoodMeat
+  - FoodMeatHuman
+  - FoodMeatBear
+  - FoodMeatChicken
+  - FoodMeatDuck
+  - FoodMeatPenguin
+  - FoodMeatLizard
+  - FoodMeatXeno
+  - FoodMeatSpider
+  - FoodMeatCorgi
+  - FoodMeatCrab
+  - FoodMeatGoliath
+  - FoodMeatGondola
+  - FoodMeatRat
+  - FoodMeatDragon
+  - FoodMeatSnake
+  - FoodMeatRouny
+  - FoodMeatBingle
+  - FoodMeatSynth
+  - FoodMeatTomato
+  - FoodMeatClown
+
+- type: cookingIngredientGroup
+  id: RawCutlet
+  name: cooking-ingredient-group-raw-cutlet
+  entities:
+  - FoodMeatCutlet
+  - FoodMeatBearCutlet
+  - FoodMeatChickenCutlet
+  - FoodMeatDuckCutlet
+  - FoodMeatPenguinCutlet
+  - FoodMeatLizardCutlet
+  - FoodMeatXenoCutlet
+  - FoodMeatSpiderCutlet
+  - FoodMeatDragonCutlet
+  - FoodMeatTomatoCutlet
+
+- type: cookingIngredientGroup
+  id: Cutlet
+  name: cooking-ingredient-group-cutlet
+  entities:
+  - FoodMeatCutletCooked
+  - FoodMeatBearCutletCooked
+  - FoodMeatChickenCutletCooked
+  - FoodMeatDuckCutletCooked
+  - FoodMeatPenguinCutletCooked
+  - FoodMeatLizardCutletCooked
+  - FoodMeatXenoCutletCooked
+  - FoodMeatSpiderCutletCooked
+  - FoodMeatDragonCutletCooked
+
+- type: cookingIngredientGroup
+  id: Steak
+  name: cooking-ingredient-group-steak
+  entities:
+  - FoodMeatCooked
+  - FoodMeatBearCooked
+  - FoodMeatLizardCooked
+  - FoodMeatGoliathCooked
+  - FoodMeatGondolaCooked
+  - FoodMeatDragonCooked
+  - FoodMeatRounyCooked
+  - FoodMeatBingleCooked
+  - FoodMeatAnomalyCooked
+  - FoodMeatChickenCooked
+  - FoodMeatDuckCooked
+  - FoodMeatPenguinCooked
+
+- type: cookingIngredientGroup
+  id: Mushroom
+  name: cooking-ingredient-group-mushroom
+  entities:
+  - FoodMushroom
+  - FoodFlyAmanita
+  - FoodPlumpHelmet
+  - FoodJupiterCup
+  - FoodLibertyCap
+  - FoodLingzhi
+
+- type: cookingIngredientGroup
+  id: Tomato
+  name: cooking-ingredient-group-tomato
+  entities:
+  - FoodTomato
+  - FoodBloodTomato
+  - FoodBlueTomato
+  - FoodBluespaceTomato
+
+- type: cookingIngredientGroup
+  id: Egg
+  name: cooking-ingredient-group-egg
+  entities:
+  - FoodEgg
+
+- type: cookingIngredientGroup
+  id: Banana
+  name: cooking-ingredient-group-banana
+  entities:
+  - FoodBanana
+  - FoodMimana
+
+- type: cookingIngredientGroup
+  id: Onion
+  name: cooking-ingredient-group-onion
+  entities:
+  - FoodOnion
+  - FoodOnionRed
+
+- type: cookingIngredientGroup
+  id: OnionSlice
+  name: cooking-ingredient-group-onion-slice
+  entities:
+  - FoodOnionSlice
+  - FoodOnionRedSlice
+
+- type: cookingIngredientGroup
+  id: Chili
+  name: cooking-ingredient-group-chili
+  entities:
+  - FoodChiliPepper
+  - FoodChillyPepper
+
+- type: cookingIngredientGroup
+  id: Potato
+  name: cooking-ingredient-group-potato
+  entities:
+  - FoodPotato
+  - FoodSweetPotato
+
+- type: cookingIngredientGroup
+  id: Apple
+  name: cooking-ingredient-group-apple
+  entities:
+  - FoodApple
+  - FoodGoldenApple
+
+- type: cookingIngredientGroup
+  id: Ambrosia
+  name: cooking-ingredient-group-ambrosia
+  entities:
+  - FoodAmbrosiaVulgaris
+  - FoodAmbrosiaDeus
+
+- type: cookingIngredientGroup
+  id: RawFish
+  name: cooking-ingredient-group-raw-fish
+  entities:
+  - FoodMeatFish
+  - FoodFishmeatMoonfish
+  - FoodFishmeatArmorfish
+  - FoodFishmeatGunnerJellyfish
+  - FoodFishmeatOctopus

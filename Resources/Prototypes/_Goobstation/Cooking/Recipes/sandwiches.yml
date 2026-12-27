@@ -1,0 +1,202 @@
+- type: mealRecipe
+  id: MealAssembleButterdog
+  method: Assemble
+  group: Sandwiches
+  result: FoodButterdog
+  time: 3
+  complexity: 2
+  solids:
+    FoodBreadBun: 1
+    FoodButter: 1
+
+- type: mealRecipe
+  id: MealAssembleSandwich
+  method: Assemble
+  group: Sandwiches
+  result: FoodSandwich
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadPlainSlice: 2
+    FoodCabbage: 1
+    FoodCheeseSlice: 1
+  groups:
+    Steak: 1
+
+- type: mealRecipe
+  id: MealAssembleSandwichCheese
+  method: Assemble
+  group: Sandwiches
+  result: FoodSandwichCheese
+  time: 3
+  complexity: 2
+  solids:
+    FoodBreadPlainSlice: 2
+    FoodCheeseSlice: 2
+
+- type: mealRecipe
+  id: MealAssembleSandwichJellySlime
+  method: Assemble
+  group: Sandwiches
+  result: FoodSandwichJellySlime
+  time: 3
+  complexity: 2
+  solids:
+    FoodBreadPlainSlice: 2
+  reagents:
+    Slime: 5
+
+- type: mealRecipe
+  id: MealAssembleSandwichJellyCherry
+  method: Assemble
+  group: Sandwiches
+  result: FoodSandwichJellyCherry
+  time: 3
+  complexity: 2
+  solids:
+    FoodBreadPlainSlice: 2
+  reagents:
+    CherryJelly: 5
+
+- type: mealRecipe
+  id: MealAssembleHotdog
+  method: Assemble
+  group: Sandwiches
+  result: FoodHotdog
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadBun: 1
+    FoodSausage: 1
+  reagents:
+    Ketchup: 5
+
+- type: mealRecipe
+  id: MealAssembleDanishHotdog
+  method: Assemble
+  group: Sandwiches
+  result: FoodDanishHotdog
+  time: 3
+  complexity: 4
+  solids:
+    FoodBreadBun: 1
+    FoodSausage: 1
+    FoodPickle: 1
+  groups:
+    Onion: 1
+  reagents:
+    Ketchup: 5
+
+- type: mealRecipe
+  id: MealAssembleSandwichBlt
+  method: Assemble
+  group: Sandwiches
+  result: FoodSandwichBlt
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadPlainSlice: 2
+    FoodMeatBaconCooked: 2
+    FoodCabbage: 1
+  groups:
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssembleSandwichPeanutButterJelly
+  method: Assemble
+  group: Sandwiches
+  result: FoodSandwichPeanutButterJelly
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadPlainSlice: 2
+  reagents:
+    PeanutButter: 5
+    CherryJelly: 5
+
+- type: mealRecipe
+  id: MealAssembleSandwichPeanutButterBanana
+  method: Assemble
+  group: Sandwiches
+  result: FoodSandwichPeanutButterBanana
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadPlainSlice: 2
+  groups:
+    Banana: 1
+  reagents:
+    PeanutButter: 5
+
+- type: mealRecipe
+  id: MealAssembleSandwichPhillyCheesesteak
+  method: Assemble
+  group: Sandwiches
+  result: FoodSandwichPhillyCheesesteak
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadPlainSlice: 2
+    FoodCheeseSlice: 1
+  groups:
+    Cutlet: 2
+    Onion: 1
+
+- type: mealRecipe
+  id: MealAssembleSandwichDeath
+  method: Assemble
+  group: Sandwiches
+  result: FoodSandwichDeath
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadPlainSlice: 2
+    FoodMeatSalami: 4
+    FoodMeatMeatballCooked: 4
+  groups:
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssembleSandwichToastSandwich
+  method: Assemble
+  group: Sandwiches
+  result: FoodSandwichToastSandwich
+  time: 3
+  complexity: 2
+  solids:
+    FoodBreadPlainSlice: 2
+    FoodBreadButteredToast: 1
+
+- type: mealRecipe
+  id: MealAssembleMealCubancarp
+  method: Assemble
+  group: Sandwiches
+  result: FoodMealCubancarp
+  time: 3
+  complexity: 2
+  solids:
+    FoodMeatFish: 1
+  groups:
+    Chili: 1
+  reagents:
+    Flour: 5
+
+- type: mealRecipe
+  id: MealGriddleGriddleToast
+  method: Griddle
+  group: Sandwiches
+  result: FoodGriddleToast
+  time: 20
+  complexity: 2
+  solids:
+    FoodBreadPlainSlice: 1
+
+- type: mealRecipe
+  id: MealGriddleBakedGrilledCheeseSandwich
+  method: Griddle
+  group: Sandwiches
+  result: FoodBakedGrilledCheeseSandwich
+  time: 45
+  complexity: 3
+  solids:
+    FoodSandwichCheese: 1

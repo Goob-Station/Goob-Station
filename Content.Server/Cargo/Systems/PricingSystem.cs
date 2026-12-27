@@ -222,7 +222,7 @@ public sealed class PricingSystem : EntitySystem
     /// This fires off an event to calculate the price.
     /// Calculating the price of an entity that somehow contains itself will likely hang.
     /// </remarks>
-    public double GetPrice(EntityUid uid, bool includeContents = true)
+    public double GetPrice(EntityUid uid, bool includeContents = true, Func<EntityUid, double, double>? scale = null) // Goob
     {
         var ev = new PriceCalculationEvent();
         RaiseLocalEvent(uid, ref ev);
@@ -245,13 +245,16 @@ public sealed class PricingSystem : EntitySystem
             price += GetStaticPrice(uid);
         }
 
+        if (scale != null) // Goob
+            price = scale(uid, price);
+
         if (includeContents && TryComp<ContainerManagerComponent>(uid, out var containers))
         {
             foreach (var container in containers.Containers.Values)
             {
                 foreach (var ent in container.ContainedEntities)
                 {
-                    price += GetPrice(ent);
+                    price += GetPrice(ent, scale: scale); // Goob
                 }
             }
         }

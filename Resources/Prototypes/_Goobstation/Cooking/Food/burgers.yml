@@ -1,0 +1,367 @@
+- type: entity
+  parent: FoodBurgerBase
+  id: FoodBurgerBlack
+  name: black burger
+  description: This is overcooked.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: cburger
+      color: "#333333"
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - bun
+    - black
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    heldPrefix: burger
+    inhandVisuals:
+      left:
+      - state: burger-inhand-left
+        color: "#333333"
+      right:
+      - state: burger-inhand-right
+        color: "#333333"
+
+- type: entity
+  parent: FoodBurgerBase
+  id: FoodBurgerBlue
+  name: blue burger
+  description: Is this blue rare?
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: cburger
+      color: "#0000FF"
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - bun
+    - blue
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    heldPrefix: burger
+    inhandVisuals:
+      left:
+      - state: burger-inhand-left
+        color: "#0000FF"
+      right:
+      - state: burger-inhand-right
+        color: "#0000FF"
+
+- type: entity
+  parent: FoodBurgerBase
+  id: FoodBurgerFish
+  name: fillet -o- carp sandwich
+  description: "Almost like a carp is yelling somewhere... Give me back that fillet -o- carp, give me that carp."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: fishburger
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - bun
+    - fish
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    heldPrefix: burger
+
+- type: entity
+  parent: FoodBurgerBase
+  id: FoodBurgerGreen
+  name: green burger
+  description: "It's not tainted meat, it's painted meat!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: cburger
+      color: "#008000"
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - bun
+    - greens
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    heldPrefix: burger
+    inhandVisuals:
+      left:
+      - state: burger-inhand-left
+        color: "#008000"
+      right:
+      - state: burger-inhand-right
+        color: "#008000"
+
+- type: entity
+  parent: FoodBurgerBase
+  id: FoodBurgerOrange
+  name: orange burger
+  description: "Contains 0% juice."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: cburger
+      color: "#FF9900"
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: JuiceOrange
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - bun
+    - orange
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    heldPrefix: burger
+    inhandVisuals:
+      left:
+      - state: burger-inhand-left
+        color: "#FF9900"
+      right:
+      - state: burger-inhand-right
+        color: "#FF9900"
+
+- type: entity
+  parent: FoodBurgerBase
+  id: FoodBurgerPurple
+  name: purple burger
+  description: Regal and low class at the same time.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: cburger
+      color: "#800080"
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - bun
+    - purple
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    heldPrefix: burger
+    inhandVisuals:
+      left:
+      - state: burger-inhand-left
+        color: "#800080"
+      right:
+      - state: burger-inhand-right
+        color: "#800080"
+
+- type: entity
+  parent: FoodBurgerBase
+  id: FoodBurgerRed
+  name: red burger
+  description: "Perfect for hiding the fact that it's burnt to a crisp."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: cburger
+      color: "#FF0000"
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - bun
+    - red
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    heldPrefix: burger
+    inhandVisuals:
+      left:
+      - state: burger-inhand-left
+        color: "#FF0000"
+      right:
+      - state: burger-inhand-right
+        color: "#FF0000"
+
+- type: entity
+  parent: FoodBurgerBase
+  id: FoodBurgerSloppyMoe
+  name: sloppy moe
+  description: "Ground meat mixed with onions and barbecue sauce, sloppily plopped onto a burger bun. Delicious, but guaranteed to get your hands dirty."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: sloppy_moe
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - juicymeat
+    - bbqsauce
+    - onion
+    - bun
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    heldPrefix: burger
+
+- type: entity
+  parent: FoodBurgerBase
+  id: FoodBurgerWhite
+  name: white burger
+  description: "Delicous titanium!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: cburger
+      color: "#FFFFFF"
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - bun
+    - white
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    heldPrefix: burger
+    inhandVisuals:
+      left:
+      - state: burger-inhand-left
+        color: "#FFFFFF"
+      right:
+      - state: burger-inhand-right
+        color: "#FFFFFF"
+
+- type: entity
+  parent: FoodBurgerBase
+  id: FoodBurgerYellow
+  name: yellow burger
+  description: Bright to the last bite.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: cburger
+      color: "#FFFF00"
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - bun
+    - yellow
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    heldPrefix: burger
+    inhandVisuals:
+      left:
+      - state: burger-inhand-left
+        color: "#FFFF00"
+      right:
+      - state: burger-inhand-right
+        color: "#FFFF00"

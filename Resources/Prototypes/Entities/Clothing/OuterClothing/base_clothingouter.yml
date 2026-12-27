@@ -37,6 +37,10 @@
   components:
   - type: Item
     size: Huge
+  - type: StainCover # Goob
+    slots: # Goob
+    - jumpsuit # Goob
+    - shoes # Goob
   - type: Clothing
     slots:
     - outerClothing
@@ -194,6 +198,8 @@
       enum.ToggleClothingUiKey.Key:
         type: ToggleableClothingBoundUserInterface
   - type: GroupExamine
+  - type: GlowShielding # Goobstation - hardsuit strongly dims the plasmaman body glow
+    reduction: 0.7
   - type: Tag
     tags:
     - Hardsuit

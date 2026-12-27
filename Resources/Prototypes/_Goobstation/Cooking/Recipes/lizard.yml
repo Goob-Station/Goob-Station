@@ -1,0 +1,599 @@
+- type: mealRecipe
+  id: MealAssembleRawTiziranSausage
+  method: Assemble
+  group: Lizard
+  result: FoodRawTiziranSausage
+  time: 3
+  complexity: 1
+  solids:
+    FoodMeatBacon: 1
+  groups:
+    RawCutlet: 1
+  reagents:
+    Blood: 5
+    TableSalt: 2
+
+- type: mealRecipe
+  id: MealAssembleRawHeadcheese
+  method: Assemble
+  group: Lizard
+  result: FoodRawHeadcheese
+  time: 3
+  complexity: 1
+  groups:
+    RawMeat: 1
+  reagents:
+    TableSalt: 10
+    Blackpepper: 5
+
+- type: mealRecipe
+  id: MealAssembleShreddedLungs
+  method: Assemble
+  group: Lizard
+  result: FoodShreddedLungs
+  time: 3
+  complexity: 3
+  solids:
+    FoodCarrot: 1
+    OrganHumanLungs: 1
+    FoodBowlBig: 1
+  groups:
+    Chili: 1
+    Onion: 1
+
+- type: mealRecipe
+  id: MealAssembleTsatsikh
+  method: Assemble
+  group: Lizard
+  result: FoodTsatsikh
+  time: 3
+  complexity: 2
+  solids:
+    OrganHumanHeart: 1
+    OrganHumanLiver: 1
+    OrganHumanLungs: 1
+    OrganHumanStomach: 1
+  reagents:
+    TableSalt: 2
+    Blackpepper: 2
+
+- type: mealRecipe
+  id: MealAssembleLiverPate
+  method: Assemble
+  group: Lizard
+  result: FoodLiverPate
+  time: 3
+  complexity: 2
+  solids:
+    OrganHumanLiver: 1
+  groups:
+    RawCutlet: 1
+    Onion: 1
+
+- type: mealRecipe
+  id: MealAssembleMoonfishCaviar
+  method: Assemble
+  group: Lizard
+  result: FoodMoonfishCaviar
+  time: 3
+  complexity: 2
+  solids:
+    FoodMoonfishEggs: 1
+  reagents:
+    TableSalt: 2
+
+- type: mealRecipe
+  id: MealAssembleFriedBloodSausage
+  method: Assemble
+  group: Lizard
+  result: FoodFriedBloodSausage
+  time: 3
+  complexity: 3
+  solids:
+    FoodRawTiziranSausage: 1
+  reagents:
+    KortaFlour: 5
+    Water: 5
+
+- type: mealRecipe
+  id: MealAssembleLizardFries
+  method: Assemble
+  group: Lizard
+  result: FoodLizardFries
+  time: 3
+  complexity: 3
+  solids:
+    FoodMealFries: 1
+  groups:
+    Cutlet: 2
+  reagents:
+    BbqSauce: 5
+
+- type: mealRecipe
+  id: MealAssembleBrainPate
+  method: Assemble
+  group: Lizard
+  result: FoodBrainPate
+  time: 3
+  complexity: 2
+  solids:
+    OrganHumanBrain: 1
+    OrganHumanEyes: 1
+  groups:
+    Onion: 1
+  reagents:
+    TableSalt: 3
+
+- type: mealRecipe
+  id: MealAssembleCrispyHeadcheese
+  method: Assemble
+  group: Lizard
+  result: FoodCrispyHeadcheese
+  time: 3
+  complexity: 3
+  solids:
+    FoodHeadcheeseSlice: 1
+    FoodBreadRootSlice: 1
+
+- type: mealRecipe
+  id: MealAssembleKebabPicossSkewers
+  method: Assemble
+  group: Lizard
+  result: FoodKebabPicossSkewers
+  time: 3
+  complexity: 3
+  solids:
+    FoodFishmeatArmorfish: 2
+  groups:
+    Onion: 1
+    Chili: 1
+  stacks:
+    MetalRod: 1
+  reagents:
+    Vinegar: 5
+
+- type: mealRecipe
+  id: MealAssembleMoonfishDemiglace
+  method: Assemble
+  group: Lizard
+  result: FoodMoonfishDemiglace
+  time: 3
+  complexity: 4
+  solids:
+    FoodGrilledMoonfish: 1
+    FoodCarrot: 1
+  groups:
+    Potato: 1
+  reagents:
+    KortaMilk: 5
+    Wine: 5
+
+- type: mealRecipe
+  id: MealAssembleLizardSurfNTurf
+  method: Assemble
+  group: Lizard
+  result: FoodLizardSurfNTurf
+  time: 3
+  complexity: 5
+  solids:
+    FoodGrilledMoonfish: 1
+    FoodKebabPicossSkewers: 2
+    FoodMealRibs: 1
+  groups:
+    Steak: 1
+
+- type: mealRecipe
+  id: MealAssembleRootdough
+  method: Assemble
+  group: Lizard
+  result: FoodRootdough
+  time: 3
+  complexity: 1
+  groups:
+    Potato: 2
+  reagents:
+    MilkSoy: 15
+    KortaFlour: 5
+    Water: 10
+
+- type: mealRecipe
+  id: MealAssembleRootdoughEgg
+  method: Assemble
+  group: Lizard
+  result: FoodRootdoughEgg
+  time: 3
+  complexity: 1
+  groups:
+    Potato: 2
+    Egg: 1
+  reagents:
+    KortaFlour: 5
+    Water: 10
+
+- type: mealRecipe
+  id: MealAssembleSpaghettiGarlicNizaya
+  method: Assemble
+  group: Lizard
+  result: FoodSpaghettiGarlicNizaya
+  time: 3
+  complexity: 3
+  solids:
+    FoodSpaghettiNizaya: 1
+    FoodGarlic: 1
+  groups:
+    Chili: 1
+  reagents:
+    OilOlive: 5
+
+- type: mealRecipe
+  id: MealAssembleSpaghettiDemitNizaya
+  method: Assemble
+  group: Lizard
+  result: FoodSpaghettiDemitNizaya
+  time: 3
+  complexity: 4
+  solids:
+    FoodSpaghettiNizaya: 1
+    FoodCarrot: 1
+    FoodEggplant: 1
+  groups:
+    Onion: 1
+  reagents:
+    KortaMilk: 5
+    KortaNectar: 5
+
+- type: mealRecipe
+  id: MealAssemblePizzaFlatbreadRustic
+  method: Assemble
+  group: Lizard
+  result: FoodPizzaFlatbreadRustic
+  time: 3
+  complexity: 3
+  solids:
+    FoodRootFlatbread: 1
+    FoodGarlic: 1
+  reagents:
+    JuiceLemon: 2
+    OilOlive: 3
+
+- type: mealRecipe
+  id: MealAssemblePizzaFlatbreadItalic
+  method: Assemble
+  group: Lizard
+  result: FoodPizzaFlatbreadItalic
+  time: 3
+  complexity: 4
+  solids:
+    FoodRootFlatbread: 1
+    FoodGarlic: 1
+    FoodMeatMeatballCooked: 2
+  groups:
+    Tomato: 1
+  reagents:
+    OilOlive: 3
+
+- type: mealRecipe
+  id: MealAssemblePizzaFlatbreadImperial
+  method: Assemble
+  group: Lizard
+  result: FoodPizzaFlatbreadImperial
+  time: 3
+  complexity: 4
+  solids:
+    FoodRootFlatbread: 1
+    FoodLiverPate: 1
+    FoodSauerkraut: 1
+    FoodHeadcheese: 1
+
+- type: mealRecipe
+  id: MealAssemblePizzaFlatbreadRawmeat
+  method: Assemble
+  group: Lizard
+  result: FoodPizzaFlatbreadRawmeat
+  time: 3
+  complexity: 3
+  solids:
+    FoodRootFlatbread: 1
+  groups:
+    RawMeat: 1
+
+- type: mealRecipe
+  id: MealAssemblePizzaFlatbreadZmorgast
+  method: Assemble
+  group: Lizard
+  result: FoodPizzaFlatbreadZmorgast
+  time: 3
+  complexity: 3
+  solids:
+    FoodRootFlatbread: 1
+    FoodCucumber: 2
+    OrganHumanLiver: 1
+  groups:
+    Egg: 1
+
+- type: mealRecipe
+  id: MealAssemblePizzaFlatbreadFish
+  method: Assemble
+  group: Lizard
+  result: FoodPizzaFlatbreadFish
+  time: 3
+  complexity: 4
+  solids:
+    FoodRootFlatbread: 1
+  groups:
+    RawFish: 2
+  reagents:
+    BbqSauce: 5
+
+- type: mealRecipe
+  id: MealAssemblePizzaFlatbreadMushroom
+  method: Assemble
+  group: Lizard
+  result: FoodPizzaFlatbreadMushroom
+  time: 3
+  complexity: 4
+  solids:
+    FoodRootFlatbread: 1
+  groups:
+    Tomato: 1
+    Mushroom: 3
+  reagents:
+    OilOlive: 3
+
+- type: mealRecipe
+  id: MealAssemblePizzaFlatbreadNutty
+  method: Assemble
+  group: Lizard
+  result: FoodPizzaFlatbreadNutty
+  time: 3
+  complexity: 3
+  solids:
+    FoodRootFlatbread: 1
+  reagents:
+    KortaFlour: 5
+    KortaMilk: 5
+
+- type: mealRecipe
+  id: MealAssembleEmperorRoll
+  method: Assemble
+  group: Lizard
+  result: FoodEmperorRoll
+  time: 3
+  complexity: 4
+  solids:
+    FoodRootroll: 1
+    FoodLiverPate: 1
+    FoodHeadcheeseSlice: 2
+    FoodMoonfishCaviar: 1
+
+- type: mealRecipe
+  id: MealAssembleHoneyRoll
+  method: Assemble
+  group: Lizard
+  result: FoodHoneyRoll
+  time: 3
+  complexity: 4
+  solids:
+    FoodRootroll: 1
+    FoodBerries: 1
+  groups:
+    Banana: 1
+  reagents:
+    Honey: 5
+
+- type: mealRecipe
+  id: MealAssembleBlackEggs
+  method: Assemble
+  group: Lizard
+  result: FoodBlackEggs
+  time: 3
+  complexity: 2
+  groups:
+    Egg: 2
+  reagents:
+    Blood: 5
+    Vinegar: 2
+
+- type: mealRecipe
+  id: MealAssemblePatzikula
+  method: Assemble
+  group: Lizard
+  result: FoodPatzikula
+  time: 3
+  complexity: 3
+  groups:
+    Tomato: 2
+    Onion: 1
+    Chili: 1
+    Egg: 2
+
+- type: mealRecipe
+  id: MealAssembleCakeKortaBrittle
+  method: Assemble
+  group: Lizard
+  result: FoodCakeKortaBrittle
+  time: 3
+  complexity: 3
+  solids:
+    FoodKortaNut: 2
+  reagents:
+    KortaNectar: 5
+    Sugar: 5
+    Cornoil: 3
+    TableSalt: 2
+
+- type: mealRecipe
+  id: MealAssembleSnowconesKortaIce
+  method: Assemble
+  group: Lizard
+  result: FoodSnowconesKortaIce
+  time: 3
+  complexity: 2
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenSnowconeTrash: 1
+    FoodBerries: 1
+  reagents:
+    Ice: 15
+    KortaNectar: 5
+
+- type: mealRecipe
+  id: MealAssembleSauerkraut
+  method: Assemble
+  group: Lizard
+  result: FoodSauerkraut
+  time: 3
+  complexity: 1
+  solids:
+    FoodCabbage: 2
+  reagents:
+    TableSalt: 10
+
+- type: mealRecipe
+  id: MealAssembleLizardDumplings
+  method: Assemble
+  group: Lizard
+  result: FoodLizardDumplings
+  time: 3
+  complexity: 1
+  groups:
+    Potato: 1
+  reagents:
+    KortaFlour: 5
+
+- type: mealRecipe
+  id: MealAssembleRootbreadPeanutButterJelly
+  method: Assemble
+  group: Lizard
+  result: FoodRootbreadPeanutButterJelly
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadRootSlice: 2
+  reagents:
+    PeanutButter: 5
+    CherryJelly: 5
+
+- type: mealRecipe
+  id: MealAssembleRootbreadPeanutButterBanana
+  method: Assemble
+  group: Lizard
+  result: FoodRootbreadPeanutButterBanana
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadRootSlice: 2
+  groups:
+    Banana: 1
+  reagents:
+    PeanutButter: 5
+
+- type: mealRecipe
+  id: MealDryTiziranSausage
+  method: Dry
+  group: Lizard
+  result: FoodTiziranSausage
+  time: 30
+  complexity: 2
+  solids:
+    FoodRawTiziranSausage: 1
+
+- type: mealRecipe
+  id: MealDryHeadcheese
+  method: Dry
+  group: Lizard
+  result: FoodHeadcheese
+  time: 30
+  complexity: 2
+  solids:
+    FoodRawHeadcheese: 1
+
+- type: mealRecipe
+  id: MealOvenBreadRoot
+  method: Oven
+  group: Lizard
+  result: FoodBreadRoot
+  time: 20
+  complexity: 2
+  solids:
+    FoodRootdough: 1
+
+- type: mealRecipe
+  id: MealRollFlatrootdough
+  method: Roll
+  group: Lizard
+  result: FoodFlatrootdough
+  time: 3
+  complexity: 1
+  solids:
+    FoodRootdough: 1
+
+- type: mealRecipe
+  id: MealOvenBreadRootEgg
+  method: Oven
+  group: Lizard
+  result: FoodBreadRootEgg
+  time: 20
+  complexity: 2
+  solids:
+    FoodRootdoughEgg: 1
+
+- type: mealRecipe
+  id: MealRollFlatrootdoughEgg
+  method: Roll
+  group: Lizard
+  result: FoodFlatrootdoughEgg
+  time: 3
+  complexity: 1
+  solids:
+    FoodRootdoughEgg: 1
+
+- type: mealRecipe
+  id: MealGriddleRootFlatbread
+  method: Griddle
+  group: Lizard
+  result: FoodRootFlatbread
+  time: 20
+  complexity: 2
+  solids:
+    FoodFlatrootdough: 1
+
+- type: mealRecipe
+  id: MealGriddleRootFlatbreadEgg
+  method: Griddle
+  group: Lizard
+  result: FoodRootFlatbreadEgg
+  time: 20
+  complexity: 2
+  solids:
+    FoodFlatrootdoughEgg: 1
+
+- type: mealRecipe
+  id: MealOvenRootroll
+  method: Oven
+  group: Lizard
+  result: FoodRootroll
+  time: 20
+  complexity: 2
+  solids:
+    FoodRootdoughslice: 1
+
+- type: mealRecipe
+  id: MealOvenRootroll2
+  method: Oven
+  group: Lizard
+  result: FoodRootroll
+  time: 20
+  complexity: 2
+  solids:
+    FoodRootdoughsliceEgg: 1
+
+- type: mealRecipe
+  id: MealGriddleGrilledMoonfish
+  method: Griddle
+  group: Lizard
+  result: FoodGrilledMoonfish
+  time: 45
+  complexity: 2
+  solids:
+    FoodFishmeatMoonfish: 1

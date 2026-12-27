@@ -1,0 +1,1096 @@
+- type: mealRecipe
+  id: MealAssembleKimchi
+  method: Assemble
+  group: Martian
+  result: FoodKimchi
+  time: 3
+  complexity: 2
+  solids:
+    FoodCabbage: 1
+  groups:
+    Chili: 1
+  reagents:
+    TableSalt: 5
+
+- type: mealRecipe
+  id: MealAssembleInfernoKimchi
+  method: Assemble
+  group: Martian
+  result: FoodInfernoKimchi
+  time: 3
+  complexity: 2
+  solids:
+    FoodCabbage: 1
+    FoodChillyPepper: 1
+  reagents:
+    TableSalt: 5
+
+- type: mealRecipe
+  id: MealAssembleGarlicKimchi
+  method: Assemble
+  group: Martian
+  result: FoodGarlicKimchi
+  time: 3
+  complexity: 2
+  solids:
+    FoodCabbage: 1
+    FoodGarlic: 1
+  groups:
+    Chili: 1
+  reagents:
+    TableSalt: 5
+
+- type: mealRecipe
+  id: MealAssembleSurimi
+  method: Assemble
+  group: Martian
+  result: FoodSurimi
+  time: 3
+  complexity: 2
+  groups:
+    RawFish: 1
+
+- type: mealRecipe
+  id: MealAssembleSambal
+  method: Assemble
+  group: Martian
+  result: FoodSambal
+  time: 3
+  complexity: 2
+  solids:
+    FoodGarlic: 1
+    FoodBowlBig: 1
+  groups:
+    Chili: 1
+    Onion: 1
+  reagents:
+    Sugar: 3
+    JuiceLime: 3
+
+- type: mealRecipe
+  id: MealAssembleKatsuFillet
+  method: Assemble
+  group: Martian
+  result: FoodKatsuFillet
+  time: 3
+  complexity: 2
+  solids:
+    FoodBreadReispanSlice: 1
+  groups:
+    RawCutlet: 1
+
+- type: mealRecipe
+  id: MealAssembleRiceDough
+  method: Assemble
+  group: Martian
+  result: FoodRiceDough
+  time: 3
+  complexity: 2
+  reagents:
+    Flour: 10
+    Rice: 10
+    Water: 10
+
+- type: mealRecipe
+  id: MealAssembleSaladHurricaneRice
+  method: Assemble
+  group: Martian
+  result: FoodSaladHurricaneRice
+  time: 3
+  complexity: 3
+  solids:
+    FoodRiceBoiled: 1
+    FoodPineappleSlice: 1
+    FoodBowlBig: 1
+  groups:
+    Egg: 1
+    OnionSlice: 1
+    Chili: 1
+    Cutlet: 1
+  reagents:
+    Soysauce: 3
+
+- type: mealRecipe
+  id: MealAssembleBowledHuaMulanCongee
+  method: Assemble
+  group: Martian
+  result: FoodBowledHuaMulanCongee
+  time: 3
+  complexity: 4
+  solids:
+    FoodMeatBaconCooked: 1
+    FoodMealFriedegg: 2
+    FoodBowlBig: 1
+  reagents:
+    SoupRicePorridge: 10
+
+- type: mealRecipe
+  id: MealAssembleSaladIkareis
+  method: Assemble
+  group: Martian
+  result: FoodSaladIkareis
+  time: 3
+  complexity: 4
+  solids:
+    FoodRiceBoiled: 1
+    FoodCannedSquidInk: 1
+    FoodBellPepper: 1
+    FoodSausage: 1
+    FoodBowlBig: 1
+  groups:
+    OnionSlice: 1
+    Chili: 1
+
+- type: mealRecipe
+  id: MealAssembleSaladKetchupFriedRice
+  method: Assemble
+  group: Martian
+  result: FoodSaladKetchupFriedRice
+  time: 3
+  complexity: 3
+  solids:
+    FoodRiceBoiled: 1
+    FoodSausageAmerican: 1
+    FoodCarrot: 1
+    FoodPeaPod: 1
+    FoodBowlBig: 1
+  groups:
+    OnionSlice: 1
+  reagents:
+    Ketchup: 5
+    Worcestershire: 2
+
+- type: mealRecipe
+  id: MealAssembleSaladMediterraneanFriedRice
+  method: Assemble
+  group: Martian
+  result: FoodSaladMediterraneanFriedRice
+  time: 3
+  complexity: 3
+  solids:
+    FoodRiceBoiled: 1
+    FoodHerbs: 1
+    FoodCheeseFirmCheeseSlice: 1
+    FoodOlive: 1
+    FoodMeatMeatballCooked: 1
+    FoodBowlBig: 1
+  groups:
+    OnionSlice: 1
+
+- type: mealRecipe
+  id: MealAssembleRiceEgg
+  method: Assemble
+  group: Martian
+  result: FoodRiceEgg
+  time: 3
+  complexity: 2
+  solids:
+    FoodRiceBoiled: 1
+    FoodBowlBig: 1
+  groups:
+    Egg: 1
+  reagents:
+    Soysauce: 3
+
+- type: mealRecipe
+  id: MealAssembleSaladBibimbap
+  method: Assemble
+  group: Martian
+  result: FoodSaladBibimbap
+  time: 3
+  complexity: 3
+  solids:
+    FoodRiceBoiled: 1
+    FoodCucumber: 1
+    FoodKimchi: 1
+    FoodBowlBig: 1
+  groups:
+    Mushroom: 1
+    Cutlet: 1
+    Egg: 1
+
+- type: mealRecipe
+  id: MealAssembleSaladBulgogiNoodles
+  method: Assemble
+  group: Martian
+  result: FoodSaladBulgogiNoodles
+  time: 3
+  complexity: 3
+  solids:
+    FoodSpaghettiBoilednoodles: 1
+    FoodGarlic: 1
+    FoodBowlBig: 1
+  groups:
+    Cutlet: 1
+    Apple: 1
+    OnionSlice: 1
+  reagents:
+    Teriyaki: 4
+
+- type: mealRecipe
+  id: MealAssembleSaladYakisobaKatsu
+  method: Assemble
+  group: Martian
+  result: FoodSaladYakisobaKatsu
+  time: 3
+  complexity: 3
+  solids:
+    FoodSpaghettiBoilednoodles: 1
+    FoodCabbage: 1
+    FoodCarrot: 1
+    FoodKatsuFillet: 1
+    FoodBowlBig: 1
+  groups:
+    OnionSlice: 1
+  reagents:
+    Worcestershire: 3
+
+- type: mealRecipe
+  id: MealAssembleSaladMartianFriedNoodles
+  method: Assemble
+  group: Martian
+  result: FoodSaladMartianFriedNoodles
+  time: 3
+  complexity: 3
+  solids:
+    FoodSpaghettiBoilednoodles: 1
+    FoodPeanut: 2
+    FoodBowlBig: 1
+  groups:
+    Cutlet: 1
+    OnionSlice: 1
+    Egg: 1
+  reagents:
+    Soysauce: 3
+    RedBay: 3
+
+- type: mealRecipe
+  id: MealAssembleSaladSimpleFriedNoodles
+  method: Assemble
+  group: Martian
+  result: FoodSaladSimpleFriedNoodles
+  time: 3
+  complexity: 2
+  solids:
+    FoodSpaghettiBoilednoodles: 1
+    FoodBowlBig: 1
+  reagents:
+    Soysauce: 3
+
+- type: mealRecipe
+  id: MealAssembleSaladSetagayaCurry
+  method: Assemble
+  group: Martian
+  result: FoodSaladSetagayaCurry
+  time: 3
+  complexity: 5
+  solids:
+    FoodRiceBoiled: 1
+    FoodSnackChocolate: 1
+    FoodCarrot: 1
+    FoodBowlBig: 1
+  groups:
+    Apple: 1
+    RawMeat: 1
+    Onion: 1
+    Potato: 1
+  reagents:
+    Honey: 3
+    Ketchup: 3
+    Coffee: 3
+    Wine: 3
+    CurryPowder: 3
+
+- type: mealRecipe
+  id: MealAssembleBurgerBigBlue
+  method: Assemble
+  group: Martian
+  result: FoodBurgerBigBlue
+  time: 3
+  complexity: 4
+  solids:
+    FoodBreadBun: 1
+    FoodMeatPattyCooked: 2
+    FoodCheeseSlice: 1
+    FoodMeatBaconCooked: 1
+    FoodPineappleSlice: 1
+  groups:
+    OnionSlice: 1
+  reagents:
+    Teriyaki: 4
+
+- type: mealRecipe
+  id: MealAssembleKingKatsuSandwich
+  method: Assemble
+  group: Martian
+  result: FoodKingKatsuSandwich
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadReispanSlice: 2
+    FoodKatsuFillet: 1
+    FoodMeatBaconCooked: 1
+    FoodKimchi: 1
+  groups:
+    OnionSlice: 1
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssembleMarteCubanoSandwich
+  method: Assemble
+  group: Martian
+  result: FoodMarteCubanoSandwich
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadReispanSlice: 2
+    FoodMeatBaconCooked: 1
+    FoodPickle: 2
+    FoodCheeseSlice: 1
+
+- type: mealRecipe
+  id: MealAssembleLittleShiroSandwich
+  method: Assemble
+  group: Martian
+  result: FoodLittleShiroSandwich
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadReispanSlice: 2
+    FoodMealFriedegg: 1
+    FoodGarlicKimchi: 1
+    FoodCheeseMozzarella: 1
+    FoodHerbs: 1
+  groups:
+    Cutlet: 1
+
+- type: mealRecipe
+  id: MealAssembleCroqueMartienne
+  method: Assemble
+  group: Martian
+  result: FoodCroqueMartienne
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadReispanSlice: 2
+    FoodCheeseSlice: 1
+    FoodPineappleSlice: 1
+    FoodMealFriedegg: 1
+  groups:
+    Cutlet: 1
+
+- type: mealRecipe
+  id: MealAssembleProspectSunrise
+  method: Assemble
+  group: Martian
+  result: FoodProspectSunrise
+  time: 3
+  complexity: 3
+  solids:
+    FoodBreadReispanSlice: 2
+    FoodMeatBaconCooked: 1
+    FoodCheeseSlice: 1
+    FoodMealOmelette: 1
+    FoodPickle: 1
+
+- type: mealRecipe
+  id: MealAssembleTakoyaki
+  method: Assemble
+  group: Martian
+  result: FoodTakoyaki
+  time: 3
+  complexity: 3
+  solids:
+    FoodFishmeatOctopus: 1
+  groups:
+    OnionSlice: 1
+  reagents:
+    MartianBatter: 6
+    Worcestershire: 3
+
+- type: mealRecipe
+  id: MealAssembleTakoyakiRussian
+  method: Assemble
+  group: Martian
+  result: FoodTakoyakiRussian
+  time: 3
+  complexity: 3
+  solids:
+    FoodFishmeatOctopus: 1
+    FoodChillyPepper: 1
+  reagents:
+    MartianBatter: 6
+    CapsaicinOil: 3
+
+- type: mealRecipe
+  id: MealAssembleTakoyakiTaco
+  method: Assemble
+  group: Martian
+  result: FoodTakoyakiTaco
+  time: 3
+  complexity: 4
+  solids:
+    FoodMeatMeatballCooked: 1
+    FoodCorn: 1
+    FoodCheeseSlice: 1
+  reagents:
+    MartianBatter: 6
+    RedBay: 3
+
+- type: mealRecipe
+  id: MealAssembleOkonomiyaki
+  method: Assemble
+  group: Martian
+  result: FoodOkonomiyaki
+  time: 3
+  complexity: 4
+  solids:
+    FoodCabbage: 1
+    FoodSweetPotato: 1
+  reagents:
+    MartianBatter: 6
+    Worcestershire: 3
+    Mayo: 3
+
+- type: mealRecipe
+  id: MealAssembleBratKimchi
+  method: Assemble
+  group: Martian
+  result: FoodBratKimchi
+  time: 3
+  complexity: 3
+  solids:
+    FoodSausage: 1
+    FoodKimchi: 1
+  reagents:
+    Sugar: 3
+
+- type: mealRecipe
+  id: MealAssembleTonkatsuwurst
+  method: Assemble
+  group: Martian
+  result: FoodTonkatsuwurst
+  time: 3
+  complexity: 4
+  solids:
+    FoodSausage: 1
+    FoodMealFries: 1
+  reagents:
+    Worcestershire: 3
+    RedBay: 2
+
+- type: mealRecipe
+  id: MealAssembleKitzushi
+  method: Assemble
+  group: Martian
+  result: FoodKitzushi
+  time: 3
+  complexity: 2
+  solids:
+    FoodRiceBoiled: 1
+    FoodTofu: 1
+    FoodCheeseSlice: 1
+  groups:
+    Chili: 1
+
+- type: mealRecipe
+  id: MealAssembleRotiJohn
+  method: Assemble
+  group: Martian
+  result: FoodRotiJohn
+  time: 3
+  complexity: 4
+  solids:
+    FoodBreadBaguette: 1
+    FoodMeatMeatball: 1
+  groups:
+    Egg: 1
+    OnionSlice: 1
+  reagents:
+    CapsaicinOil: 3
+    Mayo: 3
+
+- type: mealRecipe
+  id: MealAssembleIzakayaFries
+  method: Assemble
+  group: Martian
+  result: FoodIzakayaFries
+  time: 3
+  complexity: 3
+  solids:
+    FoodMealFries: 1
+    FoodHerbs: 1
+  reagents:
+    RedBay: 3
+    Mayo: 3
+
+- type: mealRecipe
+  id: MealAssembleKurryOkSubsando
+  method: Assemble
+  group: Martian
+  result: FoodKurryOkSubsando
+  time: 3
+  complexity: 4
+  solids:
+    FoodBreadBaguette: 1
+    FoodIzakayaFries: 1
+    FoodKatsuFillet: 1
+  reagents:
+    CurrySauce: 5
+
+- type: mealRecipe
+  id: MealAssembleLocoMoco
+  method: Assemble
+  group: Martian
+  result: FoodLocoMoco
+  time: 3
+  complexity: 2
+  solids:
+    FoodRiceBoiled: 1
+    FoodMeatPattyCooked: 1
+    FoodMealFriedegg: 1
+  groups:
+    OnionSlice: 1
+  reagents:
+    Gravy: 5
+
+- type: mealRecipe
+  id: MealAssembleWildDuckFries
+  method: Assemble
+  group: Martian
+  result: FoodWildDuckFries
+  time: 3
+  complexity: 4
+  solids:
+    FoodIzakayaFries: 1
+  groups:
+    Cutlet: 1
+  reagents:
+    Ketchup: 3
+
+- type: mealRecipe
+  id: MealAssembleLittleHawaiiHotdog
+  method: Assemble
+  group: Martian
+  result: FoodLittleHawaiiHotdog
+  time: 3
+  complexity: 4
+  solids:
+    FoodHotdog: 1
+    FoodPineappleSlice: 1
+  groups:
+    OnionSlice: 1
+  reagents:
+    Teriyaki: 3
+
+- type: mealRecipe
+  id: MealAssembleSaltChilliFries
+  method: Assemble
+  group: Martian
+  result: FoodSaltChilliFries
+  time: 3
+  complexity: 3
+  solids:
+    FoodMealFries: 1
+    FoodGarlic: 1
+  groups:
+    Chili: 1
+    Onion: 1
+  reagents:
+    TableSalt: 3
+
+- type: mealRecipe
+  id: MealAssembleSteakCroquette
+  method: Assemble
+  group: Martian
+  result: FoodSteakCroquette
+  time: 3
+  complexity: 3
+  solids:
+    FoodMashedPotatoes: 1
+    FoodBreadReispanSlice: 1
+  groups:
+    Steak: 1
+
+- type: mealRecipe
+  id: MealAssembleSaladAgedashiTofu
+  method: Assemble
+  group: Martian
+  result: FoodSaladAgedashiTofu
+  time: 3
+  complexity: 2
+  solids:
+    FoodTofu: 1
+    FoodBowlBig: 1
+  groups:
+    OnionSlice: 1
+  reagents:
+    Dashi: 20
+
+- type: mealRecipe
+  id: MealAssembleSaladPoKokGai
+  method: Assemble
+  group: Martian
+  result: FoodSaladPoKokGai
+  time: 3
+  complexity: 3
+  solids:
+    FoodRiceBoiled: 1
+    FoodMeatChicken: 1
+    FoodBowlBig: 1
+  reagents:
+    CoconutMilk: 5
+    CurryPowder: 3
+
+- type: mealRecipe
+  id: MealAssembleSaladHuoxingTofu
+  method: Assemble
+  group: Martian
+  result: FoodSaladHuoxingTofu
+  time: 3
+  complexity: 2
+  solids:
+    FoodTofu: 1
+    FoodMeatMeatball: 1
+    FoodSoybeans: 1
+    FoodBowlBig: 1
+  groups:
+    Chili: 1
+
+- type: mealRecipe
+  id: MealAssembleFeizhouJi
+  method: Assemble
+  group: Martian
+  result: FoodFeizhouJi
+  time: 3
+  complexity: 3
+  solids:
+    FoodMeatChicken: 1
+    FoodBellPepper: 1
+  groups:
+    Chili: 1
+  reagents:
+    Vinegar: 5
+
+- type: mealRecipe
+  id: MealAssembleSaladGalinhaDeCabidela
+  method: Assemble
+  group: Martian
+  result: FoodSaladGalinhaDeCabidela
+  time: 3
+  complexity: 3
+  solids:
+    FoodMeatChicken: 1
+    FoodUncookedRice: 1
+    FoodBowlBig: 1
+  groups:
+    Tomato: 1
+  reagents:
+    Blood: 5
+
+- type: mealRecipe
+  id: MealAssembleSaladKatsuCurry
+  method: Assemble
+  group: Martian
+  result: FoodSaladKatsuCurry
+  time: 3
+  complexity: 3
+  solids:
+    FoodKatsuFillet: 1
+    FoodRiceBoiled: 1
+    FoodBowlBig: 1
+  reagents:
+    CurrySauce: 5
+
+- type: mealRecipe
+  id: MealAssembleSaladBeefBowl
+  method: Assemble
+  group: Martian
+  result: FoodSaladBeefBowl
+  time: 3
+  complexity: 3
+  solids:
+    FoodRiceBoiled: 1
+    FoodBowlBig: 1
+  groups:
+    Cutlet: 1
+    OnionSlice: 1
+  reagents:
+    Dashi: 5
+
+- type: mealRecipe
+  id: MealAssembleSaladSaltChilliBowl
+  method: Assemble
+  group: Martian
+  result: FoodSaladSaltChilliBowl
+  time: 3
+  complexity: 4
+  solids:
+    FoodGrilledOctopus: 1
+    FoodRiceBoiled: 1
+    FoodBowlBig: 1
+  groups:
+    Chili: 1
+    Onion: 1
+  reagents:
+    TableSalt: 2
+    CurrySauce: 5
+
+- type: mealRecipe
+  id: MealAssembleSaladKansaiBowl
+  method: Assemble
+  group: Martian
+  result: FoodSaladKansaiBowl
+  time: 3
+  complexity: 3
+  solids:
+    FoodKamabokoSlice: 2
+    FoodEggBoiled: 1
+    FoodRiceBoiled: 1
+    FoodBowlBig: 1
+  groups:
+    Onion: 1
+  reagents:
+    Dashi: 5
+
+- type: mealRecipe
+  id: MealAssembleSaladEigamudoCurry
+  method: Assemble
+  group: Martian
+  result: FoodSaladEigamudoCurry
+  time: 3
+  complexity: 3
+  solids:
+    FoodOlive: 1
+    FoodKimchi: 1
+    FoodRiceBoiled: 1
+    FoodBowlBig: 1
+  groups:
+    RawFish: 1
+  reagents:
+    CafeLatte: 5
+
+- type: mealRecipe
+  id: MealAssembleCilbir
+  method: Assemble
+  group: Martian
+  result: FoodCilbir
+  time: 3
+  complexity: 3
+  solids:
+    FoodGarlic: 1
+    FoodMealFriedegg: 1
+  groups:
+    Chili: 1
+  reagents:
+    Yoghurt: 5
+    OilOlive: 2
+
+- type: mealRecipe
+  id: MealAssemblePekingDuckCrepes
+  method: Assemble
+  group: Martian
+  result: FoodPekingDuckCrepes
+  time: 3
+  complexity: 3
+  solids:
+    FoodBakedPancake: 1
+    FoodOrange: 1
+  groups:
+    Cutlet: 1
+  reagents:
+    Cognac: 2
+
+- type: mealRecipe
+  id: MealAssembleCakeSpekkoek
+  method: Assemble
+  group: Martian
+  result: FoodCakeSpekkoek
+  time: 3
+  complexity: 3
+  solids:
+    FoodCakePlain: 1
+    FoodAmbrosiaVulgaris: 1
+    FoodButterSlice: 2
+
+- type: mealRecipe
+  id: MealAssembleSaladPineappleFoster
+  method: Assemble
+  group: Martian
+  result: FoodSaladPineappleFoster
+  time: 3
+  complexity: 3
+  solids:
+    FoodPineappleSlice: 1
+    FoodIceCreamConeWaffle: 1
+    FoodBowlBig: 1
+  reagents:
+    Caramel: 2
+    Rum: 2
+
+- type: mealRecipe
+  id: MealAssemblePastelDeNata
+  method: Assemble
+  group: Martian
+  result: FoodPastelDeNata
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 1
+    FoodVanillaPod: 1
+  groups:
+    Egg: 1
+  reagents:
+    Sugar: 2
+
+- type: mealRecipe
+  id: MealAssembleBohLohYah
+  method: Assemble
+  group: Martian
+  result: FoodBohLohYah
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughSlice: 1
+    FoodButterSlice: 1
+  reagents:
+    Sugar: 5
+
+- type: mealRecipe
+  id: MealAssembleBananaFritter
+  method: Assemble
+  group: Martian
+  result: FoodBananaFritter
+  time: 3
+  complexity: 3
+  groups:
+    Banana: 1
+  reagents:
+    MartianBatter: 2
+
+- type: mealRecipe
+  id: MealAssemblePineappleFritter
+  method: Assemble
+  group: Martian
+  result: FoodPineappleFritter
+  time: 3
+  complexity: 3
+  solids:
+    FoodPineappleSlice: 1
+  reagents:
+    MartianBatter: 2
+
+- type: mealRecipe
+  id: MealAssembleKebabKaseiDango
+  method: Assemble
+  group: Martian
+  result: FoodKebabKaseiDango
+  time: 3
+  complexity: 3
+  stacks:
+    MetalRod: 1
+  reagents:
+    Sugar: 5
+    Rice: 5
+    JuiceOrange: 2
+    Grenadine: 2
+
+- type: mealRecipe
+  id: MealAssemblePbIceCreamMochi
+  method: Assemble
+  group: Martian
+  result: FoodPbIceCreamMochi
+  time: 3
+  complexity: 3
+  solids:
+    FoodIceCreamConeWaffle: 1
+  reagents:
+    Sugar: 5
+    Rice: 5
+    PeanutButter: 2
+
+- type: mealRecipe
+  id: MealAssemblePopsiclePineapplePop
+  method: Assemble
+  group: Martian
+  result: FoodPopsiclePineapplePop
+  time: 3
+  complexity: 3
+  buff: StatusEffectFoodChill
+  solids:
+    FoodPineappleSlice: 1
+    FoodSnackChocolate: 1
+    FoodFrozenPopsicleTrash: 1
+
+- type: mealRecipe
+  id: MealAssemblePopsicleSeaSalt
+  method: Assemble
+  group: Martian
+  result: FoodPopsicleSeaSalt
+  time: 3
+  complexity: 3
+  buff: StatusEffectFoodChill
+  solids:
+    FoodFrozenPopsicleTrash: 1
+  reagents:
+    Cream: 5
+    Sugar: 5
+    TableSalt: 3
+
+- type: mealRecipe
+  id: MealAssemblePopsicleTopsicle
+  method: Assemble
+  group: Martian
+  result: FoodPopsicleTopsicle
+  time: 3
+  complexity: 3
+  buff: StatusEffectFoodChill
+  solids:
+    FoodTofu: 1
+    FoodFrozenPopsicleTrash: 1
+  reagents:
+    JuiceBerry: 5
+    Sugar: 5
+
+- type: mealRecipe
+  id: MealAssemblePopsicleTopsicleBanana
+  method: Assemble
+  group: Martian
+  result: FoodPopsicleTopsicleBanana
+  time: 3
+  complexity: 3
+  buff: StatusEffectFoodChill
+  solids:
+    FoodTofu: 1
+    FoodFrozenPopsicleTrash: 1
+  reagents:
+    JuiceBanana: 5
+    Sugar: 5
+
+- type: mealRecipe
+  id: MealAssemblePopsicleTopsiclePineapple
+  method: Assemble
+  group: Martian
+  result: FoodPopsicleTopsiclePineapple
+  time: 3
+  complexity: 3
+  buff: StatusEffectFoodChill
+  solids:
+    FoodTofu: 1
+    FoodFrozenPopsicleTrash: 1
+  reagents:
+    JuicePineapple: 5
+    Sugar: 5
+
+- type: mealRecipe
+  id: MealAssemblePlasmaDogSupreme
+  method: Assemble
+  group: Martian
+  result: FoodPlasmaDogSupreme
+  time: 3
+  complexity: 4
+  solids:
+    FoodHotdog: 1
+    FoodPineappleSlice: 1
+    FoodSambal: 1
+  groups:
+    OnionSlice: 1
+
+- type: mealRecipe
+  id: MealAssembleFrickles
+  method: Assemble
+  group: Martian
+  result: FoodFrickles
+  time: 3
+  complexity: 3
+  solids:
+    FoodPickle: 1
+  reagents:
+    MartianBatter: 2
+    RedBay: 1
+
+- type: mealRecipe
+  id: MealAssembleRawBallparkPretzel
+  method: Assemble
+  group: Martian
+  result: FoodRawBallparkPretzel
+  time: 3
+  complexity: 2
+  solids:
+    FoodDoughSlice: 1
+  reagents:
+    TableSalt: 2
+
+- type: mealRecipe
+  id: MealAssembleKebabRawBallparkTsukune
+  method: Assemble
+  group: Martian
+  result: FoodKebabRawBallparkTsukune
+  time: 3
+  complexity: 2
+  solids:
+    FoodRawMeatballChicken: 1
+  stacks:
+    MetalRod: 1
+  reagents:
+    Teriyaki: 2
+
+- type: mealRecipe
+  id: MealDryKamaboko
+  method: Dry
+  group: Martian
+  result: FoodKamaboko
+  time: 30
+  complexity: 3
+  solids:
+    FoodSurimi: 1
+
+- type: mealRecipe
+  id: MealOvenBreadReispan
+  method: Oven
+  group: Martian
+  result: FoodBreadReispan
+  time: 38
+  complexity: 3
+  solids:
+    FoodRiceDough: 1
+
+- type: mealRecipe
+  id: MealOvenBallparkPretzel
+  method: Oven
+  group: Martian
+  result: FoodBallparkPretzel
+  time: 20
+  complexity: 3
+  solids:
+    FoodRawBallparkPretzel: 1
+
+- type: mealRecipe
+  id: MealGriddleBallparkPretzel
+  method: Griddle
+  group: Martian
+  result: FoodBallparkPretzel
+  time: 20
+  complexity: 3
+  solids:
+    FoodRawBallparkPretzel: 1
+
+- type: mealRecipe
+  id: MealGriddleKebabBallparkTsukune
+  method: Griddle
+  group: Martian
+  result: FoodKebabBallparkTsukune
+  time: 20
+  complexity: 3
+  solids:
+    FoodKebabRawBallparkTsukune: 1
+
+- type: mealRecipe
+  id: MealGriddleGrilledOctopus
+  method: Griddle
+  group: Martian
+  result: FoodGrilledOctopus
+  time: 20
+  complexity: 3
+  solids:
+    FoodFishmeatOctopus: 1

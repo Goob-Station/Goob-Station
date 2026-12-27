@@ -5,6 +5,7 @@ using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Interaction;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Weapons.Melee;
@@ -42,7 +43,7 @@ public sealed class SharedTailLashSystem : EntitySystem
     private void OnTailLashMapInit(EntityUid uid, TailLashComponent component, MapInitEvent args) =>
         _actions.AddAction(uid, ref component.TailLashAction, component.TailLashActionId);
 
-    private void OnTailLashShutdown(EntityUid uid, TailLashComponent component, ComponentShutdown args) =>
+    private void OnTailLashShutdown(EntityUid uid, TailLashComponent component, ref ComponentShutdown args) =>
         _actions.RemoveAction(uid, component.TailLashAction);
 
     private void OnTailLashActionEvent(EntityUid uid, TailLashComponent component, ref TailLashActionEvent args)
@@ -98,7 +99,7 @@ public sealed class SharedTailLashSystem : EntitySystem
             RaiseLocalEvent(hit, attackedEv);
 
             var modifiedDamage = DamageSpecifier.ApplyModifierSets(component.TailDamage + hitEvent.BonusDamage + attackedEv.BonusDamage, hitEvent.ModifiersList);
-            _damageable.TryChangeDamage(hit, modifiedDamage, origin:uid);
+            _damageable.ChangeDamage(hit, modifiedDamage, origin:uid);
 
             if (component.Inject == null || !_solutionContainer.TryGetInjectableSolution(hit, out var solutionEnt, out _))
                 continue;

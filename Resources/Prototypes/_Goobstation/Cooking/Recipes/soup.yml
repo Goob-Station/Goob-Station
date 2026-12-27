@@ -1,0 +1,1036 @@
+- type: mealRecipe
+  id: MealPotSoupSoupMeatball
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodMeatMeatballCooked: 1
+    FoodCarrot: 1
+  groups:
+    Potato: 1
+  reagents:
+    Water: 50
+  resultReagents:
+    SoupMeatball: 30
+    Water: 9
+
+- type: mealRecipe
+  id: MealPotSoupSoupVegetable
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodCarrot: 1
+    FoodCorn: 1
+    FoodEggplant: 1
+  groups:
+    Potato: 1
+  reagents:
+    Water: 50
+  resultReagents:
+    SoupVegetable: 30
+    Water: 9
+
+- type: mealRecipe
+  id: MealPotSoupSoupNettle
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    Nettle: 1
+    FoodEggBoiled: 1
+  groups:
+    Potato: 1
+  reagents:
+    Water: 50
+  resultReagents:
+    SoupNettle: 30
+    Water: 9
+    Omnizine: 6
+
+- type: mealRecipe
+  id: MealPotSoupSoupWingfangchu
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodMeatXenoCutletCooked: 2
+  reagents:
+    Water: 50
+    Soysauce: 5
+  resultReagents:
+    SoupWingfangchu: 30
+    Soysauce: 10
+
+- type: mealRecipe
+  id: MealPotSoupSoupHotchili
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  groups:
+    Cutlet: 2
+    Chili: 1
+    Tomato: 1
+  reagents:
+    Water: 50
+  resultReagents:
+    SoupHotchili: 30
+    JuiceTomato: 10
+
+- type: mealRecipe
+  id: MealPotSoupSoupHotchili2
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  groups:
+    Cutlet: 2
+    Chili: 1
+    Tomato: 1
+  reagents:
+    Water: 50
+  resultReagents:
+    SoupHotchili: 30
+    JuiceTomato: 10
+
+- type: mealRecipe
+  id: MealPotSoupSoupColdchili
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodChillyPepper: 1
+  groups:
+    Cutlet: 2
+    Tomato: 1
+  reagents:
+    Water: 50
+  resultReagents:
+    SoupColdchili: 30
+    JuiceTomato: 10
+
+- type: mealRecipe
+  id: MealPotSoupSoupChiliSinCarne
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  groups:
+    Chili: 1
+    Tomato: 1
+  reagents:
+    Water: 30
+    Saline: 10
+  resultReagents:
+    SoupChiliSinCarne: 30
+    JuiceTomato: 10
+
+- type: mealRecipe
+  id: MealPotSoupSoupChiliSinCarne2
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  groups:
+    Chili: 1
+    Tomato: 1
+  reagents:
+    Water: 30
+    Saline: 10
+  resultReagents:
+    SoupChiliSinCarne: 30
+    JuiceTomato: 10
+
+- type: mealRecipe
+  id: MealPotSoupSoupTomato
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  groups:
+    Tomato: 2
+  reagents:
+    Water: 50
+    Cream: 5
+  resultReagents:
+    SoupTomato: 30
+    JuiceTomato: 20
+
+- type: mealRecipe
+  id: MealPotSoupSoupEyeball
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    OrganHumanEyes: 1
+  groups:
+    Tomato: 2
+  reagents:
+    Water: 50
+  resultReagents:
+    SoupEyeball: 20
+    SoupTomato: 10
+    Nutriment: 2
+    Protein: 6
+    JuiceTomato: 6
+    LiquidGibs: 6
+
+- type: mealRecipe
+  id: MealPotSoupSoupMiso
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodSoydope: 2
+    FoodTofu: 2
+  reagents:
+    Water: 50
+  resultReagents:
+    SoupMiso: 30
+    Water: 10
+
+- type: mealRecipe
+  id: MealPotSoupBlood
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodBloodTomato: 2
+  reagents:
+    Water: 10
+    Blood: 10
+  resultReagents:
+    Blood: 10
+    Water: 8
+    Protein: 7
+
+- type: mealRecipe
+  id: MealPotSoupSoupSlime
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  reagents:
+    Water: 40
+    Slime: 20
+  resultReagents:
+    SoupSlime: 30
+    Slime: 20
+    Nutriment: 7
+    Vitamin: 7
+    Water: 6
+
+- type: mealRecipe
+  id: MealPotSoupSoupMystery
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodBadRecipe: 1
+    FoodTofu: 1
+    FoodEggBoiled: 1
+    FoodCheeseSlice: 1
+  reagents:
+    Water: 50
+  resultReagents:
+    SoupMystery: 30
+
+- type: mealRecipe
+  id: MealPotSoupSoupMonkey
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    MonkeyCube: 1
+  groups:
+    Banana: 1
+  reagents:
+    Water: 20
+    Flour: 5
+    Saline: 10
+    Blackpepper: 5
+  resultReagents:
+    SoupMonkey: 30
+    Nutriment: 12
+    TableSalt: 4
+    Blackpepper: 4
+
+- type: mealRecipe
+  id: MealPotSoupSoupMushroom
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodMushroom: 1
+  reagents:
+    Water: 40
+    Milk: 10
+  resultReagents:
+    SoupMushroom: 30
+    Nutriment: 9
+    Vitamin: 8
+    Milk: 2
+
+- type: mealRecipe
+  id: MealPotSoupSoupWhiteBeet
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodWhiteBeet: 1
+    FoodCabbage: 1
+  reagents:
+    Water: 50
+  resultReagents:
+    SoupWhiteBeet: 30
+    Water: 10
+
+- type: mealRecipe
+  id: MealPotSoupSoupStew
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodCarrot: 1
+    FoodEggplant: 1
+  groups:
+    Tomato: 1
+    Cutlet: 3
+    Potato: 1
+    Mushroom: 1
+  reagents:
+    Water: 50
+  resultReagents:
+    SoupStew: 30
+    JuiceTomato: 10
+
+- type: mealRecipe
+  id: MealPotSoupSoupSweetpotato
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodSweetPotato: 2
+  reagents:
+    Water: 40
+    Milk: 10
+  resultReagents:
+    SoupSweetpotato: 30
+    Water: 10
+
+- type: mealRecipe
+  id: MealPotSoupSoupRedBeet
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodRedBeet: 1
+    FoodCabbage: 1
+  reagents:
+    Water: 50
+  resultReagents:
+    SoupRedBeet: 30
+    Water: 10
+
+- type: mealRecipe
+  id: MealPotSoupSoupFrenchOnion
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodCheeseSlice: 1
+  groups:
+    Onion: 1
+  reagents:
+    Water: 50
+  resultReagents:
+    SoupFrenchOnion: 30
+    Protein: 8
+    JuiceTomato: 8
+
+- type: mealRecipe
+  id: MealPotSoupSoupBisque
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodMeatCrabCooked: 1
+    FoodRiceBoiled: 1
+  reagents:
+    Water: 50
+  resultReagents:
+    SoupBisque: 30
+    Protein: 6
+    Vitamin: 4
+    Water: 5
+
+- type: mealRecipe
+  id: MealPotSoupSoupBungo
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodBungo: 1
+  groups:
+    Chili: 1
+  reagents:
+    Water: 40
+    Cream: 10
+  resultReagents:
+    SoupBungo: 30
+    JuiceBungo: 15
+
+- type: mealRecipe
+  id: MealPotSoupSoupElectrons
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodJupiterCup: 1
+  reagents:
+    Water: 40
+    Saline: 10
+  resultReagents:
+    SoupElectrons: 30
+    LiquidElectricity: 10
+
+- type: mealRecipe
+  id: MealPotSoupSoupPea
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodPeaPod: 2
+    FoodParsnip: 1
+    FoodCarrot: 1
+  reagents:
+    Water: 50
+  resultReagents:
+    SoupPea: 30
+    Water: 10
+
+- type: mealRecipe
+  id: MealPotSoupSoupIndianCurry
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodMeatChicken: 1
+    FoodGarlic: 1
+    FoodButterSlice: 1
+    FoodRiceBoiled: 1
+  groups:
+    Onion: 2
+    Chili: 1
+  reagents:
+    Water: 50
+    Cream: 5
+  resultReagents:
+    SoupIndianCurry: 30
+
+- type: mealRecipe
+  id: MealPotSoupSoupOatmeal
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    OatBushel: 2
+  reagents:
+    Milk: 20
+  resultReagents:
+    SoupOatmeal: 20
+    Vitamin: 8
+
+- type: mealRecipe
+  id: MealPotSoupSoupZurek
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodEggBoiled: 1
+    FoodCarrot: 1
+  groups:
+    Cutlet: 1
+    Onion: 1
+  reagents:
+    Water: 40
+    Flour: 10
+  resultReagents:
+    SoupZurek: 30
+
+- type: mealRecipe
+  id: MealPotSoupSoupCullenSkink
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  groups:
+    RawFish: 1
+    Onion: 1
+    Potato: 1
+  reagents:
+    Water: 40
+    Milk: 10
+    Blackpepper: 4
+  resultReagents:
+    SoupCullenSkink: 30
+    Nutriment: 6
+    Protein: 4
+    Vitamin: 4
+    Water: 6
+
+- type: mealRecipe
+  id: MealPotSoupSoupChickenNoodle
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodCarrot: 1
+    FoodMeatChicken: 1
+    FoodNoodlesBoiled: 1
+  reagents:
+    Water: 30
+  resultReagents:
+    SoupChickenNoodle: 30
+    Nutriment: 2
+    Vitamin: 3
+    Protein: 5
+
+- type: mealRecipe
+  id: MealPotSoupSoupCornChowder
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodCorn: 1
+    FoodCarrot: 1
+    FoodMeatBaconCooked: 1
+  groups:
+    Potato: 1
+  reagents:
+    Water: 40
+    Cream: 5
+  resultReagents:
+    SoupCornChowder: 30
+    Protein: 4
+    Nutriment: 2
+
+- type: mealRecipe
+  id: MealPotSoupSoupAtrakorDumplings
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodLizardDumplings: 1
+  groups:
+    RawCutlet: 2
+    Onion: 1
+  reagents:
+    Water: 40
+    Soysauce: 10
+  resultReagents:
+    SoupAtrakorDumplings: 30
+    Water: 10
+
+- type: mealRecipe
+  id: MealPotSoupSoupMeatballNoodles
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodSpaghettiNizaya: 1
+    FoodMeatMeatballCooked: 2
+    FoodPeanut: 1
+  groups:
+    RawCutlet: 2
+    Onion: 1
+  reagents:
+    Water: 50
+  resultReagents:
+    SoupMeatballNoodles: 30
+    Water: 10
+
+- type: mealRecipe
+  id: MealPotSoupSoupBlackBroth
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodTiziranSausage: 1
+  groups:
+    Onion: 1
+  reagents:
+    Water: 40
+    Vinegar: 8
+    Blood: 8
+  resultReagents:
+    SoupBlackBroth: 30
+    Blood: 8
+    LiquidGibs: 7
+    Vinegar: 5
+
+- type: mealRecipe
+  id: MealPotSoupSoupJellyfish
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodFishmeatGunnerJellyfish: 1
+    FoodSoybeans: 1
+    FoodRedBeet: 1
+  groups:
+    Potato: 1
+  reagents:
+    Water: 50
+  resultReagents:
+    SoupJellyfish: 50
+
+- type: mealRecipe
+  id: MealPotSoupSoupRootbread
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodBreadRootSlice: 2
+    FoodGarlic: 1
+  groups:
+    Chili: 1
+  reagents:
+    Water: 50
+    Egg: 4
+  resultReagents:
+    SoupRootbread: 30
+    Protein: 8
+
+- type: mealRecipe
+  id: MealPotSoupSoupCheese
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodDoughSlice: 2
+    FoodCheeseSlice: 2
+    FoodButterSlice: 1
+    FoodSweetPotato: 1
+  reagents:
+    Water: 30
+    Milk: 10
+  resultReagents:
+    SoupCheese: 30
+    Protein: 8
+    Milk: 2
+
+- type: mealRecipe
+  id: MealPotSoupSoupBeans
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodTinBeans: 1
+    FoodCabbage: 1
+    FoodOvenBakedCorn: 1
+  groups:
+    Tomato: 1
+    Onion: 1
+    Chili: 1
+  reagents:
+    Water: 50
+  resultReagents:
+    SoupBeans: 30
+    Protein: 10
+    Water: 10
+
+- type: mealRecipe
+  id: MealPotSoupSoupMothOats
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    OatBushel: 1
+    FoodSweetPotato: 1
+    FoodParsnip: 1
+    FoodCarrot: 1
+  reagents:
+    Water: 50
+  resultReagents:
+    SoupMothOats: 30
+
+- type: mealRecipe
+  id: MealPotSoupSoupFire
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodChillyPepper: 1
+    FoodTofu: 1
+  reagents:
+    Water: 30
+    Yoghurt: 15
+    Vinegar: 5
+  resultReagents:
+    SoupFire: 30
+    Protein: 8
+    Vinegar: 2
+
+- type: mealRecipe
+  id: MealPotSoupSoupRicePorridge
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodRiceBoiled: 1
+  reagents:
+    Water: 20
+    Saline: 10
+  resultReagents:
+    SoupRicePorridge: 20
+    TableSalt: 5
+
+- type: mealRecipe
+  id: MealPotSoupSoupCornmealPorridge
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  reagents:
+    Cornmeal: 20
+    Water: 20
+  resultReagents:
+    SoupCornmealPorridge: 20
+
+- type: mealRecipe
+  id: MealPotSoupSoupCheesePorridge
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodCheeseFirmCheeseSlice: 1
+    FoodCheeseCurdCheese: 1
+    FoodButterSlice: 1
+  reagents:
+    Milk: 5
+    SoupCornmealPorridge: 20
+    Water: 20
+  resultReagents:
+    SoupCheesePorridge: 30
+    Vitamin: 8
+    Protein: 4
+
+- type: mealRecipe
+  id: MealPotSoupSoupRedPorridge
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodRedBeet: 1
+  reagents:
+    Vanilla: 10
+    Yoghurt: 20
+    Sugar: 10
+  resultReagents:
+    SoupRedPorridge: 24
+    Protein: 8
+    Sugar: 8
+
+- type: mealRecipe
+  id: MealPotSpaghettiBoilednoodles
+  method: Pot
+  group: Soup
+  result: FoodSpaghettiBoilednoodles
+  time: 10
+  minTemperature: 370
+  complexity: 3
+  solids:
+    FoodSpaghettiRawnoodles: 1
+  reagents:
+    TableSalt: 2
+
+- type: mealRecipe
+  id: MealPotSoupTeriyaki
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  reagents:
+    Soysauce: 10
+    Sake: 10
+    Honey: 5
+  resultReagents:
+    Teriyaki: 20
+
+- type: mealRecipe
+  id: MealPotSoupCurrySauce
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  reagents:
+    Water: 30
+    CurryPowder: 10
+    Soysauce: 5
+    CornStarch: 5
+  resultReagents:
+    CurrySauce: 40
+
+- type: mealRecipe
+  id: MealPotSoupSoupShoyuRamen
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodSpaghettiBoilednoodles: 1
+    FoodKamabokoSlice: 1
+    FoodEggBoiled: 1
+  groups:
+    Cutlet: 1
+  reagents:
+    Dashi: 20
+    Teriyaki: 15
+  resultReagents:
+    SoupShoyuRamen: 30
+    Vitamin: 8
+    Protein: 8
+
+- type: mealRecipe
+  id: MealPotSoupSoupGyuramen
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodSpaghettiBoilednoodles: 1
+    FoodCheeseSlice: 1
+  groups:
+    OnionSlice: 2
+    Cutlet: 1
+  reagents:
+    Dashi: 20
+    Soysauce: 5
+  resultReagents:
+    SoupGyuramen: 30
+    Vitamin: 2
+    Protein: 10
+
+- type: mealRecipe
+  id: MealPotSoupSoupNewOsakaSunrise
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodHerbs: 1
+    FoodEggplant: 1
+    FoodTofu: 1
+  groups:
+    OnionSlice: 1
+  reagents:
+    SoupMiso: 15
+  resultReagents:
+    SoupNewOsakaSunrise: 30
+    Vitamin: 8
+    Protein: 2
+
+- type: mealRecipe
+  id: MealPotSoupSoupSatsumaBlack
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodSpaghettiBoilednoodles: 1
+    FoodSeaweedsheet: 1
+    FoodTofu: 1
+    FoodCannedSquidInk: 1
+  reagents:
+    Dashi: 20
+  resultReagents:
+    SoupSatsumaBlack: 30
+    Vitamin: 4
+    Protein: 6
+
+- type: mealRecipe
+  id: MealPotSoupSoupDragonRamen
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodSpaghettiBoilednoodles: 1
+    FoodChillyPepper: 1
+    FoodKamabokoSlice: 1
+    FoodEggBoiled: 1
+  groups:
+    Chili: 1
+  reagents:
+    Dashi: 20
+    Teriyaki: 10
+    RedBay: 5
+  resultReagents:
+    SoupDragonRamen: 30
+    Vitamin: 4
+    Protein: 6
+
+- type: mealRecipe
+  id: MealPotSoupSoupHongKongBorscht
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodCabbage: 1
+    FoodCarrot: 1
+  groups:
+    Tomato: 1
+    Onion: 1
+    Cutlet: 1
+  reagents:
+    Water: 50
+    Soysauce: 5
+  resultReagents:
+    SoupHongKongBorscht: 30
+    Vitamin: 8
+    Protein: 2
+
+- type: mealRecipe
+  id: MealPotSoupSoupHongKongMacaroni
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodNoodlesBoiled: 1
+    FoodMeatChickenCutletCooked: 1
+    FoodMeatBaconCooked: 1
+  reagents:
+    Water: 30
+    Cream: 10
+  resultReagents:
+    SoupHongKongMacaroni: 30
+    Protein: 6
+
+- type: mealRecipe
+  id: MealPotSoupSoupFoxsPrize
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodMeatChickenCutletCooked: 1
+    FoodTofu: 1
+  reagents:
+    Dashi: 30
+    Egg: 10
+  resultReagents:
+    SoupFoxsPrize: 30
+    Protein: 6
+
+- type: mealRecipe
+  id: MealPotSoupSoupSecretNoodle
+  method: Pot
+  group: Soup
+  time: 10
+  minTemperature: 370
+  complexity: 2
+  solids:
+    FoodMeatChickenCutletCooked: 1
+    FoodSpaghettiBoilednoodles: 1
+    FoodMushroom: 1
+  reagents:
+    Dashi: 30
+  resultReagents:
+    SoupSecretNoodle: 30
+    Protein: 6

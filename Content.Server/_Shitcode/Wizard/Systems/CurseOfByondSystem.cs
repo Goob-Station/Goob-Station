@@ -20,7 +20,7 @@ public sealed class CurseOfByondSystem : EntitySystem
         _alertsSystem.ShowAlert(uid, component.CurseOfByondAlertKey);
     }
 
-    private void OnShutdown(EntityUid uid, CurseOfByondComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, CurseOfByondComponent component, ref ComponentShutdown args)
     {
         _alertsSystem.ClearAlert(uid, component.CurseOfByondAlertKey);
     }

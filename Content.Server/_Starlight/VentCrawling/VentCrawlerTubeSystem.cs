@@ -17,11 +17,11 @@ using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Content.Server.Inventory;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Zombies; // Goob
 
 namespace Content.Server._Starlight.VentCrawling;
 public sealed class VentCrawlerTubeSystem : EntitySystem
 {
-    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly SharedMapSystem _mapSystem = default!;
     [Dependency] private readonly SharedVentCrawableSystem _ventCrawableSystem = default!;
     [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
@@ -53,7 +53,9 @@ public sealed class VentCrawlerTubeSystem : EntitySystem
 
     private void AddClimbedVerb(EntityUid uid, VentCrawlerEntryComponent component, GetVerbsEvent<AlternativeVerb> args)
     {
-        if (!TryComp<VentCrawlerComponent>(args.User, out var ventCrawlerComponent) || HasComp<BeingVentCrawlerComponent>(args.User))
+        if (!TryComp<VentCrawlerComponent>(args.User, out var ventCrawlerComponent)
+            || HasComp<BeingVentCrawlerComponent>(args.User)
+            || HasComp<ZombieComponent>(args.User)) // Goob
             return;
 
         if (TryComp<TransformComponent>(uid, out var transformComponent) && !transformComponent.Anchored)
@@ -106,7 +108,7 @@ public sealed class VentCrawlerTubeSystem : EntitySystem
     private void OnComponentRemove(EntityUid uid, VentCrawlerTubeComponent tube, ComponentRemove args)
         => DisconnectTube(uid, tube);
 
-    private void OnShutdown(EntityUid uid, VentCrawlerTubeComponent tube, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, VentCrawlerTubeComponent tube, ref ComponentShutdown args)
         => DisconnectTube(uid, tube);
 
     private void OnGetBendConnectableDirections(EntityUid uid, VentCrawlerBendComponent component, ref GetVentCrawlingsConnectableDirectionsEvent args)
@@ -187,12 +189,13 @@ public sealed class VentCrawlerTubeSystem : EntitySystem
         }
     }
 
-    private bool TryInsert(EntityUid uid, EntityUid entity, VentCrawlerEntryComponent? entry = null)
+    public bool TryInsert(EntityUid uid, EntityUid entity, VentCrawlerEntryComponent? entry = null)
     {
         if (!Resolve(uid, ref entry))
             return false;
 
-        if (!TryComp<VentCrawlerComponent>(entity, out var ventCrawlerComponent))
+        if (!TryComp<VentCrawlerComponent>(entity, out var ventCrawlerComponent)
+            || HasComp<ZombieComponent>(entity)) // Goob
             return false;
 
         var holder = Spawn(entry.HolderPrototypeId, Transform(uid).Coordinates);

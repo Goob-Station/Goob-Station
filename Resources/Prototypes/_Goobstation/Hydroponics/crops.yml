@@ -1,0 +1,673 @@
+- type: entity
+  parent: SeedBase
+  id: CucumberSeeds
+  name: packet of cucumber seeds
+  components:
+  - type: Seed
+    seedId: cucumber
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/cucumber.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodCucumber
+  name: cucumber
+  description: Crisp, cool and mostly water.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - vegetables
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/cucumber.rsi
+  - type: Produce
+    seedId: cucumber
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  parent: SeedBase
+  id: HerbsSeeds
+  name: packet of herb seeds
+  components:
+  - type: Seed
+    seedId: herbs
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/herbs.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodHerbs
+  name: bundle of herbs
+  description: A handful of fragrant herbs for seasoning.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - leafy
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/herbs.rsi
+  - type: Produce
+    seedId: herbs
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  parent: SeedBase
+  id: BellPepperSeeds
+  name: packet of bell pepper seeds
+  components:
+  - type: Seed
+    seedId: bellPepper
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/bell_pepper.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodBellPepper
+  name: bell pepper
+  description: A big, sweet pepper.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - vegetables
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/bell_pepper.rsi
+  - type: Produce
+    seedId: bellPepper
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  parent: SeedBase
+  id: PeanutSeeds
+  name: packet of peanut seeds
+  components:
+  - type: Seed
+    seedId: peanut
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/peanut.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodPeanut
+  name: peanut
+  description: Not actually a nut.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - nutty
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/peanut.rsi
+  - type: Produce
+    seedId: peanut
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  parent: SeedBase
+  id: SweetPotatoSeeds
+  name: packet of sweet potato seeds
+  components:
+  - type: Seed
+    seedId: sweetPotato
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/sweet_potato.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodSweetPotato
+  name: sweet potato
+  description: A sweet, orange potato.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - potatoes
+    - sweet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/sweet_potato.rsi
+  - type: Produce
+    seedId: sweetPotato
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  parent: SeedBase
+  id: OliveSeeds
+  name: packet of olive seeds
+  components:
+  - type: Seed
+    seedId: olive
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/olive.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodOlive
+  name: olive
+  description: A small, bitter olive. Grind it into paste for olive oil.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - oily
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/olive.rsi
+  - type: Produce
+    seedId: olive
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  parent: SeedBase
+  id: WhiteBeetSeeds
+  name: packet of white beet seeds
+  components:
+  - type: Seed
+    seedId: whiteBeet
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/white_beet.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodWhiteBeet
+  name: white beet
+  description: A pale, sugary beet.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - vegetables
+    - sweet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/white_beet.rsi
+  - type: Produce
+    seedId: whiteBeet
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  parent: SeedBase
+  id: RedBeetSeeds
+  name: packet of red beet seeds
+  components:
+  - type: Seed
+    seedId: redBeet
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/red_beet.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodRedBeet
+  name: red beet
+  description: A deep red, earthy beet.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - vegetables
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/red_beet.rsi
+  - type: Produce
+    seedId: redBeet
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  parent: SeedBase
+  id: DrakeBeetSeeds
+  name: packet of drake beet seeds
+  components:
+  - type: Seed
+    seedId: drakeBeet
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/drake_beet.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodDrakeBeet
+  name: drake beet
+  description: A fiery, scaly beet.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - vegetables
+    - spicy
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/drake_beet.rsi
+  - type: Produce
+    seedId: drakeBeet
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  parent: SeedBase
+  id: ParsnipSeeds
+  name: packet of parsnip seeds
+  components:
+  - type: Seed
+    seedId: parsnip
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/parsnip.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodParsnip
+  name: parsnip
+  description: A pale cousin of the carrot.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - vegetables
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/parsnip.rsi
+  - type: Produce
+    seedId: parsnip
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  parent: SeedBase
+  id: ButterBeanSeeds
+  name: packet of butterbean seeds
+  components:
+  - type: Seed
+    seedId: butterBean
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/butter_bean.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodButterBean
+  name: butterbeans
+  description: Creamy beans that taste like butter.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - butter
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/butter_bean.rsi
+  - type: Produce
+    seedId: butterBean
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  parent: SeedBase
+  id: VanillaPodSeeds
+  name: packet of vanilla pod seeds
+  components:
+  - type: Seed
+    seedId: vanillaPod
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/vanilla_pod.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodVanillaPod
+  name: vanilla pod
+  description: Fragrant pods full of vanilla.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - vanilla
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/vanilla_pod.rsi
+  - type: Produce
+    seedId: vanillaPod
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  parent: SeedBase
+  id: PlumpHelmetSeeds
+  name: packet of plump helmet mycelium
+  components:
+  - type: Seed
+    seedId: plumpHelmet
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/plump_helmet.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodPlumpHelmet
+  name: plump helmet
+  description: A plump, purple mushroom. Dwarves swear by them.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - mushroom
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/plump_helmet.rsi
+  - type: Produce
+    seedId: plumpHelmet
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  parent: SeedBase
+  id: KortaNutSeeds
+  name: packet of korta nut seeds
+  components:
+  - type: Seed
+    seedId: kortaNut
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/korta_nut.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodKortaNut
+  name: korta nut
+  description: A peppery nut from Moghes. Grind it into flour.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - nutty
+    - peppery
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/korta_nut.rsi
+  - type: Produce
+    seedId: kortaNut
+  - type: Extractable
+    grindableSolutionName: food
+    juiceSolution:
+      reagents:
+      - ReagentId: KortaMilk
+        Quantity: 10
+
+- type: entity
+  parent: SeedBase
+  id: SweetKortaNutSeeds
+  name: packet of sweet korta nut seeds
+  components:
+  - type: Seed
+    seedId: sweetKortaNut
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/sweet_korta_nut.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodSweetKortaNut
+  name: sweet korta nut
+  description: A korta nut dripping with sweet nectar.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - nutty
+    - sweet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/sweet_korta_nut.rsi
+  - type: Produce
+    seedId: sweetKortaNut
+  - type: Extractable
+    grindableSolutionName: food
+    juiceSolution:
+      reagents:
+      - ReagentId: KortaMilk
+        Quantity: 10
+
+- type: entity
+  parent: SeedBase
+  id: BlueCherrySeeds
+  name: packet of blue cherry seeds
+  components:
+  - type: Seed
+    seedId: blueCherry
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/blue_cherry.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodBlueCherry
+  name: blue cherries
+  description: Sweet blue cherries.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - cherry
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/blue_cherry.rsi
+  - type: Produce
+    seedId: blueCherry
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  parent: SeedBase
+  id: JupiterCupSeeds
+  name: packet of jupiter cup mycelium
+  components:
+  - type: Seed
+    seedId: jupiterCup
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/jupiter_cup.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodJupiterCup
+  name: jupiter cup
+  description: A crackling, glowing mushroom.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - mushroom
+    - shocking
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/jupiter_cup.rsi
+  - type: Produce
+    seedId: jupiterCup
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  parent: SeedBase
+  id: LibertyCapSeeds
+  name: packet of liberty cap mycelium
+  components:
+  - type: Seed
+    seedId: libertyCap
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/liberty_cap.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodLibertyCap
+  name: liberty cap
+  description: A small mushroom that makes things look very interesting.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - mushroom
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/liberty_cap.rsi
+  - type: Produce
+    seedId: libertyCap
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  parent: SeedBase
+  id: PlumSeeds
+  name: packet of plum seeds
+  components:
+  - type: Seed
+    seedId: plum
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/plum.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodPlum
+  name: plum
+  description: A juicy purple plum.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - fruity
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/plum.rsi
+  - type: Produce
+    seedId: plum
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  parent: SeedBase
+  id: PepperCornSeeds
+  name: packet of pepper-corn seeds
+  components:
+  - type: Seed
+    seedId: pepperCorn
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/pepper_corn.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodPepperCorn
+  name: pepper-corn
+  description: An ear of corn made of peppercorns. Grind it for pepper.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - peppery
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/pepper_corn.rsi
+  - type: Produce
+    seedId: pepperCorn
+  - type: Extractable
+    grindableSolutionName: food

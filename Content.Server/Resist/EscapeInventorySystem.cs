@@ -15,6 +15,7 @@ using Content.Shared.Movement.Events;
 using Content.Shared.Resist;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Server.Resist;
 
@@ -26,6 +27,7 @@ public sealed class EscapeInventorySystem : EntitySystem
     [Dependency] private readonly ActionBlockerSystem _actionBlockerSystem = default!;
     [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
     [Dependency] private readonly SharedActionsSystem _actions = default!; // DeltaV
+    [Dependency] private readonly CarryingSystem _carrying = default!; // Goob
 
     /// <summary>
     /// You can't escape the hands of an entity this many times more massive than you.
@@ -34,8 +36,7 @@ public sealed class EscapeInventorySystem : EntitySystem
     /// <summary>
     /// DeltaV - action to cancel inventory escape
     /// </summary>
-    [ValidatePrototypeId<EntityPrototype>]
-    private readonly string _escapeCancelAction = "ActionCancelEscape";
+    private readonly EntProtoId _escapeCancelAction = "ActionCancelEscape";
 
     public override void Initialize()
     {
@@ -134,6 +135,13 @@ public sealed class EscapeInventorySystem : EntitySystem
     // TODO Goobstation, move ts and the DV stuff to goobmod
     private void OnCarriedEscape(EntityUid uid, BeingCarriedComponent carried, ref MoveInputEvent args)
     {
+        if (carried.Piggyback) // Goob
+        {
+            if (args.HasDirectionalMovement)
+                _carrying.DropCarried(carried.Carrier, uid);
+            return;
+        }
+
         if (!TryComp<CanEscapeInventoryComponent>(uid, out var component) || component.IsEscaping)
             return;
         AttemptEscape(uid, carried.Carrier, component);

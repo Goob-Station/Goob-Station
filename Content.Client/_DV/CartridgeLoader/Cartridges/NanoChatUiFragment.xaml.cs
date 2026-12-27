@@ -94,6 +94,7 @@ public sealed partial class NanoChatUiFragment : BoxContainer
         };
 
         MessageInput.OnTextEntered += _ => SendMessage(); // Send message when pressing enter
+        GoobSetupMoney(); // Goob
         SendButton.OnPressed += _ => SendMessage();
         DeleteChatButton.OnPressed += _ => DeleteCurrentChat();
     }
@@ -107,6 +108,9 @@ public sealed partial class NanoChatUiFragment : BoxContainer
 
     private void SendMessage()
     {
+        if (GoobTrySendMoney()) // Goob
+            return;
+
         var activeChat = _pendingChat ?? _currentChat;
         if (activeChat == null || string.IsNullOrWhiteSpace(MessageInput.Text))
             return;
@@ -232,6 +236,7 @@ public sealed partial class NanoChatUiFragment : BoxContainer
         {
             var messageBubble = new NanoChatMessageBubble();
             messageBubble.SetMessage(message, message.SenderId == _ownNumber);
+            GoobSetupBubble(messageBubble); // Goob
             MessageList.AddChild(messageBubble);
 
             // Add spacing between messages

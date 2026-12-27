@@ -91,7 +91,7 @@
           min: 20
         key: Stutter
         component: StutteringAccent
-      - !type:GenericStatusEffect # go to sleep once cycle elapses
+      - !type:ModifyStatusEffect # go to sleep once cycle elapses
         conditions:
         - !type:StaminaDamageThreshold
           min: 100
@@ -101,8 +101,7 @@
         - !type:MetabolizerTypeCondition # Goobstation - Yowie
           type: [ Yowie ]
           inverted: true
-        key: ForcedSleep
-        component: ForcedSleeping
+        effectProto: StatusEffectForcedSleeping
         type: Add
         time: 10
       - !type:TakeStaminaDamage
@@ -163,8 +162,7 @@
         amount: -0.5
       - !type:ModifyBloodLevel
         amount: 3
-    Food:
-      effects:
+      # Adding it part of a food as well makes you metabolize it twice as fast. Moved SatiateHunger to Medicine to have it properly be metabolized.
       - !type:SatiateHunger
         factor: 1.5 # 50% less
 
@@ -1515,10 +1513,32 @@
       - !type:DiseaseProgressChange
         affectedType: Bacterial
         progressModifier: -0.033333333333 # cure disease with 15u without immunity (30 secs)
+      - !type:SiteInfectionChange
+        amount: -1.5
       - !type:ImmunityModifier
         gainRateModifier: -0.000555555555555 # reduce immunity speed progression by half
         strengthModifier: -0.0044444444444 # reduce strength by half
         statusLifetime: 1.5 # 1.5s per 1u
+
+- type: reagent
+  id: Sterilizine
+  name: reagent-name-sterilizine
+  group: Medicine
+  desc: reagent-desc-sterilizine
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: bitter
+  color: "#d0efee"
+  boilingPoint: 78.0
+  meltingPoint: -40.0
+  tileReactions:
+  - !type:CleanTileReaction {}
+  metabolisms:
+    Poison:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 0.5
 
 - type: reagent
   id: Devirate

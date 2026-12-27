@@ -1,0 +1,34 @@
+- files: ["oven_loop.ogg", "oven_open.ogg", "oven_close.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation at commit 483a16c98a18a5290b3815ef166a7301e8b2f0a1, converted to mono."
+  source: "https://github.com/tgstation/tgstation/tree/483a16c98a18a5290b3815ef166a7301e8b2f0a1/sound/machines/oven"
+
+- files: ["griddle_on.ogg", "griddle_off.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Made by grungussuss for tgstation, taken at commit 483a16c98a18a5290b3815ef166a7301e8b2f0a1."
+  source: "https://github.com/tgstation/tgstation/tree/483a16c98a18a5290b3815ef166a7301e8b2f0a1/sound/machines/griddle"
+
+- files: ["grill_sizzle.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation at commit 483a16c98a18a5290b3815ef166a7301e8b2f0a1, converted to mono."
+  source: "https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/sound/machines/grill/grillsizzle.ogg"
+
+- files: ["fryer_loop.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation at commit 483a16c98a18a5290b3815ef166a7301e8b2f0a1."
+  source: "https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/sound/machines/fryer/deep_fryer_1.ogg"
+
+- files: ["coffeemaker_brew.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation at commit 483a16c98a18a5290b3815ef166a7301e8b2f0a1, converted to mono."
+  source: "https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/sound/machines/coffeemaker_brew.ogg"
+
+- files: ["fryer_basket_add.ogg"]
+  license: "CC0-1.0"
+  copyright: "440587__ursenfuns__deep-fryer.wav by ursenfuns, cleaned and shortened. Taken from Delta-V at commit 2a868aa034f541a89b8b66eb0d0a8eb4ddf43109."
+  source: "https://freesound.org/people/ursenfuns/sounds/440587/"
+
+- files: ["fryer_basket_remove.ogg"]
+  license: "CC0-1.0"
+  copyright: "637625__kyles__kitchen-restaurant-fries-deep-fryer-basket-pickup-put-down-clack-metal.flac by kyles, cleaned up. Taken from Delta-V at commit 2a868aa034f541a89b8b66eb0d0a8eb4ddf43109."
+  source: "https://freesound.org/people/kyles/sounds/637625/"

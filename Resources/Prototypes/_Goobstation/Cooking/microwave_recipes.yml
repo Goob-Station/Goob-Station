@@ -1,0 +1,47 @@
+- type: microwaveMealRecipe
+  id: RecipeGoobCheeseCheeseCurds
+  group: Other
+  result: FoodCheeseCheeseCurds
+  time: 10
+  solids:
+    FoodCheeseCurdCheese: 1
+
+- type: microwaveMealRecipe
+  id: RecipeGoobDonkpocketWarmDeluxe
+  group: Other
+  result: FoodDonkpocketWarmDeluxe
+  time: 10
+  solids:
+    FoodDonkpocketDeluxe: 1
+
+- type: microwaveMealRecipe
+  id: RecipeGoobDonkpocketWarmDeluxeNocarb
+  group: Other
+  result: FoodDonkpocketWarmDeluxeNocarb
+  time: 10
+  solids:
+    FoodDonkpocketDeluxeNocarb: 1
+
+- type: microwaveMealRecipe
+  id: RecipeGoobDonkpocketWarmDeluxeVegan
+  group: Other
+  result: FoodDonkpocketWarmDeluxeVegan
+  time: 10
+  solids:
+    FoodDonkpocketDeluxeVegan: 1
+
+- type: microwaveMealRecipe
+  id: RecipeGoobRiceBoiled
+  group: Salad
+  result: FoodRiceBoiled
+  time: 10
+  solids:
+    FoodUncookedRice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeGoobNoodlesBoiled
+  group: Pasta
+  result: FoodNoodlesBoiled
+  time: 10
+  solids:
+    FoodSpaghettiRaw: 1

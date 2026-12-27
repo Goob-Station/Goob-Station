@@ -1,0 +1,6 @@
+light_mode unshaded;
+blend_mode none;
+
+void fragment() {
+    COLOR = vec4(0.0);
+}

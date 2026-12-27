@@ -1,7 +1,7 @@
 - type: gameMap
   id: Exo
   mapName: 'Exo'
-  mapPath: /Maps/exo.yml
+  mapPath: /Maps/_Goobstation/exo.yml
   minPlayers: 25
   maxPlayers: 70
   stations:
@@ -64,3 +64,8 @@
             #silicon
             StationAi: [ 1, 1 ]
             Borg: [ 2, 2 ]
+            #goob
+            NanotrasenRepresentative: [ 1, 1 ]
+            BlueshieldOfficer: [ 1, 1 ]
+            Brigmedic: [ 1, 1 ]
+            ShaftMiner: [ 3, 3 ]

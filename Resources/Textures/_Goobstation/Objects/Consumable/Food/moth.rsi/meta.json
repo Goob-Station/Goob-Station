@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/obj/food/moth.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "baked_cheese"
+    },
+    {
+      "name": "baked_cheese_platter"
+    },
+    {
+      "name": "big_baked_rice"
+    },
+    {
+      "name": "buttered_baked_corn"
+    },
+    {
+      "name": "caprese_salad"
+    },
+    {
+      "name": "cheesy_porridge"
+    },
+    {
+      "name": "cornmeal_porridge"
+    },
+    {
+      "name": "fiesta_corn_skillet"
+    },
+    {
+      "name": "firecracker_pizza"
+    },
+    {
+      "name": "five_cheese_pizza"
+    },
+    {
+      "name": "fleet_salad"
+    },
+    {
+      "name": "fried_eggplant_polenta"
+    },
+    {
+      "name": "fueljacks_lunch"
+    },
+    {
+      "name": "garlic_pizza"
+    },
+    {
+      "name": "green_lasagne"
+    },
+    {
+      "name": "green_lasagne_slice"
+    },
+    {
+      "name": "grilled_cheese"
+    },
+    {
+      "name": "herby_cheese"
+    },
+    {
+      "name": "lil_baked_rice"
+    },
+    {
+      "name": "loaded_curds"
+    },
+    {
+      "name": "margherita_pizza"
+    },
+    {
+      "name": "moth_bean_stew"
+    },
+    {
+      "name": "moth_cheese_cakes"
+    },
+    {
+      "name": "moth_cheese_soup"
+    },
+    {
+      "name": "moth_fire_soup"
+    },
+    {
+      "name": "moth_kachumbari"
+    },
+    {
+      "name": "moth_oat_stew"
+    },
+    {
+      "name": "mothic_pizza_dough"
+    },
+    {
+      "name": "mothic_salad"
+    },
+    {
+      "name": "mothmallow_slice"
+    },
+    {
+      "name": "mothmallow_tray"
+    },
+    {
+      "name": "mozzarella_sticks"
+    },
+    {
+      "name": "oven_baked_corn"
+    },
+    {
+      "name": "pesto_pizza"
+    },
+    {
+      "name": "ratatouille"
+    },
+    {
+      "name": "raw_baked_rice"
+    },
+    {
+      "name": "raw_firecracker_pizza"
+    },
+    {
+      "name": "raw_five_cheese_pizza"
+    },
+    {
+      "name": "raw_garlic_pizza"
+    },
+    {
+      "name": "raw_green_lasagne"
+    },
+    {
+      "name": "raw_margherita_pizza"
+    },
+    {
+      "name": "raw_pesto_pizza"
+    },
+    {
+      "name": "raw_ratatouille"
+    },
+    {
+      "name": "raw_stuffed_pepper"
+    },
+    {
+      "name": "raw_white_pie_pizza"
+    },
+    {
+      "name": "red_porridge"
+    },
+    {
+      "name": "rice_porridge"
+    },
+    {
+      "name": "squeaking_stir_fry"
+    },
+    {
+      "name": "stuffed_pepper"
+    },
+    {
+      "name": "sweet_chili_cabbage_wrap"
+    },
+    {
+      "name": "white_pie_pizza"
+    }
+  ]
+}

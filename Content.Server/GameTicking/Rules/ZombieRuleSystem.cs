@@ -146,14 +146,14 @@ public sealed class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponent>
                 _chat.DispatchStationAnnouncement(station, Loc.GetString("zombie-shuttle-call"), colorOverride: Color.Crimson);
             }
 
-            //_audio.PlayGlobal("/Audio/_Goobstation/Announcements/violet.ogg", Filter.Broadcast(), true, AudioParams.Default.WithVolume(-2f)); // Goobstation
+            _audio.PlayGlobal("/Audio/_Goobstation/Announcements/violet.ogg", Filter.Broadcast(), true, AudioParams.Default.WithVolume(-2f)); // Goobstation
 
             _roundEnd.RequestRoundEnd(null, false);
         }
 
         // we include dead for this count because we don't want to end the round
         // when everyone gets on the shuttle.
-        if (GetInfectedFraction() >= 1) // Oops, all zombies
+        if (GetInfectedFraction(true) >= 1) // Oops, all zombies // # Goob - include people off the station (on shuttle) genius
             _roundEnd.EndRound();
     }
 

@@ -239,18 +239,17 @@
           - !type:TemperatureCondition
             # this is a little arbitrary but they gotta be pretty cold
             max: 213.0
-          scaleByTemperature: # Shitmed Change
-            min: 100.0
-            max: 213.0
-            scale: 1.6
+          #scaleByTemperature: # Shitmed Change # TODO SHITMED add properly for EvenHealthChange
+          #  min: 100.0
+          #  max: 213.0
+          #  scale: 1.6
           damage:
           # todo scale with temp like SS13
           # Goob - Cryo buff till temp scaling is implemented
-            Airloss: -9 # Goob - Cryobuff
-            Brute: -9 # Goob - Cryobuff
-            Burn: -9 # Goob - Cryobuff
-            Toxin: -6 # Goob - Cryobuff
-          # Omu Start -- add bloddloss back to cryox
+            Airloss: -3 # Goob - Cryobuff
+            Brute: -6 # Goob - Cryobuff
+            Burn: -6 # Goob - Cryobuff
+            Toxin: -3 # Goob - Cryobuff
         - !type:ModifyBloodLevel
           conditions:
           - !type:TemperatureCondition
@@ -264,8 +263,6 @@
           #Omu End
         - !type:ModifyStatusEffect # goob
           conditions:
-          - !type:MetabolizerTypeCondition # Fuck you
-            type: [Hydrakin]
           - !type:TemperatureCondition
             max: 213.0
           effectProto: StatusEffectForcedSleeping
@@ -298,8 +295,6 @@
                 Brute: 1 # Frontier
         - !type:ModifyStatusEffect # goob
           conditions:
-          - !type:MetabolizerTypeCondition # Fuck you
-            type: [Hydrakin]
           - !type:TemperatureCondition
             max: 213.0
           effectProto: StatusEffectForcedSleeping
@@ -957,6 +952,10 @@
             type: [ Feroxi ]
           factor: 2
         - !type:ModifyBloodLevel
+          conditions: # Goob start - Afterlight synths
+          - !type:MetabolizerTypeCondition
+            type: [ Synth ]
+            inverted: true # Goob end
           amount: 12 # Goobstation - buffed by two times due to shitmed changes
 
 - type: reagent
@@ -1131,7 +1130,7 @@
             Blunt: -3 # Was 2, Buffed due to limb damage changes(GoobStation)
             Slash: -3 # Was 2, Buffed due to limb damage changes(GoobStation)
             Piercing: -3 # Was 2, Buffed due to limb damage changes(GoobStation)
-      - !type:ImmunityModifier #Goobstation
+      - !type:ImmunityModifier # Goobstation
         gainRateModifier: 0.0011 #3x stronger than Immurin
         strengthModifier: 0.0088888888888 #Twice as strong
         statusLifetime: 3
@@ -1619,15 +1618,24 @@
   metabolisms:
     Medicine:
       effects:
+      # Goob - start slown healing whit no damage limit-
       - !type:EvenHealthChange
         conditions:
         - !type:TemperatureCondition
           max: 213.0
+        damage:
+          Brute: -3
+          Burn: -3
+      - !type:EvenHealthChange
+        conditions:
+        - !type:TemperatureCondition
+          max: 213.0
+        #goob end
         - !type:TotalDamageCondition
           min: 199.9
         damage:
-          Brute: -2
-          Burn: -2
+          Brute: -6 #Goob - balance
+          Burn: -6 #Goob - balance
       - !type:EvenHealthChange
         conditions:
         - !type:TemperatureCondition
@@ -1635,8 +1643,14 @@
         - !type:TotalDamageCondition
           min: 500
         damage:
-          Brute: -4
-          Burn: -4
+          Brute: -9 #Goob - balance
+          Burn: -9 #Goob - balance
+      - !type:ModifyStatusEffect # goob
+        conditions:
+        - !type:TemperatureCondition
+          max: 213.0
+        effectProto: StatusEffectForcedSleeping
+        type: Add
 
 - type: reagent
   id: Necrosol
@@ -1684,8 +1698,6 @@
               Toxin: -5.0
         - !type:ModifyStatusEffect # goob
           conditions:
-          - !type:MetabolizerTypeCondition # Fuck you
-            type: [Hydrakin]
           - !type:TemperatureCondition
             max: 213.0
           effectProto: StatusEffectForcedSleeping
@@ -1722,8 +1734,6 @@
             Caustic: -10.0 # Goob end
       - !type:ModifyStatusEffect # goob
         conditions:
-        - !type:MetabolizerTypeCondition # Fuck you
-          type: [Hydrakin]
         - !type:TemperatureCondition
           max: 213.0
         effectProto: StatusEffectForcedSleeping

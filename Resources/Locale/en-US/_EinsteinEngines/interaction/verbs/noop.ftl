@@ -4,12 +4,6 @@ interaction-LookAt-success-self-popup = You stare at {THE($target)}.
 interaction-LookAt-success-target-popup = You feel {THE($user)} staring at you...
 interaction-LookAt-success-others-popup = {THE($user)} stares at {THE($target)}.
 
-interaction-Hug-name = Hug
-interaction-Hug-description = A hug a day keeps the psychological horrors beyond your comprehension away.
-interaction-Hug-success-self-popup = You hug {THE($target)}.
-interaction-Hug-success-target-popup = {THE($user)} hugs you.
-interaction-Hug-success-others-popup = {THE($user)} hugs {THE($target)}.
-
 interaction-KnockOn-name = Knock
 interaction-KnockOn-description = Knock on the target to attract attention.
 interaction-KnockOn-success-self-popup = You knock on {THE($target)}.

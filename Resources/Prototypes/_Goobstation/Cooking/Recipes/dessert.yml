@@ -1,0 +1,80 @@
+- type: mealRecipe
+  id: MealAssembleChocolateegg
+  method: Assemble
+  group: Dessert
+  result: FoodChocolateegg
+  time: 3
+  complexity: 2
+  solids:
+    FoodEggBoiled: 1
+    FoodSnackChocolate: 1
+
+- type: mealRecipe
+  id: MealAssembleCandiedapple
+  method: Assemble
+  group: Dessert
+  result: FoodCandiedapple
+  time: 3
+  complexity: 1
+  groups:
+    Apple: 1
+  reagents:
+    Caramel: 5
+
+- type: mealRecipe
+  id: MealAssembleChococoin
+  method: Assemble
+  group: Dessert
+  result: FoodChococoin
+  time: 3
+  complexity: 2
+  solids:
+    FoodSnackChocolate: 1
+
+- type: mealRecipe
+  id: MealAssembleChocoorange
+  method: Assemble
+  group: Dessert
+  result: FoodChocoorange
+  time: 3
+  complexity: 2
+  solids:
+    FoodOrange: 1
+    FoodSnackChocolate: 1
+
+- type: mealRecipe
+  id: MealAssemblePacoca
+  method: Assemble
+  group: Dessert
+  result: FoodPacoca
+  time: 3
+  complexity: 1
+  solids:
+    FoodPeanut: 2
+  reagents:
+    Sugar: 5
+    TableSalt: 2
+
+- type: mealRecipe
+  id: MealAssemblePopcornCaramel
+  method: Assemble
+  group: Dessert
+  result: FoodPopcornCaramel
+  time: 3
+  complexity: 1
+  solids:
+    FoodSnackPopcorn: 1
+  reagents:
+    Caramel: 3
+
+- type: mealRecipe
+  id: MealAssembleBonbonPeanutButterCup
+  method: Assemble
+  group: Dessert
+  result: FoodBonbonPeanutButterCup
+  time: 3
+  complexity: 1
+  solids:
+    FoodSnackChocolate: 1
+  reagents:
+    PeanutButter: 2

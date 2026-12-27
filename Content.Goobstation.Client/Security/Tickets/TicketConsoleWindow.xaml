@@ -1,0 +1,32 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+                      Title="{Loc 'ticket-console-title'}"
+                      MinSize="560 440"
+                      SetSize="600 480">
+    <TabContainer Name="Tabs" Margin="6" VerticalExpand="True">
+        <BoxContainer Orientation="Vertical" Margin="8" VerticalExpand="True">
+            <Label Text="{Loc 'ticket-console-inserted-header'}" StyleClasses="LabelKeyText"/>
+            <RichTextLabel Name="TicketLabel" Margin="0 4 0 8"/>
+            <PanelContainer StyleClasses="LowDivider" Margin="0 0 0 8"/>
+            <Label Text="{Loc 'ticket-console-payment-header'}" StyleClasses="LabelKeyText"/>
+            <RichTextLabel Name="CardLabel" Margin="0 4 0 0"/>
+            <BoxContainer Orientation="Horizontal" Margin="0 4 0 0">
+                <RichTextLabel Name="CreditLabel" HorizontalExpand="True" VerticalAlignment="Center"/>
+                <Button Name="ReturnButton" Text="{Loc 'ticket-console-return-cash'}"/>
+            </BoxContainer>
+            <Control VerticalExpand="True"/>
+            <Button Name="PayButton" Text="{Loc 'ticket-console-pay'}" Disabled="True" MinHeight="36"/>
+        </BoxContainer>
+        <BoxContainer Orientation="Vertical" Margin="8" VerticalExpand="True">
+            <Label Name="NoActiveLabel" Text="{Loc 'ticket-console-no-active'}" StyleClasses="LabelSubText"/>
+            <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+                <BoxContainer Name="ActiveContainer" Orientation="Vertical" HorizontalExpand="True"/>
+            </ScrollContainer>
+        </BoxContainer>
+        <BoxContainer Orientation="Vertical" Margin="8" VerticalExpand="True">
+            <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+                <BoxContainer Name="FineContainer" Orientation="Vertical" HorizontalExpand="True"/>
+            </ScrollContainer>
+        </BoxContainer>
+    </TabContainer>
+</controls:FancyWindow>

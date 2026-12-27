@@ -60,3 +60,33 @@
   - type: Item
     size: Tiny
     sprite: Objects/Weapons/Melee/debug.rsi
+
+- type: entity
+  name: bang laser
+  parent: WeaponHitscanDebug
+  id: WeaponContinuousBeamDebug
+  description: KILL KILL KILL
+  suffix: DEBUG
+  components:
+  - type: Gun
+    fireRate: 10
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+  - type: ContinuousBeamGun
+  - type: ContinuousBeam
+    offset: 0.5
+    range: 20
+    damage:
+      types:
+        Heat: 40
+    sprite:
+      sprite: /Textures/Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: debug
+    width: 1
+    startSound:
+      path: /Audio/Weapons/Guns/Gunshots/laser.ogg
+    loopSound:
+      path: /Audio/_Goobstation/Heretic/stargazer/beam_loop_two.ogg
+      params:
+        volume: -6

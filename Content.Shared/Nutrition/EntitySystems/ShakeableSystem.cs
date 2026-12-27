@@ -34,6 +34,9 @@ public sealed partial class ShakeableSystem : EntitySystem
         if (!CanShake((uid, component), args.User))
             return;
 
+        if (IsQuickShake(uid, args.User)) // Goob
+            return;
+
         var shakeVerb = new Verb()
         {
             Text = Loc.GetString(component.ShakeVerbText),
@@ -76,6 +79,7 @@ public sealed partial class ShakeableSystem : EntitySystem
             DistanceThreshold = 1,
             MovementThreshold = 0.01f,
             BreakOnHandChange = entity.Comp.RequireInHand,
+            FaceTarget = false, // Goob
         };
         if (entity.Comp.RequireInHand)
             doAfterArgs.BreakOnHandChange = true;

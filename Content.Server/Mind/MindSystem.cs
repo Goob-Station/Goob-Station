@@ -45,7 +45,7 @@ public sealed class MindSystem : SharedMindSystem
         SubscribeLocalEvent<MindComponent, ComponentShutdown>(OnMindShutdown);
     }
 
-    private void OnMindShutdown(EntityUid uid, MindComponent mind, ComponentShutdown args)
+    private void OnMindShutdown(EntityUid uid, MindComponent mind, ref ComponentShutdown args)
     {
         if (mind.UserId is {} user)
         {
@@ -156,7 +156,7 @@ public sealed class MindSystem : SharedMindSystem
     {
         base.UnVisit(mindId, mind);
 
-        if (!Resolve(mindId, ref mind))
+        if (!Resolve(mindId, ref mind, false)) // Goob - Fix (deleted mind)
             return;
 
         if (mind.VisitingEntity == null)

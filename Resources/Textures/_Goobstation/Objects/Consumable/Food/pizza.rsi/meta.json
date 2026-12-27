@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/obj/food/pizza.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "dankpizza_raw"
+    },
+    {
+      "name": "donkpocketpizza_raw"
+    },
+    {
+      "name": "energypizza"
+    },
+    {
+      "name": "energypizza_raw"
+    },
+    {
+      "name": "meatpizza_raw"
+    },
+    {
+      "name": "mushroompizza_raw"
+    },
+    {
+      "name": "pineapplepizza_raw"
+    },
+    {
+      "name": "pizzamargherita_raw"
+    },
+    {
+      "name": "sassysagepizza_raw"
+    },
+    {
+      "name": "vegetablepizza_raw"
+    }
+  ]
+}

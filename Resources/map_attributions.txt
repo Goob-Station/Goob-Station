@@ -58,6 +58,9 @@
 - files: ["cog.yml"]
   authors: Spacemann
 
+- files: ["submarine.yml"]
+  authors: Piras314, UnicornOnLSD, IamVelcroboy, deltanedas, rosieposieeee, Peptide90, SimpleStation14, VMSolidus, DEATHB4DEFEAT
+
 - files: ["lambda.yml"]
   authors: Ichai, Dapnee, Oraclestation's players
 
@@ -66,11 +69,15 @@
 
 - files: ["delta.yml", "chloris.yml"]
   authors: Corvax team, pheenty
+  
 - files: ["convex.yml"]
   authors: Spacemann
 
-- file: ["amber.yml"]
+- files: ["amber.yml"]
   authors: Southbridge, Flipsie27
 
-  - files: ["snowball.yml"]
+- files: ["snowball.yml"]
   authors: Spacemann
+
+- files: ["shoukou.yml"]
+  authors: Colin-Tel, Adrian16199, IamVelcroboy, deltanedas, Unkn0wnGh0st333, Radezolid, Pharaz4, Stxcking, mrs-teg
