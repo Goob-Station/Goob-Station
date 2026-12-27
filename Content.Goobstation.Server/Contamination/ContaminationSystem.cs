@@ -14,6 +14,7 @@ using Content.Shared.Examine;
 using Content.Shared.Hands.Components;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Inventory;
+using Content.Shared.Inventory.Events;
 using Content.Shared.Mobs.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -507,11 +508,11 @@ public sealed partial class ContaminationSystem : EntitySystem
         if (IsParticipant(other) && other.Id < uid.Id)
             return;
 
-        if (IsWrapped(uid) || IsWrapped(other))
-            return;
-
         var surfaceA = Surface(uid);
         var surfaceB = Surface(other);
+
+        if (IsWrapped(surfaceA) || IsWrapped(surfaceB))
+            return;
 
         if (EffectiveGerms(uid) > SterileLossThreshold)
             MarkNonSterile(surfaceB);
@@ -572,9 +573,16 @@ public sealed partial class ContaminationSystem : EntitySystem
             AddStrain(uid, genotype, load);
     }
 
+    [SubscribeLocalEvent]
+    private void OnDisposableEquipped(Entity<DisposableComponent> ent, ref GotEquippedEvent args)
+    {
+        ent.Comp.EquippedTick = _timing.CurTick;
+    }
+
     private bool IsWrapped(EntityUid uid)
     {
-        return HasComp<DisposableComponent>(uid) && !_inventory.TryGetContainingSlot(uid, out _);
+        return TryComp<DisposableComponent>(uid, out var disposable)
+            && (disposable.EquippedTick == _timing.CurTick || !_inventory.TryGetContainingSlot(uid, out _));
     }
 
     private EntityUid Surface(EntityUid uid)
