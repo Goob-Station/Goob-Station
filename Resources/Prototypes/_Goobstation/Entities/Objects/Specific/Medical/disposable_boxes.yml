@@ -13,6 +13,8 @@
   - type: Bin
     maxItems: 12
   - type: BinUseInHand
+  - type: Sterile
+    permanent: true
   - type: ContainerContainer
     containers:
       bin-container: !type:Container

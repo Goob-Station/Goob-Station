@@ -28123,3 +28123,11 @@ Entries:
       message: 'Saltern: Placed the new appliances and terminals around the station.'
   id: 3109
   time: '2026-12-26T21:55:26.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: Sterilizine spray bottle starts out sterile now
+    - type: Fix
+      message: Fixed disposable gloves and masks becoming unsterile when u glove up
+  id: 3110
+  time: '2026-12-27T04:00:19.0000000+00:00'
