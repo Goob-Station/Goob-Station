@@ -61,7 +61,8 @@ public sealed partial class SiteInfectionSystem : EntitySystem
     public const float NecroticThreshold = 95f;
     public const float NecroticFloor = 90f;
 
-    private const float SeedFactor = 0.05f;
+    private const float SeedFactor = 0.4f;
+    private const float SurgeryLevelCap = 40f;
     private const float ClosedSiteFactor = 0.2f;
     private const float OperatingTableFactor = 0.6f;
     private const float PrepFactor = 0.3f;
@@ -137,7 +138,7 @@ public sealed partial class SiteInfectionSystem : EntitySystem
         if (TryComp<SurgicalPrepComponent>(args.Body, out var prep) && prep.ExpiresAt > _timing.CurTime)
             dose *= PrepFactor;
 
-        Seed(args.Part, dose * SeedFactor);
+        Seed(args.Part, dose * SeedFactor, SurgeryLevelCap);
 
         if (sanitized)
             return;
@@ -192,13 +193,13 @@ public sealed partial class SiteInfectionSystem : EntitySystem
         return Math.Min(mess, MessCap);
     }
 
-    public void Seed(EntityUid part, float amount)
+    public void Seed(EntityUid part, float amount, float cap = MaxLevel)
     {
         if (amount <= 0.1f || !CanInfect(part))
             return;
 
         var infection = EnsureComp<SiteInfectionComponent>(part);
-        infection.Level = Math.Min(MaxLevel, infection.Level + amount);
+        infection.Level = Math.Max(infection.Level, Math.Min(cap, infection.Level + amount));
     }
 
     public override void Update(float frameTime)

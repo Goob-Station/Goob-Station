@@ -386,13 +386,15 @@ public sealed partial class WoundSystem
         return false;
     }
 
-    public bool HasDamageOfGroup(
+    public bool HasHealableDamageOfGroup(
         EntityUid woundable,
         string damageGroup)
     {
         foreach (var wound in GetWoundableWounds(woundable))
         {
-            if (wound.Comp.DamageGroup == damageGroup)
+            if (wound.Comp.DamageGroup == damageGroup
+                && CanHealWound(wound, out var floor, wound)
+                && wound.Comp.WoundSeverityPoint > floor)
                 return true;
         }
         return false;

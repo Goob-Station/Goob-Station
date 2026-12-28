@@ -23,6 +23,7 @@
     whitelist:
       tags:
       - Sheet
+      - RawMaterial
       - Ingot
   - type: GlobalSilo
     basePrices:

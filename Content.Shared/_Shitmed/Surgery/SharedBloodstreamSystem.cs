@@ -275,7 +275,8 @@ public abstract partial class SharedBloodstreamSystem
 
     private void OnWoundAdded(EntityUid uid, BleedInflicterComponent component, ref WoundAddedEvent args)
     {
-        if (!CanWoundBleed(uid, component)
+        if (_timing.ApplyingState
+            || !CanWoundBleed(uid, component)
             || args.Component.WoundSeverityPoint < component.SeverityThreshold
             || !args.Woundable.CanBleed)
             return;
@@ -304,7 +305,8 @@ public abstract partial class SharedBloodstreamSystem
         BleedInflicterComponent component,
         ref WoundSeverityPointChangedEvent args)
     {
-        if (!CanWoundBleed(uid, component)
+        if (_timing.ApplyingState
+            || !CanWoundBleed(uid, component)
             || !TryComp<WoundableComponent>(args.Component.HoldingWoundable, out var woundable)
             || !woundable.CanBleed
             || args.NewSeverity < component.SeverityThreshold

@@ -88,6 +88,7 @@
 
 - type: material
   id: Meaterial # you can't take this pun from me
+  stackEntity: MaterialSheetMeat1 # Goob
   name: materials-meat
   unit: materials-unit-slab
   icon: { sprite: Objects/Materials/Sheets/meaterial.rsi, state: meat }
@@ -104,6 +105,7 @@
 
 - type: material
   id: Cotton
+  stackEntity: MaterialCotton1 # Goob
   name: materials-cotton
   unit: materials-unit-boll
   icon: { sprite: Objects/Materials/materials.rsi, state: cotton }
