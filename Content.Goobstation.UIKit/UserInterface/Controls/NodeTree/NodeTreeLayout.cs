@@ -16,9 +16,17 @@ namespace Content.Goobstation.UIKit.UserInterface.Controls.NodeTree;
 /// empty inter-rank bands. Empty for edges the router did not route (same-rank edges, or routes
 /// that failed verification).
 /// </param>
+/// <param name="EdgeSplinePoints">
+/// Spline route for every input edge, in the same order as the input and in the same grid units as
+/// node positions: the two node centres followed by the dummy nodes the edge was expanded through,
+/// so a spline drawn through these points is C1-continuous and passes exactly through every dummy.
+/// Empty for edges without a dummy chain (same-rank edges, self-loops, back edges), which are
+/// drawn as plain straight lines.
+/// </param>
 public readonly record struct NodeTreeLayoutResult(
     IReadOnlyList<Vector2> NodePositions,
-    IReadOnlyList<IReadOnlyList<Vector2>> EdgeWaypoints);
+    IReadOnlyList<IReadOnlyList<Vector2>> EdgeWaypoints,
+    IReadOnlyList<IReadOnlyList<Vector2>> EdgeSplinePoints);
 
 /// <summary>
 /// Layered (hierarchical) graph drawing in the spirit of graphviz' <c>dot</c> (the Sugiyama framework):
@@ -37,11 +45,15 @@ public static class NodeTreeLayout
     public static NodeTreeLayoutResult Compute(int nodeCount, IReadOnlyList<(int From, int To)> edges)
     {
         var waypoints = new List<IReadOnlyList<Vector2>>(edges.Count);
+        var splinePoints = new List<IReadOnlyList<Vector2>>(edges.Count);
         for (var i = 0; i < edges.Count; i++)
+        {
             waypoints.Add(Array.Empty<Vector2>());
+            splinePoints.Add(Array.Empty<Vector2>());
+        }
 
         if (nodeCount == 0)
-            return new NodeTreeLayoutResult(Array.Empty<Vector2>(), waypoints);
+            return new NodeTreeLayoutResult(Array.Empty<Vector2>(), waypoints, splinePoints);
 
         var outgoing = NewListArray(nodeCount);
         for (var i = 0; i < edges.Count; i++)
@@ -92,6 +104,17 @@ public static class NodeTreeLayout
                 route[j] = positions[chain[j]];
 
             waypoints[i] = route;
+
+            // Spline route: the two node centres with the dummy chain in between, so the view can
+            // draw one C1-continuous spline through every dummy. Captured before RefineGeometry,
+            // which replaces the orthogonal waypoints with channel routes.
+            var (splineFrom, splineTo) = edges[i];
+            var spline = new Vector2[chain.Count + 2];
+            spline[0] = positions[splineFrom];
+            for (var j = 0; j < chain.Count; j++)
+                spline[j + 1] = positions[chain[j]];
+            spline[^1] = positions[splineTo];
+            splinePoints[i] = spline;
         }
 
         // Geometry refinement: route every edge connecting nodes on different ranks as an
@@ -101,7 +124,7 @@ public static class NodeTreeLayout
         // hardcoded here to match NodeTreeView's defaults.
         RefineGeometry(nodeCount, edges, positions, waypoints, 0.2667f);
 
-        return new NodeTreeLayoutResult(nodePositions, waypoints);
+        return new NodeTreeLayoutResult(nodePositions, waypoints, splinePoints);
     }
 
     /// <summary>

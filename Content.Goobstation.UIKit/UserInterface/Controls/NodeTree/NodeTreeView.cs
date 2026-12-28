@@ -83,11 +83,18 @@ public sealed class NodeTreeView : Control
     // Reusable vertex buffers for the edge-curve ribbon: stackalloc (localloc) does not pass the
     // content sandbox's IL verification, so per-control buffers are used instead. The point buffer
     // is sized for the maximum sampled segment count (NodeTreeCurves.MaxSegments); the ribbon
-    // buffer for six vertices per segment. Ribbon vertices carry the anti-aliasing encoding in
-    // their UVs (see tech_tree_edge.swsl): UV.x is the signed distance from the curve axis in
-    // pixels, UV.y the intended stroke half-width in pixels.
+    // buffer for six vertices per segment; the waypoint buffer for the longest spline chain.
+    // Ribbon vertices carry the anti-aliasing encoding in their UVs (see tech_tree_edge.swsl):
+    // UV.x is the signed distance from the curve axis in pixels, UV.y the intended stroke
+    // half-width in pixels.
     private readonly Vector2[] _curvePoints = new Vector2[NodeTreeCurves.MaxSegments + 1];
     private readonly DrawVertexUV2DColor[] _curveQuads = new DrawVertexUV2DColor[NodeTreeCurves.MaxSegments * 6];
+    private readonly Vector2[] _edgePath = new Vector2[MaxEdgePathPoints];
+
+    // Upper bound on the waypoints of one edge's spline: the two real endpoints plus at most
+    // one dummy per rank the edge spans. Rank counts are bounded by the graph itself; this
+    // generous ceiling keeps the buffer fixed (no per-frame allocation) for any real tree.
+    private const int MaxEdgePathPoints = 64;
     private bool _dragging;
 
     // Shared immutable instance of the anti-aliased edge shader (TechTreeEdge); resolved once per
@@ -175,7 +182,11 @@ public sealed class NodeTreeView : Control
             _placements[autoNodes[i]] = new Placement(result.NodePositions[i], true, true);
 
         for (var i = 0; i < _edges.Count; i++)
-            _edges[i].Waypoints = edgeGraphIndex[i] >= 0 ? result.EdgeWaypoints[edgeGraphIndex[i]] : null;
+        {
+            var graphIndex = edgeGraphIndex[i];
+            _edges[i].Waypoints = graphIndex >= 0 ? result.EdgeWaypoints[graphIndex] : null;
+            _edges[i].SplinePoints = graphIndex >= 0 ? result.EdgeSplinePoints[graphIndex] : null;
+        }
 
         InvalidateMeasure();
         InvalidateArrange();
@@ -319,11 +330,13 @@ public sealed class NodeTreeView : Control
                     : dependent ? DependentHighlightColor : edge.Color;
                 var width = highlighted ? highlightThickness : thickness;
 
-                // Every edge is one cubic Bezier between the two node centers (NodeTreeCurves): both
-                // control points sit on the vertical through their endpoint, so an edge leaves and
-                // enters its nodes tangent to the rank axis and never shears across a rank. The
-                // layout's orthogonal waypoints are reference data for analysis, no longer drawn.
-                DrawEdgeCurve(handle, PixelCenter(edge.From), PixelCenter(edge.To), width, color);
+                // Every edge is one Catmull-Rom spline through its layout waypoints
+                // (NodeTreeCurves): the two node centres plus every dummy node the edge was
+                // expanded through, so long edges follow the layering pass' routing exactly and
+                // stay C1-continuous. Edges without a dummy chain (same-rank, back edges) are
+                // two-point paths — plain straight lines.
+                var pathCount = BuildEdgePath(edge);
+                DrawEdgeCurve(handle, _edgePath.AsSpan(0, pathCount), width, color);
             }
         }
         handle.UseShader(oldShader);
@@ -335,24 +348,51 @@ public sealed class NodeTreeView : Control
     }
 
     /// <summary>
-    /// Draws one edge as a cubic Bezier ribbon: samples the curve from <see cref="NodeTreeCurves"/>
-    /// into a triangle list whose vertices are offset from the curve by the half-width along the
-    /// per-sample normal. Consecutive segments share their sample points exactly, so the stroke has
-    /// no segment seams at any zoom, and the whole edge is a single draw call. The ribbon geometry
-    /// is half a pixel wider than the stroke on each side and every vertex carries its signed
-    /// distance from the curve axis in UV.x, so the TechTreeEdge shader fades the outer half pixel
-    /// out instead of ending the stroke in a hard, pixel-snapped cutoff.
+    /// Fills <see cref="_edgePath"/> with one edge's spline waypoints in pixel space: the layout's
+    /// grid-space route (the two node centres plus the dummy nodes the edge was expanded through)
+    /// scaled by <see cref="Spacing"/> and <see cref="_zoom"/> and shifted to the view's origin —
+    /// the same transform <see cref="ArrangeOverride"/> applies to the nodes, so the spline's
+    /// endpoints land exactly on the node centres. Edges the layout did not route (no dummy chain:
+    /// same-rank, back edges, decorations) get the plain two-point path between the node centres.
+    /// Returns the number of waypoints written.
     /// </summary>
-    private void DrawEdgeCurve(DrawingHandleScreen handle, Vector2 from, Vector2 to, float thickness, Color color)
+    private int BuildEdgePath(NodeTreeEdge edge)
     {
-        var (c1, c2) = NodeTreeCurves.ControlPoints(from, to);
-        var segments = NodeTreeCurves.SegmentCount((to - from).Length());
+        var waypoints = edge.SplinePoints;
+        if (waypoints is null || waypoints.Count < 2)
+        {
+            _edgePath[0] = PixelCenter(edge.From);
+            _edgePath[1] = PixelCenter(edge.To);
+            return 2;
+        }
+
+        var origin = Size / 2 + _pan;
+        var scale = Spacing * _zoom;
+        var count = Math.Min(waypoints.Count, MaxEdgePathPoints);
+        for (var i = 0; i < count; i++)
+            _edgePath[i] = origin + waypoints[i] * scale;
+        return count;
+    }
+
+    /// <summary>
+    /// Draws one edge as a Catmull-Rom spline ribbon: samples the spline through <paramref name="path"/>
+    /// (see <see cref="NodeTreeCurves"/>) into a triangle list whose vertices are offset from the
+    /// curve by the half-width along the per-sample normal. Consecutive segments share their sample
+    /// points exactly, so the stroke has no segment seams at any zoom, and the whole edge is a
+    /// single draw call. The ribbon geometry is half a pixel wider than the stroke on each side and
+    /// every vertex carries its signed distance from the curve axis in UV.x, so the TechTreeEdge
+    /// shader fades the outer half pixel out instead of ending the stroke in a hard, pixel-snapped
+    /// cutoff.
+    /// </summary>
+    private void DrawEdgeCurve(DrawingHandleScreen handle, ReadOnlySpan<Vector2> path, float thickness, Color color)
+    {
+        var segments = NodeTreeCurves.SegmentCount(path);
         var points = _curvePoints;
         var quads = _curveQuads;
 
         // Sample the curve once, then emit one quad per segment from consecutive samples.
         for (var i = 0; i <= segments; i++)
-            points[i] = NodeTreeCurves.Evaluate(from, c1, c2, to, i / (float)segments);
+            points[i] = NodeTreeCurves.Evaluate(path, i / (float)segments);
 
         // The stroke is `thickness` wide; the ribbon extends half a pixel beyond it on each side so
         // the shader's one-pixel coverage ramp can fade the edge out. UV.y carries the stroke's
@@ -454,8 +494,17 @@ public sealed class NodeTreeEdge(Control from, Control to)
     /// <summary>
     /// Orthogonal route in grid units (the same space as node positions), computed by
     /// <see cref="NodeTreeView.AutoLayout"/> and kept as reference data for analysis tooling.
-    /// The view no longer draws it: every edge is rendered as a cubic Bezier between the two node
-    /// centers (see <see cref="NodeTreeCurves"/>).
+    /// The view no longer draws it: every edge is rendered as a Catmull-Rom spline through
+    /// <see cref="SplinePoints"/> (see <see cref="NodeTreeCurves"/>).
     /// </summary>
     public IReadOnlyList<Vector2>? Waypoints;
+
+    /// <summary>
+    /// Spline route in grid units: the two node centres followed by the dummy nodes the edge was
+    /// expanded through, computed by <see cref="NodeTreeView.AutoLayout"/>. The view draws every
+    /// edge as one Catmull-Rom spline through these points; null (or fewer than two points) when
+    /// the edge has no dummy chain — same-rank edges, back edges, or edges touching a decoration —
+    /// in which case the view falls back to the plain straight line between the node centres.
+    /// </summary>
+    public IReadOnlyList<Vector2>? SplinePoints;
 }
