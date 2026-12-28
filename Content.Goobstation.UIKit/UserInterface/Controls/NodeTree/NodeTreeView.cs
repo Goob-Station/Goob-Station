@@ -2,6 +2,8 @@ using System.Numerics;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Shared.Input;
+using Robust.Shared.IoC;
+using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.UIKit.UserInterface.Controls.NodeTree;
 
@@ -81,15 +83,23 @@ public sealed class NodeTreeView : Control
     // Reusable vertex buffers for the edge-curve ribbon: stackalloc (localloc) does not pass the
     // content sandbox's IL verification, so per-control buffers are used instead. The point buffer
     // is sized for the maximum sampled segment count (NodeTreeCurves.MaxSegments); the ribbon
-    // buffer for six vertices per segment.
+    // buffer for six vertices per segment. Ribbon vertices carry the anti-aliasing encoding in
+    // their UVs (see tech_tree_edge.swsl): UV.x is the signed distance from the curve axis in
+    // pixels, UV.y the intended stroke half-width in pixels.
     private readonly Vector2[] _curvePoints = new Vector2[NodeTreeCurves.MaxSegments + 1];
-    private readonly Vector2[] _curveQuads = new Vector2[NodeTreeCurves.MaxSegments * 6];
+    private readonly DrawVertexUV2DColor[] _curveQuads = new DrawVertexUV2DColor[NodeTreeCurves.MaxSegments * 6];
     private bool _dragging;
+
+    // Shared immutable instance of the anti-aliased edge shader (TechTreeEdge); resolved once per
+    // control because the shader has no per-view parameters.
+    private static readonly ProtoId<ShaderPrototype> EdgeShader = "TechTreeEdge";
+    private readonly ShaderInstance _edgeShader;
 
     public NodeTreeView()
     {
         MouseFilter = MouseFilterMode.Stop;
         RectClipContent = true;
+        _edgeShader = IoCManager.Resolve<IPrototypeManager>().Index(EdgeShader).Instance();
     }
 
     public void AddNode(Control node, Vector2 position)
@@ -287,7 +297,10 @@ public sealed class NodeTreeView : Control
         var thickness = MathF.Max(1f, EdgeThickness * UIScale * _zoom);
         var highlightThickness = MathF.Max(thickness, thickness * HighlightThicknessScale);
         // Two passes: regular edges first, highlighted chains last, so no other line can draw over
-        // the highlight.
+        // the highlight. Edges are drawn with the TechTreeEdge shader, which fades the ribbon's
+        // outer half pixel out (anti-aliasing); the previously bound shader is restored after.
+        var oldShader = handle.GetShader();
+        handle.UseShader(_edgeShader);
         for (var pass = 0; pass < 2; pass++)
         {
             foreach (var edge in _edges)
@@ -313,6 +326,7 @@ public sealed class NodeTreeView : Control
                 DrawEdgeCurve(handle, PixelCenter(edge.From), PixelCenter(edge.To), width, color);
             }
         }
+        handle.UseShader(oldShader);
     }
 
     private static Vector2 PixelCenter(Control control)
@@ -322,9 +336,12 @@ public sealed class NodeTreeView : Control
 
     /// <summary>
     /// Draws one edge as a cubic Bezier ribbon: samples the curve from <see cref="NodeTreeCurves"/>
-    /// into a triangle strip whose vertices are offset from the curve by the half-width along the
+    /// into a triangle list whose vertices are offset from the curve by the half-width along the
     /// per-sample normal. Consecutive segments share their sample points exactly, so the stroke has
-    /// no segment seams at any zoom, and the whole edge is a single draw call.
+    /// no segment seams at any zoom, and the whole edge is a single draw call. The ribbon geometry
+    /// is half a pixel wider than the stroke on each side and every vertex carries its signed
+    /// distance from the curve axis in UV.x, so the TechTreeEdge shader fades the outer half pixel
+    /// out instead of ending the stroke in a hard, pixel-snapped cutoff.
     /// </summary>
     private void DrawEdgeCurve(DrawingHandleScreen handle, Vector2 from, Vector2 to, float thickness, Color color)
     {
@@ -337,7 +354,14 @@ public sealed class NodeTreeView : Control
         for (var i = 0; i <= segments; i++)
             points[i] = NodeTreeCurves.Evaluate(from, c1, c2, to, i / (float)segments);
 
+        // The stroke is `thickness` wide; the ribbon extends half a pixel beyond it on each side so
+        // the shader's one-pixel coverage ramp can fade the edge out. UV.y carries the stroke's
+        // half-width and UV.x the signed distance from the axis (the shader takes abs of it).
         var half = thickness * 0.5f;
+        var extent = half + 0.5f;
+        // The abstract DrawPrimitives overload ignores handle.Modulate, so apply it here; vertex
+        // colors are linear (Color.FromSrgb), matching what the engine's own wrappers produce.
+        var linear = Color.FromSrgb(color * handle.Modulate);
         var v = 0;
         for (var i = 0; i < segments; i++)
         {
@@ -346,22 +370,22 @@ public sealed class NodeTreeView : Control
             var tangent = points[i + 1] - points[Math.Max(i - 1, 0)];
             if (tangent.LengthSquared() < 1e-8f)
                 tangent = new Vector2(0f, 1f);
-            var normal = new Vector2(-tangent.Y, tangent.X) / tangent.Length() * half;
+            var normal = new Vector2(-tangent.Y, tangent.X) / tangent.Length() * extent;
 
             var a = points[i] + normal;
             var b = points[i] - normal;
             var c = points[i + 1] + normal;
             var d = points[i + 1] - normal;
 
-            quads[v++] = a;
-            quads[v++] = c;
-            quads[v++] = d;
-            quads[v++] = a;
-            quads[v++] = d;
-            quads[v++] = b;
+            quads[v++] = new DrawVertexUV2DColor(a, new Vector2(extent, half), linear);
+            quads[v++] = new DrawVertexUV2DColor(c, new Vector2(extent, half), linear);
+            quads[v++] = new DrawVertexUV2DColor(d, new Vector2(-extent, half), linear);
+            quads[v++] = new DrawVertexUV2DColor(a, new Vector2(extent, half), linear);
+            quads[v++] = new DrawVertexUV2DColor(d, new Vector2(-extent, half), linear);
+            quads[v++] = new DrawVertexUV2DColor(b, new Vector2(-extent, half), linear);
         }
 
-        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, quads.AsSpan(0, segments * 6), color);
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, Texture.White, quads.AsSpan(0, segments * 6));
     }
 
     protected override void KeyBindDown(GUIBoundKeyEventArgs args)

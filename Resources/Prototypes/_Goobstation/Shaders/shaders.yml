@@ -75,3 +75,8 @@
   id: ModDampenerField
   kind: source
   path: "/Textures/_Goobstation/Shaders/mod_dampener_field.swsl"
+
+- type: shader
+  id: TechTreeEdge
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/tech_tree_edge.swsl"
