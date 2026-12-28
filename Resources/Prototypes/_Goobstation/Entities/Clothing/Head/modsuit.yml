@@ -418,6 +418,8 @@
       - state: equipped-HEAD-vox
       head-feroxi:
       - state: equipped-HEAD-feroxi
+      head-vulpkanin:
+      - state: equipped-HEAD-vulpkanin
       head-hydrakin:
       - state: equipped-HEAD-hydrakin
       head-anomalocarid:
@@ -437,6 +439,8 @@
       - state: equipped-HEAD-sealed-vox
       head-feroxi:
       - state: equipped-HEAD-sealed-feroxi
+      head-vulpkanin:
+      - state: equipped-HEAD-vulpkanin
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
       head-anomalocarid:

@@ -10,12 +10,12 @@
       organs:
         brain: OrganAnomalocaridBrain
         eyes: OrganAnomalocaridEyes
+        tongue: OrganAnomalocaridTongue
     chest:
       part: ChestAnomalocarid
       organs:
         heart: OrganAnomalocaridHeart
         lungs: OrganAnomalocaridLungs
-        tongue: OrganAnomalocaridTongue
       connections:
       - right arm
       - left arm

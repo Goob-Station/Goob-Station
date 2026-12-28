@@ -18,7 +18,7 @@
   - type: Flammable
     damage:
       types:
-        Heat: 1.3 #takes just a little bit more to light them on fire
+        Heat: 0.75 #takes just a little bit more to light them on fire
   - type: Temperature # anomalocarids are benthic hydrothermal vent dwellers, they love high pressure and high heat
     currentTemperature: 310.15
     specificHeat: 42
@@ -27,7 +27,7 @@
     coldDamageThreshold: 260
     coldDamage:
       types:
-        Cold : 1 #per second, scales with temperature & other constants
+        Cold : 0.1 #per second, scales with temperature & other constants
     heatDamage:
       types:
         Heat : 1 #per second, scales with temperature & other constants
@@ -127,6 +127,13 @@
     - CanPilot
     - FootstepSound
     - AnomalyHost
+  - type: LanguageKnowledge # Einstein Engines - Languages
+    speaks:
+    - TauCetiBasic
+    - Crab
+    understands:
+    - TauCetiBasic
+    - Crab
   - type: Butcherable
     butcheringType: Spike
     spawned:
