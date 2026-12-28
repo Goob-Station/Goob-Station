@@ -28131,3 +28131,9 @@ Entries:
       message: Fixed disposable gloves and masks becoming unsterile when u glove up
   id: 3110
   time: '2026-12-27T04:00:19.0000000+00:00'
+- author: TechnicFighter
+  changes:
+    - type: Fix
+      message: Fixed the krav maga gloves selector not have the proper locale.
+  id: 3111
+  time: '2026-12-28T00:16:01.0000000+00:00'
