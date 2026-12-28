@@ -122,7 +122,7 @@
         Structural: 15 #this was subplanted into my conscious
   - type: Tag
     tags:
-    - AnomalocaridClaw #this exists so they can dig through rocks
+    # - AnomalocaridClaw this exists so they can dig through rocks
     - DoorBumpOpener
     - CanPilot
     - FootstepSound

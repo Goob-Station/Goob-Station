@@ -285,17 +285,18 @@
   id: OrganAnomalocaridTongue
   parent: BaseAnomalocaridOrgan
   name: golden ticket
-  description: "A coveted Discount Dan's Factory Tour edible ticket! Sadly, it seems like the offer expired years ago..."
+  description: "A coveted Discount Dan's Factory Tour edible ticket! Sadly, it seems like the offer has expired years ago...."
   components:
+  - type: Tongue
+  - type: Organ
+    slotId: tongue
   - type: Sprite
     state: ticket
-  - type: Item
-    size: Small
-    heldPrefix: ticket
-  - type: FlavorProfile
-    flavors:
-    - salty
-    - paper
+  - type: Tag # goob edit
+    tags:
+    - Meat
+    - Organ
+    - Tongue
 
 - type: entity
   id: OrganAnomalocaridStomach
