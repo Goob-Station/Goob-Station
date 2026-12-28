@@ -127,6 +127,7 @@
     - type: RadiationBlocker
       enabled: false
     - type: Occluder
+    - type: SunlightBlocker
       enabled: false
     - type: WallMount
       arc: 360

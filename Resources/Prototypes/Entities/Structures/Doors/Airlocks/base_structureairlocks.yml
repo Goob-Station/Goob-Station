@@ -142,6 +142,7 @@
   - type: RadiationBlocker
     resistance: 3
   - type: Occluder
+  - type: SunlightBlocker
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: StrongMetallic
@@ -226,6 +227,7 @@
   parent: Airlock
   name: glass airlock
   components:
+  - type: SunlightTransmission
   - type: MeleeSound
     soundGroups:
       Brute:

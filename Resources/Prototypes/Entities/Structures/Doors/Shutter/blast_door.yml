@@ -29,6 +29,7 @@
     closeSound:
       path: /Audio/Machines/blastdoor.ogg
   - type: Occluder
+  - type: SunlightBlocker
   - type: Appearance
   - type: RadiationBlocker
     resistance: 8

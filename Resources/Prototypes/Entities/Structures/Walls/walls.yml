@@ -55,6 +55,7 @@
     price: 75
   - type: BlockWeather
   - type: SunShadowCast
+  - type: SunlightBlocker
   # <Goobstation>
   - type: Penetratable
     penetrateDamage: 50
@@ -1966,3 +1967,4 @@
   - type: Occluder
   - type: BlockWeather
   - type: SunShadowCast
+  - type: SunlightBlocker

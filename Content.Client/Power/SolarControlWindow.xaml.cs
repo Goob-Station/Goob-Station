@@ -18,7 +18,8 @@ namespace Content.Client.Power
     public sealed partial class SolarControlWindow : DefaultWindow, IComputerWindow<SolarControlConsoleBoundInterfaceState>
     {
         [ViewVariables]
-        private SolarControlConsoleBoundInterfaceState _lastState = new(0, 0, 0, 0);
+        // Seed both angle clocks before the console receives its first server update.
+        private SolarControlConsoleBoundInterfaceState _lastState = new(0, 0, 0, 0, 0, TimeSpan.Zero);
 
         public SolarControlWindow()
         {
@@ -41,7 +42,8 @@ namespace Content.Client.Power
 
                 // Predict this...
                 _lastState.Rotation = msg.Rotation;
-                NotARadar.UpdateState(_lastState);
+                // Start a new prediction epoch for a panel adjustment that the local player has just entered.
+                NotARadar.UpdateState(_lastState, localPanelEdit: true);
             };
 
             PanelVelocity.OnTextEntered += text =>
@@ -57,9 +59,10 @@ namespace Content.Client.Power
                 cb.SendMessage(msg);
 
                 // Predict this...
-                _lastState.Rotation = NotARadar.PredictedPanelRotation;
+                // Apply the angle submitted with the speed change so the UI and the server start from the same orientation.
+                _lastState.Rotation = msg.Rotation;
                 _lastState.AngularVelocity = msg.AngularVelocity;
-                NotARadar.UpdateState(_lastState);
+                NotARadar.UpdateState(_lastState, localPanelEdit: true);
             };
         }
 
@@ -83,9 +86,17 @@ namespace Content.Client.Power
             _lastState = scc;
             NotARadar.UpdateState(scc);
             OutputPower.Text = ((int) MathF.Floor(scc.OutputPower)).ToString();
-            SunAngle.Text = FormatAngle(scc.TowardsSun);
             UpdateField(PanelRotation, FormatAngle(scc.Rotation));
             UpdateField(PanelVelocity, FormatAngle(scc.AngularVelocity * 60));
+        }
+
+        // Use the predicted bearing for the label so it stays in step with the continuously moving compass line.
+        protected override void FrameUpdate(FrameEventArgs args)
+        {
+            base.FrameUpdate(args);
+            var angle = FormatAngle(NotARadar.PredictedSunAngle);
+            if (SunAngle.Text != angle)
+                SunAngle.Text = angle;
         }
 
     }
@@ -96,9 +107,10 @@ namespace Content.Client.Power
         // This makes the display feel a lot smoother.
         [Dependency] private readonly IGameTiming _gameTiming = default!;
 
-        private SolarControlConsoleBoundInterfaceState _lastState = new(0, 0, 0, 0);
+        private SolarControlConsoleBoundInterfaceState _lastState = new(0, 0, 0, 0, 0, TimeSpan.Zero);
 
-        private TimeSpan _lastStateTime = TimeSpan.Zero;
+        // Track the panel prediction epoch independently of the replicated star sample time.
+        private TimeSpan _panelSampleTime;
 
         public const int StandardSizeFull = 290;
         public const int StandardRadiusCircle = 140;
@@ -111,13 +123,21 @@ namespace Content.Client.Power
             MinSize = new Vector2(SizeFull, SizeFull);
         }
 
-        public void UpdateState(SolarControlConsoleBoundInterfaceState ls)
+        // Advance server samples by network transit time while keeping locally entered angles responsive.
+        public void UpdateState(SolarControlConsoleBoundInterfaceState state, bool localPanelEdit = false)
         {
-            _lastState = ls;
-            _lastStateTime = _gameTiming.CurTime;
+            _lastState = state;
+            _panelSampleTime = localPanelEdit ? _gameTiming.CurTime : state.SampleTime;
         }
 
-        public Angle PredictedPanelRotation => _lastState.Rotation + _lastState.AngularVelocity * (_gameTiming.CurTime - _lastStateTime).TotalSeconds;
+        // Clamp negative deltas when a received sample is newer than the local simulation clock.
+        public Angle PredictedPanelRotation => _lastState.Rotation +
+            _lastState.AngularVelocity * Math.Max(0, (_gameTiming.CurTime - _panelSampleTime).TotalSeconds);
+
+        public Angle PredictedSunAngle => _lastState.SunAngleAt(_gameTiming.CurTime);
+
+        // Flip world Y once so the two compass indicators agree with the station light direction.
+        internal static Vector2 ToCompassVector(Angle angle) => angle.ToWorldVec() * new Vector2(1, -1);
 
         protected override void Draw(DrawingHandleScreen handle)
         {
@@ -145,19 +165,13 @@ namespace Content.Client.Power
                 handle.DrawLine(new Vector2(point, point) - aExtent, new Vector2(point, point) + aExtent, gridLines);
             }
 
-            // The rotations need to be adjusted because Y is inverted in Robust (like BYOND)
-            var rotMul = new Vector2(1, -1);
-            // Hotfix corrections I don't understand
-            var rotOfs = new Angle(Math.PI * -0.5);
-
-            var predictedPanelRotation = PredictedPanelRotation;
-
-            var extent = (predictedPanelRotation + rotOfs).ToVec() * rotMul * RadiusCircle;
+            // Draw the panel and sunlight vectors in the same compass coordinate system.
+            var extent = ToCompassVector(PredictedPanelRotation) * RadiusCircle;
             var extentOrtho = new Vector2(extent.Y, -extent.X);
             handle.DrawLine(new Vector2(point, point) - extentOrtho, new Vector2(point, point) + extentOrtho, Color.White);
             handle.DrawLine(new Vector2(point, point) + (extent / panelExtentCutback), new Vector2(point, point) + extent - (extent / panelExtentCutback), Color.DarkGray);
 
-            var sunExtent = (_lastState.TowardsSun + rotOfs).ToVec() * rotMul * RadiusCircle;
+            var sunExtent = ToCompassVector(PredictedSunAngle) * RadiusCircle;
             handle.DrawLine(new Vector2(point, point) + sunExtent, new Vector2(point, point), Color.Yellow);
         }
     }

@@ -1,13 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
+// Share the projected light direction between panel power, console prediction and rendered shadows.
+using System.Numerics;
 using Content.Server.Power.Components;
 using Content.Server.Solar.Components;
+using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
+using Content.Shared.Light;
+using Content.Shared.Light.Components;
 using Content.Shared.Physics;
+using Content.Shared.Tag;
 using JetBrains.Annotations;
-using Robust.Shared.Physics;
+using Robust.Shared.Configuration;
 using Robust.Shared.Physics.Systems;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Profiling;
 using Robust.Shared.Random;
 
 namespace Content.Server.Solar.EntitySystems
@@ -18,9 +25,15 @@ namespace Content.Server.Solar.EntitySystems
     [UsedImplicitly]
     internal sealed class PowerSolarSystem : EntitySystem
     {
+        // Support existing wall variants while allowing doors and other opt-in structures to cast a shadow.
+        private static readonly ProtoId<TagPrototype> WallTag = "Wall";
+
+        [Dependency] private readonly ProfManager _prof = default!;
+        [Dependency] private readonly IConfigurationManager _cfg = default!;
         [Dependency] private readonly IRobustRandom _robustRandom = default!;
-        [Dependency] private readonly SharedPhysicsSystem _physicsSystem = default!;
+        [Dependency] private readonly RayCastSystem _rayCast = default!;
         [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
+        [Dependency] private readonly TagSystem _tags = default!;
 
         /// <summary>
         /// Maximum panel angular velocity range - used to stop people rotating panels fast enough that the lag prevention becomes noticable
@@ -32,10 +45,12 @@ namespace Content.Server.Solar.EntitySystems
         /// </summary>
         public Angle TowardsSun = Angle.Zero;
 
-        /// <summary>
-        /// The current sun angular velocity. (This is changed in Initialize)
-        /// </summary>
-        public Angle SunAngularVelocity = Angle.Zero;
+        // Use one world-space convention for the panel incidence calculation and the renderer.
+        public Vector2 TowardsSunVector => TowardsSun.ToWorldVec();
+
+        public Angle SunAngularVelocity { get; private set; }
+
+        public QueryFilter SunlightFilter { get; private set; }
 
         /// <summary>
         /// The distance before the sun is considered to have been 'visible anyway'.
@@ -70,7 +85,30 @@ namespace Content.Server.Solar.EntitySystems
         {
             SubscribeLocalEvent<SolarPanelComponent, MapInitEvent>(OnMapInit);
             SubscribeLocalEvent<RoundRestartCleanupEvent>(Reset);
+            // Apply speed edits live while retaining the current solar angle.
+            Subs.CVar(_cfg, CCVars.SunAngularSpeed, OnSunAngularSpeedChanged, true);
+            // Ignore loose props so moving furniture cannot block station-wide sunlight or panel output.
+            var blockers = GetEntityQuery<SunlightBlockerComponent>();
+            var transforms = GetEntityQuery<TransformComponent>();
+            SunlightFilter = new QueryFilter
+            {
+                MaskBits = (int) CollisionGroup.Opaque,
+                IsIgnored = uid => !(blockers.HasComp(uid) || _tags.HasTag(uid, WallTag))
+                                   || !transforms.Comp(uid).Anchored,
+            };
             RandomizeSun();
+        }
+
+        // Keep the last valid speed if a console edit would otherwise corrupt the simulation angle.
+        private void OnSunAngularSpeedChanged(float degreesPerSecond)
+        {
+            if (!float.IsFinite(degreesPerSecond))
+            {
+                Log.Warning("Ignoring a non-finite value for light.sun_angular_speed.");
+                return;
+            }
+
+            SunAngularVelocity = Angle.FromDegrees(degreesPerSecond);
         }
 
         public void Reset(RoundRestartCleanupEvent ev)
@@ -83,9 +121,8 @@ namespace Content.Server.Solar.EntitySystems
 
         private void RandomizeSun()
         {
-            // Initialize the sun to something random
+            // The configured rotation speed persists across rounds.
             TowardsSun = Math.Tau * _robustRandom.NextDouble();
-            SunAngularVelocity = Angle.FromDegrees(0.1 + ((_robustRandom.NextDouble() - 0.5) * 0.05));
         }
 
         private void OnMapInit(EntityUid uid, SolarPanelComponent component, MapInitEvent args)
@@ -123,46 +160,25 @@ namespace Content.Server.Solar.EntitySystems
 
         private void UpdatePanelCoverage(Entity<SolarPanelComponent> panel)
         {
+            // Measure the panel ray separately so benchmark comparisons distinguish power cost from rendering cost.
+            using var profile = _prof.IsEnabled ? _prof.Group(StationSunlightLabProfile.PanelGroup) : (ProfManager.GroupGuard?) null;
             var entity = panel.Owner;
             var xform = Comp<TransformComponent>(entity);
 
-            // So apparently, and yes, I *did* only find this out later,
-            // this is just a really fancy way of saying "Lambert's law of cosines".
-            // ...I still think this explaination makes more sense.
+            // Clamp rear-facing incidence to zero so panels only generate power on their illuminated side.
+            var panelNormal = _transformSystem.GetWorldRotation(xform).ToWorldVec();
+            var towardsSun = TowardsSunVector;
+            var coverage = Math.Clamp(Vector2.Dot(panelNormal, towardsSun), 0f, 1f);
 
-            // In the 'sunRelative' coordinate system:
-            // the sun is considered to be an infinite distance directly up.
-            // this is the rotation of the panel relative to that.
-            // directly upwards (theta = 0) = coverage 1
-            // left/right 90 degrees (abs(theta) = (pi / 2)) = coverage 0
-            // directly downwards (abs(theta) = pi) = coverage -1
-            // as TowardsSun + = CCW,
-            // panelRelativeToSun should - = CW
-            var panelRelativeToSun = _transformSystem.GetWorldRotation(xform) - TowardsSun;
-            // essentially, given cos = X & sin = Y & Y is 'downwards',
-            // then for the first 90 degrees of rotation in either direction,
-            // this plots the lower-right quadrant of a circle.
-            // now basically assume a line going from the negated X/Y to there,
-            // and that's the hypothetical solar panel.
-            //
-            // since, again, the sun is considered to be an infinite distance upwards,
-            // this essentially means Cos(panelRelativeToSun) is half of the cross-section,
-            // and since the full cross-section has a max of 2, effectively-halving it is fine.
-            //
-            // as for when it goes negative, it only does that when (abs(theta) > pi)
-            // and that's expected behavior.
-            float coverage = (float)Math.Max(0, Math.Cos(panelRelativeToSun));
-
-            if (coverage > 0)
+            // Skip occlusion work when the panel has no incident light or is not installed.
+            if (coverage > 0 && xform.Anchored)
             {
-                // Determine if the solar panel is occluded, and zero out coverage if so.
-                var ray = new CollisionRay(_transformSystem.GetWorldPosition(xform), TowardsSun.ToWorldVec(), (int) CollisionGroup.Opaque);
-                var rayCastResults = _physicsSystem.IntersectRayWithPredicate(
+                var ray = _rayCast.CastRayClosest(
                     xform.MapID,
-                    ray,
-                    SunOcclusionCheckDistance,
-                    e => !xform.Anchored || e == entity);
-                if (rayCastResults.Any())
+                    _transformSystem.GetWorldPosition(xform),
+                    towardsSun * SunOcclusionCheckDistance,
+                    SunlightFilter);
+                if (ray.Hit)
                     coverage = 0;
             }
 

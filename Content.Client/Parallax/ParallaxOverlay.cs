@@ -3,6 +3,8 @@
 using System.Numerics;
 using Content.Client.Parallax.Managers;
 using Content.Shared.CCVar;
+using Content.Shared.Light;
+using Content.Shared.Light.Components;
 using Content.Shared.Parallax.Biomes;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -117,5 +119,15 @@ public sealed class ParallaxOverlay : Overlay
         }
 
         worldHandle.UseShader(null);
+
+        // Composite haze behind the world so a sky color edit cannot tint sprites or the light target.
+        if (_entManager.HasComponent<StationSunlightEnvironmentComponent>(args.MapUid))
+        {
+            var sky = StationSunlightSettings.ResolveSky(
+                _configurationManager.GetCVar(CCVars.StationSunlightSkyColor),
+                _configurationManager.GetCVar(CCVars.StationSunlightAtmosphere));
+            if (sky.A > 0f)
+                worldHandle.DrawRect(args.WorldAABB, sky);
+        }
     }
 }

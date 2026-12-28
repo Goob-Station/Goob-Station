@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Composite raw masks in lighting space so the result still combines with local lights.
+- type: shader
+  id: StationSunlightComposite
+  kind: source
+  path: /Textures/Shaders/station_sunlight.swsl
+
+# Keep optical attenuation in its own pass so glass color survives temporal blending.
+- type: shader
+  id: StationSunlightTransmission
+  kind: source
+  path: /Textures/Shaders/station_sunlight_transmission.swsl

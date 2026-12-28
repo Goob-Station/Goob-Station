@@ -13,7 +13,7 @@ namespace Content.Shared.Solar
         public Angle Rotation;
 
         /// <summary>
-        /// The target velocity of the panels in radians/minute.
+        /// Use radians per second so extrapolation matches the server simulation clock.
         /// </summary>
         public Angle AngularVelocity;
 
@@ -27,13 +27,32 @@ namespace Content.Shared.Solar
         /// </summary>
         public Angle TowardsSun;
 
-        public SolarControlConsoleBoundInterfaceState(Angle r, Angle vm, float p, Angle tw)
+        /// <summary>
+        /// The star's angular velocity in radians per second.
+        /// </summary>
+        public readonly Angle SunAngularVelocity;
+
+        /// <summary>
+        /// The simulation time at which the panel and star angles were sampled.
+        /// </summary>
+        public readonly TimeSpan SampleTime;
+
+        public SolarControlConsoleBoundInterfaceState(Angle rotation, Angle velocity, float power,
+            Angle towardsSun, Angle sunAngularVelocity, TimeSpan sampleTime)
         {
-            Rotation = r;
-            AngularVelocity = vm;
-            OutputPower = p;
-            TowardsSun = tw;
+            Rotation = rotation;
+            AngularVelocity = velocity;
+            OutputPower = power;
+            TowardsSun = towardsSun;
+            SunAngularVelocity = sunAngularVelocity;
+            SampleTime = sampleTime;
         }
+
+        /// <summary>
+        /// Extrapolates the sun's bearing for the console display, starting from the last server sample.
+        /// </summary>
+        public Angle SunAngleAt(TimeSpan time) =>
+            (TowardsSun + SunAngularVelocity * Math.Max(0, (time - SampleTime).TotalSeconds)).Reduced().FlipPositive();
     }
 
     [Serializable, NetSerializable]

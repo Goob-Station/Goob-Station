@@ -5,6 +5,8 @@
   name: plasma window
   parent: [BaseDeltaPressurePlasma, WindowRCDResistant]
   components:
+  - type: SunlightTransmission
+    transmission: "#7B42FF"
   - type: Sprite
     drawdepth: WallTops
     sprite: Structures/Windows/plasma_window.rsi
@@ -70,6 +72,8 @@
     snap:
     - Window
   components:
+  - type: SunlightTransmission
+    transmission: "#7B42FF"
   - type: Sprite
     sprite: Structures/Windows/directional.rsi
     state: plasma_window
