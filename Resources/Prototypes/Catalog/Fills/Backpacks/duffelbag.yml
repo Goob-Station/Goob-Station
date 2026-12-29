@@ -16,7 +16,9 @@
         - id: Cautery
         - id: Retractor
         - id: Scalpel
-        - id: ClothingMaskSterile # Goobstation
+        - id: BoxSterileMask # Goobstation
+        - id: BoxLatexGloves # Goobstation
+        - id: MegaSprayBottleSterilizine # Goobstation
         - id: BoneGel # Shitmed Change
         - id: MedicalStitches # Shitmed Change
         - id: ClothingMaskBreath # Goobstation
@@ -41,6 +43,7 @@
         - id: ClothingHandsGlovesNitrile
         - id: EmergencyRollerBedSpawnFolded
         - id: ClothingMaskSterile
+        - id: MegaSprayBottleSterilizine # Goobstation
 
 - type: entity
   parent: ClothingBackpackDuffelSyndicateMedicalBundle

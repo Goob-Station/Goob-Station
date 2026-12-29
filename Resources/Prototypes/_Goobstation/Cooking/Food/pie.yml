@@ -1,0 +1,433 @@
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPieAsdfpie
+  name: pie-flavored pie
+  description: "I baked you a pie!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: asdfpie
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 16
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - pie
+    - thefaroffyearof2010
+  - type: Item
+    size: Normal
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    heldPrefix: pie
+
+- type: entity
+  parent: FoodPieBase
+  id: FoodPieBacidPie
+  name: battery acid pie
+  description: "Ooh it's a pie made of... battery acid? You suppose an ethereal could find some enjoyement in eating this."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: bacid_pie
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 45
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 18
+        - ReagentId: LiquidElectricity
+          Quantity: 18
+  - type: FlavorProfile
+    flavors:
+    - batteryacid
+    - electricity
+    - acyberworld
+  - type: Item
+    size: Normal
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    heldPrefix: pie
+  - type: SliceableFood
+    slice: FoodPieBacidPieSlice
+    count: 4
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPieBearypie
+  name: beary pie
+  description: "No brown bears, this is a good sign."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: bearypie
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 12
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - pie
+    - meat
+    - salmon
+  - type: Item
+    size: Normal
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    heldPrefix: pie
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPieBerrytart
+  name: berry tart
+  description: A tasty dessert of many different small barries on a thin pie crust.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: berrytart
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - berries
+    - pie
+  - type: Item
+    size: Normal
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    heldPrefix: pie
+
+- type: entity
+  parent: FoodPieBase
+  id: FoodPieBlumpkinpie
+  name: blumpkin pie
+  description: An odd blue pie made with toxic blumpkin.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: blumpkinpie
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 13
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - pie
+    - amouthfulofpoolwater
+  - type: Item
+    size: Normal
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    heldPrefix: pie
+  - type: SliceableFood
+    slice: FoodPieBlumpkinSlice
+    count: 5
+
+- type: entity
+  parent: FoodPieBase
+  id: FoodPieDulcedebatata
+  name: dulce de batata
+  description: A delicious jelly made with sweet potatoes.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: dulcedebatata
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 14
+        - ReagentId: Vitamin
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - jelly
+    - sweetpotato
+  - type: Item
+    size: Normal
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    heldPrefix: pie
+  - type: SliceableFood
+    slice: FoodPieDulcedebatataSlice
+    count: 5
+
+- type: entity
+  parent: FoodPieBase
+  id: FoodPieFrenchsilkpie
+  name: french silk pie
+  description: A decadent pie made of a creamy chocolate mousse filling topped with a layer of whipped cream and chocolate shavings. Sliceable.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: frenchsilkpie
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 12
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - pie
+    - smoothchocolate
+    - whippedcream
+  - type: Item
+    size: Normal
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    heldPrefix: pie
+  - type: SliceableFood
+    slice: FoodPieFrenchsilkSlice
+    count: 5
+
+- type: entity
+  parent: FoodPieBase
+  id: FoodPieShepherdsPie
+  name: shepherds pie
+  description: A dish of minced meat and mixed vegetables baked under a layer of creamy mashed potatoes. Sliceable.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: shepherds_pie
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 80
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 40
+        - ReagentId: Vitamin
+          Quantity: 12
+        - ReagentId: Protein
+          Quantity: 20
+  - type: FlavorProfile
+    flavors:
+    - juicymeat
+    - mashedpotatoes
+    - bakedveggies
+  - type: Item
+    size: Normal
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    heldPrefix: pie
+  - type: SliceableFood
+    slice: FoodPieShepherdsPieSlice
+    count: 4
+
+- type: entity
+  parent: FoodPieBase
+  id: FoodPieTofupie
+  name: tofu-pie
+  description: A delicious tofu pie.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: meatpie
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 11
+        - ReagentId: Protein
+          Quantity: 1
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - pie
+    - tofu
+  - type: Item
+    size: Normal
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    heldPrefix: pie
+  - type: SliceableFood
+    slice: FoodPieTofupieSlice
+    count: 5
+
+- type: entity
+  parent: FoodPieSliceBase
+  id: FoodPieBacidPieSlice
+  name: battery acid pie slice
+  description: The battery acid filling has a concerningly appealing bright green color
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: bacid_pie_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4.5
+        - ReagentId: LiquidElectricity
+          Quantity: 4.5
+  - type: FlavorProfile
+    flavors:
+    - batteryacid
+    - electricity
+    - acyberworld
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodPieSliceBase
+  id: FoodPieBlumpkinSlice
+  name: blumpkin pie slice
+  description: "A slice of blumpkin pie, with whipped cream on top. Is this edible?"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: blumpkinpieslice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - pie
+    - amouthfulofpoolwater
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodPieSliceBase
+  id: FoodPieDulcedebatataSlice
+  name: dulce de batata slice
+  description: A slice of sweet dulce de batata jelly.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: dulcedebatataslice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - jelly
+    - sweetpotato
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodPieSliceBase
+  id: FoodPieFrenchsilkSlice
+  name: french silk pie slice
+  description: "A slice of french silk pie, filled with a chocolate mousse and topped with a layer of whipped cream and chocolate shavings. Delicious enough to make you cry."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: frenchsilkpieslice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - pie
+    - smoothchocolate
+    - whippedcream
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodPieSliceBase
+  id: FoodPieShepherdsPieSlice
+  name: shepherds pie slice
+  description: "A messy slice of shepherds pie, made of minced meat and mixed vegetables baked under a layer of creamy mashed potatoes. Dangerously tasty."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: shepherds_pie_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - juicymeat
+    - mashedpotatoes
+    - bakedveggies
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodPieSliceBase
+  id: FoodPieTofupieSlice
+  name: tofu-pie slice
+  description: "Oh nice, meat pie- WAIT A MINUTE!!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: meatpie_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - pie
+    - disappointment
+    - tofu
+  - type: Item
+    size: Tiny

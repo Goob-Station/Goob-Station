@@ -1,0 +1,28 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from TauCetiStation at https://github.com/TauCetiStation/TauCetiClassic/blob/b50a7c26bf0b6c97995f190bb5951fa1d55d6e0c/icons/obj/card.dmi",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "guest"
+        },
+        {
+            "name": "guest_warn",
+            "delays": [
+                [
+                    0.2,
+                    0.2,
+                    0.2,
+                    0.2
+                ]
+            ]
+        },
+        {
+            "name": "guest_expired"
+        }
+    ]
+}

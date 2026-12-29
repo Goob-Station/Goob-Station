@@ -9,7 +9,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Emoting.Systems;
 
-public sealed class BodyEmotesSystem : EntitySystem
+public sealed partial class BodyEmotesSystem : EntitySystem // Goob
 {
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
@@ -38,9 +38,9 @@ public sealed class BodyEmotesSystem : EntitySystem
         {
             args.Handled = TryEmoteHands(uid, args.Emote, component);
         }
-        else if (cat == EmoteCategory.General) // Goob
+        else if (cat is EmoteCategory.General or EmoteCategory.Face or EmoteCategory.Body) // Goob
         {
-            args.Handled = _chat.TryPlayEmoteSound(uid, component.Sounds, args.Emote);
+            args.Handled = TryPlayBodySound(uid, component, args.Emote); // Goob
         }
     }
 
@@ -50,6 +50,6 @@ public sealed class BodyEmotesSystem : EntitySystem
         if (!TryComp(uid, out HandsComponent? hands) || hands.Count <= 0)
             return false;
 
-        return _chat.TryPlayEmoteSound(uid, component.Sounds, emote);
+        return TryPlayBodySound(uid, component, emote); // Goob
     }
 }

@@ -62,7 +62,10 @@
             #silicon (3)
             StationAi: [ 1, 1 ]
             Borg: [ 2, 2 ]
-
+            #goob
+            NanotrasenRepresentative: [ 1, 1 ]
+            BlueshieldOfficer: [ 1, 1 ]
+            Brigmedic: [ 1, 1 ]
         # Goobstation blob-config-start SMALL+
         - type: StationBlobConfig
           stageBegin: 25

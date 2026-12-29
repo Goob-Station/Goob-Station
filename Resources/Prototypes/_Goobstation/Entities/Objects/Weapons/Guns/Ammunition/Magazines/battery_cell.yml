@@ -7,7 +7,7 @@
   components:
   - type: Item
   - type: Battery
-    pricePerJoule: 0.15
+    pricePerJoule: 0.01
   - type: BatteryDrinkerSource
   - type: PowerCell
   - type: Explosive
@@ -45,6 +45,8 @@
   abstract: true
   parent: BaseMilitaryPowerCell
   components:
+  - type: StaticPrice # Goob
+    price: 62
   - type: Sprite
     layers:
     - map: [ "enum.PowerCellVisualLayers.Base" ]
@@ -154,6 +156,8 @@
   abstract: true
   parent: BaseMilitaryPowerCell
   components:
+  - type: StaticPrice # Goob
+    price: 93
   - type: Sprite
     layers:
     - map: [ "enum.PowerCellVisualLayers.Base" ]
@@ -271,6 +275,8 @@
   abstract: true
   parent: BaseMilitaryPowerCell
   components:
+  - type: StaticPrice # Goob
+    price: 31
   - type: Item
     size: Tiny
   - type: Sprite
@@ -438,6 +444,8 @@
   name: LMG battery
   description: A car battery compatible with laser LMG, attachable to charge provider backpack.
   components:
+  - type: StaticPrice # Goob
+    price: 169
   - type: Sprite
     sprite: _Goobstation/Objects/Weapons/Guns/Ammunition/Magazine/energy_cell_lmg.rsi
     layers:
@@ -479,6 +487,8 @@
   name: bluespace LMG battery
   description: Highly advanced bluespace battery firing energized bluespace photonic particles calibrated to easily bypass few inches of armor.
   components:
+    - type: StaticPrice # Goob
+      price: 169
     - type: Sprite
       sprite: _Goobstation/Objects/Weapons/Guns/Ammunition/Magazine/energy_cell_lmg_bluespace.rsi
       layers:

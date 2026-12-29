@@ -1,0 +1,34 @@
+- type: entity
+  parent: FlashlightLantern
+  id: FlashlightUV
+  name: UV flashlight
+  description: Makes the things people tried to wash off light right back up.
+  components:
+  - type: UvLight
+  - type: Sprite
+    sprite: _Goobstation/Objects/Tools/uv_light.rsi
+    layers:
+    - state: uvlight
+    - state: uvlight-overlay
+      shader: unshaded
+      visible: false
+      map: [ "light" ]
+  - type: Item
+    sprite: _Goobstation/Objects/Tools/uv_light.rsi
+  - type: PointLight
+    enabled: false
+    lightMask: ConeSingle
+    autoRot: true
+    radius: 4
+    energy: 1.2
+    color: "#8E5CFF"
+    netsync: false
+  - type: ToggleableVisuals
+    spriteLayer: light
+    inhandVisuals:
+      left:
+      - state: inhand-left-light
+        shader: unshaded
+      right:
+      - state: inhand-right-light
+        shader: unshaded

@@ -19,16 +19,32 @@
       enum.StoreUiKey.Key:
         type: StoreBoundUserInterface
         requireInputValidation: false
+        interactionRange: 0 # Goobstation
       # available in pai shop
       enum.RadarConsoleUiKey.Key:
         type: RadarConsoleBoundUserInterface
         requireInputValidation: false
+        interactionRange: 0 # Goobstation
       enum.InstrumentUiKey.Key:
         type: InstrumentBoundUserInterface
         requireInputValidation: false
+        interactionRange: 0 # Goobstation
       enum.StationMapUiKey.Key:
         type: StationMapBoundUserInterface
         requireInputValidation: false
+        interactionRange: 0 # Goobstation
+      # Goobstation start
+      enum.PaiUiKey.Settings:
+        type: PaiSettingsBoundUserInterface
+      enum.PaiUiKey.Chassis:
+        type: PaiChassisBoundUserInterface
+        requireInputValidation: false
+        interactionRange: 0
+      enum.NewsReaderUiKey.Key:
+        type: NewsReaderBoundUserInterface
+        requireInputValidation: false
+        interactionRange: 0
+      # Goobstation end
   - type: Sprite
     sprite: Objects/Fun/pai.rsi
     layers:
@@ -39,6 +55,8 @@
   - type: Input
     context: "human"
   - type: PAI
+  - type: PaiProjector # Goobstation
+  - type: NewsReader # Goobstation
   - type: BlockMovement
   - type: ToggleableGhostRole
     examineTextMindPresent: pai-system-pai-installed
@@ -174,6 +192,9 @@
     roleRules: ghost-role-information-familiar-rules
     mindRoles:
     - MindRoleGhostRoleFamiliar
+  - type: PaiProjector # Goobstation
+    hologramPrototype: PaiHologramSyndicate
+    projectionColor: "#ff696c"
   - type: IntrinsicRadioTransmitter
     channels:
     - Syndicate
@@ -236,6 +257,8 @@
           Off: { state: potato-off-overlay }
           Searching: { state: potato-searching-overlay }
           On: { state: potato-on-overlay }
+  - type: PaiProjector # Goobstation
+    projectionColor: "#4dfdfc"
   - type: Construction
     graph: PotatoAI
     node: potatoai

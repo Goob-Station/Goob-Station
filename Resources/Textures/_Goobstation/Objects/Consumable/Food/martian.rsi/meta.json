@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/mob/inhands/items/food_lefthand.dmi | Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/mob/inhands/items/food_righthand.dmi | Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/obj/food/martian.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "agedashi_tofu"
+    },
+    {
+      "name": "ballpark_pretzel"
+    },
+    {
+      "name": "ballpark_tsukune"
+    },
+    {
+      "name": "banana_fritter"
+    },
+    {
+      "name": "beef_bowl"
+    },
+    {
+      "name": "bibimbap"
+    },
+    {
+      "name": "big_blue_burger"
+    },
+    {
+      "name": "boh_loh_yah"
+    },
+    {
+      "name": "brat_kimchi"
+    },
+    {
+      "name": "bulgogi_noodles"
+    },
+    {
+      "name": "burger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "burger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "cilbir"
+    },
+    {
+      "name": "cooked_noodles"
+    },
+    {
+      "name": "croque_martienne"
+    },
+    {
+      "name": "dragon_ramen"
+    },
+    {
+      "name": "eigamudo_curry"
+    },
+    {
+      "name": "epok_epok"
+    },
+    {
+      "name": "feizhou_ji"
+    },
+    {
+      "name": "foxs_prize_soup"
+    },
+    {
+      "name": "frickles"
+    },
+    {
+      "name": "galinha_de_cabidela"
+    },
+    {
+      "name": "garlic_kimchi"
+    },
+    {
+      "name": "grilled_octopus"
+    },
+    {
+      "name": "gyuramen"
+    },
+    {
+      "name": "hong_kong_borscht"
+    },
+    {
+      "name": "hong_kong_macaroni"
+    },
+    {
+      "name": "hua_mulan_congee"
+    },
+    {
+      "name": "huoxing_tofu"
+    },
+    {
+      "name": "hurricane_rice"
+    },
+    {
+      "name": "ikareis"
+    },
+    {
+      "name": "inferno_kimchi"
+    },
+    {
+      "name": "izakaya_fries"
+    },
+    {
+      "name": "kamaboko_slice"
+    },
+    {
+      "name": "kamaboko_sunrise"
+    },
+    {
+      "name": "kansai_bowl"
+    },
+    {
+      "name": "kasei_dango"
+    },
+    {
+      "name": "katsu_curry"
+    },
+    {
+      "name": "katsu_fillet"
+    },
+    {
+      "name": "ketchup_fried_rice"
+    },
+    {
+      "name": "kimchi"
+    },
+    {
+      "name": "king_katsu_sandwich"
+    },
+    {
+      "name": "kitzushi"
+    },
+    {
+      "name": "kurry_ok_subsando"
+    },
+    {
+      "name": "little_hawaii_hotdog"
+    },
+    {
+      "name": "loco_moco"
+    },
+    {
+      "name": "marte_cubano_sandwich"
+    },
+    {
+      "name": "martian_fried_noodles"
+    },
+    {
+      "name": "mediterranean_fried_rice"
+    },
+    {
+      "name": "new_osaka_sunrise"
+    },
+    {
+      "name": "octopus_fillet"
+    },
+    {
+      "name": "okonomiyaki"
+    },
+    {
+      "name": "pastel_de_nata"
+    },
+    {
+      "name": "pb_ice_cream_mochi"
+    },
+    {
+      "name": "peking_duck_crepes"
+    },
+    {
+      "name": "pineapple_foster"
+    },
+    {
+      "name": "pineapple_fritter"
+    },
+    {
+      "name": "plasma_dog_supreme"
+    },
+    {
+      "name": "po_kok_gai"
+    },
+    {
+      "name": "prospect_sunrise"
+    },
+    {
+      "name": "raw_ballpark_pretzel"
+    },
+    {
+      "name": "raw_ballpark_tsukune"
+    },
+    {
+      "name": "raw_noodles"
+    },
+    {
+      "name": "reispan"
+    },
+    {
+      "name": "reispan_slice"
+    },
+    {
+      "name": "rice_dough"
+    },
+    {
+      "name": "roti_john"
+    },
+    {
+      "name": "russian_takoyaki"
+    },
+    {
+      "name": "salt_chilli_bowl"
+    },
+    {
+      "name": "salt_chilli_fries"
+    },
+    {
+      "name": "sambal"
+    },
+    {
+      "name": "satsuma_black"
+    },
+    {
+      "name": "secret_noodle_soup"
+    },
+    {
+      "name": "setagaya_curry"
+    },
+    {
+      "name": "shoyu_ramen"
+    },
+    {
+      "name": "simple_fried_noodles"
+    },
+    {
+      "name": "spekkoek"
+    },
+    {
+      "name": "spekkoek_slice"
+    },
+    {
+      "name": "steak_croquette"
+    },
+    {
+      "name": "surimi"
+    },
+    {
+      "name": "tacoyaki"
+    },
+    {
+      "name": "takoyaki"
+    },
+    {
+      "name": "tonkatsuwurst"
+    },
+    {
+      "name": "wild_duck_fries"
+    },
+    {
+      "name": "yakisoba_katsu"
+    }
+  ]
+}

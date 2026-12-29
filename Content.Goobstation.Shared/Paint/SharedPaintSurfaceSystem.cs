@@ -2,8 +2,11 @@ using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Crayon;
 using Content.Shared.Examine;
+using Content.Shared.Foldable;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
+using Content.Shared.Popups;
+using Content.Shared.UserInterface;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -14,7 +17,9 @@ namespace Content.Goobstation.Shared.Paint;
 public abstract partial class SharedPaintSurfaceSystem : EntitySystem
 {
     [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] private FoldableSystem _foldable = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] protected SharedSolutionContainerSystem Solutions = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
@@ -30,6 +35,8 @@ public abstract partial class SharedPaintSurfaceSystem : EntitySystem
         SubscribeLocalEvent<PaintSurfaceComponent, ComponentHandleState>(OnHandleState);
         SubscribeLocalEvent<PaintSurfaceComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<PaintSurfaceComponent, ExaminedEvent>(OnExamined);
+        SubscribeLocalEvent<PaintSurfaceComponent, ActivatableUIOpenAttemptEvent>(OnOpenAttempt);
+        SubscribeLocalEvent<PaintSurfaceComponent, FoldedEvent>(OnFolded);
     }
 
     private void OnInit(Entity<PaintSurfaceComponent> ent, ref ComponentInit args)
@@ -126,8 +133,40 @@ public abstract partial class SharedPaintSurfaceSystem : EntitySystem
         if (args.Handled || !HasComp<PaintToolComponent>(args.Used) || !_ui.HasUi(uid, PaintUiKey.Key))
             return;
 
-        _ui.OpenUi(uid, PaintUiKey.Key, args.User);
         args.Handled = true;
+        if (IsFolded(uid))
+        {
+            PopupFolded(uid, args.User);
+            return;
+        }
+
+        _ui.OpenUi(uid, PaintUiKey.Key, args.User);
+    }
+
+    private void OnOpenAttempt(Entity<PaintSurfaceComponent> ent, ref ActivatableUIOpenAttemptEvent args)
+    {
+        if (args.Cancelled || !IsFolded(ent))
+            return;
+
+        args.Cancel();
+        if (!args.Silent)
+            PopupFolded(ent, args.User);
+    }
+
+    private void OnFolded(Entity<PaintSurfaceComponent> ent, ref FoldedEvent args)
+    {
+        if (args.IsFolded)
+            _ui.CloseUi(ent.Owner, PaintUiKey.Key);
+    }
+
+    private bool IsFolded(EntityUid uid)
+    {
+        return TryComp<FoldableComponent>(uid, out var foldable) && _foldable.IsFolded(uid, foldable);
+    }
+
+    private void PopupFolded(EntityUid uid, EntityUid user)
+    {
+        _popup.PopupClient(Loc.GetString("foldable-unfold-first", ("object", uid)), uid, user);
     }
 
     private void OnExamined(Entity<PaintSurfaceComponent> ent, ref ExaminedEvent args)

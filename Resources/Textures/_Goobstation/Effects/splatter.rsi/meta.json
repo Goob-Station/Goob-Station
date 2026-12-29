@@ -1,0 +1,152 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Made for Goob Station",
+    "size": {
+        "x": 64,
+        "y": 64
+    },
+    "states": [
+        {
+            "name": "drip1"
+        },
+        {
+            "name": "drip2"
+        },
+        {
+            "name": "drip3"
+        },
+        {
+            "name": "drip4"
+        },
+        {
+            "name": "drip5"
+        },
+        {
+            "name": "drip6"
+        },
+        {
+            "name": "drop1"
+        },
+        {
+            "name": "drop2"
+        },
+        {
+            "name": "drop3"
+        },
+        {
+            "name": "drop4"
+        },
+        {
+            "name": "drop5"
+        },
+        {
+            "name": "drop6"
+        },
+        {
+            "name": "splat1"
+        },
+        {
+            "name": "splat2"
+        },
+        {
+            "name": "splat3"
+        },
+        {
+            "name": "splat4"
+        },
+        {
+            "name": "splat5"
+        },
+        {
+            "name": "splat6"
+        },
+        {
+            "name": "splat7"
+        },
+        {
+            "name": "splat8"
+        },
+        {
+            "name": "streak1"
+        },
+        {
+            "name": "streak2"
+        },
+        {
+            "name": "streak3"
+        },
+        {
+            "name": "streak4"
+        },
+        {
+            "name": "streak5"
+        },
+        {
+            "name": "streak6"
+        },
+        {
+            "name": "smear1"
+        },
+        {
+            "name": "smear2"
+        },
+        {
+            "name": "smear3"
+        },
+        {
+            "name": "smear4"
+        },
+        {
+            "name": "smear5"
+        },
+        {
+            "name": "smear6"
+        },
+        {
+            "name": "smear7"
+        },
+        {
+            "name": "smear8"
+        },
+        {
+            "name": "smear9"
+        },
+        {
+            "name": "smear10"
+        },
+        {
+            "name": "smear11"
+        },
+        {
+            "name": "smear12"
+        },
+        {
+            "name": "chunk1"
+        },
+        {
+            "name": "chunk2"
+        },
+        {
+            "name": "chunk3"
+        },
+        {
+            "name": "chunk4"
+        },
+        {
+            "name": "chunk5"
+        },
+        {
+            "name": "run1"
+        },
+        {
+            "name": "run2"
+        },
+        {
+            "name": "run3"
+        },
+        {
+            "name": "blank"
+        }
+    ]
+}

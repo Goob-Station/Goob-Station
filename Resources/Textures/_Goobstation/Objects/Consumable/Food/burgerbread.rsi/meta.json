@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/mob/inhands/items/food_lefthand.dmi | Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/mob/inhands/items/food_righthand.dmi | Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/obj/food/burgerbread.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "blt"
+    },
+    {
+      "name": "breadstick"
+    },
+    {
+      "name": "burger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "burger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "cburger"
+    },
+    {
+      "name": "death_sandwich"
+    },
+    {
+      "name": "fishburger"
+    },
+    {
+      "name": "griddle_toast"
+    },
+    {
+      "name": "jellysandwich"
+    },
+    {
+      "name": "peanut_butter_banana_sandwich"
+    },
+    {
+      "name": "peanut_butter_jelly_sandwich"
+    },
+    {
+      "name": "philly_cheesesteak"
+    },
+    {
+      "name": "raw_breadstick"
+    },
+    {
+      "name": "raw_frenchtoast"
+    },
+    {
+      "name": "sandwich"
+    },
+    {
+      "name": "sloppy_moe"
+    },
+    {
+      "name": "toast_sandwich"
+    },
+    {
+      "name": "twobread"
+    }
+  ]
+}

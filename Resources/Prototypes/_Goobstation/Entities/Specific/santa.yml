@@ -1,0 +1,120 @@
+
+- type: entity
+  parent: LauncherCreamPieRegenerating
+  id: SantaCannonRegenerating
+  name: Santa's merry pneumatic cannon
+  description: The only thing you'll need to spread christmas cheer!
+  components:
+  - type: BasicEntityAmmoProvider
+    proto: PresentRandomUnsafe
+    capacity: 2
+    count: 2
+  - type: RechargeBasicEntityAmmo
+    rechargeCooldown: 5
+    rechargeSound:
+      path: /Audio/_Goobstation/Weapons/Guns/Gunshots/merrychristmas.ogg
+
+- type: entity
+  id: SantaCannonRegeneratingUnremoveable
+  parent: SantaCannonRegenerating
+  suffix: Unremoveable
+  components:
+  - type: Unremoveable
+
+- type: entity
+  name: Santa's sack of holding
+  description: All you need to spread christmas cheer is contained inside!
+  parent: ClothingBackpackHolding
+  id: ClothingBackpackSantasSack
+  components:
+  - type: StorageFill
+    contents: #:godo:
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: PresentRandomUnsafe
+    - id: OxygenTankFilled
+    - id: OxygenTankFilled
+
+- type: entity
+  id: ClothingBackpackSantasSackUnremoveable
+  parent: ClothingBackpackSantasSack
+  suffix: Unremoveable
+  components:
+  - type: Unremoveable
+
+- type: entity
+  parent: CentcomPDA
+  id: SantaPDA # todo special sprites
+  name: santa's PDA
+  description: It's time to get your jolly on!
+
+- type: entity
+  parent: SantaPDA
+  id: SantaPDAUnremoveable
+  suffix: Unremoveable
+  components:
+  - type: Unremoveable
+
+- type: entity
+  parent: ClothingHeadsetCentCom
+  id: ClothingHeadsetSanta # todo special sprites
+  name: santa's headset
+  description: A headset used by the upper echelons of the North Pole.
+
+- type: entity
+  parent: ClothingHeadsetSanta
+  id: ClothingHeadsetSantaUnremoveable
+  suffix: Unremoveable
+  components:
+  - type: Unremoveable
+
+- type: entity
+  parent: ClothingUniformJumpsuitColorWhite
+  id: ClothingUniformJumpsuitSanta
+  name: santa's jumpsuit
+  description: Ho ho ho!
+
+- type: entity
+  parent: ClothingUniformJumpsuitSanta
+  id: ClothingUniformJumpsuitSantaUnremoveable
+  suffix: Unremoveable
+  components:
+  - type: Unremoveable

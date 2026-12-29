@@ -1,0 +1,50 @@
+- type: Interaction
+  id: Slap
+  parent: [BaseHands, BaseGlobal]
+  priority: 2
+  icon:
+    sprite: /Textures/_Goobstation/Interface/Emotes/emote_menu.rsi
+    state: slap
+  cooldown: 2
+  hideByRequirement: true
+  requirement:
+    !type:ComplexRequirement
+    requirements:
+    - !type:MobStateRequirement
+      inverted: true
+    - !type:UserUnarmedDamageRequirement
+      damageType: Slash
+      inverted: true
+  effectSuccess:
+    popup: Obvious
+    sound:
+      path: /Audio/_Goobstation/Effects/Emotes/slap.ogg
+    soundPerceivedByOthers: true
+  action:
+    !type:ComplexAction
+    actions:
+    - !type:ModifyHealthAction
+      damage:
+        types: {Blunt: 2}
+    - !type:JitterAction
+      time: 0.5
+      amplitude: 6
+      frequency: 6
+    - !type:ToggleSleepingAction
+      wakeUp: true
+
+- type: Interaction
+  id: Paw
+  parent: Slap
+  requirement:
+    !type:ComplexRequirement
+    requirements:
+    - !type:MobStateRequirement
+      inverted: true
+    - !type:UserUnarmedDamageRequirement
+      damageType: Slash
+  effectSuccess:
+    popup: Obvious
+    sound:
+      collection: AlienClaw
+    soundPerceivedByOthers: true

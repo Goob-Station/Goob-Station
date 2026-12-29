@@ -1,0 +1,5 @@
+- type: stack
+  id: CounterfeitCredit
+  name: stack-counterfeit-credit
+  icon: { sprite: /Textures/Objects/Economy/cash.rsi, state: cash }
+  spawn: SpaceCashCounterfeit

@@ -45,7 +45,7 @@
       prob: 0.6
     - id: ClothingHeadMirror
       prob: 0.1
-    - id: ClothingHandsGlovesLatex
+    - id: BoxLatexGloves # Goobstation
     - id: ClothingHeadsetMedical
     - id: ClothingEyesHudMedical
     - !type:GroupSelector
@@ -64,7 +64,7 @@
         weight: 0.1
       - id: UniformScrubsColorPurple
         weight: 0.05
-    - id: ClothingMaskSterile
+    - id: BoxSterileMask # Goobstation
     - id: JetInjector
 
 - type: entity
@@ -101,9 +101,9 @@
     - id: BoxVial
     - id: PlasmaChemistryVial
     - id: ChemBag
-    - id: ClothingHandsGlovesLatex
+    - id: BoxLatexGloves # Goobstation
     - id: ClothingHeadsetMedical
-    - id: ClothingMaskSterile
+    - id: BoxSterileMask # Goobstation
     - id: portableChemicalMixer # Goob, until chemmaster rework
     - id: HandLabeler
       prob: 0.5
@@ -131,9 +131,9 @@
     - id: ClothingUniformJumpsuitParamedic
     - id: ClothingUniformJumpskirtParamedic
     - id: ClothingEyesHudMedical
-    - id: ClothingHandsGlovesLatex
+    - id: BoxLatexGloves # Goobstation
     - id: ClothingHeadsetMedical
-    - id: ClothingMaskSterile
+    - id: BoxSterileMask # Goobstation
     - id: HandheldGPSBasic
     - id: MedkitFilled
       prob: 0.3
@@ -155,9 +155,9 @@
       - id: ClothingUniformJumpsuitParamedic
       - id: ClothingUniformJumpskirtParamedic
       - id: ClothingEyesHudMedical
-      - id: ClothingHandsGlovesLatex
+      - id: BoxLatexGloves # Goobstation
       - id: ClothingHeadsetMedical
-      - id: ClothingMaskSterile
+      - id: BoxSterileMask # Goobstation
       - id: HandheldGPSBasic
       - id: MedkitFilled
         prob: 0.3

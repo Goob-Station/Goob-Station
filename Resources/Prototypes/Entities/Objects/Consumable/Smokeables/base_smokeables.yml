@@ -32,6 +32,7 @@
   - type: Smokable
     exposeTemperature: 1173.15
   - type: Cigar
+  - type: FallOutOfMouthOnKnockdown # Goob
   - type: Tag
     tags:
     - Trash

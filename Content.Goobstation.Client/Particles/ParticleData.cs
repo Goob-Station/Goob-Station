@@ -73,11 +73,26 @@ public sealed class ParticleData
     /// </summary>
     public Vector2 NoiseOffset;
 
+    public float Height;
+
+    public float HeightVelocity;
+
+    public bool Grounded;
+
+    public bool Bounced;
+
+    public int Frame;
+
     public float AgeRatio => Lifetime > TimeSpan.Zero ? Math.Clamp((float)(Age.TotalSeconds / Lifetime.TotalSeconds), 0f, 1f) : 1f;
 
     public void Reset()
     {
         Age = TimeSpan.Zero;
         Alive = false;
+        Height = 0f;
+        HeightVelocity = 0f;
+        Grounded = false;
+        Bounced = false;
+        Frame = 0;
     }
 }

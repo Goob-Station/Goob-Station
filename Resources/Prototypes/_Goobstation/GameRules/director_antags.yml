@@ -113,8 +113,10 @@
   rules:
   - id: Nukeops
     weight: 6
+    scaleWithPlayers: true
   - id: Honkops
     weight: 1
+    scaleWithPlayers: true
   - id: Xenoborgs
     weight: 2
 

@@ -1,0 +1,657 @@
+- type: seed
+  id: cucumber
+  name: seeds-cucumber-name
+  noun: seeds-noun-seeds
+  displayName: seeds-cucumber-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/cucumber.rsi
+  packetPrototype: CucumberSeeds
+  productPrototypes:
+  - FoodCucumber
+  harvestRepeat: Repeat
+  lifespan: 25
+  maturation: 10
+  production: 1
+  yield: 5
+  potency: 10
+  growthStages: 6
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+    Nutriment:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+    Water:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+
+- type: seed
+  id: herbs
+  name: seeds-herbs-name
+  noun: seeds-noun-seeds
+  displayName: seeds-herbs-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/herbs.rsi
+  packetPrototype: HerbsSeeds
+  productPrototypes:
+  - FoodHerbs
+  harvestRepeat: Repeat
+  lifespan: 25
+  maturation: 6
+  production: 6
+  yield: 5
+  potency: 20
+  growthStages: 2
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+    Nutriment:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+
+- type: seed
+  id: bellPepper
+  name: seeds-bellpepper-name
+  noun: seeds-noun-seeds
+  displayName: seeds-bellpepper-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/bell_pepper.rsi
+  packetPrototype: BellPepperSeeds
+  productPrototypes:
+  - FoodBellPepper
+  harvestRepeat: Repeat
+  lifespan: 20
+  maturation: 10
+  production: 10
+  yield: 3
+  potency: 20
+  growthStages: 6
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    Vitamin:
+      Min: 1
+      Max: 8
+      PotencyDivisor: 12
+    Nutriment:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+
+- type: seed
+  id: peanut
+  name: seeds-peanut-name
+  noun: seeds-noun-seeds
+  displayName: seeds-peanut-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/peanut.rsi
+  packetPrototype: PeanutSeeds
+  productPrototypes:
+  - FoodPeanut
+  harvestRepeat: Repeat
+  lifespan: 55
+  maturation: 6
+  production: 6
+  yield: 5
+  potency: 10
+  growthStages: 6
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+    Nutriment:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+    PeanutButter:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+
+- type: seed
+  id: sweetPotato
+  name: seeds-sweetpotato-name
+  noun: seeds-noun-seeds
+  displayName: seeds-sweetpotato-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/sweet_potato.rsi
+  packetPrototype: SweetPotatoSeeds
+  productPrototypes:
+  - FoodSweetPotato
+  harvestRepeat: Repeat
+  lifespan: 30
+  maturation: 10
+  production: 1
+  yield: 4
+  potency: 10
+  growthStages: 4
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    Vitamin:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+    Sugar:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+    Nutriment:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+
+- type: seed
+  id: olive
+  name: seeds-olive-name
+  noun: seeds-noun-seeds
+  displayName: seeds-olive-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/olive.rsi
+  packetPrototype: OliveSeeds
+  productPrototypes:
+  - FoodOlive
+  harvestRepeat: Repeat
+  lifespan: 150
+  maturation: 10
+  production: 6
+  yield: 5
+  potency: 10
+  growthStages: 6
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+    Nutriment:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+    OlivePaste:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+
+- type: seed
+  id: whiteBeet
+  name: seeds-whitebeet-name
+  noun: seeds-noun-seeds
+  displayName: seeds-whitebeet-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/white_beet.rsi
+  packetPrototype: WhiteBeetSeeds
+  productPrototypes:
+  - FoodWhiteBeet
+  mutationPrototypes:
+  - redBeet
+  harvestRepeat: Repeat
+  lifespan: 60
+  maturation: 6
+  production: 6
+  yield: 6
+  potency: 10
+  growthStages: 6
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+    Sugar:
+      Min: 1
+      Max: 20
+      PotencyDivisor: 5
+    Nutriment:
+      Min: 1
+      Max: 5
+      PotencyDivisor: 20
+
+- type: seed
+  id: redBeet
+  name: seeds-redbeet-name
+  noun: seeds-noun-seeds
+  displayName: seeds-redbeet-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/red_beet.rsi
+  packetPrototype: RedBeetSeeds
+  productPrototypes:
+  - FoodRedBeet
+  mutationPrototypes:
+  - drakeBeet
+  harvestRepeat: Repeat
+  lifespan: 60
+  maturation: 6
+  production: 6
+  yield: 5
+  potency: 10
+  growthStages: 6
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    Vitamin:
+      Min: 1
+      Max: 5
+      PotencyDivisor: 20
+    Nutriment:
+      Min: 1
+      Max: 5
+      PotencyDivisor: 20
+
+- type: seed
+  id: drakeBeet
+  name: seeds-drakebeet-name
+  noun: seeds-noun-seeds
+  displayName: seeds-drakebeet-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/drake_beet.rsi
+  packetPrototype: DrakeBeetSeeds
+  productPrototypes:
+  - FoodDrakeBeet
+  harvestRepeat: Repeat
+  lifespan: 60
+  maturation: 6
+  production: 6
+  yield: 5
+  potency: 10
+  growthStages: 6
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    Vitamin:
+      Min: 1
+      Max: 2
+      PotencyDivisor: 50
+    Sugar:
+      Min: 1
+      Max: 50
+      PotencyDivisor: 2
+    Nutriment:
+      Min: 1
+      Max: 3
+      PotencyDivisor: 33
+
+- type: seed
+  id: parsnip
+  name: seeds-parsnip-name
+  noun: seeds-noun-seeds
+  displayName: seeds-parsnip-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/parsnip.rsi
+  packetPrototype: ParsnipSeeds
+  productPrototypes:
+  - FoodParsnip
+  harvestRepeat: Repeat
+  lifespan: 25
+  maturation: 10
+  production: 1
+  yield: 5
+  potency: 10
+  growthStages: 3
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    Vitamin:
+      Min: 1
+      Max: 5
+      PotencyDivisor: 20
+    Nutriment:
+      Min: 1
+      Max: 5
+      PotencyDivisor: 20
+    Aluminium:
+      Min: 1
+      Max: 5
+      PotencyDivisor: 20
+
+- type: seed
+  id: butterBean
+  name: seeds-butterbean-name
+  noun: seeds-noun-seeds
+  displayName: seeds-butterbean-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/butter_bean.rsi
+  packetPrototype: ButterBeanSeeds
+  productPrototypes:
+  - FoodButterBean
+  harvestRepeat: Repeat
+  lifespan: 25
+  maturation: 4
+  production: 4
+  yield: 3
+  potency: 10
+  growthStages: 4
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+    Butter:
+      Min: 1
+      Max: 5
+      PotencyDivisor: 20
+
+- type: seed
+  id: vanillaPod
+  name: seeds-vanillapod-name
+  noun: seeds-noun-seeds
+  displayName: seeds-vanillapod-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/vanilla_pod.rsi
+  packetPrototype: VanillaPodSeeds
+  productPrototypes:
+  - FoodVanillaPod
+  harvestRepeat: Repeat
+  lifespan: 20
+  maturation: 5
+  production: 5
+  yield: 2
+  potency: 10
+  growthStages: 5
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    Vanilla:
+      Min: 1
+      Max: 25
+      PotencyDivisor: 4
+    Nutriment:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+
+- type: seed
+  id: plumpHelmet
+  name: seeds-plumphelmet-name
+  noun: seeds-noun-seeds
+  displayName: seeds-plumphelmet-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/plump_helmet.rsi
+  packetPrototype: PlumpHelmetSeeds
+  productPrototypes:
+  - FoodPlumpHelmet
+  harvestRepeat: Repeat
+  lifespan: 25
+  maturation: 8
+  production: 1
+  yield: 4
+  potency: 15
+  growthStages: 3
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+    Nutriment:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+
+- type: seed
+  id: kortaNut
+  name: seeds-kortanut-name
+  noun: seeds-noun-seeds
+  displayName: seeds-kortanut-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/korta_nut.rsi
+  packetPrototype: KortaNutSeeds
+  productPrototypes:
+  - FoodKortaNut
+  mutationPrototypes:
+  - sweetKortaNut
+  harvestRepeat: Repeat
+  lifespan: 55
+  maturation: 6
+  production: 6
+  yield: 5
+  potency: 10
+  growthStages: 6
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+    Nutriment:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+    KortaFlour:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+
+- type: seed
+  id: sweetKortaNut
+  name: seeds-sweetkortanut-name
+  noun: seeds-noun-seeds
+  displayName: seeds-sweetkortanut-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/sweet_korta_nut.rsi
+  packetPrototype: SweetKortaNutSeeds
+  productPrototypes:
+  - FoodSweetKortaNut
+  harvestRepeat: Repeat
+  lifespan: 55
+  maturation: 10
+  production: 10
+  yield: 5
+  potency: 10
+  growthStages: 6
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    KortaNectar:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+    Nutriment:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+    KortaFlour:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+
+- type: seed
+  id: blueCherry
+  name: seeds-bluecherry-name
+  noun: seeds-noun-seeds
+  displayName: seeds-bluecherry-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/blue_cherry.rsi
+  packetPrototype: BlueCherrySeeds
+  productPrototypes:
+  - FoodBlueCherry
+  harvestRepeat: Repeat
+  lifespan: 35
+  maturation: 5
+  production: 5
+  yield: 3
+  potency: 10
+  growthStages: 5
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    Nutriment:
+      Min: 1
+      Max: 7
+      PotencyDivisor: 14
+    Sugar:
+      Min: 1
+      Max: 7
+      PotencyDivisor: 14
+    Oxygen:
+      Min: 1
+      Max: 7
+      PotencyDivisor: 14
+    BlueCherryJelly:
+      Min: 1
+      Max: 5
+      PotencyDivisor: 20
+
+- type: seed
+  id: jupiterCup
+  name: seeds-jupitercup-name
+  noun: seeds-noun-seeds
+  displayName: seeds-jupitercup-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/jupiter_cup.rsi
+  packetPrototype: JupiterCupSeeds
+  productPrototypes:
+  - FoodJupiterCup
+  harvestRepeat: Repeat
+  lifespan: 40
+  maturation: 7
+  production: 4
+  yield: 4
+  potency: 15
+  growthStages: 2
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    Nutriment:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+    LiquidElectricity:
+      Min: 1
+      Max: 5
+      PotencyDivisor: 20
+
+- type: seed
+  id: libertyCap
+  name: seeds-libertycap-name
+  noun: seeds-noun-seeds
+  displayName: seeds-libertycap-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/liberty_cap.rsi
+  packetPrototype: LibertyCapSeeds
+  productPrototypes:
+  - FoodLibertyCap
+  harvestRepeat: Repeat
+  lifespan: 25
+  maturation: 7
+  production: 1
+  yield: 5
+  potency: 15
+  growthStages: 3
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    SpaceDrugs:
+      Min: 1
+      Max: 25
+      PotencyDivisor: 4
+    Nutriment:
+      Min: 1
+      Max: 2
+      PotencyDivisor: 50
+
+- type: seed
+  id: plum
+  name: seeds-plum-name
+  noun: seeds-noun-seeds
+  displayName: seeds-plum-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/plum.rsi
+  packetPrototype: PlumSeeds
+  productPrototypes:
+  - FoodPlum
+  harvestRepeat: Repeat
+  lifespan: 55
+  maturation: 6
+  production: 6
+  yield: 5
+  potency: 10
+  growthStages: 6
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+    Nutriment:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+
+- type: seed
+  id: pepperCorn
+  name: seeds-peppercorn-name
+  noun: seeds-noun-seeds
+  displayName: seeds-peppercorn-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/pepper_corn.rsi
+  packetPrototype: PepperCornSeeds
+  productPrototypes:
+  - FoodPepperCorn
+  harvestRepeat: Repeat
+  lifespan: 25
+  maturation: 8
+  production: 6
+  yield: 3
+  potency: 20
+  growthStages: 3
+  idealLight: 8
+  idealHeat: 298
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  chemicals:
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+    Nutriment:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10
+    Blackpepper:
+      Min: 1
+      Max: 10
+      PotencyDivisor: 10

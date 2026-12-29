@@ -6,7 +6,7 @@ namespace Content.Shared.StatusEffectNew;
 /// <summary>
 /// Handles displaying status effects that should show an alert, optionally with a duration.
 /// </summary>
-public sealed class StatusEffectAlertSystem : EntitySystem
+public sealed partial class StatusEffectAlertSystem : EntitySystem // Goob
 {
     [Dependency] private readonly AlertsSystem _alerts = default!;
 
@@ -28,7 +28,7 @@ public sealed class StatusEffectAlertSystem : EntitySystem
         if (!_effectQuery.TryComp(ent, out var effectComp))
             return;
 
-        _alerts.UpdateAlert(args.Target, ent.Comp.Alert, cooldown: ent.Comp.ShowDuration ? effectComp.EndEffectTime : null);
+        _alerts.UpdateAlert(args.Target, ent.Comp.Alert, GetAlertSeverity(ent), cooldown: ent.Comp.ShowDuration ? effectComp.EndEffectTime : null); // Goob
     }
 
     private void OnStatusEffectRemoved(Entity<StatusEffectAlertComponent> ent, ref StatusEffectRemovedEvent args)
@@ -38,6 +38,6 @@ public sealed class StatusEffectAlertSystem : EntitySystem
 
     private void OnEndTimeUpdated(Entity<StatusEffectAlertComponent> ent, ref StatusEffectEndTimeUpdatedEvent args)
     {
-        _alerts.UpdateAlert(args.Target, ent.Comp.Alert, cooldown: ent.Comp.ShowDuration ? args.EndTime : null);
+        _alerts.UpdateAlert(args.Target, ent.Comp.Alert, GetAlertSeverity(ent), cooldown: ent.Comp.ShowDuration ? args.EndTime : null); // Goob
     }
 }

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from Paradise at https://github.com/ParadiseSS13/Paradise/blob/c9e1e1b6ee098279691bbe08b8ce4566575c1cd9/icons/obj/items.dmi (icon, burst) and https://github.com/ParadiseSS13/Paradise/blob/b248e4eaf7805f867f4b2811a1be87d54a4d2707/icons/mob/inhands/items_lefthand.dmi / items_righthand.dmi (inhand-left, inhand-right)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "burst"
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    }
+  ]
+}

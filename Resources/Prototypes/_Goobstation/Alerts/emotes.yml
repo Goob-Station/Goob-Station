@@ -1,0 +1,87 @@
+- type: alertCategory
+  id: DuoEmote
+
+- type: alert
+  id: Surrendering
+  clickEvent: !type:StopSurrenderingAlertEvent
+  icons: [ /Textures/_Goobstation/Interface/Emotes/surrender.png ]
+  name: alerts-surrendering-name
+  description: alerts-surrendering-desc
+
+- type: alert
+  id: DuoEmoteOffering
+  clickEvent: !type:RetractDuoEmoteAlertEvent
+  icons:
+  - sprite: /Textures/_Goobstation/Interface/Emotes/emote_menu.rsi
+    state: duo
+  name: alerts-duo-emote-offering-name
+  description: alerts-duo-emote-offering-desc
+
+- type: alert
+  abstract: true
+  id: BaseDuoEmoteOffer
+  category: DuoEmote
+  clickEvent: !type:AcceptDuoEmoteAlertEvent
+
+- type: alert
+  parent: BaseDuoEmoteOffer
+  id: DuoEmoteHighFive
+  icons:
+  - sprite: /Textures/_Goobstation/Interface/Emotes/emote_menu.rsi
+    state: high-five
+  name: alerts-duo-emote-high-five-name
+  description: alerts-duo-emote-offer-desc
+
+- type: alert
+  parent: BaseDuoEmoteOffer
+  id: DuoEmoteHandshake
+  icons:
+  - sprite: /Textures/_Goobstation/Interface/Emotes/emote_menu.rsi
+    state: handshake
+  name: alerts-duo-emote-handshake-name
+  description: alerts-duo-emote-offer-desc
+
+- type: alert
+  parent: BaseDuoEmoteOffer
+  id: DuoEmoteFistBump
+  icons:
+  - sprite: /Textures/_Goobstation/Interface/Emotes/emote_menu.rsi
+    state: fist-bump
+  name: alerts-duo-emote-fist-bump-name
+  description: alerts-duo-emote-offer-desc
+
+- type: alert
+  parent: BaseDuoEmoteOffer
+  id: DuoEmoteHug
+  icons:
+  - sprite: /Textures/_Goobstation/Interface/Emotes/emote_menu.rsi
+    state: hug
+  name: alerts-duo-emote-hug-name
+  description: alerts-duo-emote-offer-desc
+
+- type: alert
+  parent: BaseDuoEmoteOffer
+  id: DuoEmotePiggyback
+  icons:
+  - sprite: /Textures/_Goobstation/Interface/Emotes/emote_menu.rsi
+    state: piggyback
+  name: alerts-duo-emote-piggyback-name
+  description: alerts-duo-emote-offer-desc
+
+- type: alert
+  parent: BaseDuoEmoteOffer
+  id: DuoEmoteRockPaperScissors
+  icons:
+  - sprite: /Textures/_Goobstation/Interface/Emotes/emote_menu.rsi
+    state: rps
+  name: alerts-duo-emote-rps-name
+  description: alerts-duo-emote-rps-desc
+
+- type: alert
+  parent: BaseDuoEmoteOffer
+  id: DuoEmoteOfferItem
+  icons:
+  - sprite: /Textures/_Goobstation/Interface/Emotes/emote_menu.rsi
+    state: offer-item
+  name: alerts-duo-emote-offer-item-name
+  description: alerts-duo-emote-offer-item-desc

@@ -28,6 +28,36 @@ public sealed partial class StoreSystem
         _polymorph.CopyPolymorphComponent<StoreComponent>(ent, args.NewEntity);
     }
 
+    public void ResetPurchases(Entity<StoreComponent?> ent)
+    {
+        if (!Resolve(ent, ref ent.Comp, false))
+            return;
+
+        foreach (var bought in ent.Comp.BoughtEntities.ToArray())
+        {
+            if (TerminatingOrDeleted(bought))
+                continue;
+
+            if (_actions.GetAction(bought, false) is { } action)
+                _actionContainer.RemoveAction((bought, action.Comp));
+
+            QueueDel(bought);
+        }
+
+        ent.Comp.BoughtEntities.Clear();
+
+        foreach (var (currency, value) in ent.Comp.BalanceSpent)
+        {
+            ent.Comp.Balance.TryAdd(currency, FixedPoint2.Zero);
+            ent.Comp.Balance[currency] += value;
+        }
+
+        ent.Comp.BalanceSpent.Clear();
+        ent.Comp.LastAvailableListings.Clear();
+        RefreshAllListings(ent.Comp);
+        CloseUi(ent, ent.Comp);
+    }
+
     private void OnPurchase(ListingData listing)
     {
         if (!_proto.TryIndex<ListingPrototype>(listing.ID, out var prototype))

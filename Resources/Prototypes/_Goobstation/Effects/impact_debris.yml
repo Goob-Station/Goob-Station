@@ -1,0 +1,148 @@
+- type: particleEffect
+  id: ImpactSmoke
+  renderLayer: -5
+  sprite:
+    sprite: Effects/chemsmoke.rsi
+    state: chemsmoke
+  startColor: "#A8A8A8FF"
+  endColor: "#A8A8A8FF"
+  alphaOverLifetime:
+  - time: 0.0
+    value: 0.0
+  - time: 0.12
+    value: 0.55
+  - time: 1.0
+    value: 0.0
+  sizeOverLifetime:
+  - time: 0.0
+    value: 0.35
+  - time: 1.0
+    value: 1.2
+  lifetime: 0.9
+  lifetimeVariance: 0.25
+  speed: 1.1
+  speedVariance: 0.5
+  particleSize: 0.55
+  sizeVariance: 0.12
+  emissionRate: 0
+  maxCount: 4
+  burst: true
+  drag: 3.5
+  gravity: -0.08
+  noiseStrength: 0.12
+  spreadAngle: 60
+  startRotationVariance: 180
+  rotationSpeedVariance: 30
+  shape:
+    type: CircleFill
+    radius: 0.05
+
+- type: particleEffect
+  parent: ImpactSmoke
+  id: ImpactDustRock
+  startColor: "#8F7E68FF"
+  endColor: "#8F7E68FF"
+
+- type: particleEffect
+  parent: ImpactSmoke
+  id: ImpactDustWood
+  startColor: "#A3875FFF"
+  endColor: "#A3875FFF"
+
+- type: particleEffect
+  parent: ImpactSmoke
+  id: ImpactDustSnow
+  startColor: "#EEF4FAFF"
+  endColor: "#EEF4FAFF"
+
+- type: particleEffect
+  id: ImpactDebrisSparks
+  renderLayer: 6
+  sprite:
+    sprite: _Goobstation/Effects/impact_debris.rsi
+    state: spark_streak
+  shader: unshaded
+  colorOverLifetime:
+  - time: 0.0
+    color: "#FFFFFFFF"
+  - time: 0.2
+    color: "#FFF4B0FF"
+  - time: 0.55
+    color: "#FFB347EE"
+  - time: 1.0
+    color: "#FF5A1000"
+  lifetime: 0.22
+  lifetimeVariance: 0.1
+  speed: 5
+  speedVariance: 2.5
+  particleSize: 1
+  stretchFactor: 0.3
+  emissionRate: 0
+  maxCount: 8
+  burst: true
+  drag: 6
+  constantForce: 0,-3
+  spreadAngle: 110
+  shape:
+    type: CircleFill
+    radius: 0.04
+
+- type: particleEffect
+  abstract: true
+  id: ImpactDebrisChunkBase
+  renderLayer: 5
+  alphaOverLifetime:
+  - time: 0.0
+    value: 1.0
+  - time: 0.65
+    value: 1.0
+  - time: 1.0
+    value: 0.0
+  startColor: "#FFFFFFFF"
+  endColor: "#FFFFFFFF"
+  lifetime: 0.55
+  lifetimeVariance: 0.15
+  speed: 2.4
+  speedVariance: 1.1
+  particleSize: 1
+  emissionRate: 0
+  maxCount: 5
+  burst: true
+  drag: 3.5
+  constantForce: 0,-2.5
+  spreadAngle: 100
+  startRotationVariance: 180
+  rotationSpeedVariance: 540
+  shape:
+    type: CircleFill
+    radius: 0.05
+
+- type: particleEffect
+  parent: ImpactDebrisChunkBase
+  id: ImpactDebrisWood
+  sprite:
+    sprite: _Goobstation/Effects/impact_debris.rsi
+    state: wood
+
+- type: particleEffect
+  parent: ImpactDebrisChunkBase
+  id: ImpactDebrisRock
+  sprite:
+    sprite: _Goobstation/Effects/impact_debris.rsi
+    state: rock
+
+- type: particleEffect
+  parent: ImpactDebrisChunkBase
+  id: ImpactDebrisGlass
+  sprite:
+    sprite: _Goobstation/Effects/impact_debris.rsi
+    state: glass
+  maxCount: 6
+  speed: 2.8
+
+- type: particleEffect
+  parent: ImpactDebrisChunkBase
+  id: ImpactDebrisSnow
+  sprite:
+    sprite: _Goobstation/Effects/impact_debris.rsi
+    state: snow

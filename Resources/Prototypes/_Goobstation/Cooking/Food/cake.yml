@@ -1,0 +1,703 @@
+- type: entity
+  parent: FoodCakeBase
+  id: FoodCakeBerryChocolateCake
+  name: strawberry chocolate cake
+  description: "A chocolate cake with five strawberries on top. For some reason, this configuration of cake is particularly aesthetically pleasing to AIs in SELF."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: liars_cake
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 20
+        - ReagentId: Vitamin
+          Quantity: 5
+        - ReagentId: CocoaPowder
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - cake
+    - blackberry
+    - strawberries
+    - chocolate
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodCakeBerryChocolateCakeSlice
+    count: 5
+
+- type: entity
+  parent: FoodCakeBase
+  id: FoodCakeBerryVanillaCake
+  name: blackberry and strawberry vanilla cake
+  description: "A plain cake, filled with assortment of blackberries and strawberries!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: blackbarry_strawberries_cake_vanilla_cake
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 20
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - cake
+    - blackberry
+    - strawberries
+    - vanilla
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodCakeBerryVanillaCakeSlice
+    count: 5
+
+- type: entity
+  parent: FoodCakeBase
+  id: FoodCakeBirthdayEnergy
+  name: energy cake
+  description: Just enough calories for a whole nuclear operative squad.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: energycake
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 50
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Sprinkles
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 5
+        - ReagentId: PwrGame
+          Quantity: 10
+        - ReagentId: LiquidElectricity
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - cake
+    - avladssalad
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodCakeBirthdayEnergySlice
+    count: 5
+
+- type: entity
+  parent: FoodCakeBase
+  id: FoodCakeFruit
+  name: english fruitcake
+  description: "A proper good cake, innit?"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: fruitcake
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 15
+        - ReagentId: Sugar
+          Quantity: 10
+        - ReagentId: CherryJelly
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - driedfruit
+    - treacle
+    - christmas
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodCakeFruitSlice
+    count: 5
+
+- type: entity
+  parent: FoodCakeBase
+  id: FoodCakeHolyCake
+  name: angel food cake
+  description: "A cake made for angels and chaplains alike! Contains holy water."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: holy_cake
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: Holywater
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - cake
+    - sweetness
+    - clouds
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodCakeHolyCakeSliceSlice
+    count: 5
+
+- type: entity
+  parent: FoodCakeBase
+  id: FoodCakePavlova
+  name: pavlova
+  description: "A sweet berry pavlova. Invented in New Zealand, but named after a Russian ballerina... And scientifically proven to be the best at dinner parties!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: pavlova
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 20
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - meringue
+    - creaminess
+    - berries
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodCakePavlovaSlice
+    count: 5
+
+- type: entity
+  parent: FoodCakeBase
+  id: FoodCakePavlovaNuts
+  name: pavlova with nuts
+  description: "A sweet berry pavlova. Invented in New Zealand, but named after a Russian ballerina... And scientifically proven to be the best at dinner parties!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: pavlova
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 20
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - meringue
+    - creaminess
+    - berries
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodCakePavlovaNutsSlice
+    count: 5
+
+- type: entity
+  parent: FoodCakeBase
+  id: FoodCakePineappleCreamCake
+  name: pineapple cream cake
+  description: A vibrant cake with a layer of thick cream and pineapple on top.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: pineapple_cream_cake
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 65
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 30
+        - ReagentId: Sugar
+          Quantity: 15
+        - ReagentId: Vitamin
+          Quantity: 15
+  - type: FlavorProfile
+    flavors:
+    - pineapple
+    - cream
+    - cake
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodCakePineappleCreamCakeSlice
+    count: 5
+
+- type: entity
+  parent: FoodCakeBase
+  id: FoodCakePlainVegan
+  name: vegan plain cake
+  description: "A plain vegan cake, not a lie."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: plaincake
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 45
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 30
+        - ReagentId: Vitamin
+          Quantity: 7
+  - type: FlavorProfile
+    flavors:
+    - cake
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodCakePlainVeganSlice
+    count: 5
+
+- type: entity
+  parent: FoodCakeBase
+  id: FoodCakePlum
+  name: plum cake
+  description: A cake centred with Plums.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: plumcake
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 20
+        - ReagentId: Vitamin
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - cake
+    - plum
+    - sweetness
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodCakePlumSlice
+    count: 5
+
+- type: entity
+  parent: FoodCakeBase
+  id: FoodCakePoundCake
+  name: pound cake
+  description: A condensed cake made for filling people up quickly.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: pound_cake
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 85
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 60
+        - ReagentId: Vitamin
+          Quantity: 20
+  - type: FlavorProfile
+    flavors:
+    - cake
+    - sweetness
+    - batter
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodCakePoundCakeSliceSlice
+    count: 7
+
+- type: entity
+  parent: FoodCakeBase
+  id: FoodCakeWedding
+  name: wedding cake
+  description: "An expensive, multi-tiered cake."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: weddingcake
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 85
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 40
+        - ReagentId: Sugar
+          Quantity: 30
+        - ReagentId: Vitamin
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - cake
+    - frosting
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodCakeWeddingSlice
+    count: 5
+
+- type: entity
+  parent: FoodCakeSliceBase
+  id: FoodCakeBerryChocolateCakeSlice
+  name: strawberry chocolate cake slice
+  description: "Just a slice of cake with five strawberries on top. For some reason, this configuration of cake is particularly aesthetically pleasing to AIs in SELF."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: liars_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - cake
+    - strawberries
+    - chocolate
+    - sweetness
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodCakeSliceBase
+  id: FoodCakeBerryVanillaCakeSlice
+  name: blackberry and strawberry vanilla cake slice
+  description: "Just a slice of cake filled with assortment of blackberries and strawberries!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: blackbarry_strawberries_cake_vanilla_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - cake
+    - blackberry
+    - strawberries
+    - vanilla
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodCakeSliceBase
+  id: FoodCakeBirthdayEnergySlice
+  name: energy cake slice
+  description: For the traitor on the go.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: energycakeslice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Sprinkles
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 1
+        - ReagentId: PwrGame
+          Quantity: 2
+        - ReagentId: LiquidElectricity
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - cake
+    - avladssalad
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodCakeSliceBase
+  id: FoodCakeFruitSlice
+  name: english fruitcake slice
+  description: "A proper good slice, innit?"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: fruitcake_slice1
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - driedfruit
+    - treacle
+    - christmas
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodCakeSliceBase
+  id: FoodCakeHolyCakeSliceSlice
+  name: angel food cake slice
+  description: A slice of heavenly cake.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: holy_cake_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - cake
+    - sweetness
+    - clouds
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodCakeSliceBase
+  id: FoodCakePavlovaSlice
+  name: pavlova slice
+  description: "A cracked slice of pavlova stacked with berries. You even got it sliced in such a way that more berries ended up on your slice, how delightfully devilish."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: pavlova_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - meringue
+    - creaminess
+    - berries
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodCakeSliceBase
+  id: FoodCakePavlovaNutsSlice
+  name: pavlova slice
+  description: "A cracked slice of pavlova stacked with berries. You even got it sliced in such a way that more berries ended up on your slice, how delightfully devilish."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: pavlova_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - meringue
+    - creaminess
+    - berries
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodCakeSliceBase
+  id: FoodCakePineappleCreamCakeSlice
+  name: pineapple cream cake slice
+  description: A vibrant cake with a layer of thick cream and pineapple on top.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: pineapple_cream_cake_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Sugar
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - pineapple
+    - cream
+    - cake
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodCakeSliceBase
+  id: FoodCakePlainVeganSlice
+  name: plain vegan cake slice
+  description: "Just a slice of vegan cake, it is enough for everyone."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: plaincake_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - cake
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodCakeSliceBase
+  id: FoodCakePlumSlice
+  name: plum cake slice
+  description: A slice of plum cake.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: plumcakeslice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - cake
+    - plum
+    - sweetness
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodCakeSliceBase
+  id: FoodCakePoundCakeSliceSlice
+  name: pound cake slice
+  description: A slice of condensed cake made for filling people up quickly.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: pound_cake_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 9
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - cake
+    - sweetness
+    - batter
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodCakeSliceBase
+  id: FoodCakeWeddingSlice
+  name: wedding cake slice
+  description: "Traditionally, those getting married feed each other a slice of cake."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/piecake.rsi
+    layers:
+    - state: weddingcake_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - cake
+    - frosting
+  - type: Item
+    size: Small

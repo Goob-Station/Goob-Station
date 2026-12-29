@@ -73,3 +73,36 @@
     genotype: 666323
     effects:
       DiseaseBehaviorGunemia: 1
+
+- type: entity
+  id: DiseaseSepsis
+  parent: DiseaseBase
+  name: sepsis
+  description: A bacterial infection from a wound that has reached the bloodstream.
+  components:
+  - type: Disease
+    diseaseType: Bacterial
+    infectionRate: 0.004
+    immunityGainRate: 0.6
+    canGainImmunity: false
+    genotype: 770011
+    effects:
+      DiseaseBehaviorPoison: 0.6
+      DiseaseBehaviorTemperature: 0.25
+      DiseaseBehaviorFeelUnwell: 1
+      DiseaseBehaviorVomit: 0.3
+
+- type: entity
+  id: DiseaseFoodPoisoning
+  parent: DiseaseBase
+  name: food poisoning
+  description: Something you ate is fighting back.
+  components:
+  - type: Disease
+    diseaseType: Bacterial
+    infectionRate: 0.02
+    genotype: 770512
+    effects:
+      DiseaseBehaviorVomit: 0.8
+      DiseaseBehaviorFeelUnwell: 1
+      DiseaseBehaviorPoison: 0.2

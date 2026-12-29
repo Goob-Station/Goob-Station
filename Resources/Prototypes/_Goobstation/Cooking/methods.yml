@@ -1,0 +1,53 @@
+- type: cookingMethod
+  id: Assemble
+  name: cooking-method-assemble
+  verb: cooking-verb-assemble
+  icon: { sprite: _Goobstation/Objects/Specific/Kitchen/cutting_board.rsi, state: icon }
+
+- type: cookingMethod
+  id: Microwave
+  name: cooking-method-microwave
+  verb: cooking-verb-microwave
+  icon: { sprite: Structures/Machines/microwave.rsi, state: mw0 }
+
+- type: cookingMethod
+  id: Oven
+  name: cooking-method-oven
+  verb: cooking-verb-oven
+  icon: { sprite: _Goobstation/Structures/Machines/Kitchen/oven.rsi, state: off }
+
+- type: cookingMethod
+  id: Griddle
+  name: cooking-method-griddle
+  verb: cooking-verb-griddle
+  icon: { sprite: _Goobstation/Structures/Machines/Kitchen/griddle.rsi, state: off }
+
+- type: cookingMethod
+  id: Fry
+  name: cooking-method-fry
+  verb: cooking-verb-fry
+  icon: { sprite: _Goobstation/Structures/Machines/Kitchen/deep_fryer.rsi, state: off }
+
+- type: cookingMethod
+  id: Pot
+  name: cooking-method-pot
+  verb: cooking-verb-pot
+  icon: { sprite: _Goobstation/Objects/Specific/Kitchen/soup_pot.rsi, state: icon }
+
+- type: cookingMethod
+  id: Process
+  name: cooking-method-process
+  verb: cooking-verb-process
+  icon: { sprite: _Goobstation/Structures/Machines/Kitchen/processor.rsi, state: off }
+
+- type: cookingMethod
+  id: Roll
+  name: cooking-method-roll
+  verb: cooking-verb-roll
+  icon: { sprite: Objects/Tools/rolling_pin.rsi, state: icon }
+
+- type: cookingMethod
+  id: Dry
+  name: cooking-method-dry
+  verb: cooking-verb-dry
+  icon: { sprite: _Goobstation/Structures/Machines/Kitchen/drying_rack.rsi, state: rack }

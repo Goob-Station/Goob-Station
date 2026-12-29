@@ -186,3 +186,9 @@
   id: PhotocopierMachineCircuitboard
   icon: { sprite: _Goobstation/Structures/Machines/photocopier.rsi, state: icon }
   result: PhotocopierMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
+  id: AutoclaveMachineCircuitboard
+  icon: { sprite: _Goobstation/Structures/Machines/autoclave.rsi, state: autoclave }
+  result: AutoclaveMachineCircuitboard

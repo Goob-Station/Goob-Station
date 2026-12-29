@@ -209,13 +209,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
     private void OnWoundedValid(Entity<SurgeryWoundedConditionComponent> ent, ref SurgeryValidEvent args)
     {
-        if (!TryComp(args.Part, out WoundableComponent? partWoundable))
-        {
-            args.Cancelled = true;
-            return;
-        }
-
-        if (_wounds.GetWoundableSeverityPoint(args.Part, partWoundable, ent.Comp.DamageGroup, healable: true) <= 0
+        if (!_wounds.HasHealableDamageOfGroup(args.Part, ent.Comp.DamageGroup)
             && !HasComp<IncisionOpenComponent>(args.Part))
             args.Cancelled = true;
     }
@@ -322,6 +316,9 @@ public abstract partial class SharedSurgerySystem : EntitySystem
                     || ent.Comp.Reattaching
                     && !organs.Any(organ => HasComp<OrganReattachedComponent>(organ.Id))))
                     args.Cancelled = true;
+                if (!ent.Comp.Inverse
+                    && organs.All(organ => HasComp<OrganReattachedComponent>(organ.Id)))
+                    args.Cancelled = true;
                 // Start of DeltaV Additions - Checks if any organ has the removable component set to true, hiding it from the surgery UI
                 if (!organs.Any(organ => !TryComp<OrganComponent>(organ.Id, out var organComp)
                     || organComp.Removable))
@@ -412,7 +409,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         }
         else
         {
-            if (!bleeding)
+            if (!bleeding && !HasComp<BleedersClampedComponent>(args.Part))
                 args.Cancelled = true;
         }
     }

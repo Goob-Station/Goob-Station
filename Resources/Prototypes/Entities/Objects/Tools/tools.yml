@@ -643,6 +643,8 @@
   - type: Tool
     qualities:
     - Rolling
+  - type: CookingTool # Goob
+    method: Roll
   - type: PhysicalComposition
     materialComposition:
       Wood: 100

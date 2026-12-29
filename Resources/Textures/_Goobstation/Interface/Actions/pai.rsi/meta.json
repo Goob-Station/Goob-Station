@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/blob/2367731a505e63e3a57d94022889c24d8bca62de/icons/mob/actions/actions_silicon.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "pai_chassis"
+    },
+    {
+      "name": "pai_rest",
+      "delays": [
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "pai_holoform"
+    },
+    {
+      "name": "pai"
+    }
+  ]
+}

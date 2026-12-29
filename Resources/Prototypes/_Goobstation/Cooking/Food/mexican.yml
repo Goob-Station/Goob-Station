@@ -1,0 +1,419 @@
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodBurrito
+  name: burrito
+  description: Tortilla wrapped goodness.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/mexican.rsi
+    layers:
+    - state: burrito
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - beans
+    - torilla
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCarneburrito
+  name: carne asada burrito
+  description: The best burrito for meat lovers.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/mexican.rsi
+    layers:
+    - state: carneburrito
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - torilla
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCheesyburrito
+  name: cheesy burrito
+  description: "It's a burrito filled with cheese."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/mexican.rsi
+    layers:
+    - state: cheesyburrito
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - beans
+    - torilla
+    - cheese
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodChipsandsalsa
+  name: chips and salsa
+  description: "Some tortilla chips with a cup of zesty salsa. Highly addictive!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/mexican.rsi
+    layers:
+    - state: chipsandsalsa
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: CapsaicinOil
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - salsa
+    - pepper
+    - tortillachips
+    - onion
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodClassicChimichanga
+  name: classic chimichanga
+  description: A deep-fried burrito packed with a generous amount of meat and cheese.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/mexican.rsi
+    layers:
+    - state: classic_chimichanga
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - deepfriedtortilla
+    - cheese
+    - onion
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodClassicHardShellTaco
+  name: classic hard-shell taco
+  description: "A classically-made hard-shell taco, the most satisfying crunch in the galaxy."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/mexican.rsi
+    layers:
+    - state: classic_hard_shell_taco
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - cabbage
+    - crunchytacoshell
+    - tomatoes
+    - groundmeat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodFuegoburrito
+  name: fuego plasma burrito
+  description: A super spicy burrito.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/mexican.rsi
+    layers:
+    - state: fuegoburrito
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: CapsaicinOil
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - beans
+    - torilla
+    - hotpeppers
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodPineappleSalsa
+  name: pineapple salsa
+  description: "A not-so liquid salsa made of pineapples, tomatoes, onions, and chilis. Makes for delightfully contrasting flavors."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/mexican.rsi
+    layers:
+    - state: pineapple_salsa
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - pineapple
+    - tomato
+    - onion
+    - chili
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPlainHardShellTaco
+  name: plain hard-shell taco
+  description: "A hard-shell taco with just meat, for the picky eaters and children in us all."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/mexican.rsi
+    layers:
+    - state: plain_hard_shell_taco
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - crunchytacoshell
+    - groundmeat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodRefriedBeans
+  name: refried beans
+  description: "A steaming bowl of delicious refried beans, a common staple in Mexican cuisine."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/mexican.rsi
+    layers:
+    - state: refried_beans
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - onion
+    - mashedbeans
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSpanishRice
+  name: spanish rice
+  description: "A bowl of delicious spanish rice, cooked in a tomato sauce which gives it the orange color."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/mexican.rsi
+    layers:
+    - state: spanish_rice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - tomatosauce
+    - zestyrice
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodTaco
+  name: classic taco
+  description: "A traditional taco with meat, cheese, and lettuce."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/mexican.rsi
+    layers:
+    - state: taco
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - taco
+    - meat
+    - cheese
+    - lettuce
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodTacoPlain
+  name: plain taco
+  description: "A traditional taco with meat and cheese, minus the rabbit food."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/mexican.rsi
+    layers:
+    - state: taco_plain
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - taco
+    - meat
+    - cheese
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodTortilla
+  name: tortilla
+  description: The base for all your burritos.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food_ingredients.rsi
+    layers:
+    - state: tortilla
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - tortilla
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodVegetarianChimichanga
+  name: vegetarian chimichanga
+  description: "A deep-fried burrito packed with a generous amount of baked vegetables, for the non-meat eaters."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/mexican.rsi
+    layers:
+    - state: vegetarian_chimichanga
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - cabbage
+    - deepfriedtortilla
+    - onion
+    - pepper
+  - type: Item
+    size: Small

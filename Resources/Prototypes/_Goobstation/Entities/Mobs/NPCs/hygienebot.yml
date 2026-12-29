@@ -1,0 +1,117 @@
+- type: entity
+  parent: MobSiliconBase
+  id: MobHygieneBot
+  name: hygienebot
+  description: A flying cleaning robot that hunts down anyone who can't shower properly.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Mobs/Silicon/Bots/hygienebot.rsi
+    drawdepth: OverMobs
+    layers:
+    - state: on
+    - state: flame
+    - state: water
+      map: [ "spray" ]
+      visible: false
+  - type: Icon
+    sprite: _Goobstation/Mobs/Silicon/Bots/hygienebot.rsi
+    state: hygienebot
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.HygienebotVisuals.Spray:
+        spray:
+          None: { visible: false }
+          Water: { visible: true, state: water }
+          Fire: { visible: true, state: fire }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.3
+        density: 20
+        mask:
+        - FlyingMobMask
+        layer:
+        - FlyingMobLayer
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 4
+  - type: Hygienebot
+    foundLines:
+    - line: hygienebot-found-unhygienic
+      sound: /Audio/_Goobstation/Voice/Hygienebot/unhygienicclient.ogg
+    threatLines:
+    - line: hygienebot-threat-airlock
+      sound: /Audio/_Goobstation/Voice/Hygienebot/dragyouout.ogg
+    - line: hygienebot-threat-foul-smell
+      sound: /Audio/_Goobstation/Voice/Hygienebot/foulsmelling.ogg
+    - line: hygienebot-threat-troglodyte
+      sound: /Audio/_Goobstation/Voice/Hygienebot/troglodyte.ogg
+    - line: hygienebot-threat-green-cloud
+      sound: /Audio/_Goobstation/Voice/Hygienebot/greencloud.ogg
+    - line: hygienebot-threat-arsehole
+      sound: /Audio/_Goobstation/Voice/Hygienebot/letmeclean.ogg
+    - line: hygienebot-threat-arteries
+      sound: /Audio/_Goobstation/Voice/Hygienebot/cutarteries.ogg
+    - line: hygienebot-threat-stop-running
+      sound: /Audio/_Goobstation/Voice/Hygienebot/stoprunning.ogg
+    doneLines:
+    - line: hygienebot-done-finally
+      sound: /Audio/_Goobstation/Voice/Hygienebot/finally.ogg
+    - line: hygienebot-done-thank-god
+      sound: /Audio/_Goobstation/Voice/Hygienebot/thankgod.ogg
+    - line: hygienebot-done-degenerate
+      sound: /Audio/_Goobstation/Voice/Hygienebot/degenerate.ogg
+  - type: AmbientSound
+    enabled: false
+    volume: -4
+    range: 6
+    sound:
+      path: /Audio/_Goobstation/Machines/Shower/shower_mid1.ogg
+  - type: HTN
+    rootTask:
+      task: HygienebotCompound
+    blackboard:
+      VisionRadius: !type:Single
+        6
+      AggroVisionRadius: !type:Single
+        12
+      WashRange: !type:Single
+        0.75
+  - type: SmokeOnTrigger
+    duration: 5
+    spreadAmount: 8
+    smokePrototype: Foam
+    solution:
+      reagents:
+      - ReagentId: SpaceCleaner
+        Quantity: 15
+  - type: Construction
+    graph: HygieneBot
+    node: bot
+  - type: InteractionPopup
+    interactSuccessString: petting-success-hygienebot
+    interactFailureString: petting-failure-hygienebot
+    interactSuccessSound:
+      path: /Audio/Ambience/Objects/periodic_beep.ogg
+  - type: Item
+    size: Large
+  - type: StationAiVision
+    range: 0
+
+- type: entity
+  parent: BaseItem
+  id: HygieneBotAssembly
+  name: incomplete hygienebot assembly
+  description: Clear out the swamp once and for all.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Mobs/Silicon/Bots/hygienebot.rsi
+    state: hygienebot
+  - type: Item
+    size: Normal
+  - type: Construction
+    graph: HygieneBot
+    node: assembly

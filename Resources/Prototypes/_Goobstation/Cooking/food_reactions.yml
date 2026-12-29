@@ -1,0 +1,81 @@
+- type: reaction
+  id: CreateGoobRiceDough
+  impact: Low
+  quantized: true
+  conserveEnergy: false
+  reactants:
+    RiceFlour:
+      amount: 20
+    Water:
+      amount: 10
+  effects:
+  - !type:SpawnEntity
+    entity: FoodRiceDough
+
+- type: reaction
+  id: CreateGoobMothicPizzaDough
+  impact: Low
+  quantized: true
+  conserveEnergy: false
+  reactants:
+    Milk:
+      amount: 5
+    OilOlive:
+      amount: 2
+    Saline:
+      amount: 5
+    Cornmeal:
+      amount: 10
+    Flour:
+      amount: 5
+  effects:
+  - !type:SpawnEntity
+    entity: FoodMothicPizzaDough
+
+- type: reaction
+  id: CreateGoobCheeseCurdCheese
+  impact: Low
+  quantized: true
+  conserveEnergy: false
+  minTemp: 353
+  reactants:
+    Milk:
+      amount: 15
+    Vinegar:
+      amount: 5
+    Cream:
+      amount: 5
+  effects:
+  - !type:SpawnEntity
+    entity: FoodCheeseCurdCheese
+
+- type: reaction
+  id: CreateGoobCheeseMozzarella
+  impact: Low
+  quantized: true
+  conserveEnergy: false
+  minTemp: 353
+  reactants:
+    Milk:
+      amount: 10
+    Cream:
+      amount: 10
+    Enzyme:
+      amount: 1
+      catalyst: true
+  effects:
+  - !type:SpawnEntity
+    entity: FoodCheeseMozzarella
+
+- type: reaction
+  id: CreateGoobBreadCorn
+  impact: Low
+  quantized: true
+  conserveEnergy: false
+  minTemp: 473
+  reactants:
+    CornmealBatter:
+      amount: 25
+  effects:
+  - !type:SpawnEntity
+    entity: FoodBreadCorn

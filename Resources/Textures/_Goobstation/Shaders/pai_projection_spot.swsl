@@ -1,0 +1,15 @@
+light_mode unshaded;
+blend_mode add;
+
+uniform highp vec4 beamColor;
+uniform highp float opacity;
+
+void fragment() {
+    highp vec2 centered = UV * 2.0 - vec2(1.0);
+    highp float dist = length(centered);
+    highp float core = 1.0 - smoothstep(0.0, 1.0, dist);
+    highp float flicker = 0.88 + 0.12 * sin(TIME * 3.1) * sin(TIME * 1.7);
+    highp float intensity = core * 0.8 * flicker * opacity;
+
+    COLOR = vec4(beamColor.rgb * intensity, intensity);
+}

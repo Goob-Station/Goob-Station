@@ -1,0 +1,2247 @@
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodBallparkPretzel
+  name: ballpark pretzel
+  description: "A classic German bread, transformed by the hand of American imperialism into a game-day snack, and then carried to the Red Planet on the backs of Japanese settlers. How multicultural."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: ballpark_pretzel
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: TableSalt
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - salt
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodBananaFritter
+  name: banana fritter
+  description: "A ubiquitous sweet snack from much of Maritime South-East Asia, the banana fritter has many names, but all share a similar style- banana, coated in batter, and fried."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: banana_fritter
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 1
+        - ReagentId: Sugar
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - banana
+    - batter
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodBohLohYah
+  name: boh loh yah
+  description: "Confusingly referred to as a \"pineapple bun\", this Hong Konger treat contains no actual pineapple- instead, it's a sugar-cookie like bun with a butter filling."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: boh_loh_yah
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Sugar
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - cookie
+    - butter
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodBowledHuaMulanCongee
+  name: Hua Mulan congee
+  description: "Nobody is quite sure why this smiley bowl of rice porridge with eggs and bacon is named after a mythological Chinese figure- it's just sorta what it's always been called."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: hua_mulan_congee
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - bacon
+    - egg
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodBratKimchi
+  name: brat-kimchi
+  description: "Fried kimchi, mixed with sugar and topped with bratwurst. A popular dish at izakayas on Mars."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: brat_kimchi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: CapsaicinOil
+          Quantity: 2
+        - ReagentId: Sugar
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - spicycabbage
+    - sausage
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodBreadBase
+  id: FoodBreadReispan
+  name: reispan
+  description: "Though the concept of rice bread has been common in Asia for centuries, the reispan as we know it today is most commonly associated with Mars- where limited arable land has forced ingenuity."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: reispan
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 15
+  - type: FlavorProfile
+    flavors:
+    - bread
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodBreadReispanSlice
+    count: 5
+
+- type: entity
+  parent: FoodBreadSliceBase
+  id: FoodBreadReispanSlice
+  name: reispan slice
+  description: "A slice of reispan, for use in Martian-style sandwiches."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: reispan_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodBurgerBase
+  id: FoodBurgerBigBlue
+  name: Big Blue burger
+  description: "The original and best Big Blue, straight outta Mars' favourite burger joint. Catch the wave, brother!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: big_blue_burger
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - burger
+    - bun
+    - teriyakionions
+    - cheese
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    heldPrefix: burger
+
+- type: entity
+  parent: FoodCakeBase
+  id: FoodCakeSpekkoek
+  name: vulgaris spekkoek
+  description: "Brought to Mars by both Dutch and Indonesian settlers, spekkoek is a common holiday cake on the Red Planet, often being served as part of a traditional rijsttafel. Use of ambrosia vulgaris as a flavouring is one of necessity in deep space, as pandan leaf is rare this far from Earth."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: spekkoek
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 50
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 30
+        - ReagentId: Vitamin
+          Quantity: 15
+  - type: FlavorProfile
+    flavors:
+    - cake
+    - winterspices
+    - ambrosiavulgaris
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodCakeSpekkoekSlice
+    count: 5
+
+- type: entity
+  parent: FoodCakeSliceBase
+  id: FoodCakeSpekkoekSlice
+  name: vulgaris spekkoek slice
+  description: "A slice of vulgaris spekkoek. If you're Martian, this might remind you of home."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: spekkoek_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - cake
+    - winterspices
+    - ambrosiavulgaris
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCilbir
+  name: çilbir
+  description: "Eggs, served on a savoury yoghurt base with a spicy oil topping. Originally a Turkish dish, it came to Mars with German-Turkish settlers and has become a breakfast mainstay since."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: cilbir
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: CapsaicinOil
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - yoghurt
+    - garlic
+    - lemon
+    - egg
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCroqueMartienne
+  name: croque-martienne
+  description: "The quintessential Martian breakfast sandwich. Egg, belly pork, pineapple, cheese. Simple. Classic. Available in every cafe across New Osaka."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: croque_martienne
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - egg
+    - toast
+    - pork
+    - pineapple
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodEpokEpok
+  name: epok-epok
+  description: "A fried pastry snack from Malaysia, which migrated via Singapore into the Martian diet. Stuffed with curried chicken and potatoes, alongside a slice of hard boiled egg, it's a popular street food on the Red Planet."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: epok_epok
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - curry
+    - egg
+    - pastry
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodFeizhouJi
+  name: fēizhōu jī
+  description: "Considered a Macanese variant on piri-piri, fēizhōu jī, or galinha à africana, or African chicken (if you're feeling like speaking Common), is a popular dish in the TID, and subsequently also on Mars due to its influx of Macanese settlers."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: feizhou_ji
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: CapsaicinOil
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - chicken
+    - chilliheat
+    - vinegar
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodFrickles
+  name: frickles
+  description: "Spicy fried pickle spears? Such a bold combination can surely come only from one place- Martian ballparks? Well, not really, but they are a popular snack there."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: frickles
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Cornoil
+          Quantity: 2
+        - ReagentId: CapsaicinOil
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - frickles
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodGarlicKimchi
+  name: garlic kimchi
+  description: "A new twist on a classic formula- kimchi and garlic, finally together in perfect harmony."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: garlic_kimchi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: CapsaicinOil
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - spicycabbage
+    - garlic
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodGrilledOctopus
+  name: grilled octopus tentacle
+  description: "A simple seafood dish, typical to everywhere that octopus is eaten. Martians like it with Red Bay."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: grilled_octopus
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: Char
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - octopus
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodInfernoKimchi
+  name: inferno kimchi
+  description: "For when ordinary kimchi just can't scratch your itch for insane heat, inferno kimchi picks up the slack."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: inferno_kimchi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: CapsaicinOil
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - veryspicycabbage
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodIzakayaFries
+  name: izakaya fries
+  description: "New Osaka's favourite fries, 2 centuries running- and it's all thanks to the marriage of Red Bay, furikake and mayonnaise."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: izakaya_fries
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: CapsaicinOil
+          Quantity: 2
+        - ReagentId: TableSalt
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - fries
+    - mars
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKamaboko
+  name: kamaboko
+  description: A Japanese-style cured fishcake frequently used in snacks and ramen.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: kamaboko_sunrise
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - fish
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodKamabokoSlice
+    count: 4
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKamabokoSlice
+  name: kamaboko slice
+  description: A slice of fishcake. Goes good in ramen.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: kamaboko_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 1
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - fish
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKatsuFillet
+  name: katsu fillet
+  description: "Breaded and deep fried meat, used for a variety of dishes."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: katsu_fillet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: Nutriment
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - breadcrumbs
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKebabBallparkTsukune
+  name: ballpark tsukune
+  description: Skewered chicken meatballs in a sweet-and-savoury yakitori sauce. A common sight at Martian ballparks.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: ballpark_tsukune
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Nutriment
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - chicken
+    - umamisauce
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodKebabSkewer
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKebabKaseiDango
+  name: kasei dango
+  description: "Japanese-style dango balls, flavoured with grenadine and orange, giving a final result that looks like Mars and tastes like dessert, served three to a stick."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: kasei_dango
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Sugar
+          Quantity: 6
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: JuiceOrange
+          Quantity: 3
+        - ReagentId: Grenadine
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - pomegranate
+    - orange
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodKebabSkewer
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKebabRawBallparkTsukune
+  name: raw tsukune
+  description: "Raw chicken meatballs on a skewer, ready to be griddled into something delicious."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: raw_ballpark_tsukune
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Nutriment
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - rawchicken
+    - salmonella
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodKebabSkewer
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKimchi
+  name: kimchi
+  description: "A classic Korean dish in the Martian style: shredded cabbage with chilli peppers, konbu, bonito, and a mix of spices."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: kimchi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: CapsaicinOil
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - spicycabbage
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKingKatsuSandwich
+  name: King Katsu sandwich
+  description: "A big sandwich with crispy fried katsu, bacon, kimchi slaw and salad, all on reispan bread. Truly the king of meat between bread."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: king_katsu_sandwich
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: CapsaicinOil
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - bacon
+    - kimchi
+    - salad
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKitzushi
+  name: kitzushi
+  description: "A variant on inarizushi popular on Mars amongst vulpinids (and the wider animalid community), kitzushi integrates a spicy cheese and chilli mix inside the pocket for extra flavour."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: kitzushi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: CapsaicinOil
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - rice
+    - tofu
+    - chillicheese
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodKurryOkSubsando
+  name: kurry-ok subsando
+  description: "The bunny chow meets Martian ingenuity in the form of the kurry-ok subsando, with fries and katsu curry in perfect harmony."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: kurry_ok_subsando
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - spicyfries
+    - mayonnaise
+    - curry
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodLittleHawaiiHotdog
+  name: Little Hawaii hotdog
+  description: "From the friendly vendors of Honolulu Avenue comes the Little Hawaii dog- tropical and fattening, all at the same time!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: little_hawaii_hotdog
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - sausage
+    - pineapple
+    - onion
+    - teriyaki
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodLittleShiroSandwich
+  name: Little Shiro sandwich
+  description: "A classic Martian sandwich, named for the first president of TerraGov to come from Mars. It features fried eggs, bulgogi beef, a kimchi salad, and a healthy topping of mozzarella cheese."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: marte_cubano_sandwich
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: CapsaicinOil
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - egg
+    - meat
+    - kimchi
+    - mozzarella
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodLocoMoco
+  name: loco moco
+  description: "A simple classic from Hawaii. Makes for a filling, tasty, and cheap meal."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: loco_moco
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - rice
+    - burger
+    - gravy
+    - egg
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodMarteCubanoSandwich
+  name: Marte Cubano sandwich
+  description: "A fusion food from Mars, the Marte-Cubano is based on the classic Cubano, but updated for ingredient availability and changes in tastes."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: marte_cubano_sandwich
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - bacon
+    - pickle
+    - cheese
+    - ricebread
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodOkonomiyaki
+  name: okonomiyaki
+  description: "A Kansai classic, okonomiyaki consists of a savoury pancake filled with... well, whatever you want- although cabbage, nagaimo and dashi are pretty much required, as is the eponymous okonomiyaki sauce."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: okonomiyaki
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - batter
+    - cabbage
+    - onion
+    - worcestershiresauce
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPastelDeNata
+  name: pastel de nata
+  description: "Originally created by Portuguese monks, pastéis de nata went worldwide under the Portuguese colonial empire- including Macau, from which it came to Mars with settlers from the TID of Hong Kong and Macau."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: pastel_de_nata
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Sugar
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - custard
+    - vanilla
+    - sweetpastry
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPbIceCreamMochi
+  name: peanut butter ice cream mochi
+  description: "A classic dessert at the Arabia Street Night Market in Prospect, peanut butter ice cream mochi is made with a peanut-butter flavoured ice cream as the main filling, and coated in crushed peanuts in the Taiwanese tradition."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: pb_ice_cream_mochi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Sugar
+          Quantity: 6
+        - ReagentId: PeanutButter
+          Quantity: 4
+        - ReagentId: Milk
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - peanutbutter
+    - mochi
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPekingDuckCrepes
+  name: "Peking duck crepes a l'orange"
+  description: "This dish takes the best of Beijing's and Paris' cuisines to make a deliciously tangy and savoury meal."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: peking_duck_crepes
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Protein
+          Quantity: 10
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: JuiceOrange
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - crepes
+    - orange
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPineappleFritter
+  name: pineapple fritter
+  description: "Like its cousin, the banana fritter, the pineapple fritter is a popular snack, though somewhat let down by pineapple's infamous \"love it or hate it\" flavour."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: pineapple_fritter
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 1
+        - ReagentId: Sugar
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - pineapple
+    - batter
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPlasmaDogSupreme
+  name: Plasma Dog Supreme
+  description: "The signature snack of Cybersun Park, home of the New Osaka Woodpeckers: a ballpark hot-dog with sambal, dashi-grilled onions and pineapple-lime salsa. You know, the sort of bold flavours they enjoy on Mars."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: plasma_dog_supreme
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Nutriment
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - sausage
+    - relish
+    - onion
+    - fruitysalsa
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPopsiclePineapplePop
+  name: frozen pineapple pop
+  description: "Few cultures love pineapple as much as the Martians, and this dessert proves that- frozen pineapple, on a stick, with just a little dunk of dark chocolate."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: popsicle_stick_s
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: JuicePineapple
+          Quantity: 4
+        - ReagentId: Sugar
+          Quantity: 4
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - coldpineapple
+    - chocolate
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenPopsicleTrash
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPopsicleSeaSalt
+  name: sea salt ice-cream bar
+  description: "This sky-blue ice-cream bar is flavoured with only the finest imported sea salt. Salty... no, sweet!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: popsicle_stick_s
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: TableSalt
+          Quantity: 1
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Cream
+          Quantity: 2
+        - ReagentId: Vanilla
+          Quantity: 2
+        - ReagentId: Sugar
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - salt
+    - sweet
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenPopsicleTrash
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPopsicleTopsicle
+  name: berry topsicle
+  description: "A frozen treat made from tofu and berry juice blended smooth, then frozen. Supposedly a favourite of bears, but that makes no sense..."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: popsicle_stick_s
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Sugar
+          Quantity: 6
+        - ReagentId: JuiceBerry
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - berry
+    - tofu
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenPopsicleTrash
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPopsicleTopsicleBanana
+  name: banana topsicle
+  description: "A frozen treat made from tofu and banana juice blended smooth, then frozen. Popular in rural Japan in the summer."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: popsicle_stick_s
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Sugar
+          Quantity: 6
+        - ReagentId: JuiceBanana
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - banana
+    - tofu
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenPopsicleTrash
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPopsicleTopsiclePineapple
+  name: pineapple topsicle
+  description: "A frozen treat made from tofu and pineapple juice blended smooth, then frozen. As seen on TV."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/frozen_treats.rsi
+    layers:
+    - state: popsicle_stick_s
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Sugar
+          Quantity: 6
+        - ReagentId: JuicePineapple
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - pineapple
+    - tofu
+  - type: Item
+    size: Small
+  - type: Edible
+    trash:
+    - FoodFrozenPopsicleTrash
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodProspectSunrise
+  name: Prospect Sunrise
+  description: "The second-most quintessential Martian breakfast sandwich. The most beautiful combination of omelette, bacon, pickles and cheese. Available in every cafe across Prospect."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: prospect_sunrise
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - egg
+    - toast
+    - bacon
+    - pickle
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawBallparkPretzel
+  name: raw pretzel
+  description: "A twisted knot of dough, ready to be baked, or possibly griddled?"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: raw_ballpark_pretzel
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: TableSalt
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - salt
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRiceDough
+  name: rice dough
+  description: "A piece of dough made with equal parts rice flour and wheat flour, for a unique flavour."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: rice_dough
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - rice
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodSpaghettiRawnoodles
+    count: 6
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRotiJohn
+  name: roti john
+  description: "A classic Malaysian snack, the roti john consists of bread fried in a mixture of meat, egg and onion, yielding a result that's somewhere between French toast and an omelette."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: roti_john
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Nutriment
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - egg
+    - meat
+    - onion
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladAgedashiTofu
+  name: agedashi tofu
+  description: "Crispy fried tofu, served in a tasty umami broth. Frequently served at izakayas."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: agedashi_tofu
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - umamibroth
+    - tofu
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladBeefBowl
+  name: beef bowl
+  description: "A tasty mix of stewed beef, onion and dashi, served over rice. Typical toppings include pickled ginger, chilli powder, and fried eggs."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: beef_bowl
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - rice
+    - beef
+    - onion
+    - chiliheat
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladBibimbap
+  name: bibimbap
+  description: "A Korean dish consisting of rice and various toppings, served in a hot stone bowl."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: bibimbap
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 8
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: CapsaicinOil
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - rice
+    - spicycabbage
+    - chilliheat
+    - egg
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladBulgogiNoodles
+  name: bulgogi noodles
+  description: "Korean barbecue meat served with noodles! Made with gochujang, for extra spicy flavour."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: bulgogi_noodles
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: CapsaicinOil
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - barbecuemeat
+    - noodles
+    - chilliheat
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladEigamudoCurry
+  name: Eigamudo curry
+  description: "An inexplicable curry dish made from a cacophony of ingredients. Presumably tastes good to someone, somewhere- though good luck finding them."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: eigamudo_curry
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: CapsaicinOil
+          Quantity: 2
+        - ReagentId: Slime
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - grit
+    - slime
+    - gristle
+    - rice
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladGalinhaDeCabidela
+  name: galinha de cabidela
+  description: "Originally a Portuguese dish, cabidela rice is traditionally made with chicken in Portugal, and duck in Macau- ultimately, the chicken version won out on Mars due to European influence."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: galinha_de_cabidela
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 12
+  - type: FlavorProfile
+    flavors:
+    - chicken
+    - iron
+    - vinegar
+    - rice
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladHuoxingTofu
+  name: Huoxing tofu
+  description: "An adaptation of mapo tofu made famous in Prospect, the foodie Mecca of Mars. It even kinda looks like Mars, if you really squint."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: huoxing_tofu
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: CapsaicinOil
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - chilliheat
+    - tofu
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladHurricaneRice
+  name: hurricane fried rice
+  description: "Inspired by nasi goreng, this piquant rice dish comes straight from Prospect, on Mars, and its night markets. It's named for its distinctive cooking style, where the frying rice is given lots of airtime while being flipped, mostly because it looks really cool for the customers."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: hurricane_rice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - rice
+    - meat
+    - pineapple
+    - veggies
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladIkareis
+  name: ikareis
+  description: "A spicy rice dish made with squid-ink, peppers, onions, sausage, and flavourful chillis."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: ikareis
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: CapsaicinOil
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - rice
+    - squidink
+    - veggies
+    - sausage
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladKansaiBowl
+  name: Kansai bowl
+  description: "Also known as konohadon, this donburi is typical to the Kansai region, and consists of kamaboko fishcake, egg and onion served over rice."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: kansai_bowl
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - seafood
+    - rice
+    - egg
+    - onion
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladKatsuCurry
+  name: katsu curry
+  description: "Breaded and deep fried meat, topped with curry sauce and served on a bed of rice."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: katsu_curry
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - curry
+    - meat
+    - breadcrumbs
+    - rice
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladKetchupFriedRice
+  name: ketchup fried rice
+  description: "A classic Japanese comfort food, made with sausage, veggies, worchestershire sauce, rice- oh, and of course, ketchup."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: ketchup_fried_rice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 8
+        - ReagentId: Ketchup
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - rice
+    - sausage
+    - ketchup
+    - veggies
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladMartianFriedNoodles
+  name: Martian fried noodles
+  description: "Fried noodles from the red planet. Martian cooking draws from many cultures, and these noodles are no exception- there's elements of Malay, Thai, Chinese, Korean and Japanese cuisine in here."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: martian_fried_noodles
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Nutriment
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - noodles
+    - meat
+    - nuts
+    - onion
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladMediterraneanFriedRice
+  name: mediterranean fried rice
+  description: "A strange take on the fried rice formula: herbs, cheese, olives, and of course, meatballs. Sorta like a hybrid of risotto and fried rice."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: mediterranean_fried_rice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - rice
+    - cheese
+    - meatballs
+    - olives
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladPineappleFoster
+  name: pineapple foster
+  description: "A classic Martian adaptation of another classic dessert, Pineapple Foster is a toasty sweet treat which presents only a mild-to-moderate fire risk."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: pineapple_foster
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Caramel
+          Quantity: 4
+        - ReagentId: JuicePineapple
+          Quantity: 2
+        - ReagentId: Milk
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - pineapple
+    - vanilla
+    - caramel
+    - icecream
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladPoKokGai
+  name: po kok gai
+  description: "Also known as galinha à portuguesa, or Portuguese chicken, this dish is a Macanese classic born of Portuguese colonialism, though the dish itself is not a Portuguese dish. It consists of chicken in \"Portuguese Sauce\", a mild coconut-based curry."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: po_kok_gai
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - chicken
+    - coconut
+    - curry
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladSaltChilliBowl
+  name: "salt n' chilli octopus bowl"
+  description: "Inspired by the Japanese donburi tradition, this spicy take on ten-don is a flavour sensation that's swept the Martian nation."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: salt_chilli_bowl
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: CapsaicinOil
+          Quantity: 2
+        - ReagentId: TableSalt
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - seafood
+    - rice
+    - garlic
+    - ginger
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladSetagayaCurry
+  name: Setagaya curry
+  description: "Made famous by a cafe in Setagaya, this curry's extensive recipe has gone on to be a closely-guarded secret amongst cafe owners across human space. The taste is said to replenish the diner's soul, whatever that means."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: setagaya_curry
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 8
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Omnizine
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - masterfulcurry
+    - rice
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladSimpleFriedNoodles
+  name: simple fried noodles
+  description: "A simple yet delicious fried noodle dish, perfect for the creative chef to make whatever fried noodles they want."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: simple_fried_noodles
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Nutriment
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - noodles
+    - soysauce
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladYakisobaKatsu
+  name: yakisoba katsu
+  description: "Breaded and deep fried meat on a bed of fried noodles. Delicious, if unconventional."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: yakisoba_katsu
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Nutriment
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - friednoodles
+    - meat
+    - breadcrumbs
+    - veggies
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSaltChilliFries
+  name: "salt n' chilli fries"
+  description: "The simple name of this dish doesn't tell the full story of its deliciousness- sure, salt and chilli are big components, but the onion, ginger and garlic are the real flavour heroes here."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: salt_chilli_fries
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: CapsaicinOil
+          Quantity: 2
+        - ReagentId: TableSalt
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - fries
+    - garlic
+    - ginger
+    - numbingheat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSambal
+  name: sambal
+  description: "A spice paste from Indonesia, used widely in cooking throughout South East Asia."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: sambal
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 5
+        - ReagentId: CapsaicinOil
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - chilliheat
+    - umami
+
+- type: entity
+  parent: FoodNoodlesBase
+  id: FoodSpaghettiBoilednoodles
+  name: cooked noodles
+  description: Cooked fresh to order.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: cooked_noodles
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - rice
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodNoodlesBase
+  id: FoodSpaghettiRawnoodles
+  name: fresh noodles
+  description: "Rice noodles, made fresh. Remember, there is no secret ingredient."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: raw_noodles
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - rice
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSteakCroquette
+  name: steak croquette
+  description: "Man, sticking chunks of steak in a croquette. Must be the countryside way."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: steak_croquette
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - steak
+    - potato
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSurimi
+  name: surimi
+  description: A portion of uncured fish surimi.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: surimi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - fish
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodTakoyaki
+  name: takoyaki
+  description: "A classic Japanese street food, takoyaki (or octopus balls) are made from octopus and onion inside a fried batter, topped with a savoury sauce."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: takoyaki
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Cornoil
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - octopus
+    - batter
+    - onion
+    - worcestershiresauce
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodTakoyakiRussian
+  name: russian takoyaki
+  description: "A dangerous twist on a classic dish, that makes for the perfect cover for evading the police."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: russian_takoyaki
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: CapsaicinOil
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - octopus
+    - batter
+    - onion
+    - chilliheat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodTakoyakiTaco
+  name: tacoyaki
+  description: "Straight outta Mars' most innovative street food stands, it's tacoyaki- trading octopus for taco meat and corn, and Worcestershire sauce for queso. ¡Tan sabroso!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: tacoyaki
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Cornoil
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - tacomeat
+    - batter
+    - corn
+    - cheese
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodTonkatsuwurst
+  name: tonkatsuwurst
+  description: "A cultural fusion between German and Japanese cooking, tonkatsuwurst blends the currywurst and tonkatsu sauce into something familiar, yet new."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: tonkatsuwurst
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Worcestershire
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - sausage
+    - spicysauce
+    - fries
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodWildDuckFries
+  name: wild duck fries
+  description: "Fries with shredded duck, ketchup, mayo, and Red Bay. A classic street food on Mars, although they're most often associated with Kwik-Kwak, Mars' favourite (and indeed, only) duck themed fast food chain."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/martian.rsi
+    layers:
+    - state: wild_duck_fries
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: CapsaicinOil
+          Quantity: 2
+        - ReagentId: TableSalt
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - fries
+    - duck
+    - ketchup
+    - mayo
+  - type: Item
+    size: Small

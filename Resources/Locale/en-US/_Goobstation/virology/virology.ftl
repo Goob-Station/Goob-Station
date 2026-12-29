@@ -15,3 +15,4 @@ disease-analyzer-report-effects-header = Detected Effects:
 disease-analyzer-report-effect-line = - {$effect} (Severity {NATURALFIXED($severity, 2)}): {$description}
 
 disease-analyzer-unknown-effect = Unknown
+disease-swab-nothing = There's nothing on it worth culturing.

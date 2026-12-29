@@ -28,3 +28,6 @@ chat-emote-msg-tweak = starts tweaking!
 chat-emote-msg-flex = flexes its muscles.
 chat-emote-msg-gulp = gulps.
 chat-emote-msg-surprised = looks surprised.
+emote-menu-category-face = Face
+emote-menu-category-body = Body
+emote-menu-category-interactions = Interact with {$target}

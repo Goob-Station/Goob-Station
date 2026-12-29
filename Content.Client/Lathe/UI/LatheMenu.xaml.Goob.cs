@@ -13,6 +13,7 @@ public sealed partial class LatheMenu
     [Dependency] private readonly IPlayerManager _player = default!;
     private readonly MiningPointsSystem _miningPoints;
 
+    private bool _lastStationSilo;
     private uint? _lastMiningPoints; // DeltaV: used to avoid Loc.GetString every frame
 
     public event Action<BaseButton.ButtonEventArgs>? OnResetQueueListButtonPressed;
@@ -36,6 +37,9 @@ public sealed partial class LatheMenu
     /// </summary>
     private string? GetMiningPointsWarning(EntityUid uid, bool checkGrid = false)
     {
+        if (_entityManager.TryGetComponent<MiningPointsLatheComponent>(uid, out var lathe) && lathe.StationSilo)
+            return null;
+
         if (!_entityManager.TryGetComponent<OreSiloClientComponent>(uid, out var siloComp))
             return Loc.GetString("lathe-menu-mining-points-no-connection-warning");
         else if (siloComp.Silo is null)
@@ -73,6 +77,24 @@ public sealed partial class LatheMenu
 
         if (_entityManager.TryGetComponent<MiningPointsComponent>(Entity, out var points))
             UpdateMiningPoints(points.Points);
+
+        if (_entityManager.TryGetComponent<MiningPointsLatheComponent>(Entity, out var lathe) && lathe.StationSilo != _lastStationSilo)
+            UpdateMiningPointsWarning();
+    }
+
+    private void UpdateMiningPointsWarning()
+    {
+        _lastStationSilo = _entityManager.TryGetComponent<MiningPointsLatheComponent>(Entity, out var lathe) && lathe.StationSilo;
+
+        if (GetMiningPointsWarning(Entity, true) is { } warning)
+        {
+            MiningPointsNoConnectionWarning.Visible = true;
+            MiningPointsNoConnectionWarning.SetMessage(FormattedMessage.FromMarkupOrThrow(warning));
+        }
+        else
+        {
+            MiningPointsNoConnectionWarning.Visible = false;
+        }
     }
 
     // DeltaV Mining points UI
@@ -87,15 +109,7 @@ public sealed partial class LatheMenu
 
             UpdateMiningPoints(points.Points);
 
-            if (GetMiningPointsWarning(Entity, true) is { } warning)
-            {
-                MiningPointsNoConnectionWarning.Visible = true;
-                MiningPointsNoConnectionWarning.SetMessage(FormattedMessage.FromMarkupOrThrow(warning));
-            }
-            else
-            {
-                MiningPointsNoConnectionWarning.Visible = false;
-            }
+            UpdateMiningPointsWarning();
         }
         else
         {

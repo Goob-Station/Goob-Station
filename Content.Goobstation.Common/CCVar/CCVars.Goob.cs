@@ -818,4 +818,17 @@ public sealed partial class GoobCVars
         CVarDef.Create("gun.lag_comp_range", 0.6f, CVar.SERVER | CVar.SERVERONLY);
 
     #endregion
+
+    #region Instruments
+
+    public static readonly CVarDef<int> MidiPlaybackRateLimitCount =
+        CVarDef.Create("midi.playback_rate_limit_count", 5, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> MidiPlaybackRateLimitPeriod =
+        CVarDef.Create("midi.playback_rate_limit_period", 15f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> MidiPlaybackRateLimitAnnounceAdminsDelay =
+        CVarDef.Create("midi.playback_rate_limit_announce_admins_delay", 60, CVar.SERVERONLY);
+
+    #endregion
 }

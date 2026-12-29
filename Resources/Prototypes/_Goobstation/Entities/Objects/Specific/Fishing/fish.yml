@@ -293,3 +293,79 @@
     state: ian
   - type: Item
     sprite: _Goobstation/Objects/Specific/Fishing/fish.rsi
+
+- type: entity
+  id: FishMoonfish
+  parent: BaseFish
+  name: zagoskian moonfish
+  description: A disc-shaped fish native of the less shallow areas of Tizira's oceans, roughly the size of a tuna. Highly prized in lizard cuisine for their large eggs.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Fishing/saltwater_fish.rsi
+    state: moonfish
+  - type: Item
+    sprite: _Goobstation/Objects/Specific/Fishing/saltwater_fish.rsi
+    heldPrefix: bulky
+    size: Normal
+  - type: Butcherable
+    spawned:
+    - id: FoodFishmeatMoonfish
+      amount: 2
+    - id: FoodMoonfishEggs
+      amount: 1
+
+- type: entity
+  id: FishArmorfish
+  parent: BaseFish
+  name: armorfish
+  description: A small shellfish native to Tizira's oceans, known for its exceptionally hard shell. Consumed similarly to prawns.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Fishing/saltwater_fish.rsi
+    state: armorfish
+  - type: Item
+    sprite: _Goobstation/Objects/Specific/Fishing/saltwater_fish.rsi
+    heldPrefix: small
+    size: Small
+  - type: Butcherable
+    spawned:
+    - id: FoodFishmeatArmorfish
+      amount: 1
+
+- type: entity
+  id: FishGunnerJellyfish
+  parent: BaseFish
+  name: gunner jellyfish
+  description: So called due to their resemblance to an artillery shell, the gunner jellyfish is native to Tizira, where it is enjoyed as a delicacy. Produces a mild hallucinogen that is destroyed by cooking.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Fishing/saltwater_fish.rsi
+    state: gunner_jellyfish
+  - type: Item
+    sprite: _Goobstation/Objects/Specific/Fishing/saltwater_fish.rsi
+    heldPrefix: small
+    size: Small
+  - type: Butcherable
+    spawned:
+    - id: FoodFishmeatGunnerJellyfish
+      amount: 1
+
+- type: entity
+  id: FishSquid
+  parent: BaseFish
+  name: squid
+  description: An elongated mollusk with eight tentacles, natural camouflage and ink clouds to spray at predators. One of the most intelligent, well-equipped invertebrates out there.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Fishing/saltwater_fish.rsi
+    state: squid
+  - type: Item
+    sprite: _Goobstation/Objects/Specific/Fishing/saltwater_fish.rsi
+    heldPrefix: normal
+    size: Small
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatFish
+      amount: 1
+    - id: FoodInkSac
+      amount: 1

@@ -9,7 +9,7 @@
 
 - type: entity
   name: large plate
-  parent: BaseItem
+  parent: [ BaseItem, FoodPlateHolderBase ] # Goob
   id: FoodPlate
   description: A large plate, excellent for bread.
   components:
@@ -138,7 +138,7 @@
 # Plastic Plate
 
 - type: entity
-  parent: BaseItem
+  parent: [ BaseItem, FoodPlateHolderBase ] # Goob
   id: FoodPlatePlastic
   name: large plastic plate
   description: A large blue plastic plate, excellent for a birthday cake.
@@ -160,7 +160,7 @@
     - Trash
 
 - type: entity
-  parent: BaseItem
+  parent: [ BaseItem, FoodPlateHolderBase ] # Goob
   id: FoodPlateSmallPlastic
   name: small plastic plate
   description: A blue plastic plate, excellent for slices of birthday cake.

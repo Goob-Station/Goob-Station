@@ -37,6 +37,7 @@ public sealed partial class GameDirectorSystem : GameRuleSystem<GameDirectorComp
     [Dependency] private IConfigurationManager _configManager = default!;
     [Dependency] private EntityTableSystem _entityTable = default!;
     [Dependency] private RoundEndSystem _roundEnd = default!;
+    [Dependency] private AntagSelectionSystem _antagSelection = default!;
     private int _gameDirectorDebugPlayerCount;
 
     public override void Initialize()

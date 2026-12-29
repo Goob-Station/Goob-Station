@@ -14,6 +14,7 @@ public sealed class CargoConsoleAddOrderMessage : BoundUserInterfaceMessage
     public string Reason;
     public string CargoProductId;
     public int Amount;
+    public bool GoobPrepay; // Goob
 
     public CargoConsoleAddOrderMessage(string requester, string reason, string cargoProductId, int amount)
     {

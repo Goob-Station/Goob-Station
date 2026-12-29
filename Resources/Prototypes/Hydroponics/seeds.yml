@@ -145,6 +145,8 @@
   packetPrototype: CarrotSeeds
   productPrototypes:
     - FoodCarrot
+  mutationPrototypes: # Goob
+    - parsnip
   lifespan: 25
   maturation: 10
   production: 3
@@ -386,6 +388,8 @@
   packetPrototype: PotatoSeeds
   productPrototypes:
     - FoodPotato
+  mutationPrototypes: # Goob
+    - sweetPotato
   lifespan: 30
   maturation: 10
   production: 3
@@ -805,6 +809,8 @@
   packetPrototype: CornSeeds
   productPrototypes:
     - FoodCorn
+  mutationPrototypes: # Goob
+    - pepperCorn
   lifespan: 25
   maturation: 8
   production: 6
@@ -900,6 +906,8 @@
   packetPrototype: ChanterelleSeeds
   productPrototypes:
     - FoodMushroom
+  mutationPrototypes: # Goob
+    - jupiterCup
   lifespan: 35
   maturation: 10
   production: 7
@@ -1105,6 +1113,7 @@
     - FoodChiliPepper
   mutationPrototypes:
     - chilly
+    - bellPepper # Goob
   harvestRepeat: Repeat
   lifespan: 25
   maturation: 6
@@ -1533,6 +1542,7 @@
     - FoodSoybeans
   mutationPrototypes:
     - koibean
+    - butterBean # Goob
   growthStages: 4
   lifespan: 25
   maturation: 6
@@ -1694,6 +1704,8 @@
   packetPrototype: CocoaSeeds
   productPrototypes:
     - FoodCocoaPod
+  mutationPrototypes: # Goob
+    - vanillaPod
   harvestRepeat: Repeat
   lifespan: 50
   maturation: 6
@@ -1953,6 +1965,8 @@
   packetPrototype: CherrySeeds
   productPrototypes:
     - FoodCherry
+  mutationPrototypes: # Goob
+    - blueCherry
   harvestRepeat: Repeat
   lifespan: 55
   maturation: 6

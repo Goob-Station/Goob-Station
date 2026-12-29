@@ -580,6 +580,7 @@
   - type: FlavorProfile
     flavors:
     - sweet
+  - type: FallOutOfMouthOnKnockdown # Goob
   - type: MeleeWeapon
     wideAnimationRotation: -135
     damage:

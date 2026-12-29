@@ -1,0 +1,26 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+                      Title="{Loc 'ticket-printer-title'}"
+                      MinSize="520 380"
+                      SetSize="560 420">
+    <BoxContainer Orientation="Vertical" Margin="10" VerticalExpand="True">
+        <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True">
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="0 0 8 0">
+                <BoxContainer Orientation="Horizontal">
+                    <Label Text="{Loc 'ticket-printer-targets'}" StyleClasses="LabelKeyText" HorizontalExpand="True" VerticalAlignment="Center"/>
+                    <Button Name="RefreshButton" Text="{Loc 'ticket-printer-refresh'}"/>
+                </BoxContainer>
+                <ItemList Name="TargetList" VerticalExpand="True" SelectMode="Single" Margin="0 4 0 0"/>
+            </BoxContainer>
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+                <Label Text="{Loc 'ticket-printer-crimes'}" StyleClasses="LabelKeyText"/>
+                <ItemList Name="CrimeList" VerticalExpand="True" SelectMode="Single" Margin="0 4 0 0"/>
+            </BoxContainer>
+        </BoxContainer>
+        <PanelContainer StyleClasses="LowDivider" Margin="0 6 0 6"/>
+        <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+            <RichTextLabel Name="SummaryLabel" HorizontalExpand="True" VerticalAlignment="Center"/>
+            <Button Name="IssueButton" Text="{Loc 'ticket-printer-issue'}" Disabled="True" MinWidth="120"/>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

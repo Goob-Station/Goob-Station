@@ -1,0 +1,177 @@
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodDonkpocketDeluxe
+  name: Donk-pocket Deluxe
+  description: "Donk Co's latest product. Its recipe is a closely guarded secret."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: donkpocketdeluxe
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 1
+        - ReagentId: Omnizine
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - qualitymeat
+    - dough
+    - rawfanciness
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodDonkpocketDeluxeNocarb
+  name: Meat-pocket
+  description: The food of choice for the carnivorous traitor.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: donkpocketdeluxenocarb
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Omnizine
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - rawmeat
+    - moremeat
+    - nocarbs
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodDonkpocketDeluxeVegan
+  name: Donk-roll
+  description: "The classic station snack, now with rice! Certified vegan and cruelty free by the Animal Liberation Front."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: donkpocketdeluxevegan
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: Omnizine
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - ricepatty
+    - dough
+    - pepperykick
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodDonkpocketWarmDeluxe
+  name: warm Donk-pocket Deluxe
+  description: "Donk Co's latest product. It's crispy warm and oh-so perfectly toasted. Damn, that's a good looking Donk."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: donkpocketdeluxe
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 1
+        - ReagentId: Omnizine
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - qualitymeat
+    - dough
+    - fanciness
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodDonkpocketWarmDeluxeNocarb
+  name: warm Meat-pocket
+  description: The warm food of choice for the carnivorous traitor.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: donkpocketdeluxenocarb
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Omnizine
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - moremeat
+    - nocarbs
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodDonkpocketWarmDeluxeVegan
+  name: warm Donk-roll
+  description: "The classic station snack, now with rice! It's been fried to perfection."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/food.rsi
+    layers:
+    - state: donkpocketdeluxevegan
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: Omnizine
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - ricepatty
+    - frieddough
+    - pepperykick
+  - type: Item
+    size: Small

@@ -12,7 +12,7 @@ namespace Content.Client.Clickable;
 /// <summary>
 /// Handles click detection for sprites.
 /// </summary>
-public sealed class ClickableSystem : EntitySystem
+public sealed partial class ClickableSystem : EntitySystem // Goob
 {
     [Dependency] private readonly IClickMapManager _clickMapManager = default!;
     [Dependency] private readonly SharedTransformSystem _transforms = default!;
@@ -95,6 +95,9 @@ public sealed class ClickableSystem : EntitySystem
 
         // Check explicitly defined click-able bounds
         if (CheckDirBound((entity.Owner, entity.Comp1, entity.Comp2), relativeRotation, localPos))
+            return true;
+
+        if (CheckHitTest(entity.Owner, worldPos)) // Goob
             return true;
 
         // Next check each individual sprite layer using automatically computed click maps.

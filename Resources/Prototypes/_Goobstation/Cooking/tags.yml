@@ -1,0 +1,23 @@
+- type: Tag
+  id: CookingPot
+
+- type: Tag
+  id: CoffeePot
+
+- type: Tag
+  id: IceCream
+
+- type: Tag
+  id: CustomSandwich
+
+- type: Tag
+  id: CustomPizza
+
+- type: Tag
+  id: CustomPasta
+
+- type: Tag
+  id: CustomSalad
+
+- type: Tag
+  id: CustomPie

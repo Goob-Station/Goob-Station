@@ -35,7 +35,20 @@
     flavors:
       - pasta
   - type: Sprite
-    state: boiled
+    layers: # Goob
+    - state: boiled
+    - map: ["foodSequenceLayers"]
+  - type: FoodSequenceStartPoint # Goob
+    key: CustomPasta
+    acceptAnyFood: true
+    useItemNames: true
+    anythingScale: 0.45, 0.45
+    maxLayers: 6
+    offset: 0, 0
+    minLayerOffset: -0.15, -0.1
+    maxLayerOffset: 0.15, 0.1
+    nameGeneration: food-sequence-custom-pasta-gen
+    contentSeparator: food-sequence-custom-separator
 # Tastes like pasta.
 
 - type: entity
@@ -93,6 +106,8 @@
   name: spaghetti and meatballs
   description: Now that's a nice-a meatball!
   components:
+  - type: LoveFoodBuff # Goob
+    buff: StatusEffectFoodItalian
   - type: Item
     storedOffset: 0,-4
   - type: FlavorProfile

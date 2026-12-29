@@ -4,8 +4,8 @@ meta:
   engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 12/04/2026 20:39:56
-  entityCount: 18615
+  time: 12/14/2026 16:20:17
+  entityCount: 18617
 maps:
 - 1793
 grids:
@@ -9581,6 +9581,8 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 86.5,104.5
+    - type: AccessReader
+      accessListsOriginal: []
 - proto: AirlockExternalLocked
   entities:
   - uid: 9741
@@ -25034,6 +25036,16 @@ entities:
     - type: Transform
       parent: 1
       pos: 37.5,18.5
+  - uid: 18616
+    components:
+    - type: Transform
+      parent: 1
+      pos: 86.5,104.5
+  - uid: 18617
+    components:
+    - type: Transform
+      parent: 1
+      pos: 85.5,104.5
 - proto: CableApcStack
   entities:
   - uid: 7281
@@ -30132,6 +30144,11 @@ entities:
     - type: Transform
       parent: 1
       pos: 38.5,46.5
+  - uid: 1983
+    components:
+    - type: Transform
+      parent: 1
+      pos: 41.5,26.5
   - uid: 2012
     components:
     - type: Transform
@@ -36432,11 +36449,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 42.5,25.5
-  - uid: 14593
-    components:
-    - type: Transform
-      parent: 1
-      pos: 41.5,26.5
   - uid: 14594
     components:
     - type: Transform
@@ -56297,6 +56309,13 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 44.5,93.5
+- proto: GasMinerPlasma
+  entities:
+  - uid: 14593
+    components:
+    - type: Transform
+      parent: 1
+      pos: 44.5,97.5
 - proto: GasMixerFlipped
   entities:
   - uid: 5222
@@ -79536,6 +79555,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 21.5,43.5
+- proto: GlassBoxLawbringerFilled
+  entities:
+  - uid: 3535
+    components:
+    - type: Transform
+      parent: 1
+      pos: 41.5,26.5
 - proto: GravityGenerator
   entities:
   - uid: 6756
@@ -93649,11 +93675,6 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 40.5,71.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        2097:
-        - - Pressed
-          - Toggle
     - type: Fixtures
       fixtures: {}
   - uid: 2027
@@ -93664,11 +93685,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 22.5,52.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        8706:
-        - - Pressed
-          - Toggle
     - type: Fixtures
       fixtures: {}
   - uid: 2045
@@ -93678,11 +93694,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 14.5,93.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        2095:
-        - - Pressed
-          - Toggle
     - type: Fixtures
       fixtures: {}
   - uid: 2104
@@ -93693,11 +93704,6 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 57.5,75.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        2047:
-        - - Pressed
-          - Toggle
     - type: Fixtures
       fixtures: {}
   - uid: 2139
@@ -93753,11 +93759,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 35.5,39.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        8705:
-        - - Pressed
-          - Toggle
     - type: Fixtures
       fixtures: {}
   - uid: 7025
@@ -93903,11 +93904,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 69.5,39.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        3031:
-        - - Pressed
-          - Toggle
     - type: Fixtures
       fixtures: {}
   - uid: 10538
@@ -94287,11 +94283,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 80.5,83.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        18147:
-        - - Pressed
-          - Toggle
     - type: Fixtures
       fixtures: {}
   - uid: 18146
@@ -94302,11 +94293,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 64.5,87.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        18148:
-        - - Pressed
-          - Toggle
     - type: Fixtures
       fixtures: {}
 - proto: SignAnomaly
@@ -97879,13 +97865,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 41.5,28.5
-- proto: SpawnPointHeadOfSecurityWeapon
-  entities:
-  - uid: 3535
-    components:
-    - type: Transform
-      parent: 1
-      pos: 41.5,26.5
 - proto: SpawnPointJanitor
   entities:
   - uid: 9348
@@ -100795,11 +100774,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 6.5,95.5
-  - uid: 1983
-    components:
-    - type: Transform
-      parent: 1
-      pos: 41.5,26.5
   - uid: 2031
     components:
     - type: Transform

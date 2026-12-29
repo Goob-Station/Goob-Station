@@ -61,6 +61,9 @@ public sealed class RandomGiftSystem : EntitySystem
         if (component.SelectedEntity is null)
             return;
 
+        if (TryComp(args.User, out SantaComponent? santa) && !santa.CanBeNaughty) // Goob - rp is fucking hard apparently
+            return;
+
         var coords = Transform(args.User).Coordinates;
         var handsEnt = Spawn(component.SelectedEntity, coords);
         _adminLogger.Add(LogType.EntitySpawn, LogImpact.Low, $"{ToPrettyString(args.User)} used {ToPrettyString(uid)} which spawned {ToPrettyString(handsEnt)}");

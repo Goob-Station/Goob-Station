@@ -1,0 +1,131 @@
+- type: duoEmote
+  id: HighFive
+  name: duo-emote-high-five-name
+  acceptName: duo-emote-high-five-accept-name
+  icon:
+    sprite: _Goobstation/Interface/Emotes/emote_menu.rsi
+    state: high-five
+  alert: DuoEmoteHighFive
+  priority: 5
+  offerMessage: duo-emote-high-five-offer
+  offerPopup: duo-emote-high-five-offer-popup
+  acceptMessage: duo-emote-high-five-accept
+  allHandsMessage: duo-emote-high-five-accept-all-hands
+  retractMessage: duo-emote-high-five-retract
+  expireMessage: duo-emote-high-five-expire
+  sound:
+    path: /Audio/_Goobstation/Effects/Emotes/slap.ogg
+
+- type: duoEmote
+  id: Handshake
+  name: duo-emote-handshake-name
+  acceptName: duo-emote-handshake-accept-name
+  icon:
+    sprite: _Goobstation/Interface/Emotes/emote_menu.rsi
+    state: handshake
+  alert: DuoEmoteHandshake
+  priority: 4
+  offerMessage: duo-emote-handshake-offer
+  offerPopup: duo-emote-handshake-offer-popup
+  acceptMessage: duo-emote-handshake-accept
+  retractMessage: duo-emote-handshake-retract
+  expireMessage: duo-emote-handshake-expire
+  sound:
+    path: /Audio/Effects/thudswoosh.ogg
+
+- type: duoEmote
+  id: FistBump
+  name: duo-emote-fist-bump-name
+  acceptName: duo-emote-fist-bump-accept-name
+  icon:
+    sprite: _Goobstation/Interface/Emotes/emote_menu.rsi
+    state: fist-bump
+  alert: DuoEmoteFistBump
+  priority: 3
+  offerMessage: duo-emote-fist-bump-offer
+  offerPopup: duo-emote-fist-bump-offer-popup
+  acceptMessage: duo-emote-fist-bump-accept
+  retractMessage: duo-emote-fist-bump-retract
+  expireMessage: duo-emote-fist-bump-expire
+  sound:
+    path: /Audio/Weapons/punchmiss.ogg
+
+- type: duoEmote
+  id: Hug
+  name: duo-emote-hug-name
+  acceptName: duo-emote-hug-accept-name
+  icon:
+    sprite: _Goobstation/Interface/Emotes/emote_menu.rsi
+    state: hug
+  alert: DuoEmoteHug
+  priority: 6
+  freeHands: 0
+  offerMessage: duo-emote-hug-offer
+  offerPopup: duo-emote-hug-offer-popup
+  acceptMessage: duo-emote-hug-accept
+  expireMessage: duo-emote-hug-expire
+  sound:
+    path: /Audio/Effects/thudswoosh.ogg
+
+- type: duoEmote
+  id: PiggybackOffer
+  name: duo-emote-piggyback-offer-name
+  acceptName: duo-emote-piggyback-offer-accept-name
+  icon:
+    sprite: _Goobstation/Interface/Emotes/emote_menu.rsi
+    state: piggyback
+  alert: DuoEmotePiggyback
+  priority: 1
+  freeHands: 0
+  offerMessage: duo-emote-piggyback-offer-offer
+  offerPopup: duo-emote-piggyback-offer-offer-popup
+  acceptMessage: duo-emote-piggyback-offer-accept
+  piggyback:
+    offererRides: false
+
+- type: duoEmote
+  id: RockPaperScissors
+  name: duo-emote-rps-name
+  acceptName: duo-emote-rps-accept-name
+  icon:
+    sprite: _Goobstation/Interface/Emotes/emote_menu.rsi
+    state: rps
+  alert: DuoEmoteRockPaperScissors
+  offerMessage: duo-emote-rps-offer
+  offerPopup: duo-emote-rps-offer-popup
+  expireMessage: duo-emote-rps-expire
+  choices:
+  - id: Rock
+    name: duo-emote-rps-rock
+    icon:
+      sprite: _Goobstation/Interface/Emotes/emote_menu.rsi
+      state: rock
+    message: duo-emote-rps-throw-rock
+  - id: Paper
+    name: duo-emote-rps-paper
+    icon:
+      sprite: _Goobstation/Interface/Emotes/emote_menu.rsi
+      state: paper
+    message: duo-emote-rps-throw-paper
+  - id: Scissors
+    name: duo-emote-rps-scissors
+    icon:
+      sprite: _Goobstation/Interface/Emotes/emote_menu.rsi
+      state: scissors
+    message: duo-emote-rps-throw-scissors
+
+- type: duoEmote
+  id: OfferItem
+  name: duo-emote-offer-item-name
+  acceptName: duo-emote-offer-item-accept-name
+  icon:
+    sprite: _Goobstation/Interface/Emotes/emote_menu.rsi
+    state: offer-item
+  alert: DuoEmoteOfferItem
+  priority: 8
+  grouped: false
+  giveItem: true
+  offerMessage: duo-emote-offer-item-offer
+  offerPopup: duo-emote-offer-item-offer-popup
+  acceptMessage: duo-emote-offer-item-accept
+  retractMessage: duo-emote-offer-item-retract

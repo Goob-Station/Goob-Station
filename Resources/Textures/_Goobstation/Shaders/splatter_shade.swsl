@@ -1,0 +1,101 @@
+light_mode unshaded;
+blend_mode none;
+
+uniform sampler2D surfaceMap;
+uniform highp vec2 origin;
+uniform highp vec2 lightDirection;
+uniform highp float pixelScale;
+
+const highp float EDGE = 0.36;
+const highp float CORE = 0.74;
+const highp float STREAK = 0.62;
+const highp float RIDGE = 0.82;
+
+highp float splatHash(highp vec2 p) {
+    highp vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+highp float splatNoise(highp vec2 p) {
+    highp vec2 cell = floor(p);
+    highp vec2 weight = fract(p);
+    weight = weight * weight * (3.0 - 2.0 * weight);
+    return mix(mix(splatHash(cell), splatHash(cell + vec2(1.0, 0.0)), weight.x),
+        mix(splatHash(cell + vec2(0.0, 1.0)), splatHash(cell + vec2(1.0, 1.0)), weight.x), weight.y);
+}
+
+highp float filled(highp vec2 uv) {
+    return step(EDGE, zTexture(uv).a);
+}
+
+highp float solidAt(highp vec2 uv) {
+    highp vec2 texel = TEXTURE_PIXEL_SIZE;
+    highp float around = filled(uv + vec2(texel.x, 0.0)) + filled(uv - vec2(texel.x, 0.0))
+        + filled(uv + vec2(0.0, texel.y)) + filled(uv - vec2(0.0, texel.y));
+    return mix(step(2.5, around), step(1.5, around), filled(uv));
+}
+
+highp vec3 colorAt(highp vec2 uv) {
+    highp vec2 texel = TEXTURE_PIXEL_SIZE;
+    highp vec4 sum = zTexture(uv) * 4.0
+        + zTexture(uv + vec2(texel.x, 0.0)) + zTexture(uv - vec2(texel.x, 0.0))
+        + zTexture(uv + vec2(0.0, texel.y)) + zTexture(uv - vec2(0.0, texel.y));
+    return zToSrgb(vec4(sum.rgb / max(sum.a, 0.004), 1.0)).rgb;
+}
+
+highp vec3 surfaceAt(highp vec2 uv) {
+    highp vec2 texel = TEXTURE_PIXEL_SIZE;
+    highp vec4 sum = zTextureSpec(surfaceMap, uv) * 4.0
+        + zTextureSpec(surfaceMap, uv + vec2(texel.x, 0.0)) + zTextureSpec(surfaceMap, uv - vec2(texel.x, 0.0))
+        + zTextureSpec(surfaceMap, uv + vec2(0.0, texel.y)) + zTextureSpec(surfaceMap, uv - vec2(0.0, texel.y));
+    return zToSrgb(vec4(sum.rgb / max(sum.a, 0.004), 1.0)).rgb;
+}
+
+highp vec4 shadePixel(highp vec2 uv) {
+    if (solidAt(uv) < 0.5)
+        return vec4(0.0);
+
+    highp vec2 texel = TEXTURE_PIXEL_SIZE;
+    highp vec2 pixel = floor(uv / texel) * pixelScale + origin;
+    highp vec2 toLight = sign(lightDirection) * step(vec2(0.4), abs(lightDirection)) * texel;
+    highp vec3 surface = surfaceAt(uv);
+    highp float wet = surface.r;
+    highp float drag = step(0.5, surface.g);
+    highp float opacity = surface.b;
+    highp vec3 base = colorAt(uv);
+    highp float depth = zTexture(uv).a;
+
+    highp float ahead = solidAt(uv + toLight);
+    highp float ahead2 = solidAt(uv + toLight * 2.0);
+    highp float behind = solidAt(uv - toLight);
+    highp float behind2 = solidAt(uv - toLight * 2.0);
+    highp float litEdge = (1.0 - ahead) * behind * mix(1.0, behind2, drag);
+    highp float darkEdge = (1.0 - behind) * ahead * mix(1.0, ahead2, drag);
+
+    highp float core = step(CORE, depth);
+    highp float streak = step(STREAK, depth);
+    highp float ridge = step(RIDGE, depth);
+    highp float crest = ridge * ahead * (1.0 - step(RIDGE, zTexture(uv + toLight).a));
+
+    highp float pool = mix(0.94, 0.72, core);
+    highp float smear = mix(mix(0.93, 0.8, streak), 0.62, ridge);
+    highp float tone = mix(pool, smear, drag);
+    tone = mix(tone, mix(0.56, 0.6, drag), darkEdge);
+    tone = mix(tone, mix(0.9, mix(1.2, 1.12, drag), wet), litEdge);
+    highp vec3 color = base * tone + litEdge * wet * 0.03;
+
+    highp float spark = splatNoise(pixel / mix(2.6, 5.5, drag) + vec2(5.0, 23.0));
+    highp float glint = mix(core * ahead * (1.0 - ahead2), crest, drag);
+    glint *= step(0.35, wet) * step(mix(0.52, 0.66, drag), spark);
+    color = mix(color, base * 0.6 + 0.4, glint * mix(0.85, 0.6, drag));
+
+    highp float film = drag * (1.0 - streak) * (1.0 - litEdge) * (1.0 - darkEdge);
+    highp float alpha = mix(opacity, 1.0, 0.4 * core) * mix(1.0, 0.94, film);
+    return vec4(clamp(color, 0.0, 1.0), alpha);
+}
+
+void fragment() {
+    highp vec4 result = shadePixel(UV);
+    COLOR = zFromSrgb(result);
+}

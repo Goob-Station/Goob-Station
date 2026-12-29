@@ -1,0 +1,49 @@
+light_mode unshaded;
+
+uniform highp vec4 tint;
+uniform highp float reveal;
+uniform highp float glitch;
+
+highp float hash(highp float n) {
+    return fract(sin(n * 12.9898) * 43758.5453);
+}
+
+highp float coverage(highp vec2 uv) {
+    return zTexture(uv).a;
+}
+
+void fragment() {
+    highp float row = floor(UV.y / TEXTURE_PIXEL_SIZE.y / 3.0);
+    highp float tear = (hash(row + floor(TIME * 18.0) * 7.0) - 0.5) * 0.16 * glitch;
+    highp vec2 uv = UV + vec2(tear, 0.0);
+
+    highp vec4 product = zTexture(uv);
+    highp vec3 straight = product.rgb / max(product.a, 0.001);
+    highp float shade = dot(zToSrgb(vec4(straight, 1.0)).rgb, vec3(0.299, 0.587, 0.114));
+
+    highp vec2 texel = TEXTURE_PIXEL_SIZE * 1.5;
+    highp float horizontal = min(coverage(uv + vec2(texel.x, 0.0)), coverage(uv - vec2(texel.x, 0.0)));
+    highp float vertical = min(coverage(uv + vec2(0.0, texel.y)), coverage(uv - vec2(0.0, texel.y)));
+    highp float rim = 1.0 - min(horizontal, vertical);
+
+    highp float lines = 0.5 + 0.5 * sin((UV.y * 20.0 - TIME * 0.5) * 6.28318);
+    highp float sweep = fract(TIME * 0.22) * 1.6 - 0.3;
+    highp float band = 1.0 - smoothstep(0.0, 0.12, abs(UV.y - sweep));
+
+    highp float front = reveal * 1.1;
+    highp float shown = 1.0 - step(front, UV.y);
+    highp float edge = shown * smoothstep(front - 0.08, front, UV.y) * (1.0 - step(1.0, reveal));
+
+    highp vec3 projected = zToSrgb(tint).rgb;
+    highp vec3 hologram = pow(projected, vec3(mix(2.4, 1.0, shade))) * mix(0.45, 1.05, shade);
+    hologram += vec3(smoothstep(0.7, 1.0, shade) * 0.4);
+    hologram += projected * (rim * 0.3 + band * 0.15 + edge);
+    hologram *= 0.9 + 0.1 * lines;
+
+    highp float opacity = 0.58 + shade * 0.34 + rim * 0.15 + band * 0.08 + edge * 0.4;
+    opacity *= 0.78 + 0.22 * lines;
+    opacity *= 0.97 + 0.03 * sin(TIME * 2.1);
+
+    highp float alpha = product.a * shown * clamp(opacity, 0.0, 1.0);
+    COLOR = vec4(zFromSrgb(vec4(clamp(hologram, 0.0, 1.0), 1.0)).rgb * alpha, alpha);
+}
