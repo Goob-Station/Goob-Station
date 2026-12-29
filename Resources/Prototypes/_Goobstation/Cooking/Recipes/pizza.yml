@@ -259,3 +259,25 @@
   complexity: 3
   solids:
     FoodRawVegetarianCalzone: 1
+
+- type: mealRecipe
+  id: MealAssemblePizzaCottonHot
+  method: Assemble
+  group: Moth
+  result: FoodPizzaCottonHot
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughCottonFlat: 1
+    PyrottonBol: 4  
+
+- type: mealRecipe
+  id: MealAssemblePizzaCotton
+  method: Assemble
+  group: Moth
+  result: FoodPizzaCotton
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughCottonFlat: 1
+    CottonBol: 4  
