@@ -30,10 +30,14 @@ public static class NodeTreeCurves
     /// fraction of a grid cell (the view's Spacing). Duplicating the end waypoints (no offset)
     /// leaves the curve ending tangent to the first/last chord; offsetting the phantom knots
     /// vertically instead pulls the entry/exit tangents toward that direction, giving every edge
-    /// the gentle bezier-like bend the tree draws with. The curve still passes exactly through
-    /// both end centres either way.
+    /// its bezier-like S-bend. The curve still passes exactly through both end centres either
+    /// way. Measured on the real tech graph (108 nodes / 117 edges, 80x80 node rects): straight
+    /// edges cross foreign nodes on 25 of them, 0.35 still leaves 18, 1.2 leaves 2 — one of
+    /// which a mid-curve layout corridor conflict no bend ratio fixes — with no loops or cusps
+    /// and a ~10px median bulge. Past ~1.5 it only gets worse: long edges start tracking along
+    /// the nodes they pass.
     /// </summary>
-    public const float EndpointBendRatio = 0.35f;
+    public const float EndpointBendRatio = 1.2f;
 
     /// <summary>
     /// Knot parameterisation exponent: 0.5 is the centripetal choice (chord length raised to it).
