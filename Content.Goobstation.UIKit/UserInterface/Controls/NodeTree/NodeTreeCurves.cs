@@ -26,6 +26,16 @@ public static class NodeTreeCurves
     public const int MaxSegments = 96;
 
     /// <summary>
+    /// How far the phantom knots beyond the path's ends are offset from the end waypoints, as a
+    /// fraction of a grid cell (the view's Spacing). Duplicating the end waypoints (no offset)
+    /// leaves the curve ending tangent to the first/last chord; offsetting the phantom knots
+    /// vertically instead pulls the entry/exit tangents toward that direction, giving every edge
+    /// the gentle bezier-like bend the tree draws with. The curve still passes exactly through
+    /// both end centres either way.
+    /// </summary>
+    public const float EndpointBendRatio = 0.35f;
+
+    /// <summary>
     /// Knot parameterisation exponent: 0.5 is the centripetal choice (chord length raised to it).
     /// </summary>
     private const float Alpha = 0.5f;
@@ -36,8 +46,9 @@ public static class NodeTreeCurves
     /// <paramref name="p3"/> the neighbouring waypoints that shape the tangents. The four knots are
     /// spaced by chord length raised to <see cref="Alpha"/> (centripetal parameterisation), and the
     /// segment is evaluated with the Barry–Goldman pyramid basis on that parameterisation.
-    /// Zero-length knot intervals (the phantom endpoints a two-point path produces) collapse their
-    /// pyramid point onto the shared waypoint, which keeps the result an exact straight line.
+    /// Zero-length knot intervals (duplicated phantom endpoints, as a zero-bend two-point path
+    /// produces) collapse their pyramid point onto the shared waypoint, which keeps the result an
+    /// exact straight line.
     /// </summary>
     public static Vector2 EvaluateSegment(Vector2 p0, Vector2 p1, Vector2 p2, Vector2 p3, float t)
     {
@@ -72,10 +83,18 @@ public static class NodeTreeCurves
     /// <summary>
     /// Point on the whole spline at normalised parameter <paramref name="t"/> (0 = first waypoint,
     /// 1 = last). The path is sampled segment by segment; the first and last segments reuse their
-    /// single real neighbour as the missing phantom point (a duplicated endpoint), which keeps the
-    /// curve ending tangent to the first/last chord.
+    /// single real neighbour as the missing phantom point, offset from it by
+    /// <paramref name="startBend"/> / <paramref name="endBend"/>. A zero offset (the default)
+    /// duplicates the endpoint and keeps the curve ending tangent to the first/last chord;
+    /// offsetting the phantom knots vertically instead pulls the entry/exit tangents toward that
+    /// direction — the gentle bezier-like bend — while the curve still passes exactly through
+    /// both end centres.
     /// </summary>
-    public static Vector2 Evaluate(ReadOnlySpan<Vector2> path, float t)
+    /// <param name="path">The waypoints.</param>
+    /// <param name="t">Normalised curve parameter, clamped to [0, 1].</param>
+    /// <param name="startBend">Offset of the phantom knot before the first waypoint.</param>
+    /// <param name="endBend">Offset of the phantom knot after the last waypoint.</param>
+    public static Vector2 Evaluate(ReadOnlySpan<Vector2> path, float t, Vector2 startBend = default, Vector2 endBend = default)
     {
         if (path.Length == 0)
             return Vector2.Zero;
@@ -87,10 +106,10 @@ public static class NodeTreeCurves
         var segment = Math.Min((int)scaled, span - 1);
         var local = scaled - segment;
 
-        var p0 = segment > 0 ? path[segment - 1] : path[0];
+        var p0 = segment > 0 ? path[segment - 1] : path[0] + startBend;
         var p1 = path[segment];
         var p2 = path[segment + 1];
-        var p3 = segment + 2 < path.Length ? path[segment + 2] : path[^1];
+        var p3 = segment + 2 < path.Length ? path[segment + 2] : path[^1] + endBend;
         return EvaluateSegment(p0, p1, p2, p3, local);
     }
 

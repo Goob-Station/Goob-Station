@@ -91,6 +91,12 @@ public sealed class NodeTreeView : Control
     private readonly DrawVertexUV2DColor[] _curveQuads = new DrawVertexUV2DColor[NodeTreeCurves.MaxSegments * 6];
     private readonly Vector2[] _edgePath = new Vector2[MaxEdgePathPoints];
 
+    // Pixel distance of the spline's phantom end knots beyond the end waypoints: BuildEdgePath
+    // derives it from NodeTreeCurves.EndpointBendRatio and the current scale, so every edge
+    // leaves/enters its nodes with a slight vertical bend (the bezier-like S). It lives in the
+    // path's own pixel space, which keeps the bend identical at every zoom and UIScale.
+    private float _edgeBend;
+
     // Upper bound on the waypoints of one edge's spline: the two real endpoints plus at most
     // one dummy per rank the edge spans. Rank counts are bounded by the graph itself; this
     // generous ceiling keeps the buffer fixed (no per-frame allocation) for any real tree.
@@ -334,7 +340,10 @@ public sealed class NodeTreeView : Control
                 // (NodeTreeCurves): the two node centres plus every dummy node the edge was
                 // expanded through, so long edges follow the layering pass' routing exactly and
                 // stay C1-continuous. Edges without a dummy chain (same-rank, back edges) are
-                // two-point paths — plain straight lines.
+                // two-point paths. The spline's phantom end knots sit a fraction of a grid cell
+                // beyond the end centres (NodeTreeCurves.EndpointBendRatio), which bends every
+                // edge gently like the bezier curves it replaced; an edge that is vertical
+                // end-to-end stays straight — there the phantom knots are collinear.
                 var pathCount = BuildEdgePath(edge);
                 DrawEdgeCurve(handle, _edgePath.AsSpan(0, pathCount), width, color);
             }
@@ -356,10 +365,22 @@ public sealed class NodeTreeView : Control
     /// plus the pixel conversion <see cref="PixelCenter"/> gets for free, so the spline's
     /// endpoints land on the node centres. Edges the layout did not route (no dummy chain:
     /// same-rank, back edges, decorations) get the plain two-point path between the node centres.
+    /// The phantom-knot bend offset (_edgeBend) is derived from the same scale here, so
+    /// DrawEdgeCurve's curve shape stays identical at every zoom and UIScale.
     /// Returns the number of waypoints written.
     /// </summary>
     private int BuildEdgePath(NodeTreeEdge edge)
     {
+        // Draw runs in real-pixel space (the engine's docs: drawing "is also done in pixel
+        // space"), while Size/Spacing/_pan are virtual pixels; apply UIScale — the same
+        // conversion PixelPosition applies — or the spline drifts off the nodes whenever
+        // UIScale != 1, drifting further the more the view is panned.
+        var uiScale = UIScale;
+        var scale = Spacing * _zoom * uiScale;
+        // The phantom-knot bend is derived from the same scale, so how far the curve's ends bend
+        // is identical at every zoom and UIScale (see _edgeBend).
+        _edgeBend = NodeTreeCurves.EndpointBendRatio * scale;
+
         var waypoints = edge.SplinePoints;
         if (waypoints is null || waypoints.Count < 2)
         {
@@ -368,13 +389,7 @@ public sealed class NodeTreeView : Control
             return 2;
         }
 
-        // Draw runs in real-pixel space (the engine's docs: drawing "is also done in pixel
-        // space"), while Size/Spacing/_pan are virtual pixels; apply UIScale — the same
-        // conversion PixelPosition applies — or the spline drifts off the nodes whenever
-        // UIScale != 1, drifting further the more the view is panned.
-        var uiScale = UIScale;
         var origin = (Size / 2 + _pan) * uiScale;
-        var scale = Spacing * _zoom * uiScale;
         var count = Math.Min(waypoints.Count, MaxEdgePathPoints);
         for (var i = 0; i < count; i++)
             _edgePath[i] = origin + waypoints[i] * scale;
@@ -397,9 +412,15 @@ public sealed class NodeTreeView : Control
         var points = _curvePoints;
         var quads = _curveQuads;
 
+        // Phantom end knots offset beyond the end centres (_edgeBend, in this same pixel space):
+        // pulling them apart vertically is what gives every edge its gentle bezier-like S while
+        // the curve still lands exactly on both node centres.
+        var startBend = new Vector2(0, -_edgeBend);
+        var endBend = new Vector2(0, _edgeBend);
+
         // Sample the curve once, then emit one quad per segment from consecutive samples.
         for (var i = 0; i <= segments; i++)
-            points[i] = NodeTreeCurves.Evaluate(path, i / (float)segments);
+            points[i] = NodeTreeCurves.Evaluate(path, i / (float)segments, startBend, endBend);
 
         // The stroke is `thickness` wide; the ribbon extends half a pixel beyond it on each side so
         // the shader's one-pixel coverage ramp can fade the edge out. UV.y carries the stroke's
