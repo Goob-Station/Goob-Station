@@ -28137,3 +28137,9 @@ Entries:
       message: Fixed the krav maga gloves selector not have the proper locale.
   id: 3111
   time: '2026-12-28T00:16:01.0000000+00:00'
+- author: cwestkaemper
+  changes:
+    - type: Fix
+      message: Fixed various broken/incorrect recipes
+  id: 3112
+  time: '2026-12-29T01:38:13.0000000+00:00'
