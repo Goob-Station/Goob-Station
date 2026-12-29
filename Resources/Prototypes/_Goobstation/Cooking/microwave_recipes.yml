@@ -31,14 +31,6 @@
     FoodDonkpocketDeluxeVegan: 1
 
 - type: microwaveMealRecipe
-  id: RecipeGoobRiceBoiled
-  group: Salad
-  result: FoodRiceBoiled
-  time: 10
-  solids:
-    FoodUncookedRice: 1
-
-- type: microwaveMealRecipe
   id: RecipeGoobNoodlesBoiled
   group: Pasta
   result: FoodNoodlesBoiled

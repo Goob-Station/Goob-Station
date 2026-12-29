@@ -30,7 +30,6 @@
   time: 3
   complexity: 4
   solids:
-    FoodBowlBig: 1
     FoodRiceBoiled: 1
     FoodEggBoiled: 1
     FoodCarrot: 1
@@ -45,8 +44,7 @@
   complexity: 1
   solids:
     FoodMeatCooked: 2
-  stacks:
-    MetalRod: 1
+    FoodKebabSkewer: 1
 
 - type: mealRecipe
   id: MealAssembleKebabMonkey
@@ -57,8 +55,8 @@
   complexity: 1
   groups:
     Steak: 2
-  stacks:
-    MetalRod: 1
+  solids:
+    FoodKebabSkewer: 1
 
 - type: mealRecipe
   id: MealAssembleKebabTofu
@@ -69,8 +67,7 @@
   complexity: 1
   solids:
     FoodTofu: 2
-  stacks:
-    MetalRod: 1
+    FoodKebabSkewer: 1
 
 - type: mealRecipe
   id: MealAssembleKebabFiesta
@@ -81,12 +78,11 @@
   complexity: 3
   solids:
     FoodCorn: 1
+    FoodKebabSkewer: 1
   groups:
     Chili: 1
     Cutlet: 1
     Tomato: 1
-  stacks:
-    MetalRod: 1
 
 - type: mealRecipe
   id: MealAssembleTempehstarter
@@ -208,8 +204,7 @@
   complexity: 1
   solids:
     MobMouse: 1
-  stacks:
-    MetalRod: 1
+    FoodKebabSkewer: 1
 
 - type: mealRecipe
   id: MealAssembleKebabRatDouble
@@ -220,8 +215,7 @@
   complexity: 1
   solids:
     MobMouse: 2
-  stacks:
-    MetalRod: 1
+    FoodKebabSkewer: 1
 
 - type: mealRecipe
   id: MealAssembleRicePork
@@ -231,7 +225,6 @@
   time: 3
   complexity: 2
   solids:
-    FoodBowlBig: 1
     FoodRiceBoiled: 1
   groups:
     Cutlet: 2
@@ -243,10 +236,10 @@
   result: FoodMealRibs
   time: 3
   complexity: 2
+  solids:
+    FoodKebabSkewer: 1
   groups:
     Steak: 2
-  stacks:
-    MetalRod: 2
   reagents:
     BbqSauce: 5
 
@@ -283,7 +276,6 @@
   time: 3
   complexity: 3
   solids:
-    FoodBowlBig: 1
     FoodRiceBoiled: 1
     FoodPeaPod: 1
   groups:
@@ -495,10 +487,9 @@
   complexity: 3
   solids:
     FoodPineappleSlice: 2
+    FoodKebabSkewer: 1
   groups:
     Cutlet: 2
-  stacks:
-    MetalRod: 1
 
 - type: mealRecipe
   id: MealAssembleVegetariansushiroll

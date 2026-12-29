@@ -31,7 +31,6 @@
   time: 3
   complexity: 4
   solids:
-    FoodBowlBig: 1
     FoodCheeseCheeseCurds: 1
     FoodTofu: 1
     FoodRiceBoiled: 1
@@ -104,7 +103,7 @@
   time: 3
   complexity: 5
   solids:
-    FoodRiceBoiled: 2
+    FoodRiceBoiled: 1
     FoodHerbs: 1
   groups:
     Chili: 1

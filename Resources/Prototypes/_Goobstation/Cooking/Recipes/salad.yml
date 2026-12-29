@@ -17,7 +17,6 @@
   time: 3
   complexity: 3
   solids:
-    FoodBowlBig: 1
     FoodCheeseSlice: 1
     FoodRiceBoiled: 1
     FoodMushroom: 1
@@ -269,7 +268,6 @@
   time: 3
   complexity: 4
   solids:
-    FoodBowlBig: 1
     FoodSeaweedsheet: 1
     FoodRiceBoiled: 1
     FoodCabbage: 1
@@ -288,7 +286,6 @@
   time: 3
   complexity: 4
   solids:
-    FoodBowlBig: 1
     FoodSeaweedsheet: 1
     FoodRiceBoiled: 1
     FoodCabbage: 1
@@ -298,13 +295,3 @@
     RawFish: 1
   reagents:
     Soysauce: 1
-
-- type: mealRecipe
-  id: MealOvenRiceBoiled
-  method: Oven
-  group: Salad
-  result: FoodRiceBoiled
-  time: 18
-  complexity: 1
-  solids:
-    FoodUncookedRice: 1
