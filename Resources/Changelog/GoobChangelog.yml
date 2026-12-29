@@ -28143,3 +28143,9 @@ Entries:
       message: Fixed various broken/incorrect recipes
   id: 3112
   time: '2026-12-29T01:38:13.0000000+00:00'
+- author: ScorchedEyes
+  changes:
+    - type: Fix
+      message: Synths can no longer become Changelings.
+  id: 3113
+  time: '2026-12-29T18:36:17.0000000+00:00'
