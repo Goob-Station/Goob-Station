@@ -348,11 +348,13 @@ public sealed class NodeTreeView : Control
     }
 
     /// <summary>
-    /// Fills <see cref="_edgePath"/> with one edge's spline waypoints in pixel space: the layout's
-    /// grid-space route (the two node centres plus the dummy nodes the edge was expanded through)
-    /// scaled by <see cref="Spacing"/> and <see cref="_zoom"/> and shifted to the view's origin —
-    /// the same transform <see cref="ArrangeOverride"/> applies to the nodes, so the spline's
-    /// endpoints land exactly on the node centres. Edges the layout did not route (no dummy chain:
+    /// Fills <see cref="_edgePath"/> with one edge's spline waypoints in real-pixel space (the
+    /// space <see cref="Draw"/>'s handle works in): the layout's grid-space route (the two node
+    /// centres plus the dummy nodes the edge was expanded through) scaled by <see cref="Spacing"/>
+    /// and <see cref="_zoom"/>, shifted to the view's origin and converted from virtual pixels by
+    /// <see cref="UIScale"/> — the transform <see cref="ArrangeOverride"/> applies to the nodes,
+    /// plus the pixel conversion <see cref="PixelCenter"/> gets for free, so the spline's
+    /// endpoints land on the node centres. Edges the layout did not route (no dummy chain:
     /// same-rank, back edges, decorations) get the plain two-point path between the node centres.
     /// Returns the number of waypoints written.
     /// </summary>
@@ -366,8 +368,13 @@ public sealed class NodeTreeView : Control
             return 2;
         }
 
-        var origin = Size / 2 + _pan;
-        var scale = Spacing * _zoom;
+        // Draw runs in real-pixel space (the engine's docs: drawing "is also done in pixel
+        // space"), while Size/Spacing/_pan are virtual pixels; apply UIScale — the same
+        // conversion PixelPosition applies — or the spline drifts off the nodes whenever
+        // UIScale != 1, drifting further the more the view is panned.
+        var uiScale = UIScale;
+        var origin = (Size / 2 + _pan) * uiScale;
+        var scale = Spacing * _zoom * uiScale;
         var count = Math.Min(waypoints.Count, MaxEdgePathPoints);
         for (var i = 0; i < count; i++)
             _edgePath[i] = origin + waypoints[i] * scale;
