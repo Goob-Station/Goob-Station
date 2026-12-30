@@ -417,6 +417,8 @@ public sealed partial class StainSystem : EntitySystem
 
     public void WashFace(EntityUid mob, float fraction)
     {
+        _contamination.WashFace(mob, fraction);
+
         foreach (var slot in FaceSlots)
         {
             if (_inventory.TryGetSlotEntity(mob, slot, out var worn))
