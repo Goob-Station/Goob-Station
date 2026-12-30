@@ -135,3 +135,8 @@
   id: WetParticle
   kind: source
   path: "/Textures/_Goobstation/Shaders/wet_particle.swsl"
+
+- type: shader
+  id: TechTreeEdge
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/tech_tree_edge.swsl"

@@ -237,7 +237,6 @@
   - SecEndoskeleton
   position: 5,2
   technologyPrerequisites:
-  - AdvancedRiotControl
   - ExplosiveTechnology
 
 - type: technology

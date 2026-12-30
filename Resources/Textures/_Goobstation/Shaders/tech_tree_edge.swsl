@@ -1,0 +1,28 @@
+// Anti-aliased ribbon stroke for the tech tree edge curves (NodeTreeView).
+//
+// The C# side draws each edge as a triangle-list ribbon that is half a pixel wider than the
+// intended stroke on both sides, and encodes the anti-aliasing data in the vertex UVs:
+//   UV.x = signed distance from the curve axis, in pixels
+//   UV.y = desired stroke half-width, in pixels
+// The fragment shader below turns that into a one-pixel coverage ramp: fully opaque inside the
+// stroke, fading linearly to zero across the extra half pixel, so the stroke edge lands between
+// pixels instead of being hard-cut at a pixel boundary.
+//
+// Vertex color arrives via the `modulate` attribute (linear, already scaled by the drawing
+// handle's Modulate by the caller) and is passed through with the computed coverage as alpha.
+
+preset raw;
+light_mode unshaded;
+blend_mode normal;
+
+varying highp vec4 VtxMod;
+
+void vertex() {
+    VERTEX = apply_mvp(VERTEX);
+    VtxMod = modulate;
+}
+
+void fragment() {
+    float coverage = clamp(UV.y - abs(UV.x) + 0.5, 0.0, 1.0);
+    COLOR = vec4(VtxMod.rgb, VtxMod.a * coverage);
+}
