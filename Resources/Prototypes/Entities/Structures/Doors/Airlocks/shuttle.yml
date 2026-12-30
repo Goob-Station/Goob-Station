@@ -96,6 +96,7 @@
   parent: AirlockShuttle
   suffix: Glass, Docking
   components:
+  - type: SunlightTransmission
   - type: Sprite
     sprite: Structures/Doors/Airlocks/Glass/shuttle.rsi
   - type: Occluder

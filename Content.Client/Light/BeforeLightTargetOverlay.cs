@@ -2,6 +2,7 @@
 
 using System.Numerics;
 using Content.Client.Graphics;
+using Content.Client.Light.EntitySystems;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
 
@@ -15,6 +16,9 @@ public sealed class BeforeLightTargetOverlay : Overlay
     public override OverlaySpace Space => OverlaySpace.BeforeLighting;
 
     [Dependency] private readonly IClyde _clyde = default!;
+
+    // Apply ambient at the same stage as map lighting so roofs and other light passes keep their order.
+    [Dependency] private readonly IEntityManager _entities = default!;
 
     private readonly OverlayResourceCache<CachedResources> _resources = new();
 
@@ -52,7 +56,7 @@ public sealed class BeforeLightTargetOverlay : Overlay
         args.WorldHandle.RenderInRenderTarget(res.EnlargedLightTarget,
             () =>
             {
-            }, _clyde.GetClearColor(args.MapUid));
+            }, _entities.System<PlanetLightSystem>().GetSunlightAmbient(args.MapUid, _clyde.GetClearColor(args.MapUid)));
     }
 
     internal CachedResources GetCachedForViewport(IClydeViewport viewport)

@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+light_mode unshaded;
+
+uniform sampler2D HistoryMask1;
+uniform sampler2D HistoryMask2;
+uniform sampler2D HistoryMask3;
+uniform sampler2D LiveMask;
+uniform bool ApplyLiveMask;
+uniform highp vec3 HistoryWeights;
+uniform highp float BlurRadius;
+
+highp vec4 sampleMask(sampler2D mask, highp vec2 uv)
+{
+    if (BlurRadius == 0.0)
+        return zTextureSpec(mask, uv);
+
+    highp vec2 offset = TEXTURE_PIXEL_SIZE * BlurRadius;
+    return (zTextureSpec(mask, uv - offset)
+          + zTextureSpec(mask, uv + vec2(offset.x, -offset.y))
+          + zTextureSpec(mask, uv + vec2(-offset.x, offset.y))
+          + zTextureSpec(mask, uv + offset)) * 0.25;
+}
+
+highp vec3 historyDelta(sampler2D mask, highp vec2 uv, highp vec4 current, highp float weight)
+{
+    if (weight <= 0.0)
+        return vec3(0.0);
+
+    highp vec4 previous = sampleMask(mask, uv);
+    return weight * min(current.a, previous.a) * (previous.rgb - current.rgb);
+}
+
+void fragment()
+{
+    // RGB is transmitted sunlight. Mask alpha identifies pixels covered by a received region.
+    highp vec4 current = sampleMask(TEXTURE, UV);
+    highp vec3 light = current.rgb;
+    if (current.a > 0.0)
+    {
+        light += historyDelta(HistoryMask1, UV, current, HistoryWeights.x);
+        light += historyDelta(HistoryMask2, UV, current, HistoryWeights.y);
+        light += historyDelta(HistoryMask3, UV, current, HistoryWeights.z);
+    }
+
+    if (ApplyLiveMask)
+        light *= sampleMask(LiveMask, UV).rgb;
+
+    // Draw with straight alpha so color filtering preserves the same energy as the original grayscale mask.
+    highp float strength = max(max(light.r, light.g), light.b);
+    COLOR = vec4(light / max(strength, 0.0001), strength);
+}

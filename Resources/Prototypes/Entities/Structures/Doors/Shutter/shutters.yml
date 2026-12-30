@@ -130,6 +130,7 @@
   id: ShuttersNormal
   parent: [BaseDeltaPressureGlass, BaseShutter]
   components:
+  - type: SunlightBlocker
   - type: Occluder
   - type: Construction
     graph: Shutters
@@ -159,6 +160,7 @@
   name: radiation shutters
   description: Why did they make these shutters radioactive?
   components:
+  - type: SunlightBlocker
   - type: Sprite
     sprite: Structures/Doors/Shutters/shutters_radiation.rsi
     layers:
@@ -195,6 +197,7 @@
   name: window shutters
   description: The Best (TM) place to see your friends explode!
   components:
+  - type: SunlightTransmission
   - type: Sprite
     sprite: Structures/Doors/Shutters/shutters_window.rsi
     layers:

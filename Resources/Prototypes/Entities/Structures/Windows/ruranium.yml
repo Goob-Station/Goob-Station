@@ -5,6 +5,8 @@
   name: reinforced uranium window
   parent: [BaseDeltaPressureReinforcedPlasma, WindowRCDResistant]
   components:
+  - type: SunlightTransmission
+    transmission: "#5DEB82"
   - type: Sprite
     drawdepth: WallTops
     sprite: Structures/Windows/reinforced_uranium_window.rsi
@@ -67,6 +69,8 @@
     snap:
     - Window
   components:
+  - type: SunlightTransmission
+    transmission: "#5DEB82"
   - type: Sprite
     sprite: Structures/Windows/directional.rsi
     state: uranium_reinforced_window

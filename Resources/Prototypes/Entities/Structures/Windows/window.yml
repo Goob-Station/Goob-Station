@@ -12,6 +12,7 @@
   components:
   - type: ImpactDebris # Goob
     debris: ImpactDebrisGlass
+  - type: SunlightTransmission
   - type: Anchorable
     flags:
     - Anchorable
@@ -157,6 +158,7 @@
   components:
   - type: ImpactDebris # Goob
     debris: ImpactDebrisGlass
+  - type: SunlightTransmission
   - type: WallMount
     arc: 360 # interact despite grilles
   - type: Tag

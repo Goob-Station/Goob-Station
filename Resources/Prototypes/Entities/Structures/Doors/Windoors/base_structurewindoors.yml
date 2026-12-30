@@ -7,6 +7,7 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: SunlightTransmission
   - type: Anchorable
     flags:
     - Anchorable
@@ -266,6 +267,8 @@
   parent: [BaseDeltaPressurePlasmaQuarter, BaseWindoor]
   abstract: true
   components:
+  - type: SunlightTransmission
+    transmission: "#7B42FF"
   - type: Sprite
     sprite: Structures/Doors/Windoors/plasma.rsi
     layers:
@@ -336,6 +339,8 @@
   parent: [BaseDeltaPressureReinforcedPlasmaQuarter, BaseSecureWindoor]
   abstract: true
   components:
+  - type: SunlightTransmission
+    transmission: "#7B42FF"
   - type: Sprite
     sprite: Structures/Doors/Windoors/plasma.rsi
     layers:
@@ -414,6 +419,8 @@
   parent: [BaseDeltaPressurePlasmaQuarter, BaseWindoor]
   abstract: true
   components:
+  - type: SunlightTransmission
+    transmission: "#5DEB82"
   - type: Sprite
     sprite: Structures/Doors/Windoors/uranium.rsi
     layers:
@@ -486,6 +493,8 @@
   parent: [BaseDeltaPressureReinforcedPlasmaQuarter, BaseSecureWindoor]
   abstract: true
   components:
+  - type: SunlightTransmission
+    transmission: "#5DEB82"
   - type: Sprite
     sprite: Structures/Doors/Windoors/uranium.rsi
     layers:

@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+light_mode unshaded;
+blend_mode multiply;
+
+// Integrals of the normalized parabolic kernel and of t times that kernel.
+highp float mass(highp float t)
+{
+    return 0.75 * t - 0.25 * t * t * t;
+}
+
+highp float moment(highp float t)
+{
+    highp float square = t * t;
+    return 0.375 * square - 0.1875 * square * square;
+}
+
+void fragment()
+{
+    highp float width = UV2.x;
+    if (width <= 0.0)
+    {
+        COLOR = vec4(0.0, 0.0, 0.0, 1.0);
+    }
+    else
+    {
+        highp float nearest = clamp(UV.x, 0.0, width);
+        highp float depth = max(UV.y - UV2.y * nearest, 0.0);
+        highp float radius = mix(0.10, 0.70, smoothstep(0.0, 14.0, depth));
+        highp float first = clamp(-UV.x / radius, -1.0, 1.0);
+        highp float last = clamp((width - UV.x) / radius, -1.0, 1.0);
+        highp float weight = max(0.0, mass(last) - mass(first));
+
+        highp float mean = (moment(last) - moment(first)) / max(weight, 0.00001);
+        highp float aperture = clamp(UV.x + radius * mean, 0.0, width);
+        highp float traveled = max(UV.y - UV2.y * aperture, 0.0);
+        highp float entered = smoothstep(0.0, 0.35, traveled);
+
+        // Unpack two normalized chord lengths from the vertex alpha. Add optical lengths
+        // through neighbors, so partitioning a glass wall into fixtures does not add seams.
+        highp float packedChord = floor(MODULATE.a * 4194304.0 + 0.5);
+        highp float finalChord = floor(packedChord / 2048.0);
+        highp float initialChord = packedChord - finalChord * 2048.0;
+        highp float chord = mix(initialChord, finalChord, aperture / width) * (8.0 / 2047.0);
+        highp vec3 density = -log2(max(MODULATE.rgb, vec3(0.0001))) + vec3(traveled / 7.0);
+        COLOR = vec4(exp2(-density * chord * weight * entered), 1.0);
+        MODULATE = vec4(1.0);
+    }
+}
