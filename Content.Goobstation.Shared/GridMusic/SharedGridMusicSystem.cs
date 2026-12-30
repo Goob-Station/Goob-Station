@@ -11,9 +11,11 @@ public abstract partial class SharedGridMusicSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
 
     [SubscribeLocalEvent]
-    private void OnParentChanged(Entity<ActorComponent> ent, ref EntParentChangedMessage args)
+    private void OnParentChanged(ref EntParentChangedMessage args)
     {
         if (!_timing.IsFirstTimePredicted) return;
+
+        if (!TryComp(args.Entity, out ActorComponent? actor)) return;
 
         EntityUid? oldGrid = null;
         if (args.OldParent is not null && TryComp(args.OldParent.Value, out TransformComponent? oldXform))
@@ -24,7 +26,7 @@ public abstract partial class SharedGridMusicSystem : EntitySystem
         var newGrid = args.Transform.GridUid;
         if (oldGrid == newGrid) return;
 
-        OnGridChanged(ent, oldGrid, newGrid);
+        OnGridChanged((args.Entity, actor), oldGrid, newGrid);
     }
 
     protected virtual void OnGridChanged(Entity<ActorComponent> ent, EntityUid? oldGrid, EntityUid? newGrid) { }
