@@ -28,7 +28,9 @@ public sealed partial class ChargedHeadbuttSystem : EntitySystem
         var doAfterEvent = new ChargedHeadbuttDoAfterEvent { TargetCoordinates = GetNetCoordinates(args.Target) };
         var doAfterArgs = new DoAfterArgs(EntityManager, ent.Owner, ent.Comp.ChargeTime, doAfterEvent, ent.Owner)
         {
-            BreakOnMove = true
+            BreakOnMove = false,
+            BreakOnDamage = false,
+            BreakOnWeightlessMove = false
         };
 
         if (!_doAfter.TryStartDoAfter(doAfterArgs))

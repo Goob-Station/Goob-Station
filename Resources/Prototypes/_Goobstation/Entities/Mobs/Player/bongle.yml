@@ -4,6 +4,7 @@
   parent: MobSpaceBasic
   description: bongle!!!!!!!
   components:
+  - type: TemperatureImmunity # I've been TOLD bongles get cold despite being space mobs, so.
   - type: ContainerContainer
     containers:
       swallower_stomach: !type:Container
@@ -155,6 +156,7 @@
   - type: Puller
     needsHands: false
   - type: Swallower
+    swallowTime: 2
     chewHealWhitelist:
       components:
       - Bingle

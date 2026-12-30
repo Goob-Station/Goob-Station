@@ -51,36 +51,6 @@
     HeadMoth: 1
 
 - type: microwaveMealRecipe
-  id: RecipeCottonPizzaHot
-  result: FoodPizzaCottonHot
-  time: 30
-  group: Moth
-  solids:
-    FoodDoughCottonFlat: 1
-    PyrottonBol: 4
-
-- type: microwaveMealRecipe
-  id: RecipeColdBurger
-  result: FoodBurgerCold
-  time: 10
-  group: Savory
-  solids:
-    FoodBreadBun: 1
-    FoodMeat: 1
-    FoodChillyPepper: 3
-
-- type: microwaveMealRecipe
-  id: RecipeHotColdBurger
-  result: FoodBurgerHotCold
-  time: 10
-  group: Savory
-  solids:
-    FoodBreadBun: 1
-    FoodMeat: 1
-    FoodChiliPepper: 2
-    FoodChillyPepper: 2
-
-- type: microwaveMealRecipe
   id: RecipeColdChiliAlt
   result: FoodSoupChiliCold
   time: 20
