@@ -11,6 +11,7 @@ using Content.Shared.Popups;
 using Content.Shared.Throwing;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.Timing;
 
 namespace Content.Goobstation.Shared.Bongle;
 
@@ -24,6 +25,7 @@ public sealed partial class SwallowerSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedDamageOtherOnHitSystem _damageOtherOnHit = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     [SubscribeLocalEvent]
     private void OnStartup(Entity<SwallowerComponent> ent, ref ComponentStartup args)
@@ -163,7 +165,7 @@ public sealed partial class SwallowerSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnMobStateChanged(Entity<SwallowerComponent> ent, ref MobStateChangedEvent args)
     {
-        if (args.NewMobState != MobState.Dead)
+        if (_timing.ApplyingState || args.NewMobState != MobState.Dead)
             return;
 
         _container.EmptyContainer(ent.Comp.Stomach);
