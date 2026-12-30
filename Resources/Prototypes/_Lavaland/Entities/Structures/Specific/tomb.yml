@@ -1,0 +1,47 @@
+- type: entity
+  parent: BaseStructure
+  id: JapaneseStoneTomb
+  name: tomb
+  description: A name is carved into the stone.
+  components:
+  - type: Sprite
+    sprite: _Lavaland/Structures/Specific/tomb.rsi
+    layers:
+    - state: tomb
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100 # A hundred years of shame upon kimitachi
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Physics
+    bodyType: Static
+
+- type: entity
+  parent: BaseStructure
+  id: JapaneseStoneTombLarge
+  name: large tomb
+  description: A decorated grave for someone who used to be important.
+  components:
+  - type: Sprite
+    sprite: _Lavaland/Structures/Specific/tomb.rsi
+    layers:
+    - state: tomb_large
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200 # TWO HUNDRED years of shame upon KISAMA!!!!!
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Physics
+    bodyType: Static
