@@ -28149,3 +28149,14 @@ Entries:
       message: Synths can no longer become Changelings.
   id: 3113
   time: '2026-12-29T18:36:17.0000000+00:00'
+- author: OnsenCapy
+  changes:
+    - type: Tweak
+      message: >-
+        Minor balancing changes to bongle due to player feedback pointing to
+        them being too weak. Bonglehills now need only 30 points; organs (as
+        well as materials) give extra points to the hill; Swallow time has been
+        reduced; Bongle headbutts are no longer cancelled by moving and possibly
+        a small bug fix with stomach contents of bongles.
+  id: 3114
+  time: '2026-12-30T16:13:45.0000000+00:00'
