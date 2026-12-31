@@ -122,7 +122,7 @@ reagent-name-soup-secret-noodle = secret noodle soup
 reagent-desc-soup-secret-noodle = Made to a secret family recipe (that's in several cookbooks). What is the secret ingredient, you ask? Well, let's just say it could be anything...
 
 reagent-desc-boiled-rice = Soft, boiled white rice.
-reagent-name-boiled-rice = boiled bice
+reagent-name-boiled-rice = boiled rice
 
 flavor-complex-abadjoke = a bad joke
 flavor-complex-acyberworld = a cyber world
