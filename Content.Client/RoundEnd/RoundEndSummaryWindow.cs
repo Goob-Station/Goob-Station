@@ -10,7 +10,9 @@ using Robust.Shared.Utility;
 using static Robust.Client.UserInterface.Controls.BoxContainer;
 // Goob Station - End of Round Screen
 using Content.Client.Stylesheets;
+using Content.Goobstation.Common.StationGrade;
 using Content.Shared.Mobs;
+using Robust.Client.Graphics;
 
 namespace Content.Client.RoundEnd
 {
@@ -20,7 +22,7 @@ namespace Content.Client.RoundEnd
         public int RoundId;
 
         public RoundEndSummaryWindow(string gm, string roundEnd, TimeSpan roundTimeSpan, int roundId,
-            RoundEndMessageEvent.RoundEndPlayerInfo[] info, IEntityManager entityManager)
+            RoundEndMessageEvent.RoundEndPlayerInfo[] info, IEntityManager entityManager, StationGradeData stationGradeData) // Goob - added station grade data
         {
             _entityManager = entityManager;
 
@@ -38,7 +40,10 @@ namespace Content.Client.RoundEnd
             var roundEndTabs = new TabContainer();
             roundEndTabs.AddChild(MakeRoundEndSummaryTab(gm, roundEnd, roundTimeSpan, roundId));
             roundEndTabs.AddChild(MakePlayerManifestTab(info));
-            roundEndTabs.AddChild(MakeStationReportTab()); //goob
+            // <Goob>
+            roundEndTabs.AddChild(MakeStationReportTab());
+            roundEndTabs.AddChild(MakeStationGradeTab(stationGradeData));
+            // </Goob>
 
             ContentsContainer.AddChild(roundEndTabs);
 
@@ -354,6 +359,82 @@ namespace Content.Client.RoundEnd
             StationReportContainerScrollbox.AddChild(StationReportContainer);
             stationReportTab.AddChild(StationReportContainerScrollbox);
             return stationReportTab;
+        }
+
+        private BoxContainer MakeStationGradeTab(StationGradeData data)
+        {
+            var grade = StationGradeSystem.GetStationGrade(data);
+            var finalScore = StationGradeSystem.GetFinalGrade(grade);
+
+            var gradeTab = new BoxContainer
+            {
+                Orientation = LayoutOrientation.Vertical,
+                Name = Loc.GetString("round-end-summary-window-station-grade-tab-title"),
+            };
+
+            var stationGradeContainerScrollbox = new ScrollContainer
+            {
+                VerticalExpand = true,
+                Margin = new Thickness(10),
+                HScrollEnabled = false,
+            };
+
+            var stationGradeContainer = new BoxContainer
+            {
+                Orientation = LayoutOrientation.Vertical,
+            };
+
+            var header = new Label
+            {
+                Text = Loc.GetString("station-grade-header"),
+                FontColorOverride = Color.BlueViolet,
+                StyleClasses = { StyleNano.StyleClassLabelHeading },
+            };
+
+            var finalScoreLabel = new Label
+            {
+                Text = Loc.GetString("station-grade-final", ("grade", finalScore)),
+                FontColorOverride = Color.CornflowerBlue,
+                StyleClasses = { StyleNano.StyleClassLabelBig },
+            };
+
+            // Security
+
+            var secHeader = new Label
+            {
+                Text = Loc.GetString("station-grade-security-header"),
+                HorizontalAlignment = HAlignment.Center,
+            };
+
+            var secGrade = new Label
+            {
+                Text = Loc.GetString("station-grade-security",
+                    ("antags", data.Antags),
+                    ("captured", data.AntagsInCustody),
+                    ("grade", StationGradeSystem.GetSecGrade(data)))
+            };
+
+
+            stationGradeContainer.AddChild(header);
+            stationGradeContainer.AddChild(finalScoreLabel);
+            stationGradeContainer.AddChild(secHeader);
+            stationGradeContainer.AddChild(secGrade);
+
+
+
+            var puddles = new Label
+            {
+                HorizontalAlignment = HAlignment.Center,
+            };
+
+            puddles.Text = grade.CargoGrade.ToString();
+
+            stationGradeContainer.AddChild(puddles);
+
+            stationGradeContainerScrollbox.AddChild(stationGradeContainer);
+            gradeTab.AddChild(stationGradeContainerScrollbox);
+
+            return gradeTab;
         }
         #endregion
     }
