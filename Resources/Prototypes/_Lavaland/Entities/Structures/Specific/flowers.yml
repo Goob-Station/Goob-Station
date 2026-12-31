@@ -3,6 +3,7 @@
   name: sakura petals
   description: Cherry blossom petals drifting through the air.
   components:
+  - type: Anchorable
   - type: Sprite
     sprite: _Lavaland/Structures/Specific/dojo.rsi
     state: sakura_overlay
