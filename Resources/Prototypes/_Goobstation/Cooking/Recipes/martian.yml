@@ -888,7 +888,7 @@
   time: 3
   complexity: 3
   stacks:
-    MetalRod: 1
+    FoodKebabSkewer: 1
   reagents:
     Sugar: 5
     BoiledRice: 5
@@ -1031,7 +1031,7 @@
   solids:
     FoodRawMeatballChicken: 1
   stacks:
-    MetalRod: 1
+    FoodKebabSkewer: 1
   reagents:
     Teriyaki: 2
 
