@@ -887,7 +887,7 @@
   result: FoodKebabKaseiDango
   time: 3
   complexity: 3
-  stacks:
+  solids:
     FoodKebabSkewer: 1
   reagents:
     Sugar: 5
@@ -1030,8 +1030,8 @@
   complexity: 2
   solids:
     FoodRawMeatballChicken: 1
-  stacks:
     FoodKebabSkewer: 1
+
   reagents:
     Teriyaki: 2
 
