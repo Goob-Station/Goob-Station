@@ -11,6 +11,7 @@
       state: bongle_headbutt
   - type: TargetAction
     range: 5
+    checkCanAccess: false
   - type: WorldTargetAction
     event: !type:ChargedHeadbuttEvent
 

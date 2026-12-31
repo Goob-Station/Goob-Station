@@ -32,7 +32,7 @@ public sealed partial class BongleHillComponent : Component
     /// The first entry whose whitelist matches decides how many points the thing is worth.
     /// </summary>
     [DataField]
-    public List<HillPointValue> PointValues;
+    public List<HillPointValue>? PointValues;
 
     /// <summary>
     /// If not crit or dead, walking over the hill is completely fine.

@@ -164,10 +164,13 @@ public sealed partial class BongleHillSystem : EntitySystem
 
     private int GetPoints(BongleHillComponent comp, EntityUid target)
     {
-        foreach (var value in comp.PointValues)
+        if (comp.PointValues is not null)
         {
-            if (_whitelist.IsWhitelistPass(value.Whitelist, target))
-                return value.Points;
+            foreach (var value in comp.PointValues)
+            {
+                if (_whitelist.IsWhitelistPass(value.Whitelist, target))
+                    return value.Points;
+            }
         }
 
         return comp.DefaultPoints;
