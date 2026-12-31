@@ -8,6 +8,8 @@
   sprites: MobRodentiaSprites
   defaultSkinTone: "#747474"
   markingLimits: MobRodentiaMarkingLimits
+  markingPreviewDirections:
+    Tail: North
   dollPrototype: MobRodentiaDummy
   skinColoration: Hues
   maleFirstNames: NamesRodentiaMale
@@ -27,6 +29,8 @@
 - type: speciesBaseSprites
   id: MobRodentiaSprites
   sprites:
+    TailBehind: MobHumanoidAnyMarking
+    TailOversuit: MobHumanoidAnyMarking
     Head: MobRodentiaHead
     Hair: MobHumanoidAnyMarking
     FacialHair: MobHumanoidAnyMarking

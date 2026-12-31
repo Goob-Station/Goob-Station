@@ -4,7 +4,7 @@ using Content.Shared.Humanoid.Markings;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
-using Robust.Shared.Graphics.RSI;
+using Robust.Client.Utility;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
@@ -27,10 +27,12 @@ public sealed partial class LayeredTextureControl : Control
     private readonly List<MarkingTileLayer> _trailing = new();
     private readonly HashSet<int> _hidden = new();
     private readonly MarkingCategories? _hiddenCategory;
+    private readonly Direction _direction;
 
-    public LayeredTextureControl(MarkingTileColors colors, List<MarkingTileLayer> layers, UIBox2 region, EntityUid? doll = null, MarkingCategories? hiddenCategory = null)
+    public LayeredTextureControl(MarkingTileColors colors, List<MarkingTileLayer> layers, UIBox2 region, EntityUid? doll = null, MarkingCategories? hiddenCategory = null, Direction direction = Direction.South)
     {
         _hiddenCategory = hiddenCategory;
+        _direction = direction;
         IoCManager.InjectDependencies(this);
         _colors = colors;
         _layers = layers;
@@ -155,7 +157,7 @@ public sealed partial class LayeredTextureControl : Control
         {
             time -= animation.GetDelay(i);
             if (time < 0)
-                return animation.GetFrame(RsiDirection.South, i);
+                return animation.GetFrame(_direction.Convert(animation.RsiDirections), i);
         }
 
         return layer.Texture;
@@ -166,13 +168,13 @@ public sealed partial class LayeredTextureControl : Control
         return layer is SpriteComponent.Layer { ShaderPrototype: { } shader } && shader == StencilClear;
     }
 
-    private static Texture? GetTexture(ISpriteLayer layer)
+    private Texture? GetTexture(ISpriteLayer layer)
     {
         if (layer.Texture is { } texture)
             return texture;
 
         if (layer.ActualRsi is { } rsi && rsi.TryGetState(layer.RsiState, out var state))
-            return state.GetFrame(RsiDirection.South, 0);
+            return state.GetFrame(_direction.Convert(state.RsiDirections), 0);
 
         return null;
     }

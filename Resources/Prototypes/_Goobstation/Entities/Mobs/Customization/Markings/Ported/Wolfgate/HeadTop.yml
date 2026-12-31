@@ -723,7 +723,7 @@
   id: WFMeridianHeadHalo
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Dwarf, Felinid, Human, IPC, Oni]
+  speciesRestriction: [Dwarf, Felinid, Harpy, Human, IPC, Oni]
   layering:
     halo_BEHIND: TailBehind
   colorLinks:
