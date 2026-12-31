@@ -37,6 +37,7 @@
   groups:
     Chili: 1
     OnionSlice: 1
+  reagents:
     BoiledRice: 15
 
 - type: mealRecipe

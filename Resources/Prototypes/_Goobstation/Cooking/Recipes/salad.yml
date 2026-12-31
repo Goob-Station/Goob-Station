@@ -36,6 +36,7 @@
   groups:
     Cutlet: 2
     Tomato: 1
+  reagents:
     BoiledRice: 15
 
 - type: mealRecipe

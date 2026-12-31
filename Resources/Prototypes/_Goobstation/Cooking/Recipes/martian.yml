@@ -138,6 +138,7 @@
   groups:
     OnionSlice: 1
     Chili: 1
+  reagents:
     BoiledRice: 15
 
 - type: mealRecipe
@@ -174,7 +175,8 @@
     FoodMeatMeatballCooked: 1
   groups:
     OnionSlice: 1
-    BoiledRice: 1
+  reagents:
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleRiceEgg
@@ -206,6 +208,7 @@
     Mushroom: 1
     Cutlet: 1
     Egg: 1
+  reagents:
     BoiledRice: 15
 
 - type: mealRecipe
