@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common.Materials; // Goob
 using Content.Shared._DV.Salvage.Components;
 using Content.Shared._Lavaland.UnclaimedOre;
 using Content.Shared.Access.Systems;
@@ -38,15 +39,26 @@ public sealed class MiningPointsSystem : EntitySystem
     private void OnMaterialEntityInserted(Entity<MiningPointsLatheComponent> ent, ref MaterialEntityInsertedEvent args)
     {
         if (!_timing.IsFirstTimePredicted
-            || !TryComp<UnclaimedOreComponent>(args.Inserted, out var unclaimedOre)
-            || !TryComp<OreSiloClientComponent>(ent, out var utilizer)
-            || !utilizer.Silo.HasValue
-            || Transform(utilizer.Silo.Value).MapID != Transform(ent).MapID)
+            || !TryComp<UnclaimedOreComponent>(args.Inserted, out var unclaimedOre))
+            return;
+
+        // Goob
+        var ev = new RefreshStationSiloEvent();
+        RaiseLocalEvent(ent, ref ev);
+        if (!ent.Comp.StationSilo && !HasLinkedSilo(ent))
             return;
 
         var points = unclaimedOre.MiningPoints * args.Count;
         if (points > 0)
             AddPoints(ent.Owner, (uint) points);
+    }
+
+    // Goob
+    private bool HasLinkedSilo(EntityUid uid)
+    {
+        return TryComp<OreSiloClientComponent>(uid, out var utilizer)
+            && utilizer.Silo is { } silo
+            && Transform(silo).MapID == Transform(uid).MapID;
     }
 
     private void OnClaimMiningPoints(Entity<MiningPointsLatheComponent> ent, ref LatheClaimMiningPointsMessage args)

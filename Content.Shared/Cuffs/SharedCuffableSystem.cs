@@ -555,6 +555,9 @@ namespace Content.Shared.Cuffs
             var cuffEv = new ModifyCuffDurationEvent(target, cuffTime); // Goob
             RaiseLocalEvent(user, ref cuffEv); // Goob
             cuffTime = cuffEv.Duration; // Goob
+            var beingCuffedEv = new ModifyBeingCuffedDurationEvent(user, cuffTime); // Goob
+            RaiseLocalEvent(target, ref beingCuffedEv); // Goob
+            cuffTime = beingCuffedEv.Duration; // Goob
 
             if (HasComp<DisarmProneComponent>(target))
                 cuffTime = 0.0f; // cuff them instantly.

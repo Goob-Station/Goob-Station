@@ -79,8 +79,8 @@
       types:
         Heat: 0
   - type: StaminaDamageOnCollide
-    damage: 60
-    overtime: 30
+    damage: 85
+    overtime: 45
 
 - type: entity
   parent: [BaseHardlightArrow, BaseHardlightEmbeddableArrow]
@@ -112,9 +112,9 @@
   - type: Projectile
     damage:
       types:
-        Cold: 10
+        Cold: 25
   - type: ChangeTemperatureOnCollide
-    heat: -600000
+    heat: -1200000
 
 - type: entity
   parent: [BaseHardlightArrow, BaseHardlightEmbeddableArrow]
@@ -158,7 +158,8 @@
     - BlobImpassable
     damage:
       types:
-        Heat: 30
+        Heat: 18
+        Radiation: 18
   - type: Fixtures
     fixtures:
       projectile:

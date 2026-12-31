@@ -1,3 +1,6 @@
+using System.Linq;
+using Content.Goobstation.Server.Contamination;
+using Content.Goobstation.Server.Disease;
 using Content.Goobstation.Shared.Disease.Components;
 using Content.Goobstation.Shared.Disease.Systems;
 using Content.Goobstation.Shared.Virology;
@@ -13,6 +16,8 @@ public sealed partial class DiseaseSwabSystem : EntitySystem
     [Dependency] private SharedDiseaseSystem _disease = default!;
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ContaminationSystem _contamination = default!;
+    [Dependency] private PathogenSystem _pathogen = default!;
 
     public override void Initialize()
     {
@@ -30,7 +35,7 @@ public sealed partial class DiseaseSwabSystem : EntitySystem
         // Target must have diseases
         if (!TryComp<DiseaseCarrierComponent>(args.Target, out var carrier))
         {
-            _popup.PopupEntity(Loc.GetString("disease-swab-cant-swab", ("target", args.Target)), args.User, args.User);
+            args.Handled = SwabSurface(ent, args.Target.Value, args.User);
             return;
         }
 
@@ -49,6 +54,23 @@ public sealed partial class DiseaseSwabSystem : EntitySystem
         var diseaseToClone = _random.Pick(carrier.Diseases.ContainedEntities);
         SetDisease((ent, ent.Comp), diseaseToClone);
         args.Handled = true;
+    }
+
+    private bool SwabSurface(Entity<DiseaseSwabComponent> ent, EntityUid target, EntityUid user)
+    {
+        _popup.PopupEntity(Loc.GetString("disease-swab-swabbed", ("target", target)), user, user);
+
+        if (_contamination.GetStrains(target) is not { } strains)
+        {
+            _popup.PopupEntity(Loc.GetString("disease-swab-nothing"), user, user);
+            return true;
+        }
+
+        var genotype = strains.MaxBy(x => x.Value).Key;
+        if (_pathogen.TryGetTemplate(genotype, out var template))
+            SetDisease((ent, ent.Comp), template);
+
+        return true;
     }
 
     private void OnExamined(Entity<DiseaseSwabComponent> ent, ref ExaminedEvent args)

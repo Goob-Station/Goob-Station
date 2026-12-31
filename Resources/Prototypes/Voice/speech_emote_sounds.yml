@@ -965,6 +965,12 @@
       path: /Audio/_Starlight/Effects/Emotes/blink.ogg
     Stomp: # Goob
       path: /Audio/Voice/Reptilian/reptilian_tailthump.ogg
+    Facepalm: # Goob
+      path: /Audio/_Goobstation/Effects/Emotes/slap.ogg
+      params:
+        volume: -10
+    Shush: # Goob
+      collection: Shushes
 
 - type: emoteSounds
   id: DionaBodyEmotes

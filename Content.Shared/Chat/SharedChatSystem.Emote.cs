@@ -158,7 +158,7 @@ public abstract partial class SharedChatSystem
         EmotePrototype emote,
         AudioParams? audioParams = null)
     {
-        return TryPlayEmoteSound(uid, proto, emote.ID, audioParams);
+        return TryPlayEmoteSound(uid, proto, emote.SoundEmote ?? emote.ID, audioParams); // Goob
     }
 
     /// <summary>
@@ -286,6 +286,7 @@ public abstract partial class SharedChatSystem
 
         var ev = new EmoteEvent(proto);
         RaiseLocalEvent(uid, ref ev);
+        ApplyEmoteEffects(uid, proto); // Goob
 
         return true;
     }

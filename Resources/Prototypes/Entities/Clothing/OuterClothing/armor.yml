@@ -75,9 +75,9 @@
   description: A Type III heavy bulletproof vest that excels in protecting the wearer against traditional projectile weaponry and explosives to a minor extent.
   components:
   - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/bulletproof.rsi
+    sprite: _Goobstation/Clothing/OuterClothing/Armor/SLAR.rsi # Goobstation
   - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/bulletproof.rsi
+    sprite: _Goobstation/Clothing/OuterClothing/Armor/SLAR.rsi # Goobstation
   - type: Armor
     # Goob start
     coverage:

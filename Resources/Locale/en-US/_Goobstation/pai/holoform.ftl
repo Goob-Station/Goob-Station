@@ -1,0 +1,40 @@
+pai-holoform-appear = {$name} appears in a flash of light!
+pai-holoform-disappear = {$name} dematerialises!
+pai-holoform-blocked = Your emitters have been disabled.
+pai-holoform-repairing = Emitter repair incomplete.
+pai-holoform-recharging = Emitters recycling...
+pai-holoform-enclosed = No room to project.
+pai-holoform-too-big = {$name} is too big to carry.
+pai-holoform-leash = You snap back to your card.
+pai-holoform-damaged = Holochassis integrity: {$percent}%
+pai-holoform-disrupted = Your holochassis destabilises!
+
+pai-directives-none = You have no directives.
+pai-directives-message = Your directives: {$directives}
+
+pai-settings-verb = pAI settings
+pai-settings-title = pAI settings
+pai-settings-holoform = Allow holoform
+pai-settings-range = Leash range: {$range}
+pai-settings-directives = Directives
+pai-settings-directives-length = {$length}/{$max}
+pai-settings-save = Save directives
+
+pai-chassis-bat = Bat
+pai-chassis-butterfly = Butterfly
+pai-chassis-cat = Cat
+pai-chassis-chicken = Chicken
+pai-chassis-corgi = Corgi
+pai-chassis-crow = Crow
+pai-chassis-duffel = Duffel bag
+pai-chassis-fox = Fox
+pai-chassis-frog = Frog
+pai-chassis-hawk = Hawk
+pai-chassis-kitten = Kitten
+pai-chassis-lizard = Lizard
+pai-chassis-monkey = Monkey
+pai-chassis-mouse = Mouse
+pai-chassis-puppy = Puppy
+pai-chassis-rabbit = Rabbit
+pai-chassis-repairbot = Repairbot
+pai-chassis-spider = Spider

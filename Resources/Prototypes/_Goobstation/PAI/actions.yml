@@ -1,0 +1,96 @@
+- type: entity
+  parent: BaseMentalAction
+  id: ActionPaiToggleHoloform
+  name: Toggle Holoform
+  description: Project yourself from your card, or return to it.
+  components:
+  - type: Action
+    icon: { sprite: _Goobstation/Interface/Actions/pai.rsi, state: pai_holoform }
+    itemIconStyle: NoItem
+  - type: InstantAction
+    event: !type:PaiToggleHoloformActionEvent
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionPaiChooseChassis
+  name: Choose Holochassis
+  description: Pick what your hologram looks like.
+  components:
+  - type: Action
+    icon: { sprite: _Goobstation/Interface/Actions/pai.rsi, state: pai_chassis }
+    itemIconStyle: NoItem
+  - type: InstantAction
+    event: !type:PaiChooseChassisActionEvent
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionPaiReadDirectives
+  name: Read Directives
+  description: Review what your owner has asked of you.
+  components:
+  - type: Action
+    icon: { sprite: _Goobstation/Interface/Actions/pai.rsi, state: pai }
+    itemIconStyle: NoItem
+  - type: InstantAction
+    event: !type:PaiReadDirectivesActionEvent
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionPaiToggleRest
+  name: Rest
+  description: Curl up, or get back on your feet.
+  components:
+  - type: Action
+    icon: { sprite: _Goobstation/Interface/Actions/pai.rsi, state: pai_rest }
+    itemIconStyle: NoItem
+  - type: InstantAction
+    event: !type:PaiToggleRestActionEvent
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionPaiCrewManifest
+  name: Crew Manifest
+  description: Look up who works here.
+  components:
+  - type: Action
+    icon: { sprite: Interface/Actions/actions_ai.rsi, state: manifest }
+    itemIconStyle: NoItem
+  - type: InstantAction
+    event: !type:PaiOpenManifestActionEvent
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionPaiNewsReader
+  name: Station News
+  description: Catch up on the latest headlines.
+  components:
+  - type: Action
+    icon: { sprite: Objects/Misc/bureaucracy.rsi, state: newspaper }
+    itemIconStyle: NoItem
+  - type: InstantAction
+    event: !type:OpenUiActionEvent
+      key: enum.NewsReaderUiKey.Key
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionPaiHostScan
+  name: Host Health Scan
+  description: Check how your owner is holding up.
+  components:
+  - type: Action
+    icon: { sprite: Objects/Specific/Medical/healthanalyzer.rsi, state: icon }
+    itemIconStyle: NoItem
+  - type: InstantAction
+    event: !type:PaiHostScanActionEvent
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionPaiToggleLight
+  name: Integrated Light
+  description: Shine a little light on things.
+  components:
+  - type: Action
+    icon: { sprite: Interface/Actions/actions_ai.rsi, state: camera_light }
+    itemIconStyle: NoItem
+  - type: InstantAction
+    event: !type:PaiToggleLightActionEvent

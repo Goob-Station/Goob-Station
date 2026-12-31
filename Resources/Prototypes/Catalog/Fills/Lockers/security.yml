@@ -55,6 +55,8 @@
     - id: Wrench # Goobstation
     - id: ContrabandDetectorFlatpack # Goobstation
     - id: SecurityMegaphone # goob - loudspeakers
+    - id: EyeDroneRemote # Goobstation - EYE drone
+    - id: MobEyeDrone # Goobstation - EYE drone
 
 - type: entityTable
   id: FillLockerWardenHarduit
@@ -89,6 +91,7 @@
     - id: Flash
       prob: 0.5
     - id: ClothingEyesGlassesSecurity
+    - id: SecurityTicketPrinter # Goobstation
     # - id: ClothingHeadsetSecurity, Goob, over ear headsets
     - id: ClothingHandsGlovesColorBlack
     - id: ClothingShoesBootsJack
@@ -187,6 +190,7 @@
         #Goobend
     - id: FlippoEngravedLighter
     - id: FlashlightSeclite
+    - id: FlashlightUV # Goob
     - id: ForensicScanner
     - id: LogProbeCartridge
     - id: BoxForensicPad

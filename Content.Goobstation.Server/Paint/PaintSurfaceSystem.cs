@@ -178,7 +178,7 @@ public sealed partial class PaintSurfaceSystem : SharedPaintSurfaceSystem
             title = Loc.GetString("paint-untitled");
 
         FlushLog(ent, user);
-        SetFinished(ent, title, Identity.Name(user, EntityManager), "paint-finished-name");
+        SetFinished(ent, title, Identity.Name(user, EntityManager), ent.Comp.FinishedName);
         _popup.PopupEntity(Loc.GetString("paint-finished-popup", ("title", title)), user, user);
         _paintLog.LogFinished(ent.Owner, user, title, image);
     }

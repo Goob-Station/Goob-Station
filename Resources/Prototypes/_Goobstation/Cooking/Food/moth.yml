@@ -1,0 +1,1227 @@
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodBakedCheese
+  name: baked cheese wheel
+  description: "A baked cheese wheel, melty and delicious."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: baked_cheese
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Protein
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 5
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - cheese
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodBakedCheesePlatter
+  name: stanntkraktælo
+  description: "A baked cheese wheel: a mothic favourite for sharing. Usually served with crispy bread slices for dipping, because the only thing better than good cheese is good cheese on bread."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: baked_cheese_platter
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Protein
+          Quantity: 12
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: Nutriment
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - cheese
+    - bread
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodBigBakedRice
+  name: big baked rice
+  description: "A mothic favourite, baked rice can be filled with a variety of vegetable fillings to make a delicious meal to share. Potatoes are also often layered on the bottom of the cooking vessel to create a flavourful crust which is hotly contested amongst diners."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: big_baked_rice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 65
+        reagents:
+        - ReagentId: Protein
+          Quantity: 18
+        - ReagentId: Vitamin
+          Quantity: 42
+  - type: FlavorProfile
+    flavors:
+    - rice
+    - potato
+    - veggies
+  - type: Item
+    size: Normal
+  - type: SliceableFood
+    slice: FoodLilBakedRice
+    count: 6
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodBowledFriedEggplantPolenta
+  name: fried eggplant and polenta
+  description: "Polenta loaded with cheese, served with a few discs of fried eggplant and some tomato sauce. Lække!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: fried_eggplant_polenta
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Protein
+          Quantity: 12
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: Nutriment
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - cornmeal
+    - cheese
+    - eggplant
+    - tomatosauce
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodButteredBakedCorn
+  name: buttered baked corn
+  description: "What's better than baked corn? Baked corn with butter!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: buttered_baked_corn
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: Char
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - corn
+    - char
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodCakeBase
+  id: FoodCakeMothmallow
+  name: mothmallow tray
+  description: "A light and fluffy vegan marshmallow flavoured with vanilla and rum and topped with soft chocolate. These are known to the moths as höllflöfstarkken: cloud squares."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: mothmallow_tray
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 45
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 20
+        - ReagentId: Sugar
+          Quantity: 20
+  - type: FlavorProfile
+    flavors:
+    - vanilla
+    - clouds
+    - chocolate
+  - type: Item
+    size: Small
+  - type: SliceableFood
+    slice: FoodCakeMothmallowSlice
+    count: 6
+
+- type: entity
+  parent: FoodCakeSliceBase
+  id: FoodCakeMothmallowSlice
+  name: mothmallow
+  description: Fluffy little clouds of joy- in a strangely moth-like colour.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: mothmallow_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Sugar
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - vanilla
+    - clouds
+    - chocolate
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCapreseSalad
+  name: caprese salad
+  description: "While it's far from an original creation of the moths, caprese salad has become a favourite aboard the Fleet due to how simple it is to prepare yet how tasty it is. To the moths it's known as zaileskenknusksolt: two tone salad, in GalCom."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: caprese_salad
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - mozzarella
+    - tomato
+    - balsamic
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodFiestaCornSkillet
+  name: fiesta corn skillet
+  description: "Sweet, spicy, saucy, and all kinds of corny."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: fiesta_corn_skillet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 10
+        - ReagentId: Char
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - corn
+    - chili
+    - char
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodFueljacksLunch
+  name: "Fueljack's lunch"
+  description: "A dish made from fried vegetables, popular amongst fueljacks- the brave moths who operate the fuel skimmers to keep the fleet running. Given the constant need for fuel, and the limited windows in which the stars align for harvesting (literally), they'll often take packed meals to save on trips to the mess, which they heat using the fresh canisters."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: fueljacks_lunch
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - cabbage
+    - potato
+    - onion
+    - chili
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodGreenLasagne
+  name: green lasagne al forno
+  description: A fine lasagne made with pesto and a herby white sauce. Good for multiple servings.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: green_lasagne
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 50
+        reagents:
+        - ReagentId: Protein
+          Quantity: 24
+        - ReagentId: Vitamin
+          Quantity: 18
+  - type: FlavorProfile
+    flavors:
+    - cheese
+    - pesto
+    - pasta
+  - type: Item
+    size: Normal
+  - type: SliceableFood
+    slice: FoodGreenLasagneSlice
+    count: 6
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodGreenLasagneSlice
+  name: green lasagne al forno slice
+  description: "A slice of herby, pesto-y lasagne."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: green_lasagne_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - cheese
+    - pesto
+    - pasta
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodGrilledCheese
+  name: grilled cheese
+  description: "As prescribed by Lord Alton, blessed be his name, 99.997% of the world's recipes for grilled cheese flat out lie: never once is the cheese grilled, it is merely a griddled sandwich containing melted cheese. This, on the other hand, is truly grilled cheese, grillmarks and all."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: grilled_cheese
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Char
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - cheese
+    - char
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodHerbyCheese
+  name: herby cheese
+  description: "As a staple of mothic cuisine, cheese is often augmented with various flavours to keep variety in their diet. Herbs are one such addition, and are particularly beloved."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: herby_cheese
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - cheese
+    - herbs
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodLilBakedRice
+  name: lil baked rice
+  description: "A single portion of baked rice, perfect as a side dish, or even as a full meal."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: lil_baked_rice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 7
+  - type: FlavorProfile
+    flavors:
+    - rice
+    - potato
+    - veggies
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodLoadedCurds
+  name: ozlsettitæloskekllön ede pommes
+  description: "What's better than cheese curds? Deep fried cheese curds! What's better than deep fried cheese curds? Deep fried cheese curds with chili (and more cheese) on top! And what's better than that? Putting it on fries!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: loaded_curds
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: CapsaicinOil
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - cheese
+    - oil
+    - chili
+    - fries
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodMothCheeseCakes
+  name: ælorölen
+  description: "Ælorölen (cheese balls) are a traditional mothic dessert, made of soft cheese, powdered sugar and flour, rolled into balls, battered and then deep fried. They're often served with either chocolate sauce or honey, or sometimes both!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: moth_cheese_cakes
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Sugar
+          Quantity: 12
+  - type: FlavorProfile
+    flavors:
+    - cheesecake
+    - chocolate
+    - honey
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodMothicPizzaDough
+  name: mothic pizza dough
+  description: "A strong, glutenous dough, made with cornmeal and flour, designed to hold up to cheese and sauce."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: mothic_pizza_dough
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - rawflour
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodMothicSalad
+  name: mothic salad
+  description: "A basic salad of cabbage, red onion and tomato. Can serve as a perfect base for a million different salads."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: mothic_salad
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - salad
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodMozzarellaSticks
+  name: mozzarella sticks
+  description: "Little sticks of mozzarella, breaded and fried."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: mozzarella_sticks
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - creamycheese
+    - breading
+    - oil
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodOvenBakedCorn
+  name: oven-baked corn
+  description: "A cob of corn, baked in the roasting heat of an oven until it blisters and blackens. Beloved as a quick yet flavourful and filling component for dishes on the Fleet."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: oven_baked_corn
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: Char
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - corn
+    - char
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaMothicFirecracker
+  name: mothic firecracker pizza
+  description: "They're not kidding when they call this a hot pizza pie."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: firecracker_pizza
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 25
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: BbqSauce
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 5
+        - ReagentId: CapsaicinOil
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - crust
+    - chili
+    - corn
+    - cheese
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaMothicFiveCheese
+  name: mothic five-cheese pizza
+  description: "A favourite amongst mice, rats, and English inventors."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: five_cheese_pizza
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 50
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 25
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: JuiceTomato
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - crust
+    - cheese
+    - morecheese
+    - excessiveamountsofcheese
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaMothicGarlic
+  name: mothic garlic pizzabread
+  description: "The best food in the galaxy, hands down."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: garlic_pizza
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 50
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 25
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: JuiceTomato
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - crust
+    - garlic
+    - butter
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaMothicMargherita
+  name: mothic margherita pizza
+  description: "A key characteristic of mothic pizza is that it's sold by weight- single slices are available for discretionary credits, while a meal ticket can buy a whole pie."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: margherita_pizza
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 50
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 25
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: JuiceTomato
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - crust
+    - tomato
+    - cheese
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaMothicPesto
+  name: mothic pesto pizza
+  description: "Green as the grass in the garden. Not that there's many of those on mothic ships."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: pesto_pizza
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 50
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 25
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: JuiceTomato
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - crust
+    - pesto
+    - cheese
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPizzaMothicWhitePie
+  name: mothic white-pie pizza
+  description: "You say to-may-to, I say to-mah-to, and we put neither on this pizza."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: white_pie_pizza
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 50
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 25
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: JuiceTomato
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - crust
+    - cheese
+    - herbs
+    - garlic
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRatatouille
+  name: ratatouille
+  description: "The perfect dish to save your restaurant from a vindictive food critic. Bonus points if you've got a rat in your hat."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: ratatouille
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 10
+        - ReagentId: Char
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - veggies
+    - roastedpeppers
+    - char
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawBakedRice
+  name: big rice pan
+  description: "A big pan of layered potatoes topped with rice and vegetable stock, ready to be baked into a delicious sharing meal."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: raw_baked_rice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - rice
+    - potato
+    - veggies
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawGreenLasagne
+  name: raw green lasagne al forno
+  description: "A fine lasagne made with pesto and a herby white sauce, ready to bake. Good for multiple servings."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: raw_green_lasagne
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - cheese
+    - pesto
+    - pasta
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawMothicFirecracker
+  name: raw mothic firecracker pizza
+  description: "A favourite amongst the more adventurous moths, firecracker pizza is HOT HOT HOT!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: raw_firecracker_pizza
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 45
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 15
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: BbqSauce
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: CapsaicinOil
+          Quantity: 10
+  - type: FlavorProfile
+    flavors:
+    - dough
+    - chili
+    - corn
+    - cheese
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawMothicFiveCheese
+  name: raw mothic five-cheese pizza
+  description: "For centuries, scholars have asked: how much cheese is too much cheese?"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: raw_five_cheese_pizza
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 15
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: JuiceTomato
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - dough
+    - cheese
+    - morecheese
+    - excessiveamountsofcheese
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawMothicGarlic
+  name: raw mothic garlic pizzabread
+  description: "Ahh, garlic. A universally loved ingredient, except possibly by vampires."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: raw_garlic_pizza
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 15
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: JuiceTomato
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - dough
+    - garlic
+    - butter
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawMothicMargherita
+  name: raw mothic margherita pizza
+  description: "Another human classic adopted by the moths, mothic pizza is characterised by the use of fresh ingredients, particularly fresh mozzarella, and the use of strong flour to produce a glutenous dough."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: raw_margherita_pizza
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 15
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: JuiceTomato
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - dough
+    - tomato
+    - cheese
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawMothicPesto
+  name: raw mothic pesto pizza
+  description: "Pesto is a popular pizza topping for moths, quite possibly because it exemplifies their favourite flavours: cheese, herbs, and veggies."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: raw_pesto_pizza
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 15
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: JuiceTomato
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - dough
+    - pesto
+    - cheese
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawMothicWhitePie
+  name: raw mothic white-pie pizza
+  description: A pizza made for the tomato haters.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: raw_white_pie_pizza
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 15
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: JuiceTomato
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - dough
+    - cheese
+    - herbs
+    - garlic
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawRatatouille
+  name: raw ratatouille
+  description: "Sliced vegetables with a roasted pepper sauce. Delicious, for a peasant food."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: raw_ratatouille
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 8
+        - ReagentId: Char
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - veggies
+    - roastedpeppers
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRawStuffedPeppers
+  name: raw voltölpaprik
+  description: "A pepper with the top removed and a herby cheese and onion mix stuffed inside. Probably shouldn't be eaten raw."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: raw_stuffed_pepper
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - creamycheese
+    - herbs
+    - onion
+    - bellpepper
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladFleetSalad
+  name: lörtonknusksolt
+  description: "Lörtonknusksolt, or Fleet Salad in GalCom, is commonly seen at the snack bars and canteens aboard the Fleet. The grilled cheese makes it particularly filling, while the croutons provide a crunchy kick."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: fleet_salad
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Protein
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 12
+  - type: FlavorProfile
+    flavors:
+    - cheese
+    - salad
+    - bread
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladMothKachumbari
+  name: Kæniatknusksolt
+  description: "Originally a Kenyan recipe, kachumbari is yet another cross-cultural favourite from humanity that has been adopted by the moths- though some ingredients have been necessarily changed."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: moth_kachumbari
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 18
+  - type: FlavorProfile
+    flavors:
+    - onion
+    - tomato
+    - corn
+    - chili
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSqueakingStirFry
+  name: skeklitmischtpoppl
+  description: "A mothic classic made with cheese curds and tofu (amongst other things). Translated literally the name means 'squeaking stir fry', a name given due to the distinctive squeak of the proteins."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: squeaking_stir_fry
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - cheese
+    - tofu
+    - veggies
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodStuffedPeppers
+  name: voltölpaprik
+  description: "A soft yet still crisp bell pepper, with a wonderful melty cheesy interior."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: stuffed_pepper
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - creamycheese
+    - herbs
+    - onion
+    - bellpepper
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSweetChiliCabbageWrap
+  name: sweet chili cabbage wrap
+  description: "Grilled cheese and salad in a cabbage wrap, topped with delicious sweet chili sauce."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
+    layers:
+    - state: sweet_chili_cabbage_wrap
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 8
+        - ReagentId: CapsaicinOil
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - cheese
+    - salad
+    - sweetchili
+  - type: Item
+    size: Small

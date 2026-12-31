@@ -1,0 +1,51 @@
+light_mode unshaded;
+blend_mode add;
+
+uniform highp vec4 beamColor;
+uniform highp vec2 upper;
+uniform highp vec2 lower;
+uniform highp float reach;
+uniform highp float opacity;
+uniform highp float strain;
+uniform highp float glitch;
+
+const highp float APERTURE = 0.03;
+const highp float PIXELS = 32.0;
+
+highp float hash(highp vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void fragment() {
+    highp vec2 cell = (floor(UV * PIXELS) + vec2(0.5)) / PIXELS;
+
+    highp float ceiling = mix(APERTURE, upper.y, UV.x / max(upper.x, 0.001));
+    highp float ground = mix(-APERTURE, lower.y, UV.x / max(lower.x, 0.001));
+    highp float across = (UV.y - ground) / max(ceiling - ground, 0.001) * 2.0 - 1.0;
+    across += (hash(vec2(floor(cell.x * 8.0), floor(TIME * 18.0))) - 0.5) * 0.7 * glitch;
+
+    highp float side = clamp((UV.y - lower.y) / max(upper.y - lower.y, 0.001), 0.0, 1.0);
+    highp float chord = max(mix(lower.x, upper.x, side), 0.001);
+    highp float along = UV.x / chord;
+
+    highp float beam = 1.0 - smoothstep(0.94, 1.0, abs(across));
+    highp float outline = smoothstep(0.82, 0.94, abs(across)) * clamp(along * 2.0, 0.0, 1.0);
+    highp float falloff = mix(1.0, 0.35, clamp(along, 0.0, 1.0));
+
+    highp float phase = fract(cell.x * 1.6 - TIME * 0.7);
+    highp float bands = smoothstep(0.0, 0.1, phase) * (1.0 - smoothstep(0.1, 0.35, phase));
+
+    highp vec2 moteCell = floor(vec2(cell.x * 14.0 - TIME * 1.3, cell.y * 14.0));
+    highp float motes = step(0.975, hash(moteCell));
+
+    highp float broken = step(hash(vec2(floor(cell.x * 3.0), floor(TIME * 6.0))), strain * 0.65);
+    highp float extended = step(1.0, reach);
+    highp float lead = smoothstep(reach - 0.15, reach, along) * (1.0 - extended);
+    highp float shown = max(extended, 1.0 - step(reach, along));
+    shown *= 1.0 - smoothstep(1.0, 1.0 + 0.06 / chord, along);
+
+    highp float intensity = falloff * (0.55 + bands * 0.45 + motes * 0.7) + outline * 0.4 + lead * 1.5;
+    intensity *= beam * shown * (1.0 - broken * 0.75) * opacity;
+
+    COLOR = vec4(beamColor.rgb * intensity, intensity);
+}

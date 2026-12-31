@@ -26,7 +26,8 @@ public abstract class SharedResearchSystem : EntitySystem
 
     private void OnMapInit(EntityUid uid, TechnologyDatabaseComponent component, MapInitEvent args)
     {
-        UpdateTechnologyCards(uid, component);
+        if(HasComp<ResearchServerComponent>(uid))
+            UpdateTechnologyCards(uid, component);
     }
 
     public void UpdateTechnologyCards(EntityUid uid, TechnologyDatabaseComponent? component = null)

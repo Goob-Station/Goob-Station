@@ -116,7 +116,7 @@ namespace Content.Server.Zombies
             SubscribeLocalEvent<ZombifyOnDeathComponent, MobStateChangedEvent>(OnDamageChanged);
 
             // Goob Edit - Prevent Zombies Speaking/Understanding Languages
-            SubscribeLocalEvent<ZombieComponent, DetermineEntityLanguagesEvent>(OnLanguageApply);
+            SubscribeLocalEvent<ZombieComponent, DetermineEntityLanguagesEvent>(OnLanguageApply, after: new[] { typeof(TranslatorSystem), typeof(TranslatorImplantSystem) });
             SubscribeLocalEvent<ZombieComponent, ComponentShutdown>(OnShutdown);
             // more goob something something unzombify this shit needs cleanup
             SubscribeLocalEvent<ZombieComponent, EntityUnZombifiedEvent>(OnUnZombifyEvent);

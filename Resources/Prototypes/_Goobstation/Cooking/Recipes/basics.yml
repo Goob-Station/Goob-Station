@@ -1,0 +1,1322 @@
+- type: mealRecipe
+  id: MealAssemblePesto
+  method: Assemble
+  group: Basics
+  result: FoodPesto
+  time: 3
+  complexity: 4
+  solids:
+    FoodCheeseFirmCheeseSlice: 1
+    FoodHerbs: 2
+    FoodGarlic: 1
+    FoodPeanut: 1
+  reagents:
+    TableSalt: 5
+    OilOlive: 5
+
+- type: mealRecipe
+  id: MealAssembleTomatoSauce
+  method: Assemble
+  group: Basics
+  result: FoodTomatoSauce
+  time: 3
+  complexity: 2
+  solids:
+    FoodHerbs: 1
+  groups:
+    Tomato: 1
+  reagents:
+    TableSalt: 2
+    OilOlive: 5
+
+- type: mealRecipe
+  id: MealAssembleBechamelSauce
+  method: Assemble
+  group: Basics
+  result: FoodBechamelSauce
+  time: 3
+  complexity: 1
+  solids:
+    FoodButterSlice: 1
+  reagents:
+    Milk: 10
+    Flour: 5
+
+- type: mealRecipe
+  id: MealAssembleBabaGhanoush
+  method: Assemble
+  group: Basics
+  result: FoodBabaGhanoush
+  time: 3
+  complexity: 2
+  solids:
+    FoodBowlBig: 1
+    FoodPitaBread: 1
+    FoodEggplant: 1
+    FoodGarlic: 1
+  reagents:
+    OilOlive: 5
+    JuiceLemon: 3
+
+- type: mealRecipe
+  id: MealOvenCheeseCheeseCurds
+  method: Oven
+  group: Basics
+  result: FoodCheeseCheeseCurds
+  time: 18
+  complexity: 2
+  solids:
+    FoodCheeseCurdCheese: 1
+
+- type: mealRecipe
+  id: MealDryCheeseFirmCheese
+  method: Dry
+  group: Basics
+  result: FoodCheeseFirmCheese
+  time: 30
+  complexity: 3
+  solids:
+    FoodCheeseCheeseCurds: 1
+
+- type: mealRecipe
+  id: MealOvenDonkpocketWarm
+  method: Oven
+  group: Basics
+  result: FoodDonkpocketWarm
+  time: 30
+  complexity: 3
+  solids:
+    FoodDonkpocket: 1
+
+- type: mealRecipe
+  id: MealOvenDonkpocketDankWarm
+  method: Oven
+  group: Basics
+  result: FoodDonkpocketDankWarm
+  time: 30
+  complexity: 2
+  solids:
+    FoodDonkpocketDank: 1
+
+- type: mealRecipe
+  id: MealOvenDonkpocketSpicyWarm
+  method: Oven
+  group: Basics
+  result: FoodDonkpocketSpicyWarm
+  time: 30
+  complexity: 3
+  solids:
+    FoodDonkpocketSpicy: 1
+
+- type: mealRecipe
+  id: MealOvenDonkpocketTeriyakiWarm
+  method: Oven
+  group: Basics
+  result: FoodDonkpocketTeriyakiWarm
+  time: 30
+  complexity: 3
+  solids:
+    FoodDonkpocketTeriyaki: 1
+
+- type: mealRecipe
+  id: MealOvenDonkpocketPizzaWarm
+  method: Oven
+  group: Basics
+  result: FoodDonkpocketPizzaWarm
+  time: 30
+  complexity: 3
+  solids:
+    FoodDonkpocketPizza: 1
+
+- type: mealRecipe
+  id: MealOvenDonkpocketHonkWarm
+  method: Oven
+  group: Basics
+  result: FoodDonkpocketHonkWarm
+  time: 30
+  complexity: 3
+  solids:
+    FoodDonkpocketHonk: 1
+
+- type: mealRecipe
+  id: MealOvenDonkpocketBerryWarm
+  method: Oven
+  group: Basics
+  result: FoodDonkpocketBerryWarm
+  time: 30
+  complexity: 3
+  solids:
+    FoodDonkpocketBerry: 1
+
+- type: mealRecipe
+  id: MealOvenDonkpocketWarmDeluxe
+  method: Oven
+  group: Basics
+  result: FoodDonkpocketWarmDeluxe
+  time: 30
+  complexity: 3
+  solids:
+    FoodDonkpocketDeluxe: 1
+
+- type: mealRecipe
+  id: MealOvenDonkpocketWarmDeluxeNocarb
+  method: Oven
+  group: Basics
+  result: FoodDonkpocketWarmDeluxeNocarb
+  time: 30
+  complexity: 3
+  solids:
+    FoodDonkpocketDeluxeNocarb: 1
+
+- type: mealRecipe
+  id: MealOvenDonkpocketWarmDeluxeVegan
+  method: Oven
+  group: Basics
+  result: FoodDonkpocketWarmDeluxeVegan
+  time: 30
+  complexity: 3
+  solids:
+    FoodDonkpocketDeluxeVegan: 1
+
+- type: mealRecipe
+  id: MealRollDoughFlat
+  method: Roll
+  group: Basics
+  result: FoodDoughFlat
+  time: 3
+  solids:
+    FoodDough: 1
+
+- type: mealRecipe
+  id: MealOvenPizzaCrust
+  method: Oven
+  group: Basics
+  result: FoodPizzaCrust
+  time: 38
+  complexity: 1
+  solids:
+    FoodDoughFlat: 1
+
+- type: mealRecipe
+  id: MealAssembleDoughSlice
+  method: Assemble
+  group: Basics
+  result: FoodDoughSlice
+  count: 3
+  time: 3
+  tools:
+  - Slicing
+  solids:
+    FoodDoughFlat: 1
+
+- type: mealRecipe
+  id: MealOvenBreadBun
+  method: Oven
+  group: Basics
+  result: FoodBreadBun
+  time: 22
+  complexity: 1
+  solids:
+    FoodDoughSlice: 1
+
+- type: mealRecipe
+  id: MealRollDoughPie
+  method: Roll
+  group: Basics
+  result: FoodDoughPie
+  time: 3
+  complexity: 1
+  solids:
+    FoodCakeBatter: 1
+
+- type: mealRecipe
+  id: MealAssembleDoughPastryBaseRaw
+  method: Assemble
+  group: Basics
+  result: FoodDoughPastryBaseRaw
+  count: 6
+  time: 3
+  complexity: 1
+  tools:
+  - Slicing
+  solids:
+    FoodDoughPie: 1
+
+- type: mealRecipe
+  id: MealOvenDoughPastryBase
+  method: Oven
+  group: Basics
+  result: FoodDoughPastryBase
+  time: 22
+  complexity: 2
+  solids:
+    FoodDoughPastryBaseRaw: 1
+
+- type: mealRecipe
+  id: MealOvenEggBoiled
+  method: Oven
+  group: Basics
+  result: FoodEggBoiled
+  time: 18
+  complexity: 1
+  groups:
+    Egg: 1
+
+- type: mealRecipe
+  id: MealOvenEggBoiled2
+  method: Oven
+  group: Basics
+  result: FoodEggBoiled
+  time: 18
+  complexity: 1
+  solids:
+    FoodEgg: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatSpiderlegCooked
+  method: Griddle
+  group: Basics
+  result: FoodMeatSpiderlegCooked
+  time: 55
+  complexity: 1
+  solids:
+    FoodMeatSpiderLeg: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatMeatballCooked
+  method: Griddle
+  group: Basics
+  result: FoodMeatMeatballCooked
+  time: 35
+  complexity: 1
+  solids:
+    FoodMeatMeatball: 1
+
+- type: mealRecipe
+  id: MealRollMeatPatty
+  method: Roll
+  group: Basics
+  result: FoodMeatPatty
+  time: 3
+  solids:
+    FoodMeatMeatball: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatballHuman
+  method: Griddle
+  group: Basics
+  result: FoodMeatballHuman
+  time: 35
+  complexity: 1
+  solids:
+    FoodRawMeatballHuman: 1
+
+- type: mealRecipe
+  id: MealRollRawPattyHuman
+  method: Roll
+  group: Basics
+  result: FoodRawPattyHuman
+  time: 3
+  solids:
+    FoodRawMeatballHuman: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatballCorgi
+  method: Griddle
+  group: Basics
+  result: FoodMeatballCorgi
+  time: 35
+  complexity: 1
+  solids:
+    FoodRawMeatballCorgi: 1
+
+- type: mealRecipe
+  id: MealRollRawPattyCorgi
+  method: Roll
+  group: Basics
+  result: FoodRawPattyCorgi
+  time: 3
+  solids:
+    FoodRawMeatballCorgi: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatballXeno
+  method: Griddle
+  group: Basics
+  result: FoodMeatballXeno
+  time: 35
+  complexity: 1
+  solids:
+    FoodRawMeatballXeno: 1
+
+- type: mealRecipe
+  id: MealRollRawPattyXeno
+  method: Roll
+  group: Basics
+  result: FoodRawPattyXeno
+  time: 3
+  solids:
+    FoodRawMeatballXeno: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatballBear
+  method: Griddle
+  group: Basics
+  result: FoodMeatballBear
+  time: 35
+  complexity: 1
+  solids:
+    FoodRawMeatballBear: 1
+
+- type: mealRecipe
+  id: MealRollRawPattyBear
+  method: Roll
+  group: Basics
+  result: FoodRawPattyBear
+  time: 3
+  solids:
+    FoodRawMeatballBear: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatballChicken
+  method: Griddle
+  group: Basics
+  result: FoodMeatballChicken
+  time: 35
+  complexity: 1
+  solids:
+    FoodRawMeatballChicken: 1
+
+- type: mealRecipe
+  id: MealRollRawPattyChicken
+  method: Roll
+  group: Basics
+  result: FoodRawPattyChicken
+  time: 3
+  solids:
+    FoodRawMeatballChicken: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatPattyCooked
+  method: Griddle
+  group: Basics
+  result: FoodMeatPattyCooked
+  time: 35
+  complexity: 1
+  solids:
+    FoodMeatPatty: 1
+
+- type: mealRecipe
+  id: MealGriddlePattyHuman
+  method: Griddle
+  group: Basics
+  result: FoodPattyHuman
+  time: 35
+  complexity: 1
+  solids:
+    FoodRawPattyHuman: 1
+
+- type: mealRecipe
+  id: MealGriddlePattyCorgi
+  method: Griddle
+  group: Basics
+  result: FoodPattyCorgi
+  time: 35
+  complexity: 1
+  solids:
+    FoodRawPattyCorgi: 1
+
+- type: mealRecipe
+  id: MealGriddlePattyBear
+  method: Griddle
+  group: Basics
+  result: FoodPattyBear
+  time: 35
+  complexity: 1
+  solids:
+    FoodRawPattyBear: 1
+
+- type: mealRecipe
+  id: MealGriddlePattyXeno
+  method: Griddle
+  group: Basics
+  result: FoodPattyXeno
+  time: 35
+  complexity: 1
+  solids:
+    FoodRawPattyXeno: 1
+
+- type: mealRecipe
+  id: MealGriddlePattyChicken
+  method: Griddle
+  group: Basics
+  result: FoodPattyChicken
+  time: 35
+  complexity: 1
+  solids:
+    FoodRawPattyChicken: 1
+
+- type: mealRecipe
+  id: MealGriddleSausage
+  method: Griddle
+  group: Basics
+  result: FoodSausage
+  time: 68
+  complexity: 2
+  solids:
+    FoodRawSausage: 1
+
+- type: mealRecipe
+  id: MealGriddleKhinkali
+  method: Griddle
+  group: Basics
+  result: FoodKhinkali
+  time: 55
+  complexity: 3
+  solids:
+    FoodRawkhinkali: 1
+
+- type: mealRecipe
+  id: MealOvenMeatloaf
+  method: Oven
+  group: Basics
+  result: FoodMeatloaf
+  time: 35
+  complexity: 3
+  solids:
+    FoodRawMeatloaf: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatCooked
+  method: Griddle
+  group: Basics
+  result: FoodMeatCooked
+  time: 60
+  complexity: 1
+  groups:
+    RawMeat: 1
+
+- type: mealRecipe
+  id: MealAssembleMeatCutlet
+  method: Assemble
+  group: Basics
+  result: FoodMeatCutlet
+  count: 3
+  time: 3
+  tools:
+  - Slicing
+  groups:
+    RawMeat: 1
+
+- type: mealRecipe
+  id: MealDrySosjerkyHealthy
+  method: Dry
+  group: Basics
+  result: FoodSosjerkyHealthy
+  time: 30
+  complexity: 1
+  groups:
+    RawMeat: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatCooked2
+  method: Griddle
+  group: Basics
+  result: FoodMeatCooked
+  time: 60
+  complexity: 1
+  solids:
+    FoodMeatHuman: 1
+
+- type: mealRecipe
+  id: MealDrySosjerkyHealthy2
+  method: Dry
+  group: Basics
+  result: FoodSosjerkyHealthy
+  time: 30
+  complexity: 1
+  solids:
+    FoodMeatHuman: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatLizardCooked
+  method: Griddle
+  group: Basics
+  result: FoodMeatLizardCooked
+  time: 60
+  complexity: 1
+  solids:
+    FoodMeatLizard: 1
+
+- type: mealRecipe
+  id: MealAssembleMeatCutlet2
+  method: Assemble
+  group: Basics
+  result: FoodMeatCutlet
+  count: 3
+  time: 3
+  tools:
+  - Slicing
+  solids:
+    FoodMeatLizard: 1
+
+- type: mealRecipe
+  id: MealDrySosjerkyHealthy3
+  method: Dry
+  group: Basics
+  result: FoodSosjerkyHealthy
+  time: 30
+  complexity: 1
+  solids:
+    FoodMeatLizard: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatSteakPlainSynth
+  method: Griddle
+  group: Basics
+  result: FoodMeatSteakPlainSynth
+  time: 60
+  complexity: 1
+  solids:
+    FoodMeatSynth: 1
+
+- type: mealRecipe
+  id: MealAssembleMeatCutlet3
+  method: Assemble
+  group: Basics
+  result: FoodMeatCutlet
+  count: 3
+  time: 3
+  tools:
+  - Slicing
+  solids:
+    FoodMeatSynth: 1
+
+- type: mealRecipe
+  id: MealDrySosjerkyHealthy4
+  method: Dry
+  group: Basics
+  result: FoodSosjerkyHealthy
+  time: 30
+  complexity: 1
+  solids:
+    FoodMeatSynth: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatCooked3
+  method: Griddle
+  group: Basics
+  result: FoodMeatCooked
+  time: 60
+  complexity: 1
+  solids:
+    FoodMeat: 1
+
+- type: mealRecipe
+  id: MealDrySosjerkyHealthy5
+  method: Dry
+  group: Basics
+  result: FoodSosjerkyHealthy
+  time: 30
+  complexity: 1
+  solids:
+    FoodMeat: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatCooked4
+  method: Griddle
+  group: Basics
+  result: FoodMeatCooked
+  time: 60
+  complexity: 1
+  solids:
+    FoodMeatRat: 1
+
+- type: mealRecipe
+  id: MealDrySosjerkyHealthy6
+  method: Dry
+  group: Basics
+  result: FoodSosjerkyHealthy
+  time: 30
+  complexity: 1
+  solids:
+    FoodMeatRat: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatCooked5
+  method: Griddle
+  group: Basics
+  result: FoodMeatCooked
+  time: 60
+  complexity: 1
+  solids:
+    FoodMeatCorgi: 1
+
+- type: mealRecipe
+  id: MealAssembleMeatCutlet4
+  method: Assemble
+  group: Basics
+  result: FoodMeatCutlet
+  count: 3
+  time: 3
+  tools:
+  - Slicing
+  solids:
+    FoodMeatCorgi: 1
+
+- type: mealRecipe
+  id: MealDrySosjerkyHealthy7
+  method: Dry
+  group: Basics
+  result: FoodSosjerkyHealthy
+  time: 30
+  complexity: 1
+  solids:
+    FoodMeatCorgi: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatSteakKillertomato
+  method: Griddle
+  group: Basics
+  result: FoodMeatSteakKillertomato
+  time: 78
+  complexity: 1
+  solids:
+    FoodMeatTomato: 1
+
+- type: mealRecipe
+  id: MealDrySosjerkyHealthy8
+  method: Dry
+  group: Basics
+  result: FoodSosjerkyHealthy
+  time: 30
+  complexity: 1
+  solids:
+    FoodMeatTomato: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatBearCooked
+  method: Griddle
+  group: Basics
+  result: FoodMeatBearCooked
+  time: 55
+  complexity: 1
+  solids:
+    FoodMeatBear: 1
+
+- type: mealRecipe
+  id: MealDrySosjerkyHealthy9
+  method: Dry
+  group: Basics
+  result: FoodSosjerkyHealthy
+  time: 30
+  complexity: 1
+  solids:
+    FoodMeatBear: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatSteakXeno
+  method: Griddle
+  group: Basics
+  result: FoodMeatSteakXeno
+  time: 55
+  complexity: 1
+  solids:
+    FoodMeatXeno: 1
+
+- type: mealRecipe
+  id: MealDrySosjerkyHealthy10
+  method: Dry
+  group: Basics
+  result: FoodSosjerkyHealthy
+  time: 30
+  complexity: 1
+  solids:
+    FoodMeatXeno: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatSteakSpider
+  method: Griddle
+  group: Basics
+  result: FoodMeatSteakSpider
+  time: 55
+  complexity: 1
+  solids:
+    FoodMeatSpider: 1
+
+- type: mealRecipe
+  id: MealDrySosjerkyHealthy11
+  method: Dry
+  group: Basics
+  result: FoodSosjerkyHealthy
+  time: 30
+  complexity: 1
+  solids:
+    FoodMeatSpider: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatCooked6
+  method: Griddle
+  group: Basics
+  result: FoodMeatCooked
+  time: 60
+  complexity: 1
+  solids:
+    FoodMeatGoliath: 1
+
+- type: mealRecipe
+  id: MealAssembleMeatCutlet5
+  method: Assemble
+  group: Basics
+  result: FoodMeatCutlet
+  count: 3
+  time: 3
+  tools:
+  - Slicing
+  solids:
+    FoodMeatGoliath: 1
+
+- type: mealRecipe
+  id: MealDrySosjerkyHealthy12
+  method: Dry
+  group: Basics
+  result: FoodSosjerkyHealthy
+  time: 30
+  complexity: 1
+  solids:
+    FoodMeatGoliath: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatCooked7
+  method: Griddle
+  group: Basics
+  result: FoodMeatCooked
+  time: 60
+  complexity: 1
+  solids:
+    FoodMeatWheat: 1
+
+- type: mealRecipe
+  id: MealAssembleMeatCutlet6
+  method: Assemble
+  group: Basics
+  result: FoodMeatCutlet
+  count: 3
+  time: 3
+  tools:
+  - Slicing
+  solids:
+    FoodMeatWheat: 1
+
+- type: mealRecipe
+  id: MealDrySosjerkyHealthy13
+  method: Dry
+  group: Basics
+  result: FoodSosjerkyHealthy
+  time: 30
+  complexity: 1
+  solids:
+    FoodMeatWheat: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatBaconCooked
+  method: Griddle
+  group: Basics
+  result: FoodMeatBaconCooked
+  time: 35
+  complexity: 1
+  solids:
+    FoodMeatBacon: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatGondolaCooked
+  method: Griddle
+  group: Basics
+  result: FoodMeatGondolaCooked
+  time: 60
+  complexity: 1
+  solids:
+    FoodMeatGondola: 1
+
+- type: mealRecipe
+  id: MealAssembleMeatRawcutletGondola
+  method: Assemble
+  group: Basics
+  result: FoodMeatRawcutletGondola
+  count: 3
+  time: 3
+  tools:
+  - Slicing
+  solids:
+    FoodMeatGondola: 1
+
+- type: mealRecipe
+  id: MealDrySosjerkyHealthy14
+  method: Dry
+  group: Basics
+  result: FoodSosjerkyHealthy
+  time: 30
+  complexity: 1
+  solids:
+    FoodMeatGondola: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatSteakPenguin
+  method: Griddle
+  group: Basics
+  result: FoodMeatSteakPenguin
+  time: 60
+  complexity: 1
+  solids:
+    FoodMeatPenguin: 1
+
+- type: mealRecipe
+  id: MealAssembleMeatCutlet7
+  method: Assemble
+  group: Basics
+  result: FoodMeatCutlet
+  count: 3
+  time: 3
+  tools:
+  - Slicing
+  solids:
+    FoodMeatPenguin: 1
+
+- type: mealRecipe
+  id: MealDrySosjerkyHealthy15
+  method: Dry
+  group: Basics
+  result: FoodSosjerkyHealthy
+  time: 30
+  complexity: 1
+  solids:
+    FoodMeatPenguin: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatCrabCooked
+  method: Griddle
+  group: Basics
+  result: FoodMeatCrabCooked
+  time: 60
+  complexity: 1
+  solids:
+    FoodMeatCrab: 1
+
+- type: mealRecipe
+  id: MealAssembleMeatCutlet8
+  method: Assemble
+  group: Basics
+  result: FoodMeatCutlet
+  count: 3
+  time: 3
+  tools:
+  - Slicing
+  solids:
+    FoodMeatCrab: 1
+
+- type: mealRecipe
+  id: MealDrySosjerkyHealthy16
+  method: Dry
+  group: Basics
+  result: FoodSosjerkyHealthy
+  time: 30
+  complexity: 1
+  solids:
+    FoodMeatCrab: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatChickenCooked
+  method: Griddle
+  group: Basics
+  result: FoodMeatChickenCooked
+  time: 60
+  complexity: 1
+  solids:
+    FoodMeatChicken: 1
+
+- type: mealRecipe
+  id: MealDrySosjerkyHealthy17
+  method: Dry
+  group: Basics
+  result: FoodSosjerkyHealthy
+  time: 30
+  complexity: 1
+  solids:
+    FoodMeatChicken: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatCutletCooked
+  method: Griddle
+  group: Basics
+  result: FoodMeatCutletCooked
+  time: 42
+  complexity: 1
+  groups:
+    RawCutlet: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatCutletCooked2
+  method: Griddle
+  group: Basics
+  result: FoodMeatCutletCooked
+  time: 42
+  complexity: 1
+  solids:
+    FoodMeatCutlet: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatCutletKillertomato
+  method: Griddle
+  group: Basics
+  result: FoodMeatCutletKillertomato
+  time: 42
+  complexity: 1
+  solids:
+    FoodMeatTomatoCutlet: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatBearCutletCooked
+  method: Griddle
+  group: Basics
+  result: FoodMeatBearCutletCooked
+  time: 42
+  complexity: 1
+  solids:
+    FoodMeatBearCutlet: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatXenoCutletCooked
+  method: Griddle
+  group: Basics
+  result: FoodMeatXenoCutletCooked
+  time: 42
+  complexity: 1
+  solids:
+    FoodMeatXenoCutlet: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatSpiderCutletCooked
+  method: Griddle
+  group: Basics
+  result: FoodMeatSpiderCutletCooked
+  time: 42
+  complexity: 1
+  solids:
+    FoodMeatSpiderCutlet: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatCutletGondola
+  method: Griddle
+  group: Basics
+  result: FoodMeatCutletGondola
+  time: 42
+  complexity: 1
+  solids:
+    FoodMeatRawcutletGondola: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatPenguinCutletCooked
+  method: Griddle
+  group: Basics
+  result: FoodMeatPenguinCutletCooked
+  time: 42
+  complexity: 1
+  solids:
+    FoodMeatPenguinCutlet: 1
+
+- type: mealRecipe
+  id: MealGriddleMeatChickenCutletCooked
+  method: Griddle
+  group: Basics
+  result: FoodMeatChickenCutletCooked
+  time: 42
+  complexity: 1
+  solids:
+    FoodMeatChickenCutlet: 1
+
+- type: mealRecipe
+  id: MealOvenPitaBread
+  method: Oven
+  group: Basics
+  result: FoodPitaBread
+  time: 22
+  complexity: 2
+  solids:
+    FoodRawPitaBread: 1
+
+- type: mealRecipe
+  id: MealGriddlePitaBread
+  method: Griddle
+  group: Basics
+  result: FoodPitaBread
+  time: 22
+  complexity: 2
+  solids:
+    FoodRawPitaBread: 1
+
+- type: mealRecipe
+  id: MealProcessMeatMeatball
+  method: Process
+  group: Basics
+  result: FoodMeatMeatball
+  count: 3
+  time: 4
+  groups:
+    RawMeat: 1
+
+- type: mealRecipe
+  id: MealProcessMeatMeatball2
+  method: Process
+  group: Basics
+  result: FoodMeatMeatball
+  time: 4
+  solids:
+    FoodMeatCutletCooked: 1
+
+- type: mealRecipe
+  id: MealProcessRawMeatballHuman
+  method: Process
+  group: Basics
+  result: FoodRawMeatballHuman
+  count: 3
+  time: 4
+  solids:
+    FoodMeatHuman: 1
+
+- type: mealRecipe
+  id: MealProcessRawMeatballCorgi
+  method: Process
+  group: Basics
+  result: FoodRawMeatballCorgi
+  count: 3
+  time: 4
+  solids:
+    FoodMeatCorgi: 1
+
+- type: mealRecipe
+  id: MealProcessRawMeatballXeno
+  method: Process
+  group: Basics
+  result: FoodRawMeatballXeno
+  count: 3
+  time: 4
+  solids:
+    FoodMeatXeno: 1
+
+- type: mealRecipe
+  id: MealProcessRawMeatballXeno2
+  method: Process
+  group: Basics
+  result: FoodRawMeatballXeno
+  time: 4
+  solids:
+    FoodMeatXenoCutletCooked: 1
+
+- type: mealRecipe
+  id: MealProcessRawMeatballBear
+  method: Process
+  group: Basics
+  result: FoodRawMeatballBear
+  count: 3
+  time: 4
+  solids:
+    FoodMeatBear: 1
+
+- type: mealRecipe
+  id: MealProcessRawMeatballBear2
+  method: Process
+  group: Basics
+  result: FoodRawMeatballBear
+  time: 4
+  solids:
+    FoodMeatBearCutletCooked: 1
+
+- type: mealRecipe
+  id: MealProcessRawMeatballChicken
+  method: Process
+  group: Basics
+  result: FoodRawMeatballChicken
+  count: 3
+  time: 4
+  solids:
+    FoodMeatChicken: 1
+
+- type: mealRecipe
+  id: MealProcessRawMeatballChicken2
+  method: Process
+  group: Basics
+  result: FoodRawMeatballChicken
+  time: 4
+  solids:
+    FoodMeatChickenCutletCooked: 1
+
+- type: mealRecipe
+  id: MealProcessMeatBacon
+  method: Process
+  group: Basics
+  result: FoodMeatBacon
+  time: 4
+  complexity: 1
+  groups:
+    RawCutlet: 1
+
+- type: mealRecipe
+  id: MealProcessTempeh
+  method: Process
+  group: Basics
+  result: FoodTempeh
+  count: 2
+  time: 4
+  complexity: 2
+  solids:
+    FoodTempehstarter: 1
+
+- type: mealRecipe
+  id: MealProcessTatortot
+  method: Process
+  group: Basics
+  result: FoodTatortot
+  time: 4
+  complexity: 1
+  groups:
+    Potato: 1
+
+- type: mealRecipe
+  id: MealProcessMealFriesCarrot
+  method: Process
+  group: Basics
+  result: FoodMealFriesCarrot
+  time: 4
+  complexity: 1
+  solids:
+    FoodCarrot: 1
+
+- type: mealRecipe
+  id: MealProcessSoydope
+  method: Process
+  group: Basics
+  result: FoodSoydope
+  time: 4
+  complexity: 1
+  solids:
+    FoodSoybeans: 1
+
+- type: mealRecipe
+  id: MealProcessSpaghettiRaw
+  method: Process
+  group: Basics
+  result: FoodSpaghettiRaw
+  time: 4
+  complexity: 1
+  solids:
+    FoodDoughSlice: 1
+
+- type: mealRecipe
+  id: MealProcessTortilla
+  method: Process
+  group: Basics
+  result: FoodTortilla
+  time: 4
+  complexity: 1
+  solids:
+    FoodCorn: 1
+
+- type: mealRecipe
+  id: MealProcessSnackBoritos
+  method: Process
+  group: Basics
+  result: FoodSnackBoritos
+  time: 4
+  solids:
+    FoodTortilla: 1
+
+- type: mealRecipe
+  id: MealProcessRoastparsnip
+  method: Process
+  group: Basics
+  result: FoodRoastparsnip
+  time: 4
+  complexity: 1
+  solids:
+    FoodParsnip: 1
+
+- type: mealRecipe
+  id: MealProcessCannedSquidInk
+  method: Process
+  group: Basics
+  result: FoodCannedSquidInk
+  time: 4
+  solids:
+    FoodInkSac: 1
+
+- type: mealRecipe
+  id: MealAssembleApple
+  method: Assemble
+  group: Basics
+  result: FoodApple
+  time: 3
+  tools:
+  - Slicing
+  groups:
+    Apple: 1
+
+- type: mealRecipe
+  id: MealGriddleMealFriedegg
+  method: Griddle
+  group: Basics
+  result: FoodMealFriedegg
+  time: 20
+  complexity: 1
+  groups:
+    Egg: 1
+
+- type: mealRecipe
+  id: MealOvenRoastedBellPepper
+  method: Oven
+  group: Basics
+  result: FoodRoastedBellPepper
+  time: 30
+  complexity: 1
+  solids:
+    FoodBellPepper: 1
+
+- type: mealRecipe
+  id: MealOvenMealPotatoYaki
+  method: Oven
+  group: Basics
+  result: FoodMealPotatoYaki
+  time: 30
+  complexity: 1
+  solids:
+    FoodSweetPotato: 1
+
+- type: mealRecipe
+  id: MealOvenBakedPotato
+  method: Oven
+  group: Basics
+  result: FoodBakedPotato
+  time: 30
+  complexity: 1
+  groups:
+    Potato: 1
+
+- type: mealRecipe
+  id: MealDryNoRaisinHealthy
+  method: Dry
+  group: Basics
+  result: FoodNoRaisinHealthy
+  time: 30
+  complexity: 1
+  solids:
+    FoodGrape: 1
+
+- type: mealRecipe
+  id: MealAssemblePickle
+  method: Assemble
+  group: Basics
+  result: FoodPickle
+  time: 3
+  solids:
+    FoodCucumber: 1
+  reagents:
+    Vinegar: 5

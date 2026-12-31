@@ -57,6 +57,9 @@ public enum NanoChatUiMessageType : byte
     DeleteChat,
     ToggleMute,
     ToggleListNumber,
+    GoobSendMoney, // Goob
+    GoobAcceptMoney, // Goob
+    GoobDeclineMoney, // Goob
 }
 
 // putting this here because i can

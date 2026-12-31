@@ -54,7 +54,7 @@ namespace Content.Server.NPC.Systems;
 /// <summary>
 /// Handles utility queries for NPCs.
 /// </summary>
-public sealed class NPCUtilitySystem : EntitySystem
+public sealed partial class NPCUtilitySystem : EntitySystem // Goob
 {
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly ContainerSystem _container = default!;
@@ -448,7 +448,7 @@ public sealed class NPCUtilitySystem : EntitySystem
                 return temperature.CurrentTemperature <= con.MinTemp ? 1f : 0f;
             }
             default:
-                throw new NotImplementedException();
+                return GetExternalScore(blackboard, owner, targetUid, consideration); // Goob
         }
     }
 

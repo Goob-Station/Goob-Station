@@ -1,0 +1,129 @@
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: BasePaintSign
+  components:
+  - type: Item
+    size: Large
+  - type: ActivatableUI
+    key: enum.PaintUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.PaintUiKey.Key:
+        type: PaintBoundUserInterface
+  - type: StaticPrice
+    price: 10
+
+- type: entity
+  parent: BasePaintSign
+  id: PicketSign
+  name: picket sign
+  description: A blank sign on a stick, for when management won't listen.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Fun/picket_sign.rsi
+    layers:
+    - state: icon
+    - map: [ "paint" ]
+      scale: 0.25, 0.25
+      offset: 0.078125, 0.140625
+      rotation: -26.25
+    - state: frame
+  - type: Item
+    sprite: _Goobstation/Objects/Fun/picket_sign.rsi
+    inhandVisuals:
+      left:
+      - state: inhand-left
+      - sprite: _Goobstation/Objects/Fun/picket_sign_paint.rsi
+        state: inhand-left
+        map: [ "paint-inhand-left" ]
+        shader: PaintInhand
+      right:
+      - state: inhand-right
+      - sprite: _Goobstation/Objects/Fun/picket_sign_paint.rsi
+        state: inhand-right
+        map: [ "paint-inhand-right" ]
+        shader: PaintInhand
+  - type: PaintSurface
+    size: 74, 56
+    background: "#cbcdd1"
+    finishedName: paint-finished-picket-sign
+  - type: PaintInhandVisuals
+    layers:
+    - paint-inhand-left
+    - paint-inhand-right
+  - type: Construction
+    graph: PicketSignGraph
+    node: sign
+
+- type: entity
+  parent: [ BaseDeployFoldable, BasePaintSign ]
+  id: SandwichBoard
+  name: sandwich board
+  description: A folding wooden sign for advertising whatever you're selling.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Fun/sandwich_board.rsi
+    noRot: true
+    layers:
+    - state: unfolded
+      map: [ "unfoldedLayer" ]
+    - map: [ "paint" ]
+      scale: 0.25, 0.25
+      offset: 0, -0.046875
+    - state: folded
+      map: [ "foldedLayer" ]
+      visible: false
+  - type: Item
+    sprite: _Goobstation/Objects/Fun/sandwich_board.rsi
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.FoldedVisuals.State:
+        foldedLayer:
+          True: {visible: true}
+          False: {visible: false}
+        unfoldedLayer:
+          True: {visible: false}
+          False: {visible: true}
+        paint:
+          True: {visible: false}
+          False: {visible: true}
+  - type: PaintSurface
+    size: 56, 60
+    background: "#313532"
+    finishedName: paint-finished-sandwich-board
+  - type: StaticPrice
+    price: 20
+  - type: Anchorable
+  - type: FoldableAnchor
+  - type: Construction
+    graph: SandwichBoardGraph
+    node: board
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: SandwichBoard
+  id: SandwichBoardFolded
+  suffix: Folded
+  components:
+  - type: Foldable
+    folded: true

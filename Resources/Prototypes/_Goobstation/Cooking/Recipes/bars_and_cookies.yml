@@ -1,0 +1,93 @@
+- type: mealRecipe
+  id: MealAssembleBakedCookieSugar
+  method: Assemble
+  group: BarsAndCookies
+  result: FoodBakedCookieSugar
+  time: 3
+  complexity: 2
+  solids:
+    FoodDoughPastryBase: 1
+  reagents:
+    Sugar: 5
+
+- type: mealRecipe
+  id: MealAssembleBakedCookieOatmeal
+  method: Assemble
+  group: BarsAndCookies
+  result: FoodBakedCookieOatmeal
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 1
+    OatBushel: 1
+
+- type: mealRecipe
+  id: MealAssembleBakedCookieRaisin
+  method: Assemble
+  group: BarsAndCookies
+  result: FoodBakedCookieRaisin
+  time: 3
+  complexity: 3
+  solids:
+    FoodSnackRaisins: 1
+    FoodDoughPastryBase: 1
+    OatBushel: 1
+
+- type: mealRecipe
+  id: MealAssembleCookiePeanutButter
+  method: Assemble
+  group: BarsAndCookies
+  result: FoodCookiePeanutButter
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 1
+  reagents:
+    PeanutButter: 5
+
+- type: mealRecipe
+  id: MealAssembleCookieChocolateChipCookie
+  method: Assemble
+  group: BarsAndCookies
+  result: FoodCookieChocolateChipCookie
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 1
+    FoodSnackChocolate: 1
+
+- type: mealRecipe
+  id: MealAssembleCookieSnickerdoodle
+  method: Assemble
+  group: BarsAndCookies
+  result: FoodCookieSnickerdoodle
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 1
+  reagents:
+    Vanilla: 5
+
+- type: mealRecipe
+  id: MealAssembleCookieThumbprintCookie
+  method: Assemble
+  group: BarsAndCookies
+  result: FoodCookieThumbprintCookie
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 1
+  reagents:
+    CherryJelly: 5
+
+- type: mealRecipe
+  id: MealAssembleCookieMacaron
+  method: Assemble
+  group: BarsAndCookies
+  result: FoodCookieMacaron
+  time: 3
+  complexity: 3
+  reagents:
+    Egg: 2
+    Cream: 5
+    Flour: 5

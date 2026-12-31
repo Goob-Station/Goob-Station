@@ -1,0 +1,4 @@
+- files: ["shower_start.ogg", "shower_mid1.ogg", "shower_mid2.ogg", "shower_mid3.ogg", "shower_end.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation"
+  source: "https://github.com/tgstation/tgstation/tree/master/sound/machines/shower"

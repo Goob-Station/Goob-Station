@@ -460,6 +460,9 @@ public sealed partial class GoobCVars
     public static readonly CVarDef<float> BarksVolume =
         CVarDef.Create("voice.barks_volume", 1f, CVar.CLIENTONLY | CVar.ARCHIVE);
 
+    public static readonly CVarDef<float> EventMusicVolume =
+        CVarDef.Create("audio.event_music_volume", 1f, CVar.CLIENTONLY | CVar.ARCHIVE);
+
     #endregion
 
     #region Voicechat
@@ -813,6 +816,19 @@ public sealed partial class GoobCVars
     /// </summary>
     public static readonly CVarDef<float> GunLagCompRange =
         CVarDef.Create("gun.lag_comp_range", 0.6f, CVar.SERVER | CVar.SERVERONLY);
+
+    #endregion
+
+    #region Instruments
+
+    public static readonly CVarDef<int> MidiPlaybackRateLimitCount =
+        CVarDef.Create("midi.playback_rate_limit_count", 5, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> MidiPlaybackRateLimitPeriod =
+        CVarDef.Create("midi.playback_rate_limit_period", 15f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> MidiPlaybackRateLimitAnnounceAdminsDelay =
+        CVarDef.Create("midi.playback_rate_limit_announce_admins_delay", 60, CVar.SERVERONLY);
 
     #endregion
 }

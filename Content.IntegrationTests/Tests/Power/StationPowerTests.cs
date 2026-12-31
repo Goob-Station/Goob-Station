@@ -36,6 +36,7 @@ public sealed class StationPowerTests
         "Submarine",
         "Plasma",
         "Relic",
+		"Shoukou",
         "Snowball",
         "Exo",
     ];

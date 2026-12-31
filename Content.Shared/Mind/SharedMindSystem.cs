@@ -733,8 +733,7 @@ public abstract partial class SharedMindSystem : EntitySystem
         // Otherwise, we give them the fallback language
 
         // I'm assuming here that if they have languagespeaker, we don't need to do everything else.
-        if (TryComp<LanguageSpeakerComponent>(uid, out var languageSpeaker) &&
-            languageSpeaker.SpokenLanguages.Count > 1)
+        if (HasComp<LanguageSpeakerComponent>(uid)) // Goob
             return;
 
         var newSpeaker = EnsureComp<LanguageSpeakerComponent>(uid);

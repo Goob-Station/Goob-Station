@@ -1,0 +1,11 @@
+<economy:PayrollEmployeeRow xmlns="https://spacestation14.io"
+                            xmlns:economy="clr-namespace:Content.Goobstation.Client.Economy"
+                            HorizontalExpand="True">
+    <Button Name="SelectButton" ToggleMode="True" StyleClasses="OpenBoth" HorizontalExpand="True" VerticalExpand="True"/>
+    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="6 2">
+        <Label Name="NameLabel" HorizontalExpand="True" ClipText="True"/>
+        <Label Name="JobLabel" MinWidth="160" MaxWidth="160" ClipText="True" StyleClasses="LabelSubText"/>
+        <Label Name="MultiplierLabel" MinWidth="50" Align="Right"/>
+        <Label Name="PayLabel" MinWidth="90" Align="Right"/>
+    </BoxContainer>
+</economy:PayrollEmployeeRow>

@@ -1,0 +1,52 @@
+- type: entity
+  id: SpawnerChristmasPresent100
+  parent: MarkerBase
+  name: Christmas Present Spawner
+  suffix: 100% insane
+  components:
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: Objects/Decoration/present.rsi
+        state: present
+  - type: RandomSpawner
+    offset: 0.0
+    prototypes:
+    - PresentRandom
+    - PresentRandomCash
+    - PresentRandomCoal
+    rarePrototypes:
+    - PresentRandomInsane
+    rareChance: 1.00
+
+- type: entity
+  id: SpawnerChristmasPresent50
+  parent: SpawnerChristmasPresent100
+  suffix: 50% insane
+  components:
+  - type: RandomSpawner
+    rareChance: 0.50
+
+- type: entity
+  id: SpawnerChristmasPresent33
+  parent: SpawnerChristmasPresent100
+  suffix: 33% insane
+  components:
+  - type: RandomSpawner
+    rareChance: 0.33
+
+- type: entity
+  id: SpawnerChristmasPresent20
+  parent: SpawnerChristmasPresent100
+  suffix: 20% insane
+  components:
+  - type: RandomSpawner
+    rareChance: 0.20
+
+- type: entity
+  id: SpawnerChristmasPresent10
+  parent: SpawnerChristmasPresent100
+  suffix: 10% insane
+  components:
+  - type: RandomSpawner
+    rareChance: 0.10

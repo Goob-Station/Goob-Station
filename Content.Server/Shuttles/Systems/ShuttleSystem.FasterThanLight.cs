@@ -273,6 +273,12 @@ public sealed partial class ShuttleSystem
         string? priorityTag = null,
         FTLDriveComponent? ftlDrive = null) // Frontier edit
     {
+        if (!coordinates.IsValid(EntityManager) || !double.IsFinite(angle.Theta))
+        {
+            Log.Error($"Found invalid FTL destination with coordinates {coordinates} and angle {angle} for shuttle {ToPrettyString(shuttleUid)}");
+            return;
+        }
+
         if (!Resolve(shuttleUid, ref ftlDrive)) // Frontier edit
             return;
 

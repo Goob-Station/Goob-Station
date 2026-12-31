@@ -37,6 +37,10 @@
   components:
   - type: Item
     size: Huge
+  - type: StainCover # Goob
+    slots: # Goob
+    - jumpsuit # Goob
+    - shoes # Goob
   - type: Clothing
     slots:
     - outerClothing

@@ -498,21 +498,25 @@
   parent: ChemicalMedipen
   id: RomerolMedipen
   name: romerol auto-injector
+  suffix: Debug
   description: A non-refillable medipen containing multiple doses of "Braaaains".
   components:
   - type: Sprite
-    sprite: Objects/Specific/Medical/medipen.rsi
+    sprite: _Goobstation/Objects/Specific/Medical/medipen.rsi
     layers:
-    - state: medipen
-      map: [ "enum.SolutionContainerLayers.Fill" ]
+    - state: ambuzolpluspen
+      map: ["enum.SolutionContainerLayers.Fill"]
   - type: SolutionContainerVisuals
-    maxFillLevels: 1
+    maxFillLevels: 65
     changeColor: false
-    emptySpriteName: medipen_empty
+    emptySpriteName: ambuzolpen_empty
+  - type: Injector
+    currentTransferAmount: 5
   - type: SolutionContainerManager
     solutions:
       pen:
-        maxVol: 5
+        maxVol: 325
         reagents:
         - ReagentId: Romerol
-          Quantity: 5
+          Quantity: 325
+  - type: IllegalItem

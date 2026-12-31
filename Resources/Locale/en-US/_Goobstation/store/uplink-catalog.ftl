@@ -315,6 +315,9 @@ uplink-belt-rig-desc = A specialised belt rig to hold so many grenades that your
 uplink-guerrilla-gloves-name = Guerrilla Gloves
 uplink-guerrilla-gloves-desc = A special shock resistant pair of gloves that make you hard grab by default, reduce your slowdown when actively grabbing and make it harder for victims to escape your grabs.
 
+uplink-voice-mask-name = Voice Mask
+uplink-voice-mask-desc = A gas mask that lets you adjust your voice to whoever you can think of. Also utilizes cutting-edge chameleon technology.
+
 # Deception
 
 uplink-clothing-explosive-gloves-name = Explosive Insulated Gloves

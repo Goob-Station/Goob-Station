@@ -1,7 +1,25 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
 # I couldn't figure out how randomsprite works so this mess was created!!!
 # Also pointlight masks were probably created by yakub or some shit to fuck with people holy god
 # Pointlight masks were coded in hell and sent up to us ong
+
+- type: entity
+  id: SpawnerChristmasLightsRandom
+  parent: MarkerBase
+  name: Christmas Lights Spawner
+  suffix: Random
+  components:
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: _Goobstation/Objects/Specific/Christmas/lights.rsi
+        state: base1
+  - type: RandomSpawner
+    offset: 0.0
+    prototypes:
+    - SpawnerChristmasLightsWhite
+    - SpawnerChristmasLightsRed
+    - SpawnerChristmasLightsBlue
+
 - type: entity
   id: SpawnerChristmasLightsWhite
   name: Christmas Lights Spawner

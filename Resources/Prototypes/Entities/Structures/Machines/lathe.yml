@@ -75,6 +75,11 @@
   # Goobstation
   - type: SpamEmitSoundRequirePower
   - type: OreSiloClient
+  - type: ApcPowerReceiver
+    powerLoad: 150
+  - type: PowerState
+    idlePowerDraw: 150
+    workingPowerDraw: 1000
 
 # a lathe that can be sped up with space lube / slowed down with glue
 - type: entity
@@ -238,7 +243,7 @@
     #- ChemistryStatic
     #- SurgeryStatic
     dynamicPacks:
-    - AdvancedTools
+    #- AdvancedTools - Goobstation - Moved to Sci/engifab
     #- ScienceEquipment - Goobstation - Moved to Scifab
     #- ScienceExplosives - Goobstation - Moved to Scifab
     - ScienceClothing

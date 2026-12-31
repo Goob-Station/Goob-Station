@@ -1,0 +1,195 @@
+- type: entity
+  id: WashingMachine
+  parent: BaseMachinePowered
+  name: washing machine
+  description: Gets the blood out. Mostly.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Structures/Machines/washing_machine.rsi
+    noRot: true
+    layers:
+    - state: wm_0_0
+      map: ["enum.WashingMachineVisualLayers.Base"]
+  - type: Appearance
+  - type: WashingMachine
+  - type: Construction
+    graph: WashingMachineGraph
+    node: washingMachine
+    containers:
+    - entity_storage
+  - type: EntityStorage
+    capacity: 12
+    openSound:
+      path: /Audio/_Goobstation/Machines/WashingMachine/washer_open.ogg
+    closeSound:
+      path: /Audio/_Goobstation/Machines/WashingMachine/washer_close.ogg
+  - type: ContainerContainer
+    containers:
+      entity_storage: !type:Container
+  - type: ApcPowerReceiver
+    powerLoad: 400
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.35,-0.4,0.35,0.45"
+        density: 300
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+
+- type: entity
+  id: Shower
+  parent: BaseStructure
+  name: shower
+  description: Hot water, cold water, and whatever was on you before.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _Goobstation/Structures/Furniture/shower.rsi
+    drawdepth: OverMobs
+    state: shower
+  - type: Shower
+  - type: Construction
+    graph: ShowerGraph
+    node: shower
+  - type: AmbientSound
+    enabled: false
+    volume: -4
+    range: 6
+    sound:
+      path: /Audio/_Goobstation/Machines/Shower/shower_mid1.ogg
+  - type: Anchorable
+  - type: Rotatable
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: particleEffect
+  id: ShowerDroplets
+  renderLayer: 4
+  sprite:
+    sprite: _Goobstation/Effects/splatter_particles.rsi
+    state: droplet_small
+  shader: WetParticle
+  randomFrame: true
+  startColor: "#C9EBFFDD"
+  endColor: "#C9EBFFDD"
+  lifetime: 1
+  lifetimeVariance: 0
+  speed: 0
+  speedVariance: 0
+  particleSize: 1
+  stretchFactor: 0.12
+  emissionRate: 22
+  maxCount: 30
+  spreadAngle: 24
+  heightGravity: 9
+  startHeight: 0.72
+  startHeightVariance: 0.03
+  heightSpeed: -0.4
+  heightSpeedVariance: 0.2
+  killOnLand: true
+  subEmitterOnLand: ShowerSplash
+  shape:
+    type: Box
+    boxExtents: 0.07,0.04
+
+- type: particleEffect
+  parent: ShowerDroplets
+  id: ShowerDropletsLow
+  emissionRate: 16
+  maxCount: 16
+  startHeight: 0.16
+  heightSpeed: -0.2
+  shape:
+    type: Box
+    boxExtents: 0.1,0.03
+
+- type: particleEffect
+  id: ShowerSplash
+  renderLayer: 3
+  sprite:
+    sprite: _Goobstation/Effects/splatter_particles.rsi
+    state: droplet_small
+  shader: WetParticle
+  randomFrame: true
+  startColor: "#DDF3FFCC"
+  endColor: "#DDF3FF00"
+  lifetime: 0.18
+  lifetimeVariance: 0.05
+  speed: 0.7
+  speedVariance: 0.3
+  drag: 4
+  particleSize: 1
+  emissionRate: 0
+  maxCount: 2
+  burst: true
+  spreadAngle: 360
+  heightGravity: 9
+  heightSpeed: 0.6
+  heightSpeedVariance: 0.2
+  killOnLand: true
+
+- type: particleEffect
+  id: ShowerSteam
+  renderLayer: 6
+  sprite:
+    sprite: _Goobstation/Effects/splatter_particles.rsi
+    state: steam
+  startColor: "#EEF6FFFF"
+  endColor: "#EEF6FFFF"
+  alphaOverLifetime:
+  - time: 0.0
+    value: 0.0
+  - time: 0.2
+    value: 0.3
+  - time: 1.0
+    value: 0.0
+  sizeOverLifetime:
+  - time: 0.0
+    value: 1.0
+  - time: 1.0
+    value: 3.2
+  lifetime: 2.2
+  lifetimeVariance: 0.5
+  speed: 0.22
+  speedVariance: 0.08
+  drag: 0.4
+  noiseStrength: 0.18
+  noiseFrequency: 0.6
+  particleSize: 1.2
+  emissionRate: 5
+  maxCount: 14
+  spreadAngle: 80
+  startRotationVariance: 180
+  rotationSpeedVariance: 20
+  shape:
+    type: CircleFill
+    radius: 0.25

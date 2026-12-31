@@ -77,12 +77,12 @@
         - id: Drill
         - id: SawElectric # Shitmed Change
         - id: Hemostat
-        - id: ClothingMaskSterile
         # Shitmed Change
         - id: BoneGel
         - id: MedicalStitches
         - id: BoxLatexGloves
         - id: BoxSterileMask
+        - id: MegaSprayBottleSterilizine # Goobstation
         - id: NitrousOxideTankFilled # Goobstation
         - id: ClothingMaskBreath # Goobstation
 
@@ -102,8 +102,7 @@
         - id: ClothingHeadHatSurgcapBlue
         - id: ClothingHeadHatSurgcapPurple
         - id: ClothingHeadHatSurgcapGreen
-        - id: ClothingMaskSterile
-          amount: 3
+        - id: BoxSterileMask # Goobstation
 
 - type: entity
   parent: CrateMedical
@@ -196,5 +195,4 @@
         - !type:NestedSelector
           tableId: FillBiohazardGearVirology
           rolls: 2
-        - id: ClothingMaskSterile
-          amount: 2
+        - id: BoxSterileMask # Goobstation

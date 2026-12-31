@@ -1,0 +1,14 @@
+alerts-surrendering-name = Surrendering
+alerts-surrendering-desc = Your hands are up.
+alerts-duo-emote-offering-name = Offering
+alerts-duo-emote-offering-desc = You're waiting for someone to respond.
+alerts-duo-emote-offer-desc = Someone is waiting on you.
+alerts-duo-emote-high-five-name = High-five offered
+alerts-duo-emote-handshake-name = Handshake offered
+alerts-duo-emote-fist-bump-name = Fist bump offered
+alerts-duo-emote-hug-name = Hug offered
+alerts-duo-emote-piggyback-name = Piggyback ride
+alerts-duo-emote-rps-name = Rock paper scissors
+alerts-duo-emote-rps-desc = You've been challenged.
+alerts-duo-emote-offer-item-name = Item offered
+alerts-duo-emote-offer-item-desc = Someone is holding something out to you.

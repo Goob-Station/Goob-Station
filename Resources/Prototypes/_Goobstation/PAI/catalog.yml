@@ -1,0 +1,51 @@
+- type: listing
+  id: PaiCrewManifest
+  name: pai-manifest-name
+  description: pai-manifest-desc
+  productAction: ActionPaiCrewManifest
+  cost:
+    SiliconMemory: 5
+  categories:
+  - PAIAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: PaiNewsReader
+  name: pai-news-name
+  description: pai-news-desc
+  productAction: ActionPaiNewsReader
+  cost:
+    SiliconMemory: 5
+  categories:
+  - PAIAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: PaiHostScan
+  name: pai-host-scan-name
+  description: pai-host-scan-desc
+  productAction: ActionPaiHostScan
+  cost:
+    SiliconMemory: 10
+  categories:
+  - PAIAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: PaiLight
+  name: pai-light-name
+  description: pai-light-desc
+  productAction: ActionPaiToggleLight
+  cost:
+    SiliconMemory: 5
+  categories:
+  - PAIAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1

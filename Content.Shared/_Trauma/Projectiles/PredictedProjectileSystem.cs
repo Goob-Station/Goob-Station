@@ -204,6 +204,9 @@ public sealed class PredictedProjectileSystem : EntitySystem
             component.ProjectileSpent = true;
         }
 
+        if (component.Penetrate) // Goob
+            component.ProjectileSpent = false;
+
         // Trauma - don't hit the same thing twice if it keeps going, e.g. from lag compensation then actually colliding
         if (!component.ProjectileSpent && !component.IgnoredEntities.Contains(target))
         {

@@ -197,6 +197,11 @@ ghost-role-information-clown-goblin-description = A terrible creature, born out 
 
 ghost-role-information-santa-name = Santa Claus
 ghost-role-information-santa-description = Spread christmas cheer around the station!
+ghost-role-information-santa-rules = You are [bold]{role-subtype-santa-christmas-alignment-colored}[/bold]. You should generally not seek to harm the station and its spirit.
+                                             You should not use any of your abilities in a selfish manner.
+                                             You don't remember any of your previous life, and you don't remember anything you learned as a ghost.
+                                             You are allowed to remember knowledge about the game in general, such as how to cook, how to use objects, etc.
+                                             You are absolutely [color=red]NOT[/color] allowed to remember, say, the name, appearance, etc. of your previous character.
 
 ghost-role-information-slasher-token = The Slasher (Token)
 

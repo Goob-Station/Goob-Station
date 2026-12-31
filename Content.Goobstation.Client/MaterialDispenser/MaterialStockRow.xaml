@@ -1,0 +1,9 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              Orientation="Horizontal"
+              HorizontalExpand="True"
+              Margin="0 1">
+    <EntityPrototypeView Name="Icon" MinSize="32 32" Margin="0 0 6 0"/>
+    <Label Name="NameLabel" HorizontalExpand="True" ClipText="True" VerticalAlignment="Center"/>
+    <Label Name="StockLabel" MinWidth="80" VerticalAlignment="Center" StyleClasses="LabelSubText"/>
+    <BoxContainer Name="Controls" Orientation="Horizontal" VerticalAlignment="Center"/>
+</BoxContainer>

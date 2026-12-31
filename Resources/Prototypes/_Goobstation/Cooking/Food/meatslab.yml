@@ -1,0 +1,208 @@
+- type: entity
+  parent: FoodMeatBase
+  id: FoodMeatCutletGondola
+  name: gondola cutlet
+  description: A cooked meat cutlet.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: cutlet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - tranquility
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodMeatCutletKillertomato
+  name: killer tomato cutlet
+  description: A cooked meat cutlet.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: cutlet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - tomato
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodMeatRawcutletGondola
+  name: raw gondola cutlet
+  description: A raw meat cutlet.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: rawcutlet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - tranquility
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodMeatSteakKillertomato
+  name: killer tomato steak
+  description: A piece of hot spicy meat.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: meatsteak
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Fat
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - tomato
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodMeatSteakPenguin
+  name: penguin steak
+  description: A piece of hot spicy meat.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: birdsteak
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Fat
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - beef
+    - codfish
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodMeatSteakPlainSynth
+  name: synthsteak
+  description: "A synthetic meat steak. It doesn't look quite right, now does it?"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: meatsteak_old
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Fat
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - cryoxandone
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodMeatSteakSpider
+  name: spider steak
+  description: A piece of hot spicy meat.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: meatsteak
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Fat
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - cobwebs
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodMeatBase
+  id: FoodMeatSteakXeno
+  name: xeno steak
+  description: A piece of hot spicy meat.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: meatsteak
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Fat
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - acid
+  - type: Item
+    size: Small

@@ -32,3 +32,16 @@
     contents:
       - id: ClothingOuterHardsuitCombatRiot
         amount: 1
+
+- type: entity
+  id: CrateArmoryCombatShotgunAntelope
+  parent: [ CrateWeaponSecure, BaseSecurityContraband ]
+  name: Antelope crate
+  description: Contains two Antelope magfed Shotguns and 4 Shotgun magazines. Requires Armory access to open.
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponShotgunAntelope
+      amount: 2
+    - id: MagazineShotgun
+      amount: 4

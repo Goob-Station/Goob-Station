@@ -129,6 +129,13 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
             case NanoChatUiMessageType.ToggleListNumber:
                 HandleToggleListNumber(card);
                 break;
+            case NanoChatUiMessageType.GoobSendMoney: // Goob
+                GoobHandleSendMoney(ent, card, msg);
+                break;
+            case NanoChatUiMessageType.GoobAcceptMoney: // Goob
+            case NanoChatUiMessageType.GoobDeclineMoney:
+                GoobHandleResolveMoney(card, msg);
+                break;
         }
 
         UpdateUI(ent, GetEntity(args.LoaderUid));

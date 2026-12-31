@@ -664,6 +664,15 @@
     - CorgiWearable
     - Hardsuit
     - WhitelistChameleon
+  # Goobstation; come on why the fuck was the cmo in hardsuit with internals on subject to infection
+  - type: DiseaseProtection
+    # full prot
+    incoming:
+      powerModifiers:
+        Blood: -1 # immune to plague mice
+      chanceMultipliers:
+        Blood: 0.5
+
 
 #Research Director's Hardsuit
 - type: entity
@@ -1242,6 +1251,15 @@
       head: ClothingHeadHelmetHardsuitERTEngineer
   - type: FireProtection
     reduction: 0.8
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.55
+        Heat: 0.2
+        Radiation: 0.0 # Goobstation
+        Caustic: 0.2
 
 #ERT Medic Hardsuit
 - type: entity

@@ -7,3 +7,8 @@ health-analyzer-window-immunity-progress-text = Immunity Progress: {NATURALFIXED
 health-analyzer-window-entity-damage-vital-text = Total Vital Damage:
 
 health-analyzer-speaker-message = Patient damage: {$damage}, Blood level: {$bloodLevel} %
+condition-body-infection-local = • {$entity}'s {$part} has a [color=yellow]localised infection[/color].
+condition-body-infection-spreading = • {$entity}'s {$part} has a [color=orange]spreading infection[/color].
+condition-body-infection-septic = • {$entity}'s {$part} is [color=red]septic[/color].
+condition-body-infection-necrotic = • {$entity}'s {$part} is [color=red]necrotic[/color]. It must be debrided.
+condition-body-surgical-prep = • {$entity} is [color=lightblue]prepped for surgery[/color] ({$time} left).

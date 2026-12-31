@@ -1,0 +1,36 @@
+- type: reagent
+  id: SoupTomato
+  name: reagent-name-soup-tomato
+  group: Foods
+  desc: reagent-desc-soup-tomato
+  physicalDesc: reagent-physical-desc-thick
+  flavor: tomato
+  color: "#C9352A"
+  metamorphicSprite:
+    sprite: _Goobstation/Objects/Consumable/Food/soupsalad.rsi
+    state: tomatosoup
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.5
+      - !type:AdjustReagent
+        reagent: Vitamin
+        amount: 0.1
+
+- type: reagent
+  id: Love
+  name: reagent-name-love
+  group: Foods
+  desc: reagent-desc-love
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: love
+  color: "#FF8FB8"
+  metabolisms:
+    Food:
+      effects:
+      - !type:PopupMessage
+        type: Local
+        visualType: Small
+        messages: [ "reagent-love-effect-1", "reagent-love-effect-2" ]
+        probability: 0.1

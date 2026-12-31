@@ -4,6 +4,7 @@
   id: SecTechInventory
   startingInventory:
     SecurityWhistle: 5
+    SecurityTicketPrinter: 4 # Goobstation
     Handcuffs: 8
     GrenadeFlashBang: 4
     TearGasGrenade: 4

@@ -4,7 +4,7 @@ const axios = require("axios");
 
 if (process.env.GITHUB_TOKEN) axios.defaults.headers.common["Authorization"] = `Bearer ${process.env.GITHUB_TOKEN}`;
 
-const START_DATE = process.env.START_DATE || "2026-03-05T03:34:31Z";
+const START_DATE = process.env.START_DATE || "2026-12-02T01:17:10Z";
 
 const HeaderRegex = /^\s*(?::cl:|🆑) *([a-z0-9_\- ,]+)?\s+/im;
 const EntryRegex = /^ *[*-]? *(add|remove|tweak|fix): *([^\n\r]+)\r?$/img;

@@ -1,0 +1,1489 @@
+- type: flavor
+  id: abadjoke
+  flavorType: Complex
+  description: flavor-complex-abadjoke
+
+- type: flavor
+  id: acyberworld
+  flavorType: Complex
+  description: flavor-complex-acyberworld
+
+- type: flavor
+  id: agedcheese
+  flavorType: Complex
+  description: flavor-complex-agedcheese
+
+- type: flavor
+  id: ambrosiavulgaris
+  flavorType: Complex
+  description: flavor-complex-ambrosiavulgaris
+
+- type: flavor
+  id: amouthfulofpoolwater
+  flavorType: Complex
+  description: flavor-complex-amouthfulofpoolwater
+
+- type: flavor
+  id: assortedmincedorgans
+  flavorType: Complex
+  description: flavor-complex-assortedmincedorgans
+
+- type: flavor
+  id: avladssalad
+  flavorType: Complex
+  description: flavor-complex-avladssalad
+
+- type: flavor
+  id: bakeddough
+  flavorType: Complex
+  description: flavor-complex-bakeddough
+
+- type: flavor
+  id: bakedpotato
+  flavorType: Complex
+  description: flavor-complex-bakedpotato
+
+- type: flavor
+  id: bakedvegetables
+  flavorType: Complex
+  description: flavor-complex-bakedvegetables
+
+- type: flavor
+  id: bakedveggies
+  flavorType: Complex
+  description: flavor-complex-bakedveggies
+
+- type: flavor
+  id: balsamic
+  flavorType: Complex
+  description: flavor-complex-balsamic
+
+- type: flavor
+  id: barbecuedmeat
+  flavorType: Complex
+  description: flavor-complex-barbecuedmeat
+
+- type: flavor
+  id: barbecuemeat
+  flavorType: Complex
+  description: flavor-complex-barbecuemeat
+
+- type: flavor
+  id: batteryacid
+  flavorType: Complex
+  description: flavor-complex-batteryacid
+
+- type: flavor
+  id: bbqsauce
+  flavorType: Complex
+  description: flavor-complex-bbqsauce
+
+- type: flavor
+  id: beans
+  flavorType: Complex
+  description: flavor-complex-beans
+
+- type: flavor
+  id: bechamelsauce
+  flavorType: Complex
+  description: flavor-complex-bechamelsauce
+
+- type: flavor
+  id: beef
+  flavorType: Complex
+  description: flavor-complex-beef
+
+- type: flavor
+  id: beefbroth
+  flavorType: Complex
+  description: flavor-complex-beefbroth
+
+- type: flavor
+  id: beefpatty
+  flavorType: Complex
+  description: flavor-complex-beefpatty
+
+- type: flavor
+  id: beet
+  flavorType: Complex
+  description: flavor-complex-beet
+
+- type: flavor
+  id: beetlejuice
+  flavorType: Complex
+  description: flavor-complex-beetlejuice
+
+- type: flavor
+  id: bellpepper
+  flavorType: Complex
+  description: flavor-complex-bellpepper
+
+- type: flavor
+  id: berries
+  flavorType: Complex
+  description: flavor-complex-berries
+
+- type: flavor
+  id: biscuit
+  flavorType: Complex
+  description: flavor-complex-biscuit
+
+- type: flavor
+  id: bitterness
+  flavorType: Complex
+  description: flavor-complex-bitterness
+
+- type: flavor
+  id: black
+  flavorType: Complex
+  description: flavor-complex-black
+
+- type: flavor
+  id: blackberry
+  flavorType: Complex
+  description: flavor-complex-blackberry
+
+- type: flavor
+  id: blackpudding
+  flavorType: Complex
+  description: flavor-complex-blackpudding
+
+- type: flavor
+  id: bland
+  flavorType: Complex
+  description: flavor-complex-bland
+
+- type: flavor
+  id: blood
+  flavorType: Complex
+  description: flavor-complex-blood
+
+- type: flavor
+  id: blue
+  flavorType: Complex
+  description: flavor-complex-blue
+
+- type: flavor
+  id: bluecherry
+  flavorType: Complex
+  description: flavor-complex-bluecherry
+
+- type: flavor
+  id: boiledrice
+  flavorType: Complex
+  description: flavor-complex-boiledrice
+
+- type: flavor
+  id: bonebroth
+  flavorType: Complex
+  description: flavor-complex-bonebroth
+
+- type: flavor
+  id: brainfreeze
+  flavorType: Complex
+  description: flavor-complex-brainfreeze
+
+- type: flavor
+  id: brains
+  flavorType: Complex
+  description: flavor-complex-brains
+
+- type: flavor
+  id: bran
+  flavorType: Complex
+  description: flavor-complex-bran
+
+- type: flavor
+  id: breadcrumbs
+  flavorType: Complex
+  description: flavor-complex-breadcrumbs
+
+- type: flavor
+  id: breading
+  flavorType: Complex
+  description: flavor-complex-breading
+
+- type: flavor
+  id: britain
+  flavorType: Complex
+  description: flavor-complex-britain
+
+- type: flavor
+  id: broth
+  flavorType: Complex
+  description: flavor-complex-broth
+
+- type: flavor
+  id: brownie
+  flavorType: Complex
+  description: flavor-complex-brownie
+
+- type: flavor
+  id: burger
+  flavorType: Complex
+  description: flavor-complex-burger
+
+- type: flavor
+  id: cake
+  flavorType: Complex
+  description: flavor-complex-cake
+
+- type: flavor
+  id: caramelizedonions
+  flavorType: Complex
+  description: flavor-complex-caramelizedonions
+
+- type: flavor
+  id: caviar
+  flavorType: Complex
+  description: flavor-complex-caviar
+
+- type: flavor
+  id: char
+  flavorType: Complex
+  description: flavor-complex-char
+
+- type: flavor
+  id: cheese
+  flavorType: Complex
+  description: flavor-complex-cheese
+
+- type: flavor
+  id: cheesecake
+  flavorType: Complex
+  description: flavor-complex-cheesecake
+
+- type: flavor
+  id: cherries
+  flavorType: Complex
+  description: flavor-complex-cherries
+
+- type: flavor
+  id: cherryjelly
+  flavorType: Complex
+  description: flavor-complex-cherryjelly
+
+- type: flavor
+  id: chewycaramel
+  flavorType: Complex
+  description: flavor-complex-chewycaramel
+
+- type: flavor
+  id: chewypineapple
+  flavorType: Complex
+  description: flavor-complex-chewypineapple
+
+- type: flavor
+  id: chili
+  flavorType: Complex
+  description: flavor-complex-chili
+
+- type: flavor
+  id: chiliheat
+  flavorType: Complex
+  description: flavor-complex-chiliheat
+
+- type: flavor
+  id: chillicheese
+  flavorType: Complex
+  description: flavor-complex-chillicheese
+
+- type: flavor
+  id: chilliheat
+  flavorType: Complex
+  description: flavor-complex-chilliheat
+
+- type: flavor
+  id: chips
+  flavorType: Complex
+  description: flavor-complex-chips
+
+- type: flavor
+  id: chocolateygoodness
+  flavorType: Complex
+  description: flavor-complex-chocolateygoodness
+
+- type: flavor
+  id: christmas
+  flavorType: Complex
+  description: flavor-complex-christmas
+
+- type: flavor
+  id: clouds
+  flavorType: Complex
+  description: flavor-complex-clouds
+
+- type: flavor
+  id: codfish
+  flavorType: Complex
+  description: flavor-complex-codfish
+
+- type: flavor
+  id: coldpineapple
+  flavorType: Complex
+  description: flavor-complex-coldpineapple
+
+- type: flavor
+  id: cookedeggplant
+  flavorType: Complex
+  description: flavor-complex-cookedeggplant
+
+- type: flavor
+  id: cookie
+  flavorType: Complex
+  description: flavor-complex-cookie
+
+- type: flavor
+  id: cornmeal
+  flavorType: Complex
+  description: flavor-complex-cornmeal
+
+- type: flavor
+  id: crab
+  flavorType: Complex
+  description: flavor-complex-crab
+
+- type: flavor
+  id: cracker
+  flavorType: Complex
+  description: flavor-complex-cracker
+
+- type: flavor
+  id: cream
+  flavorType: Complex
+  description: flavor-complex-cream
+
+- type: flavor
+  id: creamcheese
+  flavorType: Complex
+  description: flavor-complex-creamcheese
+
+- type: flavor
+  id: creaminess
+  flavorType: Complex
+  description: flavor-complex-creaminess
+
+- type: flavor
+  id: creamybroth
+  flavorType: Complex
+  description: flavor-complex-creamybroth
+
+- type: flavor
+  id: creamycheese
+  flavorType: Complex
+  description: flavor-complex-creamycheese
+
+- type: flavor
+  id: creamycurry
+  flavorType: Complex
+  description: flavor-complex-creamycurry
+
+- type: flavor
+  id: creamymashedpotatoes
+  flavorType: Complex
+  description: flavor-complex-creamymashedpotatoes
+
+- type: flavor
+  id: creamymeringue
+  flavorType: Complex
+  description: flavor-complex-creamymeringue
+
+- type: flavor
+  id: creamypeas
+  flavorType: Complex
+  description: flavor-complex-creamypeas
+
+- type: flavor
+  id: creamypotatoes
+  flavorType: Complex
+  description: flavor-complex-creamypotatoes
+
+- type: flavor
+  id: creamyvegetables
+  flavorType: Complex
+  description: flavor-complex-creamyvegetables
+
+- type: flavor
+  id: crepes
+  flavorType: Complex
+  description: flavor-complex-crepes
+
+- type: flavor
+  id: crispgreens
+  flavorType: Complex
+  description: flavor-complex-crispgreens
+
+- type: flavor
+  id: crispiness
+  flavorType: Complex
+  description: flavor-complex-crispiness
+
+- type: flavor
+  id: crunchytacoshell
+  flavorType: Complex
+  description: flavor-complex-crunchytacoshell
+
+- type: flavor
+  id: crunchyveggies
+  flavorType: Complex
+  description: flavor-complex-crunchyveggies
+
+- type: flavor
+  id: crust
+  flavorType: Complex
+  description: flavor-complex-crust
+
+- type: flavor
+  id: cryoxandone
+  flavorType: Complex
+  description: flavor-complex-cryoxandone
+
+- type: flavor
+  id: cucumber
+  flavorType: Complex
+  description: flavor-complex-cucumber
+
+- type: flavor
+  id: cumin
+  flavorType: Complex
+  description: flavor-complex-cumin
+
+- type: flavor
+  id: custard
+  flavorType: Complex
+  description: flavor-complex-custard
+
+- type: flavor
+  id: deadrat
+  flavorType: Complex
+  description: flavor-complex-deadrat
+
+- type: flavor
+  id: death
+  flavorType: Complex
+  description: flavor-complex-death
+
+- type: flavor
+  id: deepfriedtortilla
+  flavorType: Complex
+  description: flavor-complex-deepfriedtortilla
+
+- type: flavor
+  id: disappointment
+  flavorType: Complex
+  description: flavor-complex-disappointment
+
+- type: flavor
+  id: dressing
+  flavorType: Complex
+  description: flavor-complex-dressing
+
+- type: flavor
+  id: driedfruit
+  flavorType: Complex
+  description: flavor-complex-driedfruit
+
+- type: flavor
+  id: driedmeat
+  flavorType: Complex
+  description: flavor-complex-driedmeat
+
+- type: flavor
+  id: driedraisins
+  flavorType: Complex
+  description: flavor-complex-driedraisins
+
+- type: flavor
+  id: driedseaweed
+  flavorType: Complex
+  description: flavor-complex-driedseaweed
+
+- type: flavor
+  id: earthy
+  flavorType: Complex
+  description: flavor-complex-earthy
+
+- type: flavor
+  id: earthyheat
+  flavorType: Complex
+  description: flavor-complex-earthyheat
+
+- type: flavor
+  id: electricity
+  flavorType: Complex
+  description: flavor-complex-electricity
+
+- type: flavor
+  id: excessiveamountsofcheese
+  flavorType: Complex
+  description: flavor-complex-excessiveamountsofcheese
+
+- type: flavor
+  id: exoticbutter
+  flavorType: Complex
+  description: flavor-complex-exoticbutter
+
+- type: flavor
+  id: family
+  flavorType: Complex
+  description: flavor-complex-family
+
+- type: flavor
+  id: fanciness
+  flavorType: Complex
+  description: flavor-complex-fanciness
+
+- type: flavor
+  id: favabeans
+  flavorType: Complex
+  description: flavor-complex-favabeans
+
+- type: flavor
+  id: fetacheese
+  flavorType: Complex
+  description: flavor-complex-fetacheese
+
+- type: flavor
+  id: fish
+  flavorType: Complex
+  description: flavor-complex-fish
+
+- type: flavor
+  id: fishfilet
+  flavorType: Complex
+  description: flavor-complex-fishfilet
+
+- type: flavor
+  id: flowers
+  flavorType: Complex
+  description: flavor-complex-flowers
+
+- type: flavor
+  id: fluffybread
+  flavorType: Complex
+  description: flavor-complex-fluffybread
+
+- type: flavor
+  id: freshherbs
+  flavorType: Complex
+  description: flavor-complex-freshherbs
+
+- type: flavor
+  id: frickles
+  flavorType: Complex
+  description: flavor-complex-frickles
+
+- type: flavor
+  id: frieddough
+  flavorType: Complex
+  description: flavor-complex-frieddough
+
+- type: flavor
+  id: friedeggplant
+  flavorType: Complex
+  description: flavor-complex-friedeggplant
+
+- type: flavor
+  id: friednoodles
+  flavorType: Complex
+  description: flavor-complex-friednoodles
+
+- type: flavor
+  id: friedonion
+  flavorType: Complex
+  description: flavor-complex-friedonion
+
+- type: flavor
+  id: friedtofu
+  flavorType: Complex
+  description: flavor-complex-friedtofu
+
+- type: flavor
+  id: fries
+  flavorType: Complex
+  description: flavor-complex-fries
+
+- type: flavor
+  id: frosting
+  flavorType: Complex
+  description: flavor-complex-frosting
+
+- type: flavor
+  id: fruit
+  flavorType: Complex
+  description: flavor-complex-fruit
+
+- type: flavor
+  id: fruitysalsa
+  flavorType: Complex
+  description: flavor-complex-fruitysalsa
+
+- type: flavor
+  id: ginger
+  flavorType: Complex
+  description: flavor-complex-ginger
+
+- type: flavor
+  id: glaze
+  flavorType: Complex
+  description: flavor-complex-glaze
+
+- type: flavor
+  id: gnocchi
+  flavorType: Complex
+  description: flavor-complex-gnocchi
+
+- type: flavor
+  id: godscovenant
+  flavorType: Complex
+  description: flavor-complex-godscovenant
+
+- type: flavor
+  id: granola
+  flavorType: Complex
+  description: flavor-complex-granola
+
+- type: flavor
+  id: gravy
+  flavorType: Complex
+  description: flavor-complex-gravy
+
+- type: flavor
+  id: greens
+  flavorType: Complex
+  description: flavor-complex-greens
+
+- type: flavor
+  id: gristle
+  flavorType: Complex
+  description: flavor-complex-gristle
+
+- type: flavor
+  id: grit
+  flavorType: Complex
+  description: flavor-complex-grit
+
+- type: flavor
+  id: groundmeat
+  flavorType: Complex
+  description: flavor-complex-groundmeat
+
+- type: flavor
+  id: guanciale
+  flavorType: Complex
+  description: flavor-complex-guanciale
+
+- type: flavor
+  id: ham
+  flavorType: Complex
+  description: flavor-complex-ham
+
+- type: flavor
+  id: healthygreens
+  flavorType: Complex
+  description: flavor-complex-healthygreens
+
+- type: flavor
+  id: heat
+  flavorType: Complex
+  description: flavor-complex-heat
+
+- type: flavor
+  id: herbs
+  flavorType: Complex
+  description: flavor-complex-herbs
+
+- type: flavor
+  id: hotcurry
+  flavorType: Complex
+  description: flavor-complex-hotcurry
+
+- type: flavor
+  id: hotpeppers
+  flavorType: Complex
+  description: flavor-complex-hotpeppers
+
+- type: flavor
+  id: iron
+  flavorType: Complex
+  description: flavor-complex-iron
+
+- type: flavor
+  id: jokes
+  flavorType: Complex
+  description: flavor-complex-jokes
+
+- type: flavor
+  id: joy
+  flavorType: Complex
+  description: flavor-complex-joy
+
+- type: flavor
+  id: juicymeat
+  flavorType: Complex
+  description: flavor-complex-juicymeat
+
+- type: flavor
+  id: ketchup
+  flavorType: Complex
+  description: flavor-complex-ketchup
+
+- type: flavor
+  id: kimchi
+  flavorType: Complex
+  description: flavor-complex-kimchi
+
+- type: flavor
+  id: leaves
+  flavorType: Complex
+  description: flavor-complex-leaves
+
+- type: flavor
+  id: lemon
+  flavorType: Complex
+  description: flavor-complex-lemon
+
+- type: flavor
+  id: lettuce
+  flavorType: Complex
+  description: flavor-complex-lettuce
+
+- type: flavor
+  id: limes
+  flavorType: Complex
+  description: flavor-complex-limes
+
+- type: flavor
+  id: liver
+  flavorType: Complex
+  description: flavor-complex-liver
+
+- type: flavor
+  id: mars
+  flavorType: Complex
+  description: flavor-complex-mars
+
+- type: flavor
+  id: mashedbeans
+  flavorType: Complex
+  description: flavor-complex-mashedbeans
+
+- type: flavor
+  id: mashedeggplant
+  flavorType: Complex
+  description: flavor-complex-mashedeggplant
+
+- type: flavor
+  id: mashedpotatoes
+  flavorType: Complex
+  description: flavor-complex-mashedpotatoes
+
+- type: flavor
+  id: masterfulcurry
+  flavorType: Complex
+  description: flavor-complex-masterfulcurry
+
+- type: flavor
+  id: mayo
+  flavorType: Complex
+  description: flavor-complex-mayo
+
+- type: flavor
+  id: meat
+  flavorType: Complex
+  description: flavor-complex-meat
+
+- type: flavor
+  id: meltedcheese
+  flavorType: Complex
+  description: flavor-complex-meltedcheese
+
+- type: flavor
+  id: meringue
+  flavorType: Complex
+  description: flavor-complex-meringue
+
+- type: flavor
+  id: metal
+  flavorType: Complex
+  description: flavor-complex-metal
+
+- type: flavor
+  id: mixedveggies
+  flavorType: Complex
+  description: flavor-complex-mixedveggies
+
+- type: flavor
+  id: mochi
+  flavorType: Complex
+  description: flavor-complex-mochi
+
+- type: flavor
+  id: morecheese
+  flavorType: Complex
+  description: flavor-complex-morecheese
+
+- type: flavor
+  id: moremeat
+  flavorType: Complex
+  description: flavor-complex-moremeat
+
+- type: flavor
+  id: mountainwind
+  flavorType: Complex
+  description: flavor-complex-mountainwind
+
+- type: flavor
+  id: mozzarella
+  flavorType: Complex
+  description: flavor-complex-mozzarella
+
+- type: flavor
+  id: mozzarellacheese
+  flavorType: Complex
+  description: flavor-complex-mozzarellacheese
+
+- type: flavor
+  id: nocarbs
+  flavorType: Complex
+  description: flavor-complex-nocarbs
+
+- type: flavor
+  id: noodles
+  flavorType: Complex
+  description: flavor-complex-noodles
+
+- type: flavor
+  id: numbingheat
+  flavorType: Complex
+  description: flavor-complex-numbingheat
+
+- type: flavor
+  id: nuts
+  flavorType: Complex
+  description: flavor-complex-nuts
+
+- type: flavor
+  id: octopus
+  flavorType: Complex
+  description: flavor-complex-octopus
+
+- type: flavor
+  id: oil
+  flavorType: Complex
+  description: flavor-complex-oil
+
+- type: flavor
+  id: olivedressing
+  flavorType: Complex
+  description: flavor-complex-olivedressing
+
+- type: flavor
+  id: oliveoil
+  flavorType: Complex
+  description: flavor-complex-oliveoil
+
+- type: flavor
+  id: olives
+  flavorType: Complex
+  description: flavor-complex-olives
+
+- type: flavor
+  id: pancetta
+  flavorType: Complex
+  description: flavor-complex-pancetta
+
+- type: flavor
+  id: pansearedvegetables
+  flavorType: Complex
+  description: flavor-complex-pansearedvegetables
+
+- type: flavor
+  id: parmigianoreggiano
+  flavorType: Complex
+  description: flavor-complex-parmigianoreggiano
+
+- type: flavor
+  id: parsnip
+  flavorType: Complex
+  description: flavor-complex-parsnip
+
+- type: flavor
+  id: pastry
+  flavorType: Complex
+  description: flavor-complex-pastry
+
+- type: flavor
+  id: peanutbutter
+  flavorType: Complex
+  description: flavor-complex-peanutbutter
+
+- type: flavor
+  id: peanuts
+  flavorType: Complex
+  description: flavor-complex-peanuts
+
+- type: flavor
+  id: pepper
+  flavorType: Complex
+  description: flavor-complex-pepper
+
+- type: flavor
+  id: pepperyheat
+  flavorType: Complex
+  description: flavor-complex-pepperyheat
+
+- type: flavor
+  id: pepperykick
+  flavorType: Complex
+  description: flavor-complex-pepperykick
+
+- type: flavor
+  id: pepperysweet
+  flavorType: Complex
+  description: flavor-complex-pepperysweet
+
+- type: flavor
+  id: pesto
+  flavorType: Complex
+  description: flavor-complex-pesto
+
+- type: flavor
+  id: pie
+  flavorType: Complex
+  description: flavor-complex-pie
+
+- type: flavor
+  id: pitabread
+  flavorType: Complex
+  description: flavor-complex-pitabread
+
+- type: flavor
+  id: pizza
+  flavorType: Complex
+  description: flavor-complex-pizza
+
+- type: flavor
+  id: plum
+  flavorType: Complex
+  description: flavor-complex-plum
+
+- type: flavor
+  id: pomegranate
+  flavorType: Complex
+  description: flavor-complex-pomegranate
+
+- type: flavor
+  id: popcorn
+  flavorType: Complex
+  description: flavor-complex-popcorn
+
+- type: flavor
+  id: pork
+  flavorType: Complex
+  description: flavor-complex-pork
+
+- type: flavor
+  id: porkpatty
+  flavorType: Complex
+  description: flavor-complex-porkpatty
+
+- type: flavor
+  id: potato
+  flavorType: Complex
+  description: flavor-complex-potato
+
+- type: flavor
+  id: pureelectricity
+  flavorType: Complex
+  description: flavor-complex-pureelectricity
+
+- type: flavor
+  id: purple
+  flavorType: Complex
+  description: flavor-complex-purple
+
+- type: flavor
+  id: qualitymeat
+  flavorType: Complex
+  description: flavor-complex-qualitymeat
+
+- type: flavor
+  id: ratmeat
+  flavorType: Complex
+  description: flavor-complex-ratmeat
+
+- type: flavor
+  id: rawbrowniebatter
+  flavorType: Complex
+  description: flavor-complex-rawbrowniebatter
+
+- type: flavor
+  id: rawchicken
+  flavorType: Complex
+  description: flavor-complex-rawchicken
+
+- type: flavor
+  id: rawdough
+  flavorType: Complex
+  description: flavor-complex-rawdough
+
+- type: flavor
+  id: rawegg
+  flavorType: Complex
+  description: flavor-complex-rawegg
+
+- type: flavor
+  id: rawfanciness
+  flavorType: Complex
+  description: flavor-complex-rawfanciness
+
+- type: flavor
+  id: rawflour
+  flavorType: Complex
+  description: flavor-complex-rawflour
+
+- type: flavor
+  id: rawmeat
+  flavorType: Complex
+  description: flavor-complex-rawmeat
+
+- type: flavor
+  id: red
+  flavorType: Complex
+  description: flavor-complex-red
+
+- type: flavor
+  id: relish
+  flavorType: Complex
+  description: flavor-complex-relish
+
+- type: flavor
+  id: riceandfish
+  flavorType: Complex
+  description: flavor-complex-riceandfish
+
+- type: flavor
+  id: riceandmeat
+  flavorType: Complex
+  description: flavor-complex-riceandmeat
+
+- type: flavor
+  id: ricebread
+  flavorType: Complex
+  description: flavor-complex-ricebread
+
+- type: flavor
+  id: ricepatty
+  flavorType: Complex
+  description: flavor-complex-ricepatty
+
+- type: flavor
+  id: ricewrappers
+  flavorType: Complex
+  description: flavor-complex-ricewrappers
+
+- type: flavor
+  id: roastedpeppers
+  flavorType: Complex
+  description: flavor-complex-roastedpeppers
+
+- type: flavor
+  id: roll
+  flavorType: Complex
+  description: flavor-complex-roll
+
+- type: flavor
+  id: rootbread
+  flavorType: Complex
+  description: flavor-complex-rootbread
+
+- type: flavor
+  id: salad
+  flavorType: Complex
+  description: flavor-complex-salad
+
+- type: flavor
+  id: salami
+  flavorType: Complex
+  description: flavor-complex-salami
+
+- type: flavor
+  id: salmon
+  flavorType: Complex
+  description: flavor-complex-salmon
+
+- type: flavor
+  id: salmonella
+  flavorType: Complex
+  description: flavor-complex-salmonella
+
+- type: flavor
+  id: salsa
+  flavorType: Complex
+  description: flavor-complex-salsa
+
+- type: flavor
+  id: salt
+  flavorType: Complex
+  description: flavor-complex-salt
+
+- type: flavor
+  id: saltwater
+  flavorType: Complex
+  description: flavor-complex-saltwater
+
+- type: flavor
+  id: saltyliquorice
+  flavorType: Complex
+  description: flavor-complex-saltyliquorice
+
+- type: flavor
+  id: sausage
+  flavorType: Complex
+  description: flavor-complex-sausage
+
+- type: flavor
+  id: savorysauce
+  flavorType: Complex
+  description: flavor-complex-savorysauce
+
+- type: flavor
+  id: seafood
+  flavorType: Complex
+  description: flavor-complex-seafood
+
+- type: flavor
+  id: seaweed
+  flavorType: Complex
+  description: flavor-complex-seaweed
+
+- type: flavor
+  id: slime
+  flavorType: Complex
+  description: flavor-complex-slime
+
+- type: flavor
+  id: smoothchocolate
+  flavorType: Complex
+  description: flavor-complex-smoothchocolate
+
+- type: flavor
+  id: soakedbread
+  flavorType: Complex
+  description: flavor-complex-soakedbread
+
+- type: flavor
+  id: softcookie
+  flavorType: Complex
+  description: flavor-complex-softcookie
+
+- type: flavor
+  id: sourcream
+  flavorType: Complex
+  description: flavor-complex-sourcream
+
+- type: flavor
+  id: sourness
+  flavorType: Complex
+  description: flavor-complex-sourness
+
+- type: flavor
+  id: soysauce
+  flavorType: Complex
+  description: flavor-complex-soysauce
+
+- type: flavor
+  id: spaghetti
+  flavorType: Complex
+  description: flavor-complex-spaghetti
+
+- type: flavor
+  id: spices
+  flavorType: Complex
+  description: flavor-complex-spices
+
+- type: flavor
+  id: spicycabbage
+  flavorType: Complex
+  description: flavor-complex-spicycabbage
+
+- type: flavor
+  id: spicyfries
+  flavorType: Complex
+  description: flavor-complex-spicyfries
+
+- type: flavor
+  id: spicyness
+  flavorType: Complex
+  description: flavor-complex-spicyness
+
+- type: flavor
+  id: spicysauce
+  flavorType: Complex
+  description: flavor-complex-spicysauce
+
+- type: flavor
+  id: spinach
+  flavorType: Complex
+  description: flavor-complex-spinach
+
+- type: flavor
+  id: spookiness
+  flavorType: Complex
+  description: flavor-complex-spookiness
+
+- type: flavor
+  id: squeakycheese
+  flavorType: Complex
+  description: flavor-complex-squeakycheese
+
+- type: flavor
+  id: squidink
+  flavorType: Complex
+  description: flavor-complex-squidink
+
+- type: flavor
+  id: steak
+  flavorType: Complex
+  description: flavor-complex-steak
+
+- type: flavor
+  id: strawberries
+  flavorType: Complex
+  description: flavor-complex-strawberries
+
+- type: flavor
+  id: sugar
+  flavorType: Complex
+  description: flavor-complex-sugar
+
+- type: flavor
+  id: surf
+  flavorType: Complex
+  description: flavor-complex-surf
+
+- type: flavor
+  id: sweetbeets
+  flavorType: Complex
+  description: flavor-complex-sweetbeets
+
+- type: flavor
+  id: sweetchili
+  flavorType: Complex
+  description: flavor-complex-sweetchili
+
+- type: flavor
+  id: sweetness
+  flavorType: Complex
+  description: flavor-complex-sweetness
+
+- type: flavor
+  id: sweetpastry
+  flavorType: Complex
+  description: flavor-complex-sweetpastry
+
+- type: flavor
+  id: sweetpotato
+  flavorType: Complex
+  description: flavor-complex-sweetpotato
+
+- type: flavor
+  id: taco
+  flavorType: Complex
+  description: flavor-complex-taco
+
+- type: flavor
+  id: tacomeat
+  flavorType: Complex
+  description: flavor-complex-tacomeat
+
+- type: flavor
+  id: tangypineapple
+  flavorType: Complex
+  description: flavor-complex-tangypineapple
+
+- type: flavor
+  id: tendermeat
+  flavorType: Complex
+  description: flavor-complex-tendermeat
+
+- type: flavor
+  id: teriyaki
+  flavorType: Complex
+  description: flavor-complex-teriyaki
+
+- type: flavor
+  id: teriyakionions
+  flavorType: Complex
+  description: flavor-complex-teriyakionions
+
+- type: flavor
+  id: texmex
+  flavorType: Complex
+  description: flavor-complex-texmex
+
+- type: flavor
+  id: thecolourgreen
+  flavorType: Complex
+  description: flavor-complex-thecolourgreen
+
+- type: flavor
+  id: thefaroffyearof2010
+  flavorType: Complex
+  description: flavor-complex-thefaroffyearof2010
+
+- type: flavor
+  id: thejungle
+  flavorType: Complex
+  description: flavor-complex-thejungle
+
+- type: flavor
+  id: tin
+  flavorType: Complex
+  description: flavor-complex-tin
+
+- type: flavor
+  id: toast
+  flavorType: Complex
+  description: flavor-complex-toast
+
+- type: flavor
+  id: tomatoes
+  flavorType: Complex
+  description: flavor-complex-tomatoes
+
+- type: flavor
+  id: tomatosauce
+  flavorType: Complex
+  description: flavor-complex-tomatosauce
+
+- type: flavor
+  id: torilla
+  flavorType: Complex
+  description: flavor-complex-torilla
+
+- type: flavor
+  id: tortilla
+  flavorType: Complex
+  description: flavor-complex-tortilla
+
+- type: flavor
+  id: tortillachips
+  flavorType: Complex
+  description: flavor-complex-tortillachips
+
+- type: flavor
+  id: tranquility
+  flavorType: Complex
+  description: flavor-complex-tranquility
+
+- type: flavor
+  id: treacle
+  flavorType: Complex
+  description: flavor-complex-treacle
+
+- type: flavor
+  id: turf
+  flavorType: Complex
+  description: flavor-complex-turf
+
+- type: flavor
+  id: tzatzikisauce
+  flavorType: Complex
+  description: flavor-complex-tzatzikisauce
+
+- type: flavor
+  id: umami
+  flavorType: Complex
+  description: flavor-complex-umami
+
+- type: flavor
+  id: umamibroth
+  flavorType: Complex
+  description: flavor-complex-umamibroth
+
+- type: flavor
+  id: umamisauce
+  flavorType: Complex
+  description: flavor-complex-umamisauce
+
+- type: flavor
+  id: valid
+  flavorType: Complex
+  description: flavor-complex-valid
+
+- type: flavor
+  id: veggies
+  flavorType: Complex
+  description: flavor-complex-veggies
+
+- type: flavor
+  id: veryspicycabbage
+  flavorType: Complex
+  description: flavor-complex-veryspicycabbage
+
+- type: flavor
+  id: vinegar
+  flavorType: Complex
+  description: flavor-complex-vinegar
+
+- type: flavor
+  id: wafer
+  flavorType: Complex
+  description: flavor-complex-wafer
+
+- type: flavor
+  id: waffles
+  flavorType: Complex
+  description: flavor-complex-waffles
+
+- type: flavor
+  id: wats
+  flavorType: Complex
+  description: flavor-complex-wats
+
+- type: flavor
+  id: weed
+  flavorType: Complex
+  description: flavor-complex-weed
+
+- type: flavor
+  id: whippedcream
+  flavorType: Complex
+  description: flavor-complex-whippedcream
+
+- type: flavor
+  id: white
+  flavorType: Complex
+  description: flavor-complex-white
+
+- type: flavor
+  id: winterspices
+  flavorType: Complex
+  description: flavor-complex-winterspices
+
+- type: flavor
+  id: worcestershiresauce
+  flavorType: Complex
+  description: flavor-complex-worcestershiresauce
+
+- type: flavor
+  id: yellow
+  flavorType: Complex
+  description: flavor-complex-yellow
+
+- type: flavor
+  id: yoghurt
+  flavorType: Complex
+  description: flavor-complex-yoghurt
+
+- type: flavor
+  id: zap
+  flavorType: Complex
+  description: flavor-complex-zap
+
+- type: flavor
+  id: zestyrice
+  flavorType: Complex
+  description: flavor-complex-zestyrice

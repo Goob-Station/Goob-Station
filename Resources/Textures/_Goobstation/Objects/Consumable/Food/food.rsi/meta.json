@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/blob/483a16c98a18a5290b3815ef166a7301e8b2f0a1/icons/obj/food/food.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "4no_raisins"
+    },
+    {
+      "name": "COOKIE!!!"
+    },
+    {
+      "name": "apple_fritter"
+    },
+    {
+      "name": "baba_ghanoush"
+    },
+    {
+      "name": "baked_potato"
+    },
+    {
+      "name": "bechamel_sauce"
+    },
+    {
+      "name": "berrymuffin"
+    },
+    {
+      "name": "bluecherrycupcake"
+    },
+    {
+      "name": "bran_requests"
+    },
+    {
+      "name": "butterbiscuit"
+    },
+    {
+      "name": "butterdog"
+    },
+    {
+      "name": "buttered_baked_potato"
+    },
+    {
+      "name": "candied_pineapple_1"
+    },
+    {
+      "name": "candiedapple"
+    },
+    {
+      "name": "caramel_popcorn"
+    },
+    {
+      "name": "caramel_truffle"
+    },
+    {
+      "name": "cheese_curds"
+    },
+    {
+      "name": "cheese_pierogi"
+    },
+    {
+      "name": "cherrycupcake"
+    },
+    {
+      "name": "chococoin"
+    },
+    {
+      "name": "chococornet"
+    },
+    {
+      "name": "chocolate_truffle"
+    },
+    {
+      "name": "chocoorange"
+    },
+    {
+      "name": "cracker"
+    },
+    {
+      "name": "crunchy_peanut_butter_tart"
+    },
+    {
+      "name": "curd_cheese"
+    },
+    {
+      "name": "donkpocketdeluxe"
+    },
+    {
+      "name": "donkpocketdeluxenocarb"
+    },
+    {
+      "name": "donkpocketdeluxevegan"
+    },
+    {
+      "name": "falafel"
+    },
+    {
+      "name": "firm_cheese"
+    },
+    {
+      "name": "firm_cheese_slice"
+    },
+    {
+      "name": "futomaki_sushi_roll"
+    },
+    {
+      "name": "futomaki_sushi_slice"
+    },
+    {
+      "name": "granola_bar"
+    },
+    {
+      "name": "grilled_beef_gyro"
+    },
+    {
+      "name": "honeybar"
+    },
+    {
+      "name": "ink_sac"
+    },
+    {
+      "name": "jupitercupcake"
+    },
+    {
+      "name": "khachapuri"
+    },
+    {
+      "name": "lasagna"
+    },
+    {
+      "name": "macaron_1"
+    },
+    {
+      "name": "mashed_potatoes"
+    },
+    {
+      "name": "meat_calzone"
+    },
+    {
+      "name": "meat_pierogi"
+    },
+    {
+      "name": "moussaka"
+    },
+    {
+      "name": "moussaka_slice"
+    },
+    {
+      "name": "mozzarella"
+    },
+    {
+      "name": "nigiri_sushi"
+    },
+    {
+      "name": "onigiri"
+    },
+    {
+      "name": "pacoca"
+    },
+    {
+      "name": "peanut_butter_brownie"
+    },
+    {
+      "name": "peanut_butter_brownie_batter"
+    },
+    {
+      "name": "peanut_butter_brownie_sheet"
+    },
+    {
+      "name": "peanut_butter_cookie"
+    },
+    {
+      "name": "peanut_butter_cup"
+    },
+    {
+      "name": "peanut_truffle"
+    },
+    {
+      "name": "pesto"
+    },
+    {
+      "name": "phelmbiscuit"
+    },
+    {
+      "name": "philadelphia_sushi_roll"
+    },
+    {
+      "name": "philadelphia_sushi_slice"
+    },
+    {
+      "name": "pickle"
+    },
+    {
+      "name": "pierogi"
+    },
+    {
+      "name": "poutine"
+    },
+    {
+      "name": "raw_brownie_batter"
+    },
+    {
+      "name": "raw_calzone"
+    },
+    {
+      "name": "roasted_bell_pepper"
+    },
+    {
+      "name": "roastparsnip"
+    },
+    {
+      "name": "salty_popcorn"
+    },
+    {
+      "name": "sauteed_eggplant"
+    },
+    {
+      "name": "seaweedsheet"
+    },
+    {
+      "name": "snickerdoodle"
+    },
+    {
+      "name": "sosjerky"
+    },
+    {
+      "name": "soydope"
+    },
+    {
+      "name": "soylent_green"
+    },
+    {
+      "name": "soylent_yellow"
+    },
+    {
+      "name": "spicyfiletroll"
+    },
+    {
+      "name": "spicyfiletslice"
+    },
+    {
+      "name": "springroll"
+    },
+    {
+      "name": "stewedsoymeat"
+    },
+    {
+      "name": "stuffed_cabbage"
+    },
+    {
+      "name": "stuffed_eggplant"
+    },
+    {
+      "name": "tatortot"
+    },
+    {
+      "name": "tempeh"
+    },
+    {
+      "name": "tempehslice"
+    },
+    {
+      "name": "tempehstarter"
+    },
+    {
+      "name": "thumbprint_cookie"
+    },
+    {
+      "name": "tomato_sauce"
+    },
+    {
+      "name": "tzatziki_and_pita_bread"
+    },
+    {
+      "name": "tzatziki_sauce"
+    },
+    {
+      "name": "uncooked_rice"
+    },
+    {
+      "name": "vegetarian_calzone"
+    },
+    {
+      "name": "vegetarian_gyro"
+    },
+    {
+      "name": "vegetariansushiroll"
+    },
+    {
+      "name": "vegetariansushislice"
+    }
+  ]
+}

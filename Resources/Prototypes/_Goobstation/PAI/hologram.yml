@@ -1,0 +1,78 @@
+- type: entity
+  parent: BaseMob
+  id: PaiHologram
+  name: personal ai hologram
+  description: A hard-light projection of someone's electronic pal.
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: PaiHologram
+  - type: Sprite
+    drawdepth: SmallMobs
+    sprite: _Goobstation/Mobs/Silicon/pai_hologram.rsi
+    layers:
+    - map: [ "base" ]
+      state: repairbot
+      shader: unshaded
+  - type: SpriteMovement
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 5
+        mask:
+        - SmallMobMask
+        layer:
+        - SmallMobLayer
+  - type: MovementIgnoreGravity
+  - type: NoSlip
+  - type: StepTriggerImmune
+    whitelist:
+      types:
+      - Lava
+      - Landmine
+      - Shard
+      - Chasm
+      - Mousetrap
+      - SlipTile
+      - SlipEntity
+  - type: Item
+    size: Ginormous
+    heldPrefix: repairbot
+  - type: Clothing
+    quickEquip: false
+    equippedPrefix: repairbot
+    slots:
+    - HEAD
+  - type: DoAfter
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Stamina
+  - type: MobState
+    allowedStates:
+    - Alive
+  - type: TypingIndicator
+    proto: robot
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: Pai
+  - type: Emoting
+  - type: Vocal
+    sounds:
+      Unsexed: UnisexSilicon
+  - type: VoiceChatEffect
+    effect: Robot
+  - type: Tag
+    tags:
+    - SiliconEmotes
+
+- type: entity
+  parent: PaiHologram
+  id: PaiHologramSyndicate
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Vocal
+    sounds:
+      Unsexed: UnisexSiliconSyndicate

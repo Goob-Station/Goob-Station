@@ -72,7 +72,7 @@
   - type: Gun
     burstFireRate: 15
     shotsPerBurst: 3
-    burstCooldown: 1
+    burstCooldown: 0.8 # burst cooldown only starts after the last bullet is fired, making the real burst cooldown 0.8s + 0.2s from fire rate.
     fireRate: 1.5
     lockOnTargetBurst: true
     selectedMode: Burst
@@ -142,7 +142,7 @@
     - Sidearm
   - type: Gun
     selectedMode: SemiAuto
-    fireRate: 1.5 # Goobstation
+    fireRate: 2 # Goobstation
     availableModes:
     - SemiAuto
     soundGunshot:

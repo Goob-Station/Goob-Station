@@ -33,7 +33,7 @@
       weight: .2
     - id: AnomalyTech
     - id: AnomalySanta
-      weight: .4 #  Make more common in december
+      weight: 1.4 #  Make more common in december # Goobmas from 0.4
     - id: RandomAnomalyInjectorSpawner # formerly rareChance 0.3, 30% chance of spawning. keep similar
       weight: 3.97 # (1/12*3.97)-(0.4/13) is very close to 30%
 

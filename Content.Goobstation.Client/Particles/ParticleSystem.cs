@@ -33,10 +33,11 @@ public sealed partial class ParticleSystem : EntitySystem
     [Dependency] private IClyde _clyde = default!;
 
     private readonly List<ActiveEmitter> _emitters = new();
-    private readonly List<(ProtoId<ParticleEffectPrototype> Id, MapCoordinates Coords)> _pendingSubEmitters = new();
+    private readonly List<PendingSubEmitter> _pendingSubEmitters = new();
     private readonly Dictionary<ParticleEffectPrototype, (Texture[] Frames, float[] Delays)> _frameCache = new();
     private readonly HashSet<ParticleEffectPrototype> _frameResolveFailures = new();
     private ParticleOverlay _particleOverlay = default!;
+    private ParticleFloorOverlay _floorOverlay = default!;
 
     private int _quality;
 
@@ -128,6 +129,14 @@ public sealed partial class ParticleSystem : EntitySystem
     /// </summary>
     private const int IgnoreQualityMaxParticles = 64;
 
+    private const float MinBounceSpeed = 0.6f;
+
+    private readonly record struct PendingSubEmitter(
+        ProtoId<ParticleEffectPrototype> Id,
+        MapCoordinates Coords,
+        Color? Color,
+        EntityUid? Frame);
+
     #region Particle System API
     public override void Initialize()
     {
@@ -135,6 +144,9 @@ public sealed partial class ParticleSystem : EntitySystem
 
         _particleOverlay = new ParticleOverlay(this);
         _overlay.AddOverlay(_particleOverlay);
+
+        _floorOverlay = new ParticleFloorOverlay(this);
+        _overlay.AddOverlay(_floorOverlay);
 
         _cfg.OnValueChanged(GoobCVars.ParticleQuality, OnQualityChanged, invokeImmediately: true);
         _cfg.OnValueChanged(GoobCVars.ParticleGlobalBudget, OnManualBudgetChanged, invokeImmediately: true);
@@ -149,6 +161,7 @@ public sealed partial class ParticleSystem : EntitySystem
         _cfg.UnsubValueChanged(GoobCVars.ParticleGlobalBudget, OnManualBudgetChanged);
         _proto.PrototypesReloaded -= OnPrototypesReloaded;
         _overlay.RemoveOverlay(_particleOverlay);
+        _overlay.RemoveOverlay(_floorOverlay);
         _emitters.Clear();
         _pendingSubEmitters.Clear();
         _frameCache.Clear();
@@ -215,19 +228,8 @@ public sealed partial class ParticleSystem : EntitySystem
         EntityUid? attachedEntity = null,
         Color? colorOverride = null)
     {
-        if (!_proto.Resolve(effectId, out var proto))
+        if (!_proto.Resolve(effectId, out var proto) || !CanSpawn(proto))
             return null;
-
-        // Skip quality check if this is a gameplay-critical particle
-        if (_quality == 0)
-        {
-            if (!proto.IgnoreQualitySettings)
-                return null;
-
-            // Even IgnoreQualitySettings effects are capped at 8 simultaneous emitters when quality is Off.
-            if (_ignoreQualityEmitterCount >= MaxIgnoreQualityEmittersAtZero)
-                return null;
-        }
 
         var emitter = CreateEmitter(proto, coords, attachedEntity);
         emitter.ColorOverride = colorOverride;
@@ -345,16 +347,8 @@ public sealed partial class ParticleSystem : EntitySystem
         Vector2? targetPosition,
         EntityUid? attachedEntity)
     {
-        if (!_proto.Resolve(effectId, out var proto))
+        if (!_proto.Resolve(effectId, out var proto) || !CanSpawn(proto))
             return null;
-
-        if (_quality == 0)
-        {
-            if (!proto.IgnoreQualitySettings)
-                return null;
-            if (_ignoreQualityEmitterCount >= MaxIgnoreQualityEmittersAtZero)
-                return null;
-        }
 
         var emitter = CreateEmitter(proto, coords, attachedEntity);
         emitter.TargetEntity = targetEntity;
@@ -433,6 +427,7 @@ public sealed partial class ParticleSystem : EntitySystem
         {
             var emitter = _emitters[i];
 
+            UpdateFrame(emitter);
             UpdateEmitterPosition(emitter, frameTime);
             AdvanceEmitterAge(emitter, ageCheck);
 
@@ -460,8 +455,15 @@ public sealed partial class ParticleSystem : EntitySystem
                 Log.Warning($"Particle sub-emitter cap of {MaxSubEmittersPerTick} hit in one frame; dropping remaining spawns. Likely a SubEmitterOnSpawn cycle.");
                 break;
             }
-            var (id, coords) = _pendingSubEmitters[subIdx];
-            SpawnEffect(id, coords);
+            var pending = _pendingSubEmitters[subIdx];
+            var child = SpawnEffect(pending.Id, pending.Coords);
+            if (child == null)
+                continue;
+
+            if (child.Proto.InheritColor)
+                child.ColorOverride = pending.Color;
+
+            SetFrame(child, pending.Frame);
         }
     }
 
@@ -694,12 +696,7 @@ public sealed partial class ParticleSystem : EntitySystem
 
             if (p.Age >= p.Lifetime)
             {
-                if (proto.SubEmitterOnDeath.HasValue)
-                {
-                    var worldPos = ComputeParticleWorldPos(p, emitter, eyeAngle);
-                    _pendingSubEmitters.Add((proto.SubEmitterOnDeath.Value,
-                        new MapCoordinates(worldPos, emitter.MapCoords.MapId)));
-                }
+                QueueSubEmitter(proto.SubEmitterOnDeath, p, emitter, eyeAngle);
 
                 p.Alive = false;
                 _liveParticleCount--;
@@ -707,7 +704,22 @@ public sealed partial class ParticleSystem : EntitySystem
                 continue;
             }
 
-            SimulateParticle(p, dt, dragMul, constForce, termSpeedSq, termSpeed, gravity, noiseStr, noiseFreq, proto);
+            if (SimulateParticle(p, dt, dragMul, constForce, termSpeedSq, termSpeed, gravity, noiseStr, noiseFreq, proto))
+            {
+                QueueSubEmitter(proto.SubEmitterOnLand, p, emitter, eyeAngle);
+
+                p.Alive = false;
+                _liveParticleCount--;
+                emitter.FreePool.Enqueue(p);
+                continue;
+            }
+
+            if (p.Bounced)
+            {
+                p.Bounced = false;
+                QueueSubEmitter(proto.SubEmitterOnBounce, p, emitter, eyeAngle);
+            }
+
             liveCount++;
         }
 
@@ -780,7 +792,7 @@ public sealed partial class ParticleSystem : EntitySystem
             EmitParticle(emitter, eyeAngle);
     }
 
-    private void EmitParticle(ActiveEmitter emitter, float eyeAngle)
+    private ParticleData EmitParticle(ActiveEmitter emitter, float eyeAngle)
     {
         var proto = emitter.Proto;
 
@@ -856,16 +868,32 @@ public sealed partial class ParticleSystem : EntitySystem
         // Unique noise offset so each particle gets different turbulence
         p.NoiseOffset = new Vector2(_random.NextFloat(-100f, 100f), _random.NextFloat(-100f, 100f));
 
+        if (proto.RandomFrame && emitter.Frames.Length > 1)
+            p.Frame = _random.Next(emitter.Frames.Length);
+
+        if (proto.HeightGravity > 0f)
+        {
+            p.Height = MathF.Max(0f, proto.StartHeight + _random.NextFloat(-proto.StartHeightVariance, proto.StartHeightVariance));
+            p.HeightVelocity = proto.HeightSpeed + _random.NextFloat(-proto.HeightSpeedVariance, proto.HeightSpeedVariance);
+        }
+
         if (!recycled)
             emitter.Particles.Add(p);
 
-        // Sub-emitter on spawn
-        if (proto.SubEmitterOnSpawn.HasValue)
-        {
-            var worldPos = ComputeParticleWorldPos(p, emitter, eyeAngle);
-            _pendingSubEmitters.Add((proto.SubEmitterOnSpawn.Value,
-                new MapCoordinates(worldPos, emitter.MapCoords.MapId)));
-        }
+        QueueSubEmitter(proto.SubEmitterOnSpawn, p, emitter, eyeAngle);
+        return p;
+    }
+
+    private void QueueSubEmitter(ProtoId<ParticleEffectPrototype>? id, ParticleData p, ActiveEmitter emitter, float eyeAngle)
+    {
+        if (id is not { } subId)
+            return;
+
+        var worldPos = ComputeParticleWorldPos(p, emitter, eyeAngle);
+        _pendingSubEmitters.Add(new PendingSubEmitter(subId,
+            new MapCoordinates(worldPos, emitter.MapCoords.MapId),
+            emitter.Overrides?.ColorOverride ?? emitter.ColorOverride,
+            emitter.Frame));
     }
 
     #endregion
@@ -875,7 +903,7 @@ public sealed partial class ParticleSystem : EntitySystem
     /// <summary>
     /// Advances a single live particle's simulation by one step.
     /// </summary>
-    private static void SimulateParticle(
+    private static bool SimulateParticle(
         ParticleData p,
         float dt,
         float dragMul,
@@ -939,6 +967,44 @@ public sealed partial class ParticleSystem : EntitySystem
         // SPIN!!!!
         if (p.RotationSpeed != 0f)
             p.Rotation += p.RotationSpeed * dt;
+
+        return proto.HeightGravity > 0f && SimulateHeight(p, dt, proto);
+    }
+
+    private static bool SimulateHeight(ParticleData p, float dt, ParticleEffectPrototype proto)
+    {
+        if (p.Grounded)
+        {
+            if (proto.GroundDrag > 0f)
+            {
+                var groundMul = MathF.Exp(-proto.GroundDrag * dt);
+                p.Velocity *= groundMul;
+                p.RotationSpeed *= groundMul;
+            }
+
+            return false;
+        }
+
+        p.HeightVelocity -= proto.HeightGravity * dt;
+        p.Height += p.HeightVelocity * dt;
+        if (p.Height > 0f)
+            return false;
+
+        p.Height = 0f;
+        if (proto.Bounce > 0f && -p.HeightVelocity > MinBounceSpeed)
+        {
+            p.Bounced = true;
+            p.HeightVelocity = -p.HeightVelocity * proto.Bounce;
+            p.Velocity *= 0.5f + proto.Bounce * 0.5f;
+            return false;
+        }
+
+        p.HeightVelocity = 0f;
+        if (proto.KillOnLand)
+            return true;
+
+        p.Grounded = true;
+        return false;
     }
 
     /// <summary>
@@ -948,8 +1014,10 @@ public sealed partial class ParticleSystem : EntitySystem
     {
         var cosR = MathF.Cos(-eyeAngle);
         var sinR = MathF.Sin(-eyeAngle);
-        var worldOffset = new Vector2(p.LocalOffset.X * cosR - p.LocalOffset.Y * sinR,
-                                      p.LocalOffset.X * sinR + p.LocalOffset.Y * cosR);
+        var local = p.LocalOffset;
+        local.Y += p.Height;
+        var worldOffset = new Vector2(local.X * cosR - local.Y * sinR,
+                                      local.X * sinR + local.Y * cosR);
         var origin = emitter.Proto.WorldSpace ? p.SpawnOrigin : emitter.MapCoords.Position;
         return origin + worldOffset;
     }

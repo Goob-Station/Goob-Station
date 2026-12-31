@@ -882,7 +882,6 @@
   physicalDesc: reagent-physical-desc-pulpy
   flavor: strange
   color: "#ffbebe"
-  puddleSpriteSet: Blood # Goob
   plantMetabolism:
     - !type:PlantAdjustWeeds
       amount: 10
@@ -969,7 +968,6 @@
   physicalDesc: reagent-physical-desc-pungent
   flavor: medicine
   color: "#e8cb4e"
-  puddleSpriteSet: Acid # Goob
   plantMetabolism:
     - !type:PlantAdjustWeeds
       amount: -4
@@ -1023,7 +1021,6 @@
   physicalDesc: reagent-physical-desc-sticky
   flavor: medicine
   color: "#cac6bf"
-  puddleSpriteSet: Shiny # Goob
   plantMetabolism:
     - !type:PlantAdjustHealth
       amount: -8
@@ -1516,10 +1513,32 @@
       - !type:DiseaseProgressChange
         affectedType: Bacterial
         progressModifier: -0.033333333333 # cure disease with 15u without immunity (30 secs)
+      - !type:SiteInfectionChange
+        amount: -1.5
       - !type:ImmunityModifier
         gainRateModifier: -0.000555555555555 # reduce immunity speed progression by half
         strengthModifier: -0.0044444444444 # reduce strength by half
         statusLifetime: 1.5 # 1.5s per 1u
+
+- type: reagent
+  id: Sterilizine
+  name: reagent-name-sterilizine
+  group: Medicine
+  desc: reagent-desc-sterilizine
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: bitter
+  color: "#d0efee"
+  boilingPoint: 78.0
+  meltingPoint: -40.0
+  tileReactions:
+  - !type:CleanTileReaction {}
+  metabolisms:
+    Poison:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 0.5
 
 - type: reagent
   id: Devirate

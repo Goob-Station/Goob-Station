@@ -145,6 +145,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Counterfeiting
       </Box>
     </ColorBox>
     <ColorBox Color="#453a59">
@@ -187,6 +188,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Failure to Pay Ticket
       </Box>
     </ColorBox>
     <ColorBox Color="#4d2e2e">
@@ -278,10 +280,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   [bold]Any total brig time that adds up to above 10 minutes will be shortened to meet this limit.[/bold]
 
+  - Tickets: I and II Degree crimes are ticketable. Instead of brigging, Security may issue a ticket as the punishment. The fine must be paid at the ticket console within 5 minutes, or the person is set to wanted for the original crime plus Failure to Pay Ticket.
+
   [bold]Perma may be given to exceptionally problematic crewmembers within reason, even if the maximum crime does not allow for perma.[/bold]
 
   ## I Degree
   - For minor crimes, fix the issue then warn the person to not attempt the crime again, if they still proceed to do it at a later date, a brig time may be better.
+  - [bold]Ticketable:[/bold] I Degree crimes, except Failure to Pay Ticket, may be punished with a ticket instead of brig time.
   <Table Columns="5">
     <ColorBox>
       <Box>
@@ -433,10 +438,36 @@ SPDX-License-Identifier: AGPL-3.0-or-later
        I-V
       </Box>
     </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Failure to Pay Ticket
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        1:00
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        To not pay a security ticket before it expires.
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        The ticket system sets the person to wanted for the original crime and this one when a ticket expires. This crime cannot itself be ticketed.
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+       I-VI
+      </Box>
+    </ColorBox>
   </Table>
 
   ## II Degree
   - Depending on the situation you may want to issue a warning instead of a detaining.
+  - [bold]Ticketable:[/bold] II Degree crimes may be punished with a ticket instead of brig time.
   <Table Columns="5">
     <ColorBox>
       <Box>
@@ -947,6 +978,31 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <ColorBox>
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
         IV-III
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Counterfeiting
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        10:00
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        To forge spesos, or to knowingly spend, trade or hold counterfeit spesos.
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Counterfeit spesos are major contraband and must be confiscated and destroyed.
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        IV-IV
       </Box>
     </ColorBox>
   </Table>

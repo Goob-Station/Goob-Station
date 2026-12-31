@@ -446,6 +446,8 @@ namespace Content.Server.Construction
             ICommonSession? senderSession = null,
             NetEntity? with = null)
         {
+            if (!location.IsValid(EntityManager) || !double.IsFinite(angle.Theta))
+                return false;
             // </Goobstation>
             if (!PrototypeManager.TryIndex(prototypeName, out ConstructionPrototype? constructionPrototype))
             {

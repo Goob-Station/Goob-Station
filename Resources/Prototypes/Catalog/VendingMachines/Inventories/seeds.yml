@@ -16,6 +16,14 @@
     ChiliSeeds: 5
     CocoaSeeds: 3
     CornSeeds: 5
+    CucumberSeeds: 5 # Goob
+    HerbsSeeds: 5 # Goob
+    PeanutSeeds: 5 # Goob
+    OliveSeeds: 3 # Goob
+    WhiteBeetSeeds: 5 # Goob
+    PlumpHelmetSeeds: 3 # Goob
+    KortaNutSeeds: 5 # Goob
+    PlumSeeds: 5 # Goob
     CottonSeeds: 5
     EggplantSeeds: 5
     GalaxythistleSeeds: 3
@@ -46,5 +54,6 @@
     TobaccoSeeds: 2
     FoodSnackSemki: 2
     FlyAmanitaSeeds: 1
+    LibertyCapSeeds: 1 # Goob
   emaggedInventory: # goob
     RealCapfruitSeeds: 1

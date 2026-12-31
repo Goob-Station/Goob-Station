@@ -1,0 +1,401 @@
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodDanishHotdog
+  name: danish hotdog
+  description: "Appetizing bun, with a sausage in the middle, covered with sauce, fried onion and pickles rings"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: danish_hotdog
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Protein
+          Quantity: 1
+        - ReagentId: Ketchup
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 7
+  - type: FlavorProfile
+    flavors:
+    - bun
+    - meat
+    - friedonion
+    - pickle
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodGriddleToast
+  name: griddle toast
+  description: "Thick cut bread, griddled to perfection."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: griddle_toast
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - toast
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodHotdog
+  name: hotdog
+  description: Fresh footlong ready to go down on.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: hotdog
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 1
+        - ReagentId: Ketchup
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - bun
+    - meat
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSandwich
+  name: sandwich
+  description: "A grand creation of meat, cheese, bread, and several leaves of lettuce! Arthur Dent would be proud."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: sandwich
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 7
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - meat
+    - bread
+    - cheese
+    - lettuce
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSandwichBlt
+  name: BLT
+  description: "A classic bacon, lettuce, and tomato sandwich."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: blt
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - bacon
+    - lettuce
+    - tomato
+    - bread
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSandwichCheese
+  name: cheese sandwich
+  description: A light snack for a warm day. ...but what if you grilled it?
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: sandwich
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - cheese
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSandwichDeath
+  name: death sandwich
+  description: "Eat it right, or you die!"
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: death_sandwich
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 14
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - meat
+    - tomatosauce
+    - death
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSandwichJellyCherry
+  name: jelly sandwich
+  description: You wish you had some peanut butter to go with this...
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: jellysandwich
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: CherryJelly
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - jelly
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSandwichJellySlime
+  name: jelly sandwich
+  description: You wish you had some peanut butter to go with this...
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: jellysandwich
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Slime
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - jelly
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSandwichPeanutButterBanana
+  name: peanut butter and banana sandwich
+  description: "A peanut butter sandwich with banana slices mixed in, a good high protein treat."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: peanut_butter_banana_sandwich
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: JuiceBanana
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - peanutbutter
+    - banana
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSandwichPeanutButterJelly
+  name: peanut butter and jelly sandwich
+  description: "A classic PB&J sandwich, just like your mom used to make."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: peanut_butter_jelly_sandwich
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - peanutbutter
+    - jelly
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSandwichPhillyCheesesteak
+  name: philly cheesesteak
+  description: "A popular sandwich made of sliced meat, onions, melted cheese in a long hoagie roll. Mouthwatering doesn't even begin to describe it."
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: philly_cheesesteak
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 8
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - juicymeat
+    - meltedcheese
+    - onion
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSandwichToastSandwich
+  name: toast sandwich
+  description: A piece of buttered toast between two slices of bread. Why would you make this?
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: toast_sandwich
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - britain
+    - butter
+    - toast
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodTwobread
+  name: two bread
+  description: This seems awfully bitter.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Food/burgerbread.rsi
+    layers:
+    - state: twobread
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - bread
+  - type: Item
+    size: Small

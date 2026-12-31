@@ -631,7 +631,7 @@ public class RadialMenuButtonWithSector : RadialMenuButton, IRadialMenuItemWithS
         var bufferSize = segmentCount * 2;
         if (_sectorPointsForDrawing == null || _sectorPointsForDrawing.Length != bufferSize)
         {
-            _sectorPointsForDrawing ??= new Vector2[bufferSize];
+            _sectorPointsForDrawing = new Vector2[bufferSize]; // Goob
         }
 
         for (var i = 0; i < segmentCount; i++)

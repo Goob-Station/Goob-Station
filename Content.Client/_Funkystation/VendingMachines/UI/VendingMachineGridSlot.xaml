@@ -7,6 +7,7 @@
     <LayoutContainer Name="SlotLayout">
         <SpriteView Name="ItemSprite" />
         <Label Name="CodeLabel" StyleClasses="DimNormal" />
+        <Label Name="PriceLabel" StyleClasses="LabelSubText" FontColorOverride="#e8c45a" Visible="False" /> <!-- Goob -->
         <PanelContainer Name="AmountBadge" StyleClasses="StripeBack">
             <Label Name="AmountLabel" HorizontalAlignment="Center" VerticalAlignment="Center" />
         </PanelContainer>

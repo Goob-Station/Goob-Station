@@ -80,6 +80,8 @@
   - ClothingHandsGlovesLatex
   - ClothingHandsGlovesNitrile
   - ClothingMaskSterile
+  - BoxLatexGloves # Goobstation
+  - BoxSterileMask # Goobstation
 
 # These are all empty
 - type: latheRecipePack

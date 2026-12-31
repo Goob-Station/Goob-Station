@@ -1,8 +1,10 @@
+using System.Linq;
 using Content.Goobstation.Server.StationEvents.Components;
 using Content.Server.Antag.Components;
 using Content.Server.GameTicking;
 using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
+using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
@@ -10,18 +12,6 @@ namespace Content.Goobstation.Server.StationEvents.GameDirector;
 
 public sealed partial class GameDirectorSystem
 {
-    private int EstimateRoundstartPlayers(int connected)
-    {
-        var ready = 0;
-        foreach (var status in GameTicker.PlayerGameStatuses.Values)
-        {
-            if (status == PlayerGameStatus.ReadyToPlay)
-                ready++;
-        }
-
-        return ready > 0 ? ready + _event.PlayerCountBias : connected;
-    }
-
     private void PlanRoundstart(GameDirectorComponent scheduler, StoryPrototype story, int players)
     {
         scheduler.RoundstartPopulation = players;
@@ -32,7 +22,7 @@ public sealed partial class GameDirectorSystem
             return;
         }
 
-        var budget = MathF.Max(scheduler.ThreatPerPlayer * story.Threat * scale * players, scheduler.MinRoundstartThreat);
+        var budget = MathF.Max(scheduler.ThreatPerPlayer * StoryThreat(scheduler, story) * scale * players, scheduler.MinRoundstartThreat);
         var remaining = budget;
         var chosen = new List<EntProtoId>();
         var now = _timing.CurTime;
@@ -47,19 +37,7 @@ public sealed partial class GameDirectorSystem
                 ? MathF.Min(budget * share, remaining)
                 : remaining;
 
-            var picks = new List<AntagPick>();
-            foreach (var entry in _prototypeManager.Index(slot.Pool).Rules)
-            {
-                if (chosen.Contains(entry.Id)
-                    || !_prototypeManager.TryIndex(entry.Id, out var proto)
-                    || !CompatibleWith(entry.Id, chosen)
-                    || proto.TryComp<GameRuleComponent>(out var gameRule, _factory) && gameRule.MinPlayers > players)
-                    continue;
-
-                if (EvaluateAntag(scheduler, proto, entry, slotBudget, int.MaxValue, false) is { } pick)
-                    picks.Add(pick);
-            }
-
+            var picks = RoundstartPicks(scheduler, slot.Pool, chosen, slotBudget, players);
             if (picks.Count == 0)
                 continue;
 
@@ -73,33 +51,105 @@ public sealed partial class GameDirectorSystem
         }
     }
 
-    private void OnRulePlayerSpawning(RulePlayerSpawningEvent args)
+    private List<AntagPick> RoundstartPicks(GameDirectorComponent scheduler,
+        ProtoId<AntagPoolPrototype> pool,
+        List<EntProtoId> chosen,
+        float budget,
+        int players)
     {
-        var players = args.PlayerPool.Count + _event.PlayerCountBias;
-        if (players <= 0)
-            return;
-
-        var query = QueryActiveRules();
-        while (query.MoveNext(out _, out _, out var scheduler, out _))
+        var picks = new List<AntagPick>();
+        foreach (var entry in _prototypeManager.Index(pool).Rules)
         {
-            if (scheduler.RoundstartPopulation <= 0)
+            if (chosen.Contains(entry.Id)
+                || !_prototypeManager.TryIndex(entry.Id, out var proto)
+                || !CompatibleWith(entry.Id, chosen)
+                || proto.TryComp<GameRuleComponent>(out var gameRule, _factory) && gameRule.MinPlayers > players)
                 continue;
 
-            var scale = (float) players / scheduler.RoundstartPopulation;
-            scheduler.RoundstartPopulation = players;
+            if (EvaluateAntag(scheduler, proto, entry, budget, players, int.MaxValue, false) is { } pick)
+                picks.Add(pick);
+        }
 
-            foreach (var purchase in scheduler.Purchases)
+        return picks;
+    }
+
+    private bool CanFillRoundstart(GameDirectorComponent scheduler, EntProtoId rule, List<ICommonSession> pool, int ready)
+    {
+        if (!_prototypeManager.TryIndex(rule, out var proto)
+            || proto.TryComp<GameRuleComponent>(out var gameRule, _factory) && ready < gameRule.MinPlayers * scheduler.MinReadyShare)
+            return false;
+
+        return !proto.TryComp<AntagSelectionComponent>(out var selection, _factory)
+               || selection.Definitions.Any(def => !def.PickPlayer
+                                                   || pool.Any(session => _antagSelection.ValidAntagPreference(session, def.PrefRoles)
+                                                                          || _antagSelection.ValidAntagPreference(session, def.FallbackRoles)));
+    }
+
+    private void ReplaceUnfillable(GameDirectorComponent scheduler, List<ICommonSession> pool, int ready)
+    {
+        foreach (var purchase in scheduler.Purchases.Where(p => p.Roundstart).ToList())
+        {
+            if (CanFillRoundstart(scheduler, purchase.Proto, pool, ready))
+                continue;
+
+            GameTicker.EndGameRule(purchase.Rule);
+            RemComp<DelayedStartRuleComponent>(purchase.Rule);
+            scheduler.Purchases.Remove(purchase);
+            RoundstartAntagsSelectedTotal.WithLabels(purchase.Proto).Set(0);
+
+            var chosen = scheduler.Purchases.Where(p => p.Roundstart).Select(p => p.Proto).ToList();
+            var picks = RoundstartPicks(scheduler, scheduler.RoundstartFallback, chosen, purchase.Count * purchase.Threat, scheduler.RoundstartPopulation)
+                .Where(p => CanFillRoundstart(scheduler, p.Proto, pool, ready))
+                .ToList();
+
+            if (picks.Count == 0)
             {
-                if (!purchase.Roundstart || !TryComp<AntagSelectionComponent>(purchase.Rule, out var selection))
-                    continue;
+                LogMessage($"Roundstart antag {purchase.Proto} x{purchase.Count} dropped, {ready} ready players can't fill it");
+                continue;
+            }
 
+            var picked = PickWeighted(picks, p => p.Score);
+            GameTicker.StartGameRule(StartPurchase(scheduler, picked, true, _timing.CurTime));
+            RoundstartAntagsSelectedTotal.WithLabels(picked.Proto).Set(picked.Count);
+            LogMessage($"Roundstart antag {purchase.Proto} x{purchase.Count} replaced with {picked.Proto} x{picked.Count}, " +
+                       $"{ready} ready players can't fill it");
+        }
+    }
+
+    private void OnRulePlayerSpawning(RulePlayerSpawningEvent args)
+    {
+        var ready = args.PlayerPool.Count + _event.PlayerCountBias;
+        if (ready <= 0)
+            return;
+
+        var schedulers = new List<GameDirectorComponent>();
+        var query = QueryActiveRules();
+        while (query.MoveNext(out _, out _, out var active, out _))
+            schedulers.Add(active);
+
+        foreach (var scheduler in schedulers)
+        {
+            ReplaceUnfillable(scheduler, args.PlayerPool, ready);
+
+            var purchases = scheduler.Purchases
+                .Where(p => p.Roundstart && HasComp<AntagSelectionComponent>(p.Rule))
+                .ToList();
+
+            var total = purchases.Sum(p => p.Count);
+            var cap = Math.Max(1, (int) MathF.Floor(ready * scheduler.MaxRoundstartAntagShare));
+            if (total <= cap)
+                continue;
+
+            var scale = (float) cap / total;
+            foreach (var purchase in purchases)
+            {
                 var count = Math.Clamp((int) MathF.Round(purchase.Count * scale), purchase.MinCount, purchase.MaxCount);
                 if (count == purchase.Count)
                     continue;
 
-                ApplyAntagCount((purchase.Rule, selection), count);
+                ApplyAntagCount((purchase.Rule, Comp<AntagSelectionComponent>(purchase.Rule)), count);
                 RoundstartAntagsSelectedTotal.WithLabels(purchase.Proto).Set(count);
-                LogMessage($"Roundstart antag {purchase.Proto} adjusted from x{purchase.Count} to x{count} for {players} ready players", false);
+                LogMessage($"Roundstart antag {purchase.Proto} capped from x{purchase.Count} to x{count} for {ready} ready players", false);
                 purchase.Count = count;
             }
         }

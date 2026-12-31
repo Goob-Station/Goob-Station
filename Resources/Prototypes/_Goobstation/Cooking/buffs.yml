@@ -1,0 +1,151 @@
+- type: entity
+  abstract: true
+  parent: MobStatusEffectBase
+  id: StatusEffectFoodBuffBase
+  components:
+  - type: FoodBuff
+
+- type: entity
+  parent: StatusEffectFoodBuffBase
+  id: StatusEffectFoodHaste
+  name: well fed
+  components:
+  - type: FoodHasteStatusEffect
+  - type: StatusEffectAlert
+    alert: FoodHaste
+
+- type: entity
+  parent: StatusEffectFoodBuffBase
+  id: StatusEffectFoodChill
+  name: cooling off
+  components:
+  - type: FoodChillStatusEffect
+  - type: StatusEffectAlert
+    alert: FoodChill
+
+- type: entity
+  parent: StatusEffectFoodBuffBase
+  id: StatusEffectFoodGrounded
+  name: grounded
+  components:
+  - type: GrantComponentsStatusEffect
+    components:
+    - type: Insulated
+  - type: StatusEffectAlert
+    alert: FoodGrounded
+
+- type: entity
+  parent: StatusEffectFoodBuffBase
+  id: StatusEffectFoodMute
+  name: speechless
+  components:
+  - type: GrantComponentsStatusEffect
+    components:
+    - type: Muted
+  - type: StatusEffectAlert
+    alert: FoodMute
+
+- type: entity
+  parent: StatusEffectFoodBuffBase
+  id: StatusEffectFoodWaddle
+  name: waddling
+  components:
+  - type: GrantComponentsStatusEffect
+    components:
+    - type: WaddleAnimation
+  - type: StatusEffectAlert
+    alert: FoodWaddle
+
+- type: entity
+  parent: StatusEffectFoodBuffBase
+  id: StatusEffectFoodAshstorm
+  name: ashstorm-proof
+  components:
+  - type: GrantComponentsStatusEffect
+    components:
+    - type: WeatherImmune
+  - type: StatusEffectAlert
+    alert: FoodAshstorm
+
+- type: entity
+  parent: StatusEffectFoodBuffBase
+  id: StatusEffectFoodItalian
+  name: linguini embrace
+  components:
+  - type: GrantComponentsStatusEffect
+    components:
+    - type: ReplacementAccent
+      accent: italian
+  - type: StatusEffectAlert
+    alert: FoodItalian
+
+- type: entity
+  parent: StatusEffectFoodBuffBase
+  id: StatusEffectFoodFrench
+  name: cafe chic
+  components:
+  - type: GrantComponentsStatusEffect
+    components:
+    - type: FrenchAccent
+  - type: StatusEffectAlert
+    alert: FoodFrench
+
+- type: alert
+  id: FoodHaste
+  icons:
+  - sprite: _Goobstation/Interface/Alerts/food_buffs.rsi
+    state: buff1
+  - sprite: _Goobstation/Interface/Alerts/food_buffs.rsi
+    state: buff2
+  - sprite: _Goobstation/Interface/Alerts/food_buffs.rsi
+    state: buff3
+  - sprite: _Goobstation/Interface/Alerts/food_buffs.rsi
+    state: buff4
+  - sprite: _Goobstation/Interface/Alerts/food_buffs.rsi
+    state: buff5
+  minSeverity: 1
+  maxSeverity: 5
+  name: alerts-food-haste-name
+  description: alerts-food-haste-desc
+
+- type: alert
+  id: FoodChill
+  icons: [ { sprite: _Goobstation/Interface/Alerts/food_buffs.rsi, state: chill } ]
+  name: alerts-food-chill-name
+  description: alerts-food-chill-desc
+
+- type: alert
+  id: FoodGrounded
+  icons: [ { sprite: _Goobstation/Interface/Alerts/food_buffs.rsi, state: grounded } ]
+  name: alerts-food-grounded-name
+  description: alerts-food-grounded-desc
+
+- type: alert
+  id: FoodMute
+  icons: [ { sprite: _Goobstation/Interface/Alerts/food_buffs.rsi, state: mute } ]
+  name: alerts-food-mute-name
+  description: alerts-food-mute-desc
+
+- type: alert
+  id: FoodWaddle
+  icons: [ { sprite: _Goobstation/Interface/Alerts/food_buffs.rsi, state: buff1 } ]
+  name: alerts-food-waddle-name
+  description: alerts-food-waddle-desc
+
+- type: alert
+  id: FoodAshstorm
+  icons: [ { sprite: _Goobstation/Interface/Alerts/food_buffs.rsi, state: ashstorm } ]
+  name: alerts-food-ashstorm-name
+  description: alerts-food-ashstorm-desc
+
+- type: alert
+  id: FoodItalian
+  icons: [ { sprite: _Goobstation/Interface/Alerts/food_buffs.rsi, state: italian } ]
+  name: alerts-food-italian-name
+  description: alerts-food-italian-desc
+
+- type: alert
+  id: FoodFrench
+  icons: [ { sprite: _Goobstation/Interface/Alerts/food_buffs.rsi, state: french } ]
+  name: alerts-food-french-name
+  description: alerts-food-french-desc

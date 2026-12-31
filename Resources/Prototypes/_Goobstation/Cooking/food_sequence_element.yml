@@ -73,3 +73,6 @@
   - sprite: _RMC14/Objects/Kitchen/Plants/mango.rsi
     state: produce
 
+
+- type: foodSequenceElement
+  id: AnythingItem

@@ -2,6 +2,7 @@
 
 using Content.Goobstation.Shared.SpecialAnimation;
 using Content.Server.Administration.Logs;
+using Content.Server.Audio; // Goob
 using Content.Server.Chat.Systems;
 using Content.Server.Popups;
 using Content.Shared.Access.Systems;
@@ -12,6 +13,8 @@ using Content.Shared.NukeOps;
 using Content.Shared.UserInterface;
 using Robust.Server.GameObjects;
 using Robust.Shared.Configuration;
+using Content.Shared.Audio; // Goob
+using Robust.Shared.Audio; // Goob
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -28,6 +31,7 @@ public sealed class WarDeclaratorSystem : EntitySystem
     [Dependency] private readonly IGameTiming _gameTiming = default!;
     [Dependency] private readonly UserInterfaceSystem _userInterfaceSystem = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
+    [Dependency] private readonly ServerGlobalSoundSystem _globalSound = default!; // Goob
     [Dependency] private readonly PopupSystem _popupSystem = default!;
     [Dependency] private readonly AccessReaderSystem _accessReaderSystem = default!;
     [Dependency] private readonly SharedSpecialAnimationSystem _specialAnimation = default!; // Goob edit
@@ -80,7 +84,8 @@ public sealed class WarDeclaratorSystem : EntitySystem
         if (ev.Status == WarConditionStatus.WarReady)
         {
             var title = Loc.GetString(ent.Comp.SenderTitle);
-            _chat.DispatchGlobalAnnouncement(ent.Comp.Message, title, true, ent.Comp.Sound, ent.Comp.Color);
+            _chat.DispatchGlobalAnnouncement(ent.Comp.Message, title, false, colorOverride: ent.Comp.Color); // Goob
+            _globalSound.DispatchEventMusic(Filter.Broadcast(), ent.Comp.Sound, StationEventMusicType.WarOps, AudioParams.Default.WithVolume(-2f)); // Goob
             _adminLogger.Add(LogType.Chat, LogImpact.Low, $"{ToPrettyString(args.Actor):player} has declared war with this text: {ent.Comp.Message}");
             _specialAnimation.PlayAnimationFiltered(new SpriteSpecifier.Rsi(new ResPath("/Textures/Objects/Tools/Decoys/commander_decoy.rsi"), "cballoon"), Filter.Broadcast(), "NukeOpsWarAnimation"); // Goob edit
         }

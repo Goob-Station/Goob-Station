@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/blob/1abcc0bd0e5bd31242b0a6007a584a76c4d4ddb4/icons/obj/signs.dmi, inhands from https://github.com/tgstation/tgstation/blob/12eed0aa70a932e1ff0474b58525e37372b32c3e/icons/mob/inhands/items_lefthand.dmi and items_righthand.dmi. Writing removed and frame split out for Goob-Station.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "frame"
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    }
+  ]
+}

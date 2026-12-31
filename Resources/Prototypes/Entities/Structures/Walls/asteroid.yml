@@ -11,6 +11,9 @@
   name: asteroid rock
   description: A rocky asteroid.
   components:
+  - type: ImpactDebris # Goob
+    debris: ImpactDebrisRock
+    smoke: ImpactDustRock
   - type: Transform
     noRot: true
   - type: IconSmooth
@@ -825,6 +828,9 @@
   name: rock
   suffix: planetmap
   components:
+    - type: ImpactDebris # Goob
+      debris: ImpactDebrisRock
+      smoke: ImpactDustRock
     - type: Transform
       noRot: true
     - type: SoundOnGather
