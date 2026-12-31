@@ -18,5 +18,5 @@ public sealed partial class BongleComponent : Component
     /// New comps on ascension.
     /// </summary>
     [DataField]
-    public ComponentRegistry AscendComponents;
+    public ComponentRegistry? AscendComponents;
 }

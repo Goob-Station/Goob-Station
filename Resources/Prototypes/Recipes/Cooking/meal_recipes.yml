@@ -161,15 +161,6 @@
     Uranium: 2
 
 - type: microwaveMealRecipe
-  id: RecipeCottonPizza
-  result: FoodPizzaCotton
-  time: 30
-  group: Moth
-  solids:
-    FoodDoughCottonFlat: 1
-    CottonBol: 4
-
-- type: microwaveMealRecipe
   id: RecipeWorldpeasPizza
   result: FoodPizzaWorldpeas
   time: 30

@@ -64,7 +64,10 @@ public sealed partial class BongleSystem : EntitySystem
                 Dirty(uid, swallower);
             }
 
-            EntityManager.AddComponents(uid, comp.AscendComponents);
+            if (comp.AscendComponents is not null)
+            {
+                EntityManager.AddComponents(uid, comp.AscendComponents);
+            }
         }
     }
 

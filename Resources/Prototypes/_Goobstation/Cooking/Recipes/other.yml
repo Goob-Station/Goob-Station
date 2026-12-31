@@ -91,7 +91,6 @@
   time: 3
   complexity: 2
   solids:
-    FoodBowlBig: 1
     FoodRiceBoiled: 1
   reagents:
     Milk: 5

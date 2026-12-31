@@ -524,9 +524,10 @@
   complexity: 4
   solids:
     FoodDoughSlice: 1
-    FoodRiceBoiled: 1
     FoodBellPepper: 1
     FoodTofu: 2
+  reagents:
+    Rice: 15
 
 - type: mealRecipe
   id: MealAssembleBakedMuffin
