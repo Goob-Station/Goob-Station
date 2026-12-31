@@ -1540,6 +1540,7 @@
     - Cooked
     - Meat
     - Steak
+    - Patty
   - type: Sprite
     state: patty
   - type: SolutionContainerManager

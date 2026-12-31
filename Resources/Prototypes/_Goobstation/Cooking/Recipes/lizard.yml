@@ -35,11 +35,11 @@
   complexity: 3
   solids:
     FoodCarrot: 1
-    OrganHumanLungs: 1
     FoodBowlBig: 1
   groups:
     Chili: 1
     Onion: 1
+    Lungs: 1
 
 - type: mealRecipe
   id: MealAssembleTsatsikh
@@ -48,11 +48,11 @@
   result: FoodTsatsikh
   time: 3
   complexity: 2
-  solids:
-    OrganHumanHeart: 1
-    OrganHumanLiver: 1
-    OrganHumanLungs: 1
-    OrganHumanStomach: 1
+  groups:
+    Heart: 1
+    Liver: 1
+    Lungs: 1
+    Stomach: 1
   reagents:
     TableSalt: 2
     Blackpepper: 2
@@ -64,11 +64,10 @@
   result: FoodLiverPate
   time: 3
   complexity: 2
-  solids:
-    OrganHumanLiver: 1
   groups:
     RawCutlet: 1
     Onion: 1
+    Liver: 1
 
 - type: mealRecipe
   id: MealAssembleMoonfishCaviar
@@ -116,11 +115,10 @@
   result: FoodBrainPate
   time: 3
   complexity: 2
-  solids:
-    OrganHumanBrain: 1
-    OrganHumanEyes: 1
   groups:
     Onion: 1
+    Brain: 1
+    Eyes: 1
   reagents:
     TableSalt: 3
 
@@ -307,9 +305,9 @@
   solids:
     FoodRootFlatbread: 1
     FoodCucumber: 2
-    OrganHumanLiver: 1
   groups:
     Egg: 1
+    Liver: 1
 
 - type: mealRecipe
   id: MealAssemblePizzaFlatbreadFish

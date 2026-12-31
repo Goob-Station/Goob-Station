@@ -90,11 +90,10 @@
   result: FoodRicePudding
   time: 3
   complexity: 2
-  solids:
-    FoodRiceBoiled: 1
   reagents:
     Milk: 5
     Sugar: 5
+    BoiledRice: 10
 
 - type: mealRecipe
   id: MealAssembleCrabRangoon
@@ -144,8 +143,9 @@
   time: 3
   complexity: 2
   solids:
-    FoodRiceBoiled: 1
     FoodSeaweedsheet: 1
+  reagents:
+    BoiledRice: 10
 
 - type: mealRecipe
   id: MealAssembleMashedPotatoes
@@ -173,7 +173,7 @@
   groups:
     Chili: 1
   reagents:
-    Rice: 10
+    BoiledRice: 10
     Water: 10
 
 - type: mealRecipe

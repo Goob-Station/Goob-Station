@@ -60,6 +60,9 @@ public sealed partial class EdibleComponent : Component
     [DataField]
     public bool RequiresSpecialDigestion;
 
+    [DataField]
+    public bool UniversalDigestion = false; //Goob
+
     /// <summary>
     /// How long it takes to eat the food personally.
     /// </summary>

@@ -527,7 +527,7 @@
     FoodBellPepper: 1
     FoodTofu: 2
   reagents:
-    Rice: 15
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleBakedMuffin

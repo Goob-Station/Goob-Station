@@ -139,14 +139,6 @@
   solids:
     FoodBreadPlainSlice: 2
 
-- type: microwaveMealRecipe
-  id: RecipeOnionRings
-  result: FoodOnionRings
-  time: 15
-  group: Savory
-  solids:
-    FoodOnionSlice: 1
-
 #Pizzas TODO: contruction graph based pizza
 - type: microwaveMealRecipe
   id: RecipeUraniumPizza
@@ -180,16 +172,6 @@
   solids:
     FoodBowlBig: 1
 
-- type: microwaveMealRecipe
-  id: RecipeBoiledRice
-  result: FoodRiceBoiled
-  time: 15
-  group: Savory
-  reagents:
-    Rice: 15
-    Water: 10
-  solids:
-    FoodBowlBig: 1
 
 #Soups & Stew
 - type: microwaveMealRecipe
@@ -316,17 +298,6 @@
     Egg: 6
   solids:
     FoodBerries: 2
-
-- type: microwaveMealRecipe
-  id: RecipeWaffleSoy
-  result: FoodBakedWaffleSoy
-  time: 10
-  group: Breakfast
-  reagents:
-    Flour: 5
-    MilkSoy: 5
-    Egg: 6
-    SodaWater: 5
 
 - type: microwaveMealRecipe
   id: RecipeCookie
@@ -909,18 +880,6 @@
     FoodBreadCottonSlice: 2
     FoodCheeseSlice: 1
     FoodButterSlice: 1
-
-- type: microwaveMealRecipe
-  id: RecipeBreakfastAmerican
-  result: FoodBreakfastAmerican
-  time: 30
-  group: Savory
-  reagents:
-    Egg: 12
-  solids:
-    FoodMeatBacon: 2
-    FoodPotato: 1
-    FoodBakedPancake: 2
 
 - type: microwaveMealRecipe
   id: RecipeMoproach # TODO: Move this to be an actual surgery instead, once surgery gets implemented.

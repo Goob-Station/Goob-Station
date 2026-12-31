@@ -396,7 +396,6 @@
   complexity: 2
   solids:
     FoodMeatCrabCooked: 1
-    FoodRiceBoiled: 1
   reagents:
     Water: 50
   resultReagents:
@@ -404,6 +403,7 @@
     Protein: 6
     Vitamin: 4
     Water: 5
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealPotSoupSoupBungo
@@ -467,13 +467,13 @@
     FoodMeatChicken: 1
     FoodGarlic: 1
     FoodButterSlice: 1
-    FoodRiceBoiled: 1
   groups:
     Onion: 2
     Chili: 1
   reagents:
     Water: 50
     Cream: 5
+    BoiledRice: 15
   resultReagents:
     SoupIndianCurry: 30
 
@@ -755,11 +755,10 @@
   time: 10
   minTemperature: 370
   complexity: 2
-  solids:
-    FoodRiceBoiled: 1
   reagents:
     Water: 20
     Saline: 10
+    BoiledRice: 15
   resultReagents:
     SoupRicePorridge: 20
     TableSalt: 5

@@ -21,3 +21,6 @@
 
 - type: Tag
   id: CustomPie
+
+- type: Tag
+  id: Patty

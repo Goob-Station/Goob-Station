@@ -28,6 +28,8 @@ namespace Content.Shared.Chemistry.Components
         [DataField]
         public SpriteSpecifier? MetamorphicDefaultSprite;
         [DataField]
+        public bool ResetToDefaultOnEmpty = false;
+        [DataField]
         public LocId MetamorphicNameFull = "transformable-container-component-glass";
 
         /// <summary>

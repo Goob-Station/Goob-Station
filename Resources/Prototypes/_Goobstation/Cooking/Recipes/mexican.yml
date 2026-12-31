@@ -231,12 +231,13 @@
   time: 3
   complexity: 2
   solids:
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
   groups:
     Tomato: 1
   reagents:
     TableSalt: 1
     Blackpepper: 1
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssemblePineappleSalsa

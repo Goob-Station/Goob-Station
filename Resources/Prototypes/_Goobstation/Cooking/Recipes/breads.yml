@@ -257,40 +257,8 @@
     OilOlive: 2
     Sugar: 2
 
-- type: mealRecipe
-  id: MealAssembleBakedWaffle
-  method: Assemble
-  group: Breads
-  result: FoodBakedWaffle
-  time: 3
-  complexity: 2
-  solids:
-    FoodDoughPastryBase: 2
 
-- type: mealRecipe
-  id: MealAssembleBakedWaffleRoffle
-  method: Assemble
-  group: Breads
-  result: FoodBakedWaffleRoffle
-  time: 3
-  complexity: 3
-  solids:
-    FoodDoughPastryBase: 2
-  reagents:
-    SpaceDrugs: 5
 
-- type: mealRecipe
-  id: MealAssembleKhachapuri
-  method: Assemble
-  group: Breads
-  result: FoodKhachapuri
-  time: 3
-  complexity: 3
-  solids:
-    FoodCheeseSlice: 1
-    FoodBreadPlain: 1
-  reagents:
-    Egg: 6
 
 - type: mealRecipe
   id: MealGriddleBreadFrenchToast

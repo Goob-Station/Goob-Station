@@ -1320,3 +1320,29 @@
     FoodCucumber: 1
   reagents:
     Vinegar: 5
+
+
+- type: mealRecipe
+  id: MealPotSoupBoiledRice
+  method: Pot
+  group: Basics
+  time: 10
+  minTemperature: 372
+  complexity: 1
+  reagents:
+    Rice: 50
+    Water: 50
+  resultReagents:
+    BoiledRice: 80
+
+- type: mealRecipe
+  id: MealAssembleBoiledRice
+  method: Assemble
+  group: Basics
+  result: FoodRiceBoiled
+  time: 3
+  complexity: 4
+  solids:
+    FoodBowlBig: 1
+  reagents:
+    BoiledRice: 15

@@ -63,6 +63,7 @@
     metamorphicDefaultSprite: # Goob
       sprite: Objects/Consumable/Food/bowl.rsi
       state: bowl
+    resetToDefaultOnEmpty: true
   - type: SolutionTransfer
     canChangeTransferAmount: true
   - type: UserInterface
