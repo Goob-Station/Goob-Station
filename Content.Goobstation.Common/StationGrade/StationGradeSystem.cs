@@ -7,35 +7,38 @@ namespace Content.Goobstation.Common.StationGrade;
 /// </summary>
 public sealed class StationGradeSystem : EntitySystem
 {
-    private const float CargoPointDivider = 5000; // for each 5k in cash they make they get 1 point
+    private const float CargoMoneyPerPoint = 5000; // for each 5k in cash they make they get 1 point
+    private const float SciPointsPerPoint = 2000;
 
     public static StationGrade GetStationGrade(StationGradeData data)
     {
         var grade = new StationGrade();
 
-        grade.CargoGrade = GetCargoGrade(data.TotalMoneyMade);
+        grade.CargoGrade = GetCargoGrade(data);
         grade.SecurityGrade = GetSecGrade(data);
-        grade.CivilianGrade = GetCivilianGrade(data.Puddles);
+        grade.CivilianGrade = GetCivilianGrade(data);
+        grade.ScienceGrade = GetSciGrade(data);
+        grade.EngineeringGrade = GetEngiGrade(data);
 
         return grade;
     }
 
-    public static float GetCargoGrade(float money)
+    public static float GetCargoGrade(StationGradeData data)
     {
-        var result = money / CargoPointDivider;
+        var result = data.TotalMoneyMade / CargoMoneyPerPoint;
 
-        return MathF.Min(MathF.Round(result, 2), 20);
+        return MathF.Min(MathF.Round(result, 2), 25);
     }
 
-    public static float GetCivilianGrade(int puddles)
+    public static float GetCivilianGrade(StationGradeData data)
     {
-        switch (puddles)
+        switch (data.Puddles)
         {
             case < 10:
                 return 20;
-            case < 50:
+            case < 100:
                 return 15;
-            case < 75:
+            case < 150:
                 return 5;
             default:
                 return 0;
@@ -50,10 +53,43 @@ public sealed class StationGradeSystem : EntitySystem
         return data.Antags * data.AntagsInCustody;
     }
 
+    public static float GetMedGrade(StationGradeData data)
+    {
+        if (data.TotalPlayers == 0 || data.AlivePlayers == 0)
+            return 0;
+
+        return data.TotalPlayers / data.AlivePlayers * 20;
+    }
+
+    public static float GetEngiGrade(StationGradeData data)
+    {
+        if (data.TotalApcs == 0 || data.PoweredApcs == 0)
+            return 0;
+
+        return data.TotalApcs / data.PoweredApcs * 20;
+    }
+
+    public static float GetSciGrade(StationGradeData data)
+    {
+        return MathF.Round(data.ResearchPoints / SciPointsPerPoint, 2);
+    }
+
     public static float GetFinalGrade(StationGrade grades)
     {
-        return grades.CargoGrade + grades.CivilianGrade + grades.EngineeringGrade + grades.MedicalGrade +
-               grades.ScienceGrade + grades.SecurityGrade;
+        return MathF.Round(grades.CargoGrade + grades.CivilianGrade + grades.EngineeringGrade + grades.MedicalGrade +
+                           grades.ScienceGrade + grades.SecurityGrade, 2);
+    }
+
+    public static string GetGradeWord(float score)
+    {
+        if (score > 100)
+            return Robust.Shared.Localization.Loc.GetString("station-grade-100");
+        if (score < 0)
+            return Robust.Shared.Localization.Loc.GetString("station-grade-0");
+
+        var rounded = Math.Round(score / 5.0) * 5;
+
+        return Robust.Shared.Localization.Loc.GetString($"station-grade-{rounded}");
     }
 
 }
@@ -67,7 +103,7 @@ public partial struct StationGradeData()
     public int TotalPlayers;
 
     [DataField]
-    public int DeadPlayers;
+    public int AlivePlayers;
 
     // Engineering
 

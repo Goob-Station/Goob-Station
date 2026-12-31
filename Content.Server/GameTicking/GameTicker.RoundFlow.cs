@@ -653,7 +653,7 @@ namespace Content.Server.GameTicking
             // <Goob>
 
             int total = 0;
-            int dead = 0;
+            int alive = 0;
 
             int apcs = 0;
             int poweredApcs = 0;
@@ -668,7 +668,7 @@ namespace Content.Server.GameTicking
             int antags = 0;
             int capturedAntags = 0;
 
-            var aliveQuery = EntityQueryEnumerator<MindComponent, HumanoidAppearanceComponent>();
+            var aliveQuery = EntityQueryEnumerator<MindComponent>();
             var apcQuery = EntityQueryEnumerator<ApcComponent>();
             var stationQuery = EntityQueryEnumerator<StationEconomyComponent>();
             var puddleQuery = EntityQuery<PuddleComponent>();
@@ -695,7 +695,7 @@ namespace Content.Server.GameTicking
                     poweredApcs++;
             }
 
-            while (aliveQuery.MoveNext(out var uid, out var mind, out _))
+            while (aliveQuery.MoveNext(out var uid, out var mind))
             {
                 // Get rid of unimportant people
                 var userId = mind.UserId ?? mind.OriginalOwnerUserId;
@@ -715,8 +715,8 @@ namespace Content.Server.GameTicking
 
                 total++;
 
-                if (_mobState.IsDead(uid))
-                    dead++;
+                if (!_mobState.IsDead(uid))
+                    alive++;
 
                 if (_roles.MindIsAntagonist(uid))
                 {
@@ -732,7 +732,7 @@ namespace Content.Server.GameTicking
             var stationGradeData = new StationGradeData()
             {
                 TotalPlayers = total,
-                DeadPlayers = dead,
+                AlivePlayers = alive,
                 Antags = antags,
                 AntagsInCustody = capturedAntags,
                 Puddles = puddles,

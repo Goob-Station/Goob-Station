@@ -6,9 +6,3 @@ round-end-summary-window-player-name = played by {$player}.
 round-end-summary-window-last-words = [italic][color=gray]"{$lastWords}"[/color][/italic]
 round-end-summary-window-death = They died a {$severity} {$type} death.
 round-end-summary-window-death-unknown = Their body could not be found.
-
-station-grade-header = STATION GRADE
-station-grade-final = Final grade: {$grade}
-
-station-grade-security-header = Security
-station-grade-security = There was {$antags} antag's and security captured {$captured} of them, resulting in a security grade of: {$grade}

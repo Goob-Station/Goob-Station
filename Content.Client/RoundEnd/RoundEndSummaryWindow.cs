@@ -384,52 +384,33 @@ namespace Content.Client.RoundEnd
                 Orientation = LayoutOrientation.Vertical,
             };
 
-            var header = new Label
-            {
-                Text = Loc.GetString("station-grade-header"),
-                FontColorOverride = Color.BlueViolet,
-                StyleClasses = { StyleNano.StyleClassLabelHeading },
-            };
+            Log.Debug(finalScore.ToString());
 
-            var finalScoreLabel = new Label
+            var gradelabel = new RichTextLabel
             {
-                Text = Loc.GetString("station-grade-final", ("grade", finalScore)),
-                FontColorOverride = Color.CornflowerBlue,
-                StyleClasses = { StyleNano.StyleClassLabelBig },
-            };
-
-            // Security
-
-            var secHeader = new Label
-            {
-                Text = Loc.GetString("station-grade-security-header"),
-                HorizontalAlignment = HAlignment.Center,
-            };
-
-            var secGrade = new Label
-            {
-                Text = Loc.GetString("station-grade-security",
+                HorizontalAlignment = HAlignment.Left,
+                Margin = new Thickness(0,50),
+                Text = Loc.GetString("station-grade",
+                    ("grade", finalScore.ToString()),
+                    ("name", StationGradeSystem.GetGradeWord(finalScore)),
                     ("antags", data.Antags),
                     ("captured", data.AntagsInCustody),
-                    ("grade", StationGradeSystem.GetSecGrade(data)))
+                    ("secgrade", StationGradeSystem.GetSecGrade(data).ToString()),
+                    ("totalapcs", data.TotalApcs),
+                    ("poweredapcs", data.PoweredApcs),
+                    ("engigrade", StationGradeSystem.GetEngiGrade(data).ToString()),
+                    ("researchpoints", data.ResearchPoints),
+                    ("scigrade", StationGradeSystem.GetSciGrade(data).ToString()),
+                    ("puddles", data.Puddles),
+                    ("civgrade", StationGradeSystem.GetCivilianGrade(data).ToString()),
+                    ("alive", data.AlivePlayers),
+                    ("totalalive", data.TotalPlayers),
+                    ("medgrade", StationGradeSystem.GetMedGrade(data).ToString()),
+                    ("totalmoney", data.TotalMoneyMade),
+                    ("cargograde", StationGradeSystem.GetCargoGrade(data).ToString()))
             };
 
-
-            stationGradeContainer.AddChild(header);
-            stationGradeContainer.AddChild(finalScoreLabel);
-            stationGradeContainer.AddChild(secHeader);
-            stationGradeContainer.AddChild(secGrade);
-
-
-
-            var puddles = new Label
-            {
-                HorizontalAlignment = HAlignment.Center,
-            };
-
-            puddles.Text = grade.CargoGrade.ToString();
-
-            stationGradeContainer.AddChild(puddles);
+            stationGradeContainer.AddChild(gradelabel);
 
             stationGradeContainerScrollbox.AddChild(stationGradeContainer);
             gradeTab.AddChild(stationGradeContainerScrollbox);
