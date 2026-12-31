@@ -3,11 +3,22 @@
   name: sakura petals
   description: Cherry blossom petals drifting through the air.
   components:
+  - type: FadingIn
+    fadeInTime: 1
   - type: Anchorable
   - type: Sprite
     sprite: _Lavaland/Structures/Specific/dojo.rsi
     state: sakura_overlay
     drawdepth: Overlays
+
+- type: entity
+  id: DojoSakuraOverlayTemporary
+  parent: DojoSakuraOverlay
+  suffix: Temporary, 3 seconds
+  components:
+  - type: FadingTimedDespawn
+    lifetime: 3
+    fadeOutTime: 2
 
 - type: entity
   id: DojoLotus1

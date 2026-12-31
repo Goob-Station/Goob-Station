@@ -1,0 +1,21 @@
+- type: entity
+  id: ProtectionRuneTile
+  name: unknown rune
+  description: Seems to hold the air in. What's holding the runes must be very powerful.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Sprite
+    sprite: _Lavaland/Structures/Floor/protection_rune.rsi
+    state: protection_rune
+    drawdepth: FloorTiles
+  - type: Airtight
+    noAirWhenFullyAirBlocked: false
+  - type: Tag
+    tags:
+      - SpreaderIgnore
+

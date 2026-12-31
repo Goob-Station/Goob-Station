@@ -127,9 +127,9 @@
     damageModifierSet: Ashwood
   - type: VicinitySpawner
     numberToSpawn: 2
-    offsetForSpawn: 3
-    prototype:
-    - DojoSakuraOverlay
+    range: 2
+    prototypes:
+    - DojoSakuraOverlayTemporary
   - type: Destructible
     thresholds:
     - trigger:

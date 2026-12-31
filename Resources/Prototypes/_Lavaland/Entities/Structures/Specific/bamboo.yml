@@ -1,0 +1,57 @@
+- type: entity
+  parent: BaseStructure
+  id: BambooRod
+  name: bamboo pile
+  description: A pile of bamboo.
+  components:
+  - type: Sprite
+    sprite: _Lavaland/Structures/Specific/bamboo_rod.rsi
+    layers:
+    - state: bamboo_rod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 15
+            max: 30
+  - type: Physics
+    bodyType: Static
+
+- type: entity
+  parent: BaseTree # Serves its purpose
+  id: BambooSprouts
+  name: bamboo sprouts
+  description: Grows surprisingly fast. Probably don't sleep on it.
+  components:
+  - type: Sprite
+    sprite: _Lavaland/Structures/Specific/plants_crop.rsi
+    layers:
+    - state: bamboo
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 20
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 1
+            max: 2
+  - type: Physics
+    bodyType: Static

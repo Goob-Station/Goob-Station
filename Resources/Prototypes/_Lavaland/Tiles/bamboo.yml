@@ -2,9 +2,9 @@
   id: FloorBamboo
   name: tiles-bamboo
   sprite: /Textures/_Lavaland/Tiles/Bamboo/bamboo.png
-  isSubfloor: true
+  isSubfloor: false
   footstepSounds:
     collection: FootstepWood
   heatCapacity: 10000
-  weather: true
+  weather: false
   indestructible: true
