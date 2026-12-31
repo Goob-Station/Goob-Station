@@ -15,6 +15,7 @@
     possibleSets:
     - BSOBlueshieldSet
     - BSORevolverSet
+    - BSOBreakActionSet
     - BSOCQCSet
     - BSOChesterSet
     - BSOSyringeSet

@@ -142,6 +142,11 @@ selectable-set-blueshield-revolver-description =
     Includes: The EG-4 energy revolver, capable of firing bolts using
     recharging speedloaders, both lethal and not, and a shoulder holster.
 
+selectable-set-blueshield-breakaction-name = break action set
+selectable-set-blueshield-breakaction-description =
+    A pocket sized two shot magnum meant for pairing, The fastest draw always wins.
+    Includes: The doublier, And a box of .45 magnum.
+
 selectable-set-blueshield-dragon-name = kung fu manual set
 selectable-set-blueshield-dragon-description =
     Sometimes you need to get your hands dirty.
