@@ -34,3 +34,22 @@
         visualType: Small
         messages: [ "reagent-love-effect-1", "reagent-love-effect-2" ]
         probability: 0.1
+
+- type: reagent
+  id: BoiledRice
+  name: reagent-name-boiled-rice
+  group: Foods
+  desc: reagent-desc-boiled-rice
+  physicalDesc: reagent-physical-desc-chewy
+  flavor: rice
+  color: white
+  recognizable: true
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Sugar
+        amount: 0.4
+      - !type:AdjustReagent
+        reagent: Nutriment
+        amount: 0.1

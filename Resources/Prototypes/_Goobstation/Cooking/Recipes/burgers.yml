@@ -367,6 +367,7 @@
   solids:
     FoodMeatBaconCooked: 3
     FoodBreadBun: 1
+    FoodMeatPattyCooked: 1
 
 - type: mealRecipe
   id: MealAssembleBurgerEmpowered

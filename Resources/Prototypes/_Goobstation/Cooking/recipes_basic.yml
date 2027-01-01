@@ -18,6 +18,18 @@
   solids:
     FoodCarrot: 1
 
+
+- type: mealRecipe
+  id: MealFryOnionRings
+  method: Fry
+  group: Basics
+  result: FoodOnionRings
+  time: 15
+  complexity: 1
+  groups:
+    OnionSlice: 1
+
+
 - type: mealRecipe
   id: MealDryRaisins
   method: Dry
@@ -27,3 +39,5 @@
   complexity: 1
   solids:
     FoodGrape: 1
+
+

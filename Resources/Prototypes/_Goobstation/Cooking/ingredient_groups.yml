@@ -154,3 +154,52 @@
   - FoodFishmeatArmorfish
   - FoodFishmeatGunnerJellyfish
   - FoodFishmeatOctopus
+
+- type: cookingIngredientGroup
+  id: Liver
+  name: cooking-ingredient-group-Liver
+  entities:
+    - OrganHumanLiver
+    - OrganAnimalLiver
+    - OrganVoxLiver
+
+- type: cookingIngredientGroup
+  id: Heart
+  name: cooking-ingredient-group-heart
+  entities:
+    - OrganHumanHeart
+    - OrganAnimalHeart
+    - OrganVoxHeart
+
+- type: cookingIngredientGroup
+  id: Lungs
+  name: cooking-ingredient-group-lungs
+  entities:
+    - OrganHumanLungs
+    - OrganAnimalLungs
+    - OrganVoxLungs
+
+- type: cookingIngredientGroup
+  id: Stomach
+  name: cooking-ingredient-group-stomach
+  entities:
+    - OrganHumanStomach
+    - OrganAnimalStomach
+    - OrganVoxStomach
+
+- type: cookingIngredientGroup
+  id: Brain
+  name: cooking-ingredient-group-brain
+  entities:
+    - OrganHumanBrain
+    - OrganAnimalBrain
+    - SentientSlimeCore
+
+- type: cookingIngredientGroup
+  id: Eyes
+  name: cooking-ingredient-group-eyes
+  entities:
+    - OrganHumanEyes
+    - OrganAnimalEyes
+    - OrganVoxEyes
+

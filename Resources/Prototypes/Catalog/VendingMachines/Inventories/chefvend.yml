@@ -22,13 +22,15 @@
     CoffeeCartridgeBasic: 4 # Goob
     CoffeeCartridgeMocha: 2 # Goob
     CoffeeCartridgeDecaf: 2 # Goob
-    FoodSeaweedsheet: 4 # Goob
+    FoodSeaweedsheet: 20 # Goob
     FoodFishmeatOctopus: 3 # Goob
     FoodCondimentBottleSprinkles: 2 # Goob
     FoodCondimentBottleHoney: 2 # Goob
     FoodCondimentBottleWorcestershire: 2 # Goob
+    FoodCondimentBottleSoySauce: 2 # Goob
     FoodCondimentBottleRedBay: 2 # Goob
     FoodCondimentBottleTeriyaki: 2 # Goob
+    FoodCondimentBottleDashi: 2 # Goob
     FoodCondimentBottleCurryPowder: 2 # Goob
     FoodCondimentBottleCornStarch: 2 # Goob
     FoodCondimentBottleChar: 2 # Goob
@@ -45,6 +47,9 @@
     FoodGarlic: 2 #Goobstation
     FoodOnion: 2 #Goobstation
     FoodTomato: 3 #Goobstation
+    FoodFrozenPopsicleTrash: 10 #Goobstation
+    FoodFrozenSnowconeTrash: 10 #Goobstation
+    FoodIceCreamConeWaffle: 10 #Goobstation
   contrabandInventory:
     EggBoxBroken: 1
     FoodBoxDonkpocket: 1

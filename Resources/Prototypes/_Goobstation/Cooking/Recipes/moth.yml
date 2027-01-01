@@ -33,11 +33,12 @@
   solids:
     FoodCheeseCheeseCurds: 1
     FoodTofu: 1
-    FoodRiceBoiled: 1
     FoodCarrot: 1
   groups:
     Chili: 1
     OnionSlice: 1
+  reagents:
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleSweetChiliCabbageWrap
@@ -103,13 +104,13 @@
   time: 3
   complexity: 5
   solids:
-    FoodRiceBoiled: 1
     FoodHerbs: 1
   groups:
     Chili: 1
     Potato: 2
   reagents:
     SoupVegetable: 10
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleButteredBakedCorn

@@ -30,10 +30,12 @@
   time: 3
   complexity: 4
   solids:
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
     FoodEggBoiled: 1
     FoodCarrot: 1
     FoodCorn: 1
+  reagents:
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleKebabHuman
@@ -225,9 +227,11 @@
   time: 3
   complexity: 2
   solids:
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
   groups:
     Cutlet: 2
+  reagents:
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleMealRibs
@@ -276,11 +280,13 @@
   time: 3
   complexity: 3
   solids:
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
     FoodPeaPod: 1
   groups:
     Chili: 1
     Cutlet: 1
+  reagents:
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleMeatChickenFried
@@ -420,22 +426,7 @@
     TableSalt: 2
     Blackpepper: 2
 
-- type: mealRecipe
-  id: MealAssembleBreakfastEnglish
-  method: Assemble
-  group: Savory
-  result: FoodBreakfastEnglish
-  time: 3
-  complexity: 5
-  solids:
-    FoodSausage: 1
-    FoodMealFriedegg: 2
-    FoodMeatBaconCooked: 1
-    FoodTinBeans: 1
-    FoodBreadButteredToast: 1
-  groups:
-    Mushroom: 1
-    Tomato: 1
+
 
 - type: mealRecipe
   id: MealAssembleCannedEnvirochow
@@ -500,10 +491,11 @@
   complexity: 3
   solids:
     FoodSeaweedsheet: 1
-    FoodRiceBoiled: 1
     FoodCarrot: 1
   groups:
     Potato: 1
+  reagents:
+    BoiledRice: 10
 
 - type: mealRecipe
   id: MealAssembleSpicyfiletsushiroll
@@ -514,11 +506,12 @@
   complexity: 3
   solids:
     FoodSeaweedsheet: 1
-    FoodRiceBoiled: 1
   groups:
     RawFish: 1
     Chili: 1
     Onion: 1
+  reagents:
+    BoiledRice: 10
 
 - type: mealRecipe
   id: MealAssembleNigiriSushi
@@ -529,11 +522,11 @@
   complexity: 2
   solids:
     FoodSeaweedsheet: 1
-    FoodRiceBoiled: 1
   groups:
     RawFish: 1
   reagents:
     Soysauce: 2
+    BoiledRice: 10
 
 - type: mealRecipe
   id: MealAssembleFutomakiSushiRoll
@@ -544,11 +537,12 @@
   complexity: 3
   solids:
     FoodSeaweedsheet: 1
-    FoodRiceBoiled: 1
     FoodEggBoiled: 1
     FoodCucumber: 1
   groups:
     RawFish: 1
+  reagents:
+    BoiledRice: 10
 
 - type: mealRecipe
   id: MealAssemblePhiladelphiaSushiRoll
@@ -559,8 +553,9 @@
   complexity: 3
   solids:
     FoodSeaweedsheet: 1
-    FoodRiceBoiled: 1
     FoodCheeseSlice: 1
     FoodCucumber: 1
   groups:
     RawFish: 1
+  reagents:
+    BoiledRice: 10

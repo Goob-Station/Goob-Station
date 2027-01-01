@@ -18,10 +18,11 @@
   complexity: 3
   solids:
     FoodCheeseSlice: 1
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
     FoodMushroom: 1
   reagents:
     Wine: 5
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleStuffedCabbage
@@ -31,11 +32,12 @@
   time: 3
   complexity: 3
   solids:
-    FoodRiceBoiled: 1
     FoodCabbage: 1
   groups:
     Cutlet: 2
     Tomato: 1
+  reagents:
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleStuffedEggplant
@@ -269,7 +271,7 @@
   complexity: 4
   solids:
     FoodSeaweedsheet: 1
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
     FoodCabbage: 1
     FoodTofu: 1
     FoodCucumber: 1
@@ -277,6 +279,7 @@
     Cutlet: 3
   reagents:
     Soysauce: 1
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleFishPoke
@@ -287,7 +290,7 @@
   complexity: 4
   solids:
     FoodSeaweedsheet: 1
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
     FoodCabbage: 1
     FoodTofu: 1
     FoodCucumber: 1
@@ -295,3 +298,4 @@
     RawFish: 1
   reagents:
     Soysauce: 1
+    BoiledRice: 15

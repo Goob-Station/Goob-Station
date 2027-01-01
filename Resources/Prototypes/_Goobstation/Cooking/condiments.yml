@@ -239,3 +239,48 @@
       visible: true
   - type: Icon
     state: bottle-empty
+
+- type: entity
+  parent: BaseFoodCondimentBottle
+  id: FoodCondimentBottleDashi
+  name: dashi bottle
+  description: A stock used in various martian soups.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: Dashi
+          Quantity: 30
+  - type: Sprite
+    layers:
+    - state: bottle-empty
+      map: ["enum.OpenableVisuals.Layer"]
+    - state: bottle-alpha-6
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: true
+  - type: Icon
+    state: bottle-empty
+
+- type: entity
+  parent: BaseFoodCondimentBottle
+  id: FoodCondimentBottleSoySauce
+  name: soy sauce bottle
+  description: Delicious on rice. Label says "Extra Sodium!"
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: Dashi
+          Quantity: 30
+  - type: Sprite
+    layers:
+    - state: bottle-empty
+      map: ["enum.OpenableVisuals.Layer"]
+    - state: bottle-alpha-6
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: true
+  - type: Icon
+    state: bottle-empty
+

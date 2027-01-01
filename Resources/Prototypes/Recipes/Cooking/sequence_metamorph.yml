@@ -14,7 +14,7 @@
   - !type:IngredientsWithTags # 1 meat cutlet
     tags:
     - Cooked
-    - Cutlet
+    - Patty
     - Meat
     count:
       min: 1

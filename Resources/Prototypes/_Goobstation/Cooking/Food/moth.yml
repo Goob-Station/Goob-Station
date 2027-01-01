@@ -8,6 +8,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: baked_cheese
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -35,6 +37,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: baked_cheese_platter
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -63,6 +67,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: big_baked_rice
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -93,6 +99,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: fried_eggplant_polenta
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -121,6 +129,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: buttered_baked_corn
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -149,6 +159,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: mothmallow_tray
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -179,6 +191,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: mothmallow_slice
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -206,6 +220,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: caprese_salad
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -233,6 +249,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: fiesta_corn_skillet
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -262,6 +280,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: fueljacks_lunch
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -290,6 +310,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: green_lasagne
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -320,6 +342,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: green_lasagne_slice
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -347,6 +371,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: grilled_cheese
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -373,6 +399,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: herby_cheese
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -395,6 +423,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: lil_baked_rice
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -422,6 +452,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: loaded_curds
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -454,6 +486,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: moth_cheese_cakes
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -481,6 +515,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: mothic_pizza_dough
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -504,6 +540,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: mothic_salad
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -527,6 +565,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: mozzarella_sticks
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -554,6 +594,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: oven_baked_corn
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -580,6 +622,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: firecracker_pizza
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -614,6 +658,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: five_cheese_pizza
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -646,6 +692,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: garlic_pizza
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -677,6 +725,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: margherita_pizza
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -708,6 +758,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: pesto_pizza
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -739,6 +791,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: white_pie_pizza
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -771,6 +825,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: ratatouille
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -800,6 +856,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: raw_baked_rice
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -827,6 +885,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: raw_green_lasagne
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -854,6 +914,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: raw_firecracker_pizza
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -888,6 +950,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: raw_five_cheese_pizza
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -920,6 +984,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: raw_garlic_pizza
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -951,6 +1017,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: raw_margherita_pizza
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -982,6 +1050,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: raw_pesto_pizza
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -1013,6 +1083,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: raw_white_pie_pizza
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -1045,6 +1117,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: raw_ratatouille
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -1073,6 +1147,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: raw_stuffed_pepper
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -1101,6 +1177,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: fleet_salad
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -1126,6 +1204,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: moth_kachumbari
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -1152,6 +1232,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: squeaking_stir_fry
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -1179,6 +1261,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: stuffed_pepper
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:
@@ -1207,6 +1291,8 @@
     sprite: _Goobstation/Objects/Consumable/Food/moth.rsi
     layers:
     - state: sweet_chili_cabbage_wrap
+  - type: Edible
+    universalDigestion: true
   - type: SolutionContainerManager
     solutions:
       food:

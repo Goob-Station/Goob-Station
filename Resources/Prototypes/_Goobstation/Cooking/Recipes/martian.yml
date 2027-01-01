@@ -88,8 +88,7 @@
   complexity: 2
   reagents:
     Flour: 10
-    Rice: 10
-    Water: 10
+    BoiledRice: 10
 
 - type: mealRecipe
   id: MealAssembleSaladHurricaneRice
@@ -99,7 +98,7 @@
   time: 3
   complexity: 3
   solids:
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
     FoodPineappleSlice: 1
   groups:
     Egg: 1
@@ -108,6 +107,7 @@
     Cutlet: 1
   reagents:
     Soysauce: 3
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleBowledHuaMulanCongee
@@ -131,13 +131,15 @@
   time: 3
   complexity: 4
   solids:
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
     FoodCannedSquidInk: 1
     FoodBellPepper: 1
     FoodSausage: 1
   groups:
     OnionSlice: 1
     Chili: 1
+  reagents:
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleSaladKetchupFriedRice
@@ -147,7 +149,7 @@
   time: 3
   complexity: 3
   solids:
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
     FoodSausageAmerican: 1
     FoodCarrot: 1
     FoodPeaPod: 1
@@ -156,6 +158,7 @@
   reagents:
     Ketchup: 5
     Worcestershire: 2
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleSaladMediterraneanFriedRice
@@ -165,13 +168,15 @@
   time: 3
   complexity: 3
   solids:
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
     FoodHerbs: 1
     FoodCheeseFirmCheeseSlice: 1
     FoodOlive: 1
     FoodMeatMeatballCooked: 1
   groups:
     OnionSlice: 1
+  reagents:
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleRiceEgg
@@ -181,11 +186,12 @@
   time: 3
   complexity: 2
   solids:
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
   groups:
     Egg: 1
   reagents:
     Soysauce: 3
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleSaladBibimbap
@@ -195,13 +201,15 @@
   time: 3
   complexity: 3
   solids:
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
     FoodCucumber: 1
     FoodKimchi: 1
   groups:
     Mushroom: 1
     Cutlet: 1
     Egg: 1
+  reagents:
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleSaladBulgogiNoodles
@@ -279,7 +287,7 @@
   time: 3
   complexity: 5
   solids:
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
     FoodSnackChocolate: 1
     FoodCarrot: 1
   groups:
@@ -293,6 +301,7 @@
     Coffee: 3
     Wine: 3
     CurryPowder: 3
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleBurgerBigBlue
@@ -480,11 +489,12 @@
   time: 3
   complexity: 2
   solids:
-    FoodRiceBoiled: 1
     FoodTofu: 1
     FoodCheeseSlice: 1
   groups:
     Chili: 1
+  reagents:
+    BoiledRice: 10
 
 - type: mealRecipe
   id: MealAssembleRotiJohn
@@ -539,13 +549,13 @@
   time: 3
   complexity: 2
   solids:
-    FoodRiceBoiled: 1
     FoodMeatPattyCooked: 1
     FoodMealFriedegg: 1
   groups:
     OnionSlice: 1
   reagents:
     Gravy: 5
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleWildDuckFries
@@ -628,11 +638,12 @@
   time: 3
   complexity: 3
   solids:
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
     FoodMeatChicken: 1
   reagents:
     CoconutMilk: 5
     CurryPowder: 3
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleSaladHuoxingTofu
@@ -678,7 +689,7 @@
     Tomato: 1
   reagents:
     Blood: 5
-    Rice: 15
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleSaladKatsuCurry
@@ -689,9 +700,10 @@
   complexity: 3
   solids:
     FoodKatsuFillet: 1
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
   reagents:
     CurrySauce: 5
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleSaladBeefBowl
@@ -701,12 +713,13 @@
   time: 3
   complexity: 3
   solids:
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
   groups:
     Cutlet: 1
     OnionSlice: 1
   reagents:
     Dashi: 5
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleSaladSaltChilliBowl
@@ -717,13 +730,14 @@
   complexity: 4
   solids:
     FoodGrilledOctopus: 1
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
   groups:
     Chili: 1
     Onion: 1
   reagents:
     TableSalt: 2
     CurrySauce: 5
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleSaladKansaiBowl
@@ -735,11 +749,12 @@
   solids:
     FoodKamabokoSlice: 2
     FoodEggBoiled: 1
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
   groups:
     Onion: 1
   reagents:
     Dashi: 5
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleSaladEigamudoCurry
@@ -751,11 +766,12 @@
   solids:
     FoodOlive: 1
     FoodKimchi: 1
-    FoodRiceBoiled: 1
+    FoodBowlBig: 1
   groups:
     RawFish: 1
   reagents:
     CafeLatte: 5
+    BoiledRice: 15
 
 - type: mealRecipe
   id: MealAssembleCilbir
@@ -874,11 +890,11 @@
   result: FoodKebabKaseiDango
   time: 3
   complexity: 3
-  stacks:
-    MetalRod: 1
+  solids:
+    FoodKebabSkewer: 1
   reagents:
     Sugar: 5
-    Rice: 5
+    BoiledRice: 5
     JuiceOrange: 2
     Grenadine: 2
 
@@ -893,7 +909,7 @@
     FoodIceCreamConeWaffle: 1
   reagents:
     Sugar: 5
-    Rice: 5
+    BoiledRice: 5
     PeanutButter: 2
 
 - type: mealRecipe
@@ -1017,8 +1033,8 @@
   complexity: 2
   solids:
     FoodRawMeatballChicken: 1
-  stacks:
-    MetalRod: 1
+    FoodKebabSkewer: 1
+
   reagents:
     Teriyaki: 2
 

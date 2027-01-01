@@ -13,6 +13,12 @@ cooking-ingredient-group-potato = potato
 cooking-ingredient-group-apple = apple
 cooking-ingredient-group-ambrosia = ambrosia
 cooking-ingredient-group-raw-fish = raw fish fillet
+cooking-ingredient-group-Liver = liver
+cooking-ingredient-group-heart = heart
+cooking-ingredient-group-lungs = lungs
+cooking-ingredient-group-stomach = stomach
+cooking-ingredient-group-brain = brain
+cooking-ingredient-group-eyes = eyes
 
 reagent-name-soup-meatball = meatball soup
 reagent-desc-soup-meatball = You've got balls kid, BALLS!
@@ -114,6 +120,9 @@ reagent-name-soup-foxs-prize = fox's prize soup
 reagent-desc-soup-foxs-prize = Originally based on the Chinese classic of egg-drop soup, fox's prize soup iterated on the concept via the addition of aburaage and dashi, making a dish that would truly appeal to any hungry fox.
 reagent-name-soup-secret-noodle = secret noodle soup
 reagent-desc-soup-secret-noodle = Made to a secret family recipe (that's in several cookbooks). What is the secret ingredient, you ask? Well, let's just say it could be anything...
+
+reagent-desc-boiled-rice = Soft, boiled white rice.
+reagent-name-boiled-rice = boiled rice
 
 flavor-complex-abadjoke = a bad joke
 flavor-complex-acyberworld = a cyber world

@@ -99,6 +99,17 @@ public sealed class SolutionContainerVisualsSystem : VisualizerSystem<SolutionCo
                     if (reagentProto?.MetamorphicSprite is { } sprite)
                     {
                         _sprite.LayerSetSprite((uid, args.Sprite), baseLayer, sprite);
+
+                        //Christmas goidacode treats the new metamorphic soup sprites as replacement base layers instead of overlay layers
+                        //So they dont vanish when the bowl is empty and you need to manually check and reset to default
+                        //This is kind of a hacky fix, the right way is to redo all the sprites as overlay layers
+                        //TODO: Fix this
+                        if (fraction == 0 && component.ResetToDefaultOnEmpty && component.MetamorphicDefaultSprite != null)
+                        {
+                            _sprite.LayerSetSprite((uid, args.Sprite), baseLayer, component.MetamorphicDefaultSprite);
+                        }
+
+
                         if (reagentProto.MetamorphicMaxFillLevels > 0)
                         {
                             _sprite.LayerSetVisible((uid, args.Sprite), fillLayer, true);
@@ -119,7 +130,9 @@ public sealed class SolutionContainerVisualsSystem : VisualizerSystem<SolutionCo
                         if (hasOverlay)
                             _sprite.LayerSetVisible((uid, args.Sprite), overlayLayer, true);
                         if (component.MetamorphicDefaultSprite != null)
+                        {
                             _sprite.LayerSetSprite((uid, args.Sprite), baseLayer, component.MetamorphicDefaultSprite);
+                        }
                     }
                 }
             }
@@ -138,7 +151,9 @@ public sealed class SolutionContainerVisualsSystem : VisualizerSystem<SolutionCo
 
             var stateName = fillBaseName + closestFillSprite;
             if (fillSprite != null)
+            {
                 _sprite.LayerSetSprite((uid, args.Sprite), fillLayer, fillSprite);
+            }
             _sprite.LayerSetRsiState((uid, args.Sprite), fillLayer, stateName);
 
             if (component.InsertedItemSlotID != null && solutionComponent != null) // Goobstation start
@@ -182,7 +197,7 @@ public sealed class SolutionContainerVisualsSystem : VisualizerSystem<SolutionCo
         if (itemSlotsComponent == null) return false;
 
         var slot = itemSlotsComponent.Slots[insertedItemSlotID];
-        var insertedUid = slot.Item;  //Uid of item (beaker for example) inserted into machine 
+        var insertedUid = slot.Item;  //Uid of item (beaker for example) inserted into machine
 
         if (insertedUid == null ||
             !_solutionContainers.TryGetFitsInDispenser(insertedUid.Value, out var solution, out _) ||

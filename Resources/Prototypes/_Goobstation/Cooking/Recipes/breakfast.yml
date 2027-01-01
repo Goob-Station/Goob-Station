@@ -1,0 +1,78 @@
+- type: mealRecipe
+  id: MealAssembleFullAmerican
+  method: Assemble
+  group: Breakfast
+  result: FoodBreakfastAmerican
+  time: 3
+  complexity: 2
+  reagents:
+    Egg: 12
+  solids:
+    FoodMeatBaconCooked: 2
+    FoodPotato: 1
+    FoodBakedPancake: 2
+
+- type: mealRecipe
+  id: MealAssembleBreakfastEnglish
+  method: Assemble
+  group: Breakfast
+  result: FoodBreakfastEnglish
+  time: 3
+  complexity: 5
+  solids:
+    FoodSausage: 1
+    FoodMealFriedegg: 2
+    FoodMeatBaconCooked: 1
+    FoodTinBeans: 1
+    FoodBreadButteredToast: 1
+  groups:
+    Mushroom: 1
+    Tomato: 1
+
+- type: mealRecipe
+  id: MealAssembleBakedWaffle
+  method: Assemble
+  group: Breads
+  result: FoodBakedWaffle
+  time: 3
+  complexity: 2
+  solids:
+    FoodDoughPastryBase: 2
+
+- type: mealRecipe
+  id: MealAssembleBakedWaffleRoffle
+  method: Assemble
+  group: Breakfast
+  result: FoodBakedWaffleRoffle
+  time: 3
+  complexity: 3
+  solids:
+    FoodDoughPastryBase: 2
+  reagents:
+    SpaceDrugs: 5
+
+- type: mealRecipe
+  id: MealAssembleBakedWaffleSoy
+  method: Assemble
+  group: Breakfast
+  result: FoodBakedWaffleSoy
+  time: 3
+  complexity: 2
+  solids:
+    FoodDoughPastryBase: 2
+  reagents:
+    MilkSoy: 5
+
+- type: mealRecipe
+  id: MealAssembleKhachapuri
+  method: Assemble
+  group: Breakfast
+  result: FoodKhachapuri
+  time: 3
+  complexity: 3
+  solids:
+    FoodCheeseSlice: 1
+    FoodBreadPlain: 1
+  reagents:
+    Egg: 6
+

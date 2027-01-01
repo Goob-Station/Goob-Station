@@ -140,6 +140,11 @@ public sealed partial class IngestionSystem
             return;
 
         args.AddDigestible(ent.Comp.RequiresSpecialDigestion);
+
+        if (ent.Comp.UniversalDigestion)
+        {
+            args.UniversalDigestion();
+        }
     }
 
     /// <remarks>
