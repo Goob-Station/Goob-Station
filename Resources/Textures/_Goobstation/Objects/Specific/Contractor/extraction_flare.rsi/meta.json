@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from SS220 Paradise at https://github.com/ss220-space/Paradise/blob/ffd1bdf51bfdc04118f6569f0a0c23fbc722a130/icons/obj/lighting.dmi, recolored from gold to red and split into layers",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "flame",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    }
+  ]
+}

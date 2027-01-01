@@ -1,0 +1,64 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+                      Title="{Loc 'contractor-hub-ui-title'}"
+                      SetSize="600 680"
+                      MinSize="480 360">
+    <BoxContainer Orientation="Vertical">
+        <!-- Summary -->
+        <PanelContainer Name="Summary" Margin="8 8 8 0" Visible="False">
+            <PanelContainer.PanelOverride>
+                <gfx:StyleBoxFlat BackgroundColor="#2B1114" BorderColor="#8C1D26" BorderThickness="1"/>
+            </PanelContainer.PanelOverride>
+            <GridContainer Columns="3" HorizontalExpand="True" Margin="10 6">
+                <Label Text="{Loc 'contractor-hub-ui-telecrystals'}" StyleClasses="LabelSubText" HorizontalExpand="True"/>
+                <Label Text="{Loc 'contractor-hub-ui-reputation'}" StyleClasses="LabelSubText" HorizontalExpand="True"/>
+                <Label Text="{Loc 'contractor-hub-ui-completed'}" StyleClasses="LabelSubText" HorizontalExpand="True"/>
+                <BoxContainer Orientation="Horizontal">
+                    <Label Name="TelecrystalsLabel" StyleClasses="LabelHeading"/>
+                    <Button Name="ClaimButton"
+                            Text="{Loc 'contractor-hub-ui-claim'}"
+                            StyleClasses="negative"
+                            Margin="8 0 0 0"
+                            Visible="False"/>
+                </BoxContainer>
+                <Label Name="ReputationLabel" StyleClasses="LabelHeading"/>
+                <Label Name="CompletedLabel" StyleClasses="LabelHeading"/>
+            </GridContainer>
+        </PanelContainer>
+
+        <!-- Contracts -->
+        <PanelContainer VerticalExpand="True" Margin="8">
+            <PanelContainer.PanelOverride>
+                <gfx:StyleBoxFlat BackgroundColor="#150B0D"/>
+            </PanelContainer.PanelOverride>
+            <RichTextLabel Name="NoticeLabel"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Margin="20"/>
+            <ScrollContainer Name="ContractsScroll" HScrollEnabled="False" Visible="False">
+                <BoxContainer Name="ContractsContainer"
+                              Orientation="Vertical"
+                              HorizontalExpand="True"
+                              SeparationOverride="6"
+                              Margin="6"/>
+            </ScrollContainer>
+        </PanelContainer>
+
+        <!-- Footer -->
+        <PanelContainer StyleClasses="LowDivider"/>
+        <BoxContainer Orientation="Horizontal" Margin="10 2 5 2">
+            <Label Text="{Loc 'contractor-hub-ui-flavor-left'}" StyleClasses="WindowFooterText"/>
+            <Label Text="{Loc 'contractor-hub-ui-flavor-right'}"
+                   StyleClasses="WindowFooterText"
+                   HorizontalAlignment="Right"
+                   HorizontalExpand="True"
+                   Margin="0 0 5 0"/>
+            <TextureRect TexturePath="/Textures/_Goobstation/Interface/syndicate_logo_white.svg.96dpi.png"
+                         Modulate="#8C1D26"
+                         Stretch="KeepAspectCentered"
+                         VerticalAlignment="Center"
+                         SetSize="19 19"/>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

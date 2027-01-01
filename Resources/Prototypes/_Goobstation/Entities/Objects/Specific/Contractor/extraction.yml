@@ -1,0 +1,128 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  id: ContractorExtractionFlare
+  categories: [ HideSpawnMenu ]
+  name: extraction flare
+  description: A black and red flare. It seems to be a signal for someone.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Contractor/extraction_flare.rsi
+    drawdepth: Effects
+    layers:
+    - state: base
+    - state: flame
+      shader: unshaded
+  - type: PointLight
+    color: "#FF4040"
+    radius: 4
+    energy: 3
+  - type: EmitSoundOnSpawn
+    sound:
+      path: /Audio/Items/Flare/flare_on.ogg
+  - type: AmbientSound
+    range: 5
+    volume: -10
+    sound:
+      path: /Audio/Items/Flare/flare_burn.ogg
+  - type: ContractorFlare
+    portal: ContractorExtractionPortal
+
+# Does not inherit BasePortal on purpose: a regular portal takes everyone.
+- type: entity
+  id: ContractorExtractionPortal
+  categories: [ HideSpawnMenu ]
+  name: suspicious portal
+  description: A blood-red portal. It seems to be waiting for someone in particular.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: Effects/portal.rsi
+    drawdepth: Effects
+    layers:
+    - state: portal-red
+      shader: unshaded
+  - type: PointLight
+    color: OrangeRed
+    radius: 3
+    energy: 2
+  - type: ContractorPortal
+    jail: ContractorJail
+
+# Exists outside of any map while someone is held in the jail.
+- type: entity
+  id: ContractorJail
+  categories: [ HideSpawnMenu ]
+  name: Syndicate jail sentence
+  components:
+  - type: ContractorJail
+    maps:
+    - /Maps/_Goobstation/Nonstations/syndicate_jail_solitary.yml
+    - /Maps/_Goobstation/Nonstations/syndicate_jail_interrogation.yml
+    - /Maps/_Goobstation/Nonstations/syndicate_jail_medbay.yml
+    - /Maps/_Goobstation/Nonstations/syndicate_jail_cargo.yml
+    closet: LockerSyndicate
+    confiscatedImplants:
+    # Escape
+    - BlinkImplant
+    - EmpImplant
+    - FreedomImplant
+    - ScramImplant
+    - ShiftImplant
+    - SmokeImplant
+    - StopTimeImplant
+    - SyndicateJaunterImplant
+    - VaporizeImplant
+    # Delete the body
+    - BluespaceLifelineImplant
+    - DeathAcidifierImplant
+    - MacroBombImplant
+    - MicroBombImplant
+    - RedspaceLifelineImplant
+    # Contact with the outside
+    - BinaryImplant
+    - RadioImplant
+    - TelepathyImplant
+    - UplinkImplant
+    # Hidden belongings
+    - StorageImplant
+    breathMask: ClothingMaskBreath
+    gasTanks:
+    - DoubleEmergencyNitrogenTankFilled
+    - DoubleEmergencyPlasmaTankFilled
+    - DoubleEmergencyOxygenTankFilled
+    messages:
+    - delay: 6
+      text: contractor-jail-message-1
+    - delay: 12.5
+      text: contractor-jail-message-2
+    - delay: 15.5
+      text: contractor-jail-message-3
+    - delay: 25.5
+      text: contractor-jail-message-4
+    returnMessage: contractor-jail-message-return
+    # Harmless and legal, so that the victim does not get into trouble because of them.
+    souvenirs: !type:GroupSelector
+      prob: 0.1
+      children:
+      - id: BalloonSyn
+      - id: ClothingUniformJumpsuitTacticool
+      - id: FoodSnackSyndi
+      - id: PlushieNuke
+      - id: ToyFigurineNukie
+      - id: ToyNuke
+      - id: ToySword
+    returnDamage:
+      types:
+        Blunt: 20

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleSyndicateContractor
+  name: Syndicate Contractor Role
+  components:
+  - type: MindRole
+    antagPrototype: Traitor # Contractors are traitors with a different way to earn telecrystals.
+    exclusiveAntag: true
+    subtype: role-subtype-syndicate-contractor
+  - type: ContractorRole
+  - type: RoleBriefing
+    briefing: contractor-role-briefing
