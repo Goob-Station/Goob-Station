@@ -116,6 +116,10 @@
       color: "#FF9880"
     affectedLayers:
     - "enum.SolutionContainerLayers.Fill"
+  - type: SaltLinePlacer # Goob - Wraith
+    saltLine: SaltLine
+  - type: ConsumeOnSaltLine # Goob - Wraith
+    amount: 1
 
 - type: entity
   parent: BaseItem

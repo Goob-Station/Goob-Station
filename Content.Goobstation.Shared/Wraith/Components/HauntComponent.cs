@@ -19,7 +19,7 @@ public sealed partial class HauntComponent : Component
     /// How much the Wp regeneration gets boosted per witness.
     /// </summary>
     [DataField]
-    public FixedPoint2 HauntWpRegenPerWitness = 0.5;
+    public FixedPoint2 HauntWpRegenPerWitness = 1;
 
     /// <summary>
     /// How long the Wp regen boost lasts.
@@ -31,7 +31,7 @@ public sealed partial class HauntComponent : Component
     public TimeSpan NextHauntWpRegenUpdate = TimeSpan.Zero;
 
     /// <summary>
-    /// How much the Wp regeneration gets boosted per witness.
+    /// How long the Wraith remains corporeal while haunting.
     /// </summary>
     [DataField]
     public TimeSpan HauntCorporealDuration = TimeSpan.FromSeconds(30);
@@ -47,12 +47,6 @@ public sealed partial class HauntComponent : Component
     /// </summary>
     [DataField]
     public ProtoId<StatusEffectPrototype> FlashedId = "Flashed";
-
-    /// <summary>
-    /// The status effect to make the Wraith corporeal upon using haunt.
-    /// </summary>
-    [DataField]
-    public ProtoId<StatusEffectPrototype> CorporealEffect = "Corporeal";
 
     /// <summary>
     /// Is the action active?
@@ -76,11 +70,14 @@ public sealed partial class HauntComponent : Component
     public TimeSpan NextHauntUpdate;
 
     [DataField]
-    public TimeSpan WitnessUpdate = TimeSpan.FromSeconds(0.75f);
+    public TimeSpan WitnessUpdate = TimeSpan.FromSeconds(0.5f);
 
     [ViewVariables, AutoNetworkedField]
     public TimeSpan WitnessNextUpdate;
 
-    [ViewVariables]
-    public FixedPoint2 OriginalWpRegen;
+    /// <summary>
+    /// Total WP regeneration added by Haunt
+    /// </summary>
+    [ViewVariables, AutoNetworkedField]
+    public FixedPoint2 HauntWpRegenApplied;
 }

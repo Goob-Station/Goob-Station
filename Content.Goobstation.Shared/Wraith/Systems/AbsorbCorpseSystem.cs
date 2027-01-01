@@ -1,37 +1,39 @@
-using Content.Goobstation.Shared.Changeling.Components;
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 using Content.Goobstation.Shared.Wraith.Components;
 using Content.Goobstation.Shared.Wraith.Events;
 using Content.Goobstation.Shared.Wraith.WraithPoints;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Atmos.Rotting;
 using Content.Shared.Body.Components;
-using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.EntitySystems;
-using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
+using Content.Shared.DoAfter;
+using Content.Shared.Mind;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Tag;
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Network;
 
 namespace Content.Goobstation.Shared.Wraith.Systems;
 
 public sealed partial class AbsorbCorpseSystem : EntitySystem
 {
-    [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private MobStateSystem _mobState = default!;
-    [Dependency] private WraithPointsSystem _wraithPoints = default!;
-    [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SharedRottingSystem _rotting = default!;
     [Dependency] private DamageableSystem _damageable = default!;
-    [Dependency] private SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private SharedBodySystem _body = default!;
-    [Dependency] private INetManager _netManager = default!;
-    [Dependency] private TagSystem _tag = default!;
     [Dependency] private ISharedAdminLogManager _admin = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedRottingSystem _rotting = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private WraithPointsSystem _wraithPoints = default!;
+
+    private EntityQuery<WraithAbsorbableComponent> _absorbableQuery;
 
     public override void Initialize()
     {
@@ -39,14 +41,17 @@ public sealed partial class AbsorbCorpseSystem : EntitySystem
 
         SubscribeLocalEvent<AbsorbCorpseComponent, AbsorbCorpseEvent>(OnAbsorb);
         SubscribeLocalEvent<PlaguebringerComponent, AbsorbCorpseAttemptEvent>(OnPlaguebringerAttempt);
+        SubscribeLocalEvent<AbsorbCorpseComponent, AbsorbCorpseDoAfterEvent>(OnAbsorbFinished);
+
+        _absorbableQuery = GetEntityQuery<WraithAbsorbableComponent>();
     }
 
     private void OnAbsorb(Entity<AbsorbCorpseComponent> ent, ref AbsorbCorpseEvent args)
     {
-        var user = args.Performer;
         var target = args.Target;
+        var user = args.Performer;
 
-        if (_tag.HasTag(args.Target, ent.Comp.Tag) || !TryComp<WraithAbsorbableComponent>(args.Target, out var absorbable)) // save the monkeys
+        if (_tag.HasTag(target, ent.Comp.Tag) || !_absorbableQuery.TryComp(args.Target, out var absorbable)) // save the monkeys
             return;
 
         if (!_mobState.IsDead(target))
@@ -62,15 +67,39 @@ public sealed partial class AbsorbCorpseSystem : EntitySystem
             return;
         }
 
-        var ev = new AbsorbCorpseAttemptEvent(args.Target);
-        RaiseLocalEvent(args.Performer, ref ev);
+        var doAfterArgs = new DoAfterArgs(
+            EntityManager,
+            ent.Owner,
+            ent.Comp.AbsorbDoAfter,
+            new AbsorbCorpseDoAfterEvent(),
+            ent.Owner,
+            target)
+        {
+            BreakOnMove = true,
+            BreakOnWeightlessMove = true,
+        };
+
+        if (!_doAfter.TryStartDoAfter(doAfterArgs))
+            return;
+
+        args.Handled = true;
+    }
+
+    private void OnAbsorbFinished(Entity<AbsorbCorpseComponent> ent, ref AbsorbCorpseDoAfterEvent args)
+    {
+        var user = args.User;
+        if (args.Target is not { } target || !_absorbableQuery.TryComp(target, out var absorbable))
+            return;
+
+        var ev = new AbsorbCorpseAttemptEvent(target);
+        RaiseLocalEvent(user, ref ev);
         if (ev.Cancelled)
             return;
 
         if (ev.Handled)
         {
             absorbable.Absorbed = true;
-            Dirty(args.Target, absorbable);
+            Dirty(target, absorbable);
 
             _admin.Add(LogType.Action, LogImpact.Medium,
                 $"{ToPrettyString(ent.Owner)} absorbed the corpse of {ToPrettyString(args.Target)} as a Plaguebringer Wraith");
@@ -85,7 +114,7 @@ public sealed partial class AbsorbCorpseSystem : EntitySystem
         }
 
         // do reagent checking logic, if true activate cooldown
-        if (RemoveReagent(args.Target, ent))
+        if (RemoveReagent(target, ent))
         {
             args.Handled = true;
             return;
@@ -95,10 +124,14 @@ public sealed partial class AbsorbCorpseSystem : EntitySystem
         PredictedSpawnAtPosition(ent.Comp.SmokeProto, Transform(target).Coordinates); //Part 2 TO DO: Port nice smoke visuals from Goonstation instead of spawning this generic smoke.
         _audio.PlayPredicted(ent.Comp.AbsorbSound, ent.Owner, user);
 
-        _wraithPoints.AdjustWpGenerationRate(ent.Comp.WpPassiveAdd, ent.Owner);
+        var wpTarget = ent.Owner;
+        if (_mind.TryGetMind(ent.Owner, out _, out var mind) && mind.OwnedEntity is { } owned)
+            wpTarget = owned;
+
+        _wraithPoints.AdjustWpGenerationRate(ent.Comp.WpPassiveAdd, wpTarget);
 
         // apply rot
-// EnsureComp<RottingComponent>(target); // TODO Removed until someone figures out how to make it partially rot instead of instant full rot
+        // EnsureComp<RottingComponent>(target); // TODO Removed until someone figures out how to make it partially rot instead of instant full rot
 
         _popup.PopupPredicted(Loc.GetString("wraith-absorb-smoke1"), target, target);
         ent.Comp.CorpsesAbsorbed++;
@@ -106,7 +139,7 @@ public sealed partial class AbsorbCorpseSystem : EntitySystem
 
         // mark as absorbed
         absorbable.Absorbed = true;
-        Dirty(args.Target, absorbable);
+        Dirty(target, absorbable);
 
         _admin.Add(LogType.Action, LogImpact.Medium,
             $"{ToPrettyString(ent.Owner)} absorbed the corpse of {ToPrettyString(args.Target)} as a Wraith");
@@ -125,9 +158,12 @@ public sealed partial class AbsorbCorpseSystem : EntitySystem
 
         if (toxinDamage >= 60 || perish.Stage > 2)
         {
-            _wraithPoints.AdjustWraithPoints(150, ent.Owner);
-            _wraithPoints.AdjustWpGenerationRate(0.2, ent.Owner);
+            var wpTarget = ent.Owner;
+            if (_mind.TryGetMind(ent.Owner, out _, out var mind) && mind.OwnedEntity is { } owned)
+                wpTarget = owned;
 
+            _wraithPoints.AdjustWraithPoints(150, wpTarget);
+            _wraithPoints.AdjustWpGenerationRate(0.2, wpTarget);
             _popup.PopupClient(Loc.GetString("wraith-absorb-rotbonus"), ent.Owner, ent.Owner, PopupType.Medium);
 
         }
@@ -146,13 +182,13 @@ public sealed partial class AbsorbCorpseSystem : EntitySystem
     private bool RemoveReagent(EntityUid target, Entity<AbsorbCorpseComponent> ent)
     {
         if (!TryComp<BloodstreamComponent>(target, out var blood)
-            || !_solution.ResolveSolution(target, blood.BloodSolutionName, ref blood.BloodSolution, out var chemSolution))
+            || !_solution.ResolveSolution(target, blood.BloodSolutionName, ref blood.BloodSolution, out var bloodSolution))
             return false;
 
-        foreach (var (reagentId, qty) in chemSolution.Contents)
+        foreach (var (reagentId, qty) in bloodSolution.Contents)
         {
             if (reagentId.Prototype != ent.Comp.Reagent || qty < ent.Comp.FormaldehydeThreshhold)
-                    continue;
+                continue;
 
             _solution.RemoveReagent(blood.BloodSolution.Value, reagentId, ent.Comp.ChemToRemove);
 

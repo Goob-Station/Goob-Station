@@ -61,7 +61,7 @@
   announcement: terror-sleeper-agent
   rule: SleeperAgents
 
-#- type: ninjaHackingThreat
-#  id: Wraith
-#  announcement: terror-wraith
-#  rule: WraithMidround
+- type: ninjaHackingThreat
+  id: Wraith
+  announcement: terror-wraith
+  rule: WraithMidround

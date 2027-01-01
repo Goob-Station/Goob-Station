@@ -1,5 +1,5 @@
 ghost-role-information-wraith-name = Wraith
-ghost-role-information-wraith-description = You are a wraith! Taken from your home in a better sector of space, your astral powers enable you to survive one banishment. Beware of salt. Absorb corpses to evolve into a much more powerful being.
+ghost-role-information-wraith-description = You are a wraith! Taken from your home in a better sector of space, your astral powers allow you to terrorize the station unnoticed. Beware of salt. Absorb corpses to evolve into a much more powerful being.
 ghost-role-information-wraith-rules =  You are a [color=red]Solo Antagonist[/color] capable of summoning minions to your aid. You should generally aim to cause as much death as possible, through any means necessary. You are capable of speaking with ghosts, and may use any information they have to your advantage.
 
 wraith-round-end-agent-name = Wraith

@@ -31,20 +31,21 @@
         Blunt: 25
   - type: PossessObject
   - type: SpookMark
-  #- type: WraithCommand
-  #  blacklist:
-  #    components:
-  #    - MobState
-  #    - Body
-  #    - Food
-  #    - EntityStorage
-  #    - Solution
-  #    - ReagentDispenser
-  #    tags:
-  #    - ChemDispensable
-  #  searchRange: 7
-  #  stunDuration: 5
+  - type: WraithCommand
+    blacklist:
+      components:
+      - MobState
+      - Body
+      - Edible
+      - EntityStorage
+      - Solution
+      - ReagentDispenser
+      tags:
+      - ChemDispensable
+    searchRange: 7
+    stunDuration: 1
   - type: Evolve
+    corpsesRequired: 6
     availableEvolutions:
     - prototype: MobWraithHarbinger
     - prototype: MobWraithPlague
@@ -54,8 +55,8 @@
     - ActionAbsorbCorpse
     - ActionPossessObject
     - ActionDecay
-   # - ActionCommand
-   # - ActionAnimateObject
+    - ActionCommand
+    - ActionAnimateObject
     - ActionWraithWhisper
     - ActionBloodWriting
     - ActionSpook
@@ -89,14 +90,14 @@
   components:
   - type: SummonPlagueRat
   - type: SummonRotHulk
-    searchRadius: 9
   - type: Defile
     reagents:
-      BuzzochloricBees: 10
-      Bleach: 10
-      Ash: 10
-      Vomit: 10
-      Toxin: 10
+      BuzzochloricBees: 20
+      Bleach: 20
+      Toxin: 20
+      Lipolicide: 20
+      Mold: 20
+      Hemorrhinol: 20
   - type: ActionGrant
     actions:
     - ActionCurseBlindness
@@ -107,3 +108,52 @@
     - ActionDefile
     - ActionSummonPlagueRat
     - ActionSummonRotHulk
+
+- type: entity
+  id: MidroundWraithAbilities
+  name: Midround Wraith Abilities
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Haunt
+  - type: BloodWriting
+  - type: Decay
+  - type: PossessObject
+  - type: SpookMark
+  - type: AbsorbCorpse
+    damage: # damage they take when they eat a corpse with forma
+      types:
+        Slash: 25
+        Blunt: 25
+  - type: WraithCommand
+    blacklist:
+      components:
+      - MobState
+      - Body
+      - Edible
+      - EntityStorage
+      - Solution
+      - ReagentDispenser
+      tags:
+      - ChemDispensable
+    searchRange: 7
+    stunDuration: 1
+  - type: Defile # Weaker (old) version of defile
+    reagents:
+      BuzzochloricBees: 10
+      Bleach: 10
+      Ash: 10
+      Vomit: 10
+      Toxin: 10
+  - type: ActionGrant
+    actions:
+    - ActionPossessObject
+    - ActionDecay
+    - ActionCommand
+    - ActionAbsorbCorpse
+    - ActionAnimateObject
+    - ActionWhisper
+    - ActionBloodWriting
+    - ActionSpook
+    - ActionToggleGhosts
+    - ActionToggleLighting
+    - ActionDefile

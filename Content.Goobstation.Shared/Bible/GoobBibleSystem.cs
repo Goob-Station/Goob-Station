@@ -91,3 +91,9 @@ public sealed partial class GoobBibleSystem : EntitySystem
 /// </summary>
 [ByRefEvent]
 public record struct BibleSmiteUsed(EntityUid User);
+
+/// <summary>
+/// Raised on the target once bible gets used
+/// </summary>
+[ByRefEvent]
+public record struct BibleUsedEvent;

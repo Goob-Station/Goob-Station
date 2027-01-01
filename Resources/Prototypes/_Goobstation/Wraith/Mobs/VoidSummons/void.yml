@@ -42,7 +42,10 @@
     sprite: _Goobstation/Wraith/Mobs/skeletoncommander.rsi
     layers:
       - state: skeleton_commander
-  - type: MeleeWeapon #TO DO: Increase attack range of this fella. Parity and what not.
+  - type: MeleeThrowOnHit
+    distance: 1
+    speed: 5
+  - type: MeleeWeapon
     altDisarm: false
     angle: 0
     animation: WeaponArcSlash
@@ -50,8 +53,10 @@
       collection: Flesh_Stab
     damage:
       types:
-        Blunt: 7
+        Piercing: 10
         Slash: 5
+        Structural: 30
+    ramge: 2
   - type: MobState
   - type: Fixtures
     fixtures:
@@ -88,7 +93,7 @@
     thresholds:
       - trigger:
           !type:DamageTrigger
-          damage: 100 # Not parity, but the health system in Goonstation works completely differently so :shrug:
+          damage: 75
         behaviors:
           - !type:DoActsBehavior
             acts: [ "Destruction" ]
@@ -146,7 +151,7 @@
       collection: Flesh_Stab
     damage:
       types:
-        Slash: 4 #Very weak damage, but makes target sleep on attack. I'm not sure if our balance fits with Goon's balance, because 4 damage is pathetically weak, but this creature might be only for kidnapping.
+        Slash: 6 #Very weak damage, but makes target sleep on attack. I'm not sure if our balance fits with Goon's balance, because 4 damage is pathetically weak, but this creature might be only for kidnapping.
   - type: SolutionContainerManager
     solutions:
       melee:
@@ -155,7 +160,7 @@
           Quantity: 100
   - type: MeleeChemicalInjector
     solution: melee
-    transferAmount: 4
+    transferAmount: 2
   - type: TentacleHook
   - type: SpikerLash
   - type: SpikerShuffle
@@ -183,7 +188,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      100: Dead # Not parity, but the health system in Goonstation works completely differently so :shrug:
+      60: Dead
   - type: Grammar
     attributes:
       gender: male
@@ -239,11 +244,12 @@
       Dead:
         Base: dead_voidHound
   - type: MeleeWeapon
+    attackRate: 1.5
     altDisarm: false
     animation: WeaponArcBite
     damage:
       types:
-        Piercing: 8
+        Piercing: 5
         Slash: 5
   - type: Rushdown
   - type: Cloak
@@ -263,7 +269,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      100: Dead # Not parity, but the health system in Goonstation works completely differently so :shrug:
+      50: Dead
   - type: Grammar
     attributes:
       gender: male

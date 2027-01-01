@@ -14,9 +14,16 @@
     allowedStates:
     - Alive
     damage:
-      groups:
-        Brute: -0.2
-        Burn: -0.2
+      types:
+        Blunt: -0.07
+        Slash: -0.07
+        Piercing: -0.07
+        Ballistic: -0.05
+        Heat: -0.05
+        Cold: -0.05
+        Shock: -0.05
+        Caustic: -0.05
+        Holy: -0.01
   - type: Emag
     emagType: All
     successText: wraith-decay-object1
@@ -115,7 +122,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      150: Dead
+      200: Dead
     stateAlertDict:
       Alive: WraithHealth
       Dead: WraithDead
@@ -132,12 +139,12 @@
         type: TrackedRadialSelectorMenuBUI
       enum.ListViewSelectorUiKey.Key: # WWDP
         type: ListViewSelectorBUI
-  - type: TriggerOnMobstateChange
-    mobState:
-      - Dead
-  - type: SmokeOnTrigger
-    duration: 3
-    spreadAmount: 3
+  #- type: TriggerOnMobstateChange disabled cause only used for 2nd life
+  #  mobState:
+  #    - Dead
+  #- type: SmokeOnTrigger
+  #  duration: 3
+  #  spreadAmount: 3
   - type: Puller
     needsHands: false
   - type: GhostRole
@@ -221,3 +228,11 @@
     sound:
       path: /Audio/_Goobstation/Wraith/Ambience/Void_Hisses.ogg
 
+- type: entity
+  id: MobWraithMidround # Not currently in use, but template is there in case this should return
+  parent: MobWraith
+  name: Wraith
+  description: A KINDA spooky ghostie.
+  components:
+  - type: Wraith
+    abilities: MidroundWraithAbilities

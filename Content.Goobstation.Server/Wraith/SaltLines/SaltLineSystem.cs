@@ -1,10 +1,15 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 using Content.Goobstation.Shared.Wraith.SaltLines;
 using Content.Server.Administration.Logs;
-using Content.Server.Popups;
+using Content.Shared.Chemistry.Components;
+using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Database;
 using Content.Shared.Interaction;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Server.Wraith.SaltLines;
 
@@ -15,8 +20,11 @@ public sealed partial class SaltLineSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private PopupSystem _popupSystem = default!;
-    
+
+    private static readonly ProtoId<ReagentPrototype> ReagentSalt = "TableSalt";
+
+    private EntityQuery<SolutionContainerManagerComponent> _solutionContainerManQuery;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -27,6 +35,8 @@ public sealed partial class SaltLineSystem : EntitySystem
         SubscribeLocalEvent<SaltLinePlacerComponent, AfterInteractEvent>(OnSaltLineAfterInteract);
 
         SubscribeLocalEvent<ConsumeOnSaltLineComponent, AttemptSaltLineEvent>(OnAttemptSaltLine);
+
+        _solutionContainerManQuery = GetEntityQuery<SolutionContainerManagerComponent>();
     }
 
     private void OnMapInit(Entity<SaltLineComponent> ent, ref MapInitEvent args) =>
@@ -43,7 +53,8 @@ public sealed partial class SaltLineSystem : EntitySystem
 
     private void OnSaltLineAfterInteract(Entity<SaltLinePlacerComponent> ent, ref AfterInteractEvent args)
     {
-        if (args.Handled || !args.CanReach)
+        // We can only place on tiles, so target must be null
+        if (args.Handled || !args.CanReach || args.Target != null)
             return;
 
         if (!TryComp<MapGridComponent>(_transform.GetGrid(args.ClickLocation), out var grid))
@@ -52,7 +63,7 @@ public sealed partial class SaltLineSystem : EntitySystem
         var gridUid = _transform.GetGrid(args.ClickLocation)!.Value;
         var snapPos = _map.TileIndicesFor((gridUid, grid), args.ClickLocation);
 
-        var anchored = _map.GetAnchoredEntitiesEnumerator(gridUid, grid, snapPos);
+        var anchored = _map.GetAnchoredEntities(gridUid, grid, snapPos);
         while (anchored.MoveNext(out var entity))
         {
             if (HasComp<SaltLineComponent>(entity.Value)) // dont place in same tile
@@ -66,7 +77,7 @@ public sealed partial class SaltLineSystem : EntitySystem
         if (ev.Cancelled)
             return;
 
-        var newSaltLine = Spawn(ent.Comp.SaltLine, _map.GridTileToLocal(gridUid, grid, snapPos));
+        var newSaltLine = SpawnAtPosition(ent.Comp.SaltLine, _map.GridTileToLocal(gridUid, grid, snapPos));
         _adminLogger.Add(LogType.Action, LogImpact.Low,
             $"{ToPrettyString(args.User)} placed {ToPrettyString(newSaltLine):saltline} at {Transform(newSaltLine).Coordinates}");
         args.Handled = true;
@@ -74,25 +85,45 @@ public sealed partial class SaltLineSystem : EntitySystem
 
     private void OnAttemptSaltLine(Entity<ConsumeOnSaltLineComponent> ent, ref AttemptSaltLineEvent args)
     {
-        if (!_solution.TryGetSolution(ent.Owner, "food", out var sol, false))
+        if (!_solutionContainerManQuery.TryComp(ent.Owner, out var solMan))
         {
             args.Cancelled = true;
             return;
         }
-        var reagentsalt = "TableSalt";
-        var solution = sol.Value;
-        var saltAmount = solution.Comp.Solution.GetTotalPrototypeQuantity(reagentsalt);
-        
-        if (saltAmount < ent.Comp.Amount)
+
+        foreach (var container in solMan.Containers)
         {
-            _popupSystem.PopupEntity(Loc.GetString("consume-on-salt-line-component-not-enough-salt-message"), ent.Owner, args.User);
-            args.Cancelled = true;
-            return;
+            if (!_solution.TryGetSolution(ent.Owner, container, out var solution)
+                || solution is not { } sol
+                || !sol.Comp.Solution.ContainsPrototype(ReagentSalt))
+                continue;
+
+            // Try remove salt from the first found solution, if there's no salt return and check next container,
+            // else exit the function without cancelling it
+            if (TryRemoveSalt(sol, ent, args.User))
+                return;
         }
-        _solution.RemoveReagent(solution, reagentsalt, ent.Comp.Amount);
+
+        // No reagent was consumed, therefore the event failed
+        args.Cancelled = true;
     }
 
     #region Helpers
+
+    /// <summary>
+    ///  Removes salt from a solution
+    /// </summary>
+    public bool TryRemoveSalt(Entity<SolutionComponent> sol, Entity<ConsumeOnSaltLineComponent> ent, EntityUid user)
+    {
+        var saltAmount = sol.Comp.Solution.GetTotalPrototypeQuantity(ReagentSalt);
+        if (saltAmount < ent.Comp.Amount)
+            return false;
+
+        _solution.RemoveReagent(sol, ReagentSalt, ent.Comp.Amount);
+        return true;
+    }
+
+
     private void UpdateAppearance(Entity<SaltLineComponent> ent)
     {
         var transform = Transform(ent.Owner);
@@ -113,7 +144,7 @@ public sealed partial class SaltLineSystem : EntitySystem
         foreach (var (offset, flag) in directions)
         {
             var checkTile = tile + offset;
-            var anchored = _map.GetAnchoredEntitiesEnumerator(transform.GridUid.Value, grid, checkTile);
+            var anchored = _map.GetAnchoredEntities(transform.GridUid.Value, grid, checkTile);
 
             while (anchored.MoveNext(out var entity))
             {
@@ -140,7 +171,7 @@ public sealed partial class SaltLineSystem : EntitySystem
         foreach (var offset in offsets)
         {
             var checkTile = tile + offset;
-            var anchored = _map.GetAnchoredEntitiesEnumerator(transform.GridUid.Value, grid, checkTile);
+            var anchored = _map.GetAnchoredEntities(transform.GridUid.Value, grid, checkTile);
 
             while (anchored.MoveNext(out var entity))
             {

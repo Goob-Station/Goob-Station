@@ -22,6 +22,9 @@ public abstract partial class SharedStatusEffectOnCollideGhostSystem : EntitySys
             && !_entityWhitelist.IsValid(whitelist, args.OtherEntity))
             return;
 
+        if (_statusEffectsSystem.HasStatusEffect(args.OtherEntity, ent.Comp.StatusEffect))
+            return;
+
         _statusEffectsSystem.TryAddStatusEffect(
             args.OtherEntity,
             ent.Comp.StatusEffect,

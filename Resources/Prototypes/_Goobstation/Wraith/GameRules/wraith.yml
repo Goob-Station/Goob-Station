@@ -21,7 +21,7 @@
         - NamesWraithTitle
         nameFormat: name-format-wraith
       - type: Banishment # revive on death, resets WP
-        lives: 1
+        lives: 0 # keeping this component because wraith has death animation
         popup: wraith-banishment
   - type: AntagRandomSpawn
   - type: AntagSpawner
@@ -69,6 +69,65 @@
         - NamesWraithTitle
         nameFormat: name-format-wraith
       - type: Banishment # revive on death, resets WP
-        lives: 1
+        lives: 0 # keeping this component because wraith has death animation
         popup: wraith-banishment
 
+- type: entity
+  categories: [ HideSpawnMenu, Spawner ]
+  parent: BaseAntagSpawner
+  id: SpawnPointGhostWraithRoundstart
+  components:
+  - type: GhostRole
+    name: ghost-role-information-wraith-name
+    description: ghost-role-information-wraith-description
+    rules: ghost-role-information-wraith-rules
+    mindRoles:
+    - MindRoleGhostRoleSoloAntagonist
+  - type: Sprite
+    sprite: /Textures/_Goobstation/Wraith/wraith.rsi
+    state: icon
+
+- type: antag
+  id: WraithRoundstart
+  name: roles-antag-wraith-name
+  antagonist: true
+  setPreference: true
+  objective: roles-antag-wraith-objective
+  guides: [ Wraith ]
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 36000
+
+- type: entity
+  parent: BaseGameRule
+  id: WraithRoundstart
+  components:
+  - type: GameRule
+    chaosScore: 1000
+    minPlayers: 35
+  - type: AntagSpawner
+    prototype: MobWraith
+  - type: AntagRandomSpawn
+  - type: AntagSelection
+    selectionTime: PrePlayerSpawn
+    agentName: wraith-round-end-agent-name
+    definitions:
+    - prefRoles: [ WraithRoundstart ]
+      spawnerPrototype: SpawnPointGhostWraithRoundstart
+      min: 1
+      max: 1
+      pickPlayer: true
+      mindRoles:
+      - MindRoleGhostRoleSoloAntagonist
+      briefing:
+        text: wraith-role-greeting
+        sound: /Audio/_Goobstation/Wraith/Ambience/Void_Calls.ogg
+      components:
+      - type: RandomMetadata
+        nameSegments:
+        - NamesWraith
+        - NamesWraithTitle
+        nameFormat: name-format-wraith
+      - type: Banishment # revive on death, resets WP
+        lives: 0
+        popup: wraith-banishment
