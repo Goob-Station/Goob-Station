@@ -28346,3 +28346,19 @@ Entries:
       message: Stasis beds now slow down infections.
   id: 3115
   time: '2027-01-01T16:20:56.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: Re-enabled height/width sliders
+    - type: Fix
+      message: >-
+        Fixed hitboxes and harpy flight speed changing more than they should
+        based on character size
+    - type: Fix
+      message: Clones now get the right hitbox for their size
+    - type: Fix
+      message: Default characters no longer start at their species' minimum size
+    - type: Tweak
+      message: Blood volume now depends on your character's size and weight
+  id: 3116
+  time: '2027-01-01T20:50:31.0000000+00:00'
