@@ -228,6 +228,8 @@
     - state: pai-off-overlay
       shader: unshaded
       map: ["screen"]
+  - type: PaiProjector # Goobstation
+    projectionColor: "#d9bf4c"
   - type: Appearance
 
 - type: entity
