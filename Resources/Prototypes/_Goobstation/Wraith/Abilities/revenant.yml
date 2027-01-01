@@ -19,10 +19,9 @@
       types:
         Structural: 80
     structureWhitelist:
-      components:
-      - Wall
       tags:
       - Window
+      - Wall
   - type: RevenantPush
     damageWhenThrown:
       groups:
