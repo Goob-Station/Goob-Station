@@ -61,6 +61,13 @@
   - type: Damageable
     damageContainer: Biological
     damageModifierSet: Dragon
+  - type: Butcherable
+    spawned:
+      - id: WeaponCudgelAshwood
+        amount: 1
+        prob: 0.1
+      - id: FoodMeat
+        amount: 1
   - type: CombatPower
     factor: 0.4 # times more dangerous than a crew-member
 
@@ -111,6 +118,10 @@
     thresholds:
       0: Alive
       180: Dead
+  - type: Butcherable
+    spawned:
+      - id: FoodMeat
+        amount: 3
   - type: CombatPower
     factor: 1 # times more dangerous than a crew-member
 
@@ -142,7 +153,56 @@
         types:
           Blunt: 30
           Structural: 70
+  - type: Butcherable
+    spawned:
+      - id: WeaponCudgelAshwood
+        amount: 1
+        prob: 0.5
+      - id: FoodMeat
+        amount: 3
   - type: MobThresholds
     thresholds:
       0: Alive
       220: Dead
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSmallOni
+  name: Primitive Oni Spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: primitive_oni
+      sprite: _Lavaland/Mobs/oni_small.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSmallOni
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobLargeOniRed
+  name: Large Red Oni Spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: oni_large_red
+      sprite: _Lavaland/Mobs/oni_large.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobLargeOniRed
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobLargeOniDark
+  name: Large Dark Oni Spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: oni_large_dark
+      sprite: _Lavaland/Mobs/oni_large.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobLargeOniDark

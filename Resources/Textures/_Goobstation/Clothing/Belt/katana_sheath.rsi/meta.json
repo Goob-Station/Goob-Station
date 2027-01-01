@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "https://github.com/tgstation/tgstation/blob/47938928a1a5e637287240b4621be5ba778fa6ce/icons/obj/clothing/belts.dmi, https://github.com/tgstation/tgstation/blob/47938928a1a5e637287240b4621be5ba778fa6ce/icons/mob/inhands/equipment/belt_lefthand.dmi, https://github.com/tgstation/tgstation/blob/47938928a1a5e637287240b4621be5ba778fa6ce/icons/mob/inhands/equipment/belt_righthand.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "katana-full-equipped-BELT",
+      "directions": 4
+    },
+    {
+      "name": "katana-equipped-BELT",
+      "directions": 4
+    },
+    {
+      "name": "hanzo-full-equipped-BELT",
+      "directions": 4
+    },
+    {
+      "name": "hanzo-equipped-BELT",
+      "directions": 4
+    },
+    {
+      "name": "katana_sheath-full"
+    },
+    {
+      "name": "katana_sheath"
+    },
+    {
+      "name": "hanzo_sheath"
+    },
+    {
+      "name": "hanzo_sheath-full"
+    },
+    {
+      "name": "katana-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "hanzo-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "katana-full-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "hanzo-full-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "katana-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "hanzo-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "katana-full-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "hanzo-full-inhand-right",
+      "directions": 4
+    }
+  ]
+}
