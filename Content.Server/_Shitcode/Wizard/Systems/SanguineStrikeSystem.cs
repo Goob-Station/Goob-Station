@@ -145,7 +145,7 @@ public sealed class SanguineStrikeSystem : SharedSanguineStrikeSystem
         }
 
         var restoredBlood = FixedPoint2.Min(tempSol.Volume, missingBlood);
-        _bloodStream.TryModifyBloodLevel((user, userBlood), restoredBlood);
+        _bloodStream.TryRegulateBloodLevel((user, userBlood), restoredBlood);
         _bloodStream.TryModifyBleedAmount((user, userBlood), -userBlood.BleedAmount);
         if (restoredBlood >= tempSol.Volume || tempSol.Volume <= 0 || tempSol.Contents.Count <= 0)
             return;

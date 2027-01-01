@@ -361,14 +361,4 @@ public abstract partial class SharedBloodstreamSystem
             bodyPart.Body.Value,
             PopupType.Medium);
     }
-
-    // begin Goobstation: port EE height/width sliders
-    public void SetBloodMaxVolume(Entity<BloodstreamComponent?> ent, FixedPoint2 volume)
-    {
-        if (!Resolve(ent.Owner, ref ent.Comp))
-            return;
-
-        ent.Comp.BloodReferenceSolution.Volume = volume;
-    }
-    // end Goobstation: port EE height/width sliders
 }

@@ -23,4 +23,7 @@ public sealed partial class SprintingAffectedByScaleComponent : Component
     /// <remarks>
     [DataField]
     public float Min = 0.75f, Max = 1.05f;
+
+    [DataField]
+    public float AppliedFactor = 1f;
 }

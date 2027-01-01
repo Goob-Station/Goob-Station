@@ -31,4 +31,7 @@ public sealed partial class FlightAffectedByScaleComponent : Component
     /// </summary>
     [DataField]
     public float MinStaminaDrainFactor = 0.95f, MaxStaminaDrainFactor = 1.25f;
+
+    [DataField]
+    public float AppliedSpeedFactor = 1f, AppliedStaminaDrainFactor = 1f;
 }

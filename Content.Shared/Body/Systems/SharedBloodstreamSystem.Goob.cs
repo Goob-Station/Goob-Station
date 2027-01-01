@@ -22,7 +22,7 @@ public abstract partial class SharedBloodstreamSystem
             || blood.Volume <= 0)
             return;
 
-        var amount = FixedPoint2.Min(FixedPoint2.New(damage * WallSplatterPerDamage), blood.Volume);
+        var amount = FixedPoint2.Min(FixedPoint2.New(damage * WallSplatterPerDamage * ent.Comp.VolumeScale), blood.Volume);
         if (amount <= 0)
             return;
 
@@ -48,6 +48,42 @@ public abstract partial class SharedBloodstreamSystem
     {
         ent.Comp.BloodReferenceSolution.SetReagentData(data);
         DirtyField(ent, ent.Comp, nameof(BloodstreamComponent.BloodReferenceSolution));
+    }
+
+    public bool SetVolumeScale(Entity<BloodstreamComponent?> ent, float scale)
+    {
+        if (scale <= 0f
+            || !Resolve(ent, ref ent.Comp, false)
+            || !SolutionContainer.ResolveSolution(ent.Owner, ent.Comp.BloodSolutionName, ref ent.Comp.BloodSolution, out var blood)
+            || !SolutionContainer.ResolveSolution(ent.Owner, ent.Comp.BloodTemporarySolutionName, ref ent.Comp.TemporarySolution, out var reservoir))
+            return false;
+
+        var ratio = scale / ent.Comp.VolumeScale;
+        if (MathHelper.CloseTo(ratio, 1f))
+            return true;
+
+        var reference = ent.Comp.BloodReferenceSolution;
+        reference.ScaleSolution(ratio);
+        reference.MaxVolume = reference.Volume;
+        blood.MaxVolume = reference.Volume * ent.Comp.MaxVolumeModifier;
+        reservoir.MaxVolume = ent.Comp.BleedPuddleThreshold * 4 * scale;
+        ent.Comp.VolumeScale = scale;
+
+        foreach (var (reagent, _) in reference)
+        {
+            var current = blood.GetTotalPrototypeQuantity(reagent.Prototype);
+            var change = current * ratio - current;
+            if (change > 0)
+                blood.AddReagent(reagent, change);
+            else if (change < 0)
+                blood.RemoveReagent(reagent, -change, ignoreReagentData: true);
+        }
+
+        Dirty(ent.Comp.BloodSolution.Value);
+        Dirty(ent.Comp.TemporarySolution.Value);
+        DirtyField(ent, ent.Comp, nameof(BloodstreamComponent.BloodReferenceSolution));
+        DirtyField(ent, ent.Comp, nameof(BloodstreamComponent.VolumeScale));
+        return true;
     }
 
     public void ReduceConstantBleed(Entity<BloodstreamComponent> ent, float amount)

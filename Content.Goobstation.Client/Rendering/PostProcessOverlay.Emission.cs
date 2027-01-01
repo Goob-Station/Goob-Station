@@ -171,7 +171,7 @@ public sealed partial class PostProcessOverlay
     {
         var color = Color.FromSrgb(DefaultSpaceLight);
         if (_entMan.TryGetComponent<MapLightComponent>(map, out var mapLight))
-            color = mapLight.AmbientLightColor;
+            color = Color.FromSrgb(mapLight.AmbientLightColor);
 
         var rgb = new Vector3(color.R, color.G, color.B);
         var peak = MathF.Max(rgb.X, MathF.Max(rgb.Y, rgb.Z));

@@ -150,7 +150,7 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
 
     protected static float VolumeFactor(BloodstreamComponent blood)
     {
-        return Math.Clamp(Reference(blood).Volume.Float() / FullSizeBlood, MinVolumeFactor, 1f);
+        return Math.Clamp(Reference(blood).Volume.Float() / (FullSizeBlood * blood.VolumeScale), MinVolumeFactor, 1f) * blood.VolumeScale;
     }
 
     protected static float DropScale(BloodstreamComponent blood)
