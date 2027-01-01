@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "license": "CC-BY-NC-SA-3.0",
+  "copyright": "Taken from Goonstation at https://github.com/goonstation/goonstation/blob/82d4d62448223819552f1a5e8ba674714ef6fb01/icons/obj/items/triage.dmi, cropped",
+  "size": {
+    "x": 7,
+    "y": 9
+  },
+  "states": [
+    {
+      "name": "green"
+    },
+    {
+      "name": "yellow"
+    },
+    {
+      "name": "red"
+    },
+    {
+      "name": "black"
+    }
+  ]
+}

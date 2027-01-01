@@ -50,6 +50,15 @@ public abstract partial class SharedBloodstreamSystem
         DirtyField(ent, ent.Comp, nameof(BloodstreamComponent.BloodReferenceSolution));
     }
 
+    public void ReduceConstantBleed(Entity<BloodstreamComponent> ent, float amount)
+    {
+        if (amount <= 0f || ent.Comp.BleedAmountNotFromWounds <= 0f)
+            return;
+
+        ent.Comp.BleedAmountNotFromWounds = MathF.Max(0f, ent.Comp.BleedAmountNotFromWounds - amount);
+        TryModifyBleedAmount(ent.AsNullable(), 0f);
+    }
+
     public bool IsBloodReagent(Entity<BloodstreamComponent> ent, string prototype)
     {
         return ent.Comp.BloodReferenceSolution.ContainsPrototype(prototype);

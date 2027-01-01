@@ -1,6 +1,7 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Content.Shared.Database;
 using Microsoft.EntityFrameworkCore;
 
 namespace Content.Server.Database;
@@ -8,6 +9,7 @@ namespace Content.Server.Database;
 public abstract partial class ServerDbContext
 {
     public DbSet<AchievementProgress> AchievementProgress { get; set; } = default!;
+    public DbSet<BanScope> BanScope { get; set; } = default!;
 
     private static void GoobOnModelCreating(ModelBuilder modelBuilder)
     {
@@ -20,6 +22,10 @@ public abstract partial class ServerDbContext
 
         modelBuilder.Entity<AchievementProgress>()
             .HasIndex(a => new { a.PlayerUserId, a.AchievementId })
+            .IsUnique();
+
+        modelBuilder.Entity<BanScope>()
+            .HasIndex(s => new { s.BanId, s.Type, s.Value })
             .IsUnique();
     }
 }
@@ -42,4 +48,21 @@ public sealed class AchievementProgress
     public int Progress { get; set; }
 
     public DateTime? UnlockedAt { get; set; }
+}
+
+/// <summary>
+/// Limits a ban to a server or server tag.
+/// </summary>
+public sealed class BanScope
+{
+    public int Id { get; set; }
+
+    [ForeignKey(nameof(Ban))]
+    public int BanId { get; set; }
+
+    public Ban? Ban { get; set; }
+
+    public BanScopeType Type { get; set; }
+
+    public required string Value { get; set; }
 }

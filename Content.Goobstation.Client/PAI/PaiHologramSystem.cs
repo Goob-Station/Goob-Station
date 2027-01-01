@@ -279,11 +279,16 @@ public sealed partial class PaiHologramSystem : EntitySystem
             || !_prototype.TryIndex(ent.Comp.Chassis, out var chassis))
             return;
 
-        var restState = ent.Comp.Resting ? chassis.RestState : null;
         var color = _container.IsEntityInContainer(ent)
             ? Color.InterpolateBetween(ent.Comp.Color, Color.White, IconBrightening)
             : Color.White;
 
+        SetChassisLayers((ent, sprite), chassis, color, ent.Comp.Resting);
+    }
+
+    public void SetChassisLayers(Entity<SpriteComponent> ent, PaiChassisPrototype chassis, Color color, bool resting = false)
+    {
+        var restState = resting ? chassis.RestState : null;
         var idle = new PrototypeLayerData
         {
             RsiPath = chassis.Sprite.ToString(),
@@ -305,6 +310,6 @@ public sealed partial class PaiHologramSystem : EntitySystem
             isMoving = movement.IsMoving;
         }
 
-        _sprite.LayerSetData((ent, sprite), BaseLayer, isMoving ? moving : idle);
+        _sprite.LayerSetData(ent.AsNullable(), BaseLayer, isMoving ? moving : idle);
     }
 }

@@ -82,6 +82,7 @@ namespace Content.Server.Atmos.EntitySystems
 
                 if (shouldShareAir)
                 {
+                    ReportAirMovement(tile, enemyTile, direction); // Goob
                     var difference = Share(tile, enemyTile, adjacentTileLength);
 
                     // Monstermos already handles this, so let's not handle it ourselves.

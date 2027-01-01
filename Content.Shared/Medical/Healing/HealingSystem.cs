@@ -20,6 +20,7 @@ using Content.Shared.Stacks;
 using Robust.Shared.Audio.Systems;
 
 // Shitmed Change
+using Content.Shared._Shitmed.Medical.Surgery.Bandages; // Goob
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
@@ -60,6 +61,7 @@ public sealed class HealingSystem : EntitySystem
 
     // Goobstation edit
     [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private readonly BandageSystem _bandage = default!;
 
     // Goobstation start
     private TargetBodyPart[] _partHealingOrder =
@@ -97,7 +99,8 @@ public sealed class HealingSystem : EntitySystem
         // Shitmed Change: Consciousness check because some body entities don't have Consciousness
         if (!TryComp(args.Used, out HealingComponent? healing)
             || HasComp<BodyComponent>(target)
-            && HasComp<ConsciousnessComponent>(target))
+            && HasComp<ConsciousnessComponent>(target)
+            || _bandage.CanBandage(args.Used.Value, target)) // Goob
             return;
 
         if (healing.DamageContainers is not null &&
@@ -312,6 +315,14 @@ public sealed class HealingSystem : EntitySystem
 
         if (args.Handled || args.Cancelled)
             return;
+
+        // Goobstation start
+        if (_bandage.CanBandage(args.Used.Value, ent))
+        {
+            _bandage.ApplyBandage(ent, ref args);
+            return;
+        }
+        // Goobstation end
 
         var targetedWoundable = EntityUid.Invalid;
         if (TryComp<TargetingComponent>(args.User, out var targeting))
@@ -528,8 +539,18 @@ public sealed class HealingSystem : EntitySystem
         if (TryComp<StackComponent>(healing, out var stack) && stack.Count < 1)
             return false;
 
+        // Goobstation start
+        var bandaging = _bandage.CanBandage(healing, target);
+        if (bandaging && !_bandage.TryFindLimb(user, target, out _))
+        {
+            _popupSystem.PopupClient(Loc.GetString("bandage-nothing-bleeding"), target, user);
+            return false;
+        }
+        // Goobstation end
+
         // Shitmed Change Start
         var anythingToDo =
+            bandaging || // Goob
             HasDamage(healing, (target.Owner, target.Comp)) ||
             TryComp<BodyComponent>(target, out var bodyComp) && // I'm paranoid, sorry.
             IsBodyDamaged((target, bodyComp), user, healing.Comp) ||

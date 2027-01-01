@@ -28,6 +28,8 @@ public sealed class ParticleData
     /// </summary>
     public Vector2 Velocity;
 
+    public Vector2 AirVelocity;
+
     /// <summary>
     /// How long this particle has been alive
     /// </summary>
@@ -92,6 +94,7 @@ public sealed class ParticleData
         Height = 0f;
         HeightVelocity = 0f;
         Grounded = false;
+        AirVelocity = Vector2.Zero;
         Bounced = false;
         Frame = 0;
     }

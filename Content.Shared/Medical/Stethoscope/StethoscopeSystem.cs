@@ -1,3 +1,4 @@
+using Content.Goobstation.Common.Medical;
 using Content.Shared.Actions;
 using Content.Shared.Damage.Components;
 using Content.Shared.DoAfter;
@@ -107,16 +108,22 @@ public sealed class StethoscopeSystem : EntitySystem
 
         var absString = GetAbsoluteDamageString(asphyxDmg);
 
-        // Don't show the change if this is the first time listening.
-        if (stethoscope.Comp.LastMeasuredDamage == null)
+        // Goobstation start
+        if (stethoscope.Comp.LastMeasuredDamage is { } lastDamage && lastDamage != asphyxDmg)
         {
-            _popup.PopupPredicted(absString, target, user);
+            var deltaString = GetDeltaDamageString(lastDamage, asphyxDmg);
+            absString = Loc.GetString("stethoscope-combined-status", ("absolute", absString), ("delta", deltaString));
         }
-        else
+
+        var listenEv = new StethoscopeListenEvent(new List<string>());
+        RaiseLocalEvent(target, ref listenEv);
+        foreach (var sound in listenEv.Sounds)
         {
-            var deltaString = GetDeltaDamageString(stethoscope.Comp.LastMeasuredDamage.Value, asphyxDmg);
-            _popup.PopupPredicted(Loc.GetString("stethoscope-combined-status", ("absolute", absString), ("delta", deltaString)), target, user);
+            absString += " " + sound;
         }
+
+        _popup.PopupPredicted(absString, target, user);
+        // Goobstation end
 
         stethoscope.Comp.LastMeasuredDamage = asphyxDmg;
     }

@@ -107,7 +107,7 @@ public sealed partial class ParticleSystem
         return mult >= 1f || _random.Prob(mult);
     }
 
-    private void SetFrame(ActiveEmitter emitter, EntityUid? frame)
+    public void SetFrame(ActiveEmitter emitter, EntityUid? frame)
     {
         if (frame is not { } frameEnt || Deleted(frameEnt))
             return;

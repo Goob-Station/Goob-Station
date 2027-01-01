@@ -10,7 +10,8 @@
 ### Localization for role ban command
 
 cmd-roleban-desc = Bans a player from a role
-cmd-roleban-help = Usage: roleban <name or user ID> <job> <reason> [duration in minutes, leave out or 0 for permanent ban]
+# Goob
+cmd-roleban-help = Usage: roleban <name or user ID> <job> <reason> [duration in minutes, leave out or 0 for permanent ban] [severity] [scope, e.g. tag:mrp,server:name, leave out for all servers]
 
 ## Completion result hints
 cmd-roleban-hint-1 = <name or user ID>
@@ -60,4 +61,5 @@ cmd-roleban-until =  until {$expires}
 
 # Department bans
 cmd-departmentban-desc = Bans a player from the roles comprising a department
-cmd-departmentban-help = Usage: departmentban <name or user ID> <department> <reason> [duration in minutes, leave out or 0 for permanent ban]
+# Goob
+cmd-departmentban-help = Usage: departmentban <name or user ID> <department> <reason> [duration in minutes, leave out or 0 for permanent ban] [severity] [scope, e.g. tag:mrp,server:name, leave out for all servers]

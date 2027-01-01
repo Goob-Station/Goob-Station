@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "icon and mounted taken from Aurora.3 at https://github.com/Aurorastation/Aurora.3/blob/e7232d04fc19c3d8b653109a68cbf906a7b07815/icons/obj/item/vitals_monitor.dmi, screens taken from tgstation at https://github.com/tgstation/tgstation/blob/36dc39053a6ff8b4b0f474b32eea62133d63399d/icons/obj/machines/vitals_monitor.dmi, cropped and recolored",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "mounted"
+    },
+    {
+      "name": "screen_alive",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "screen_critical",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "screen_dead",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "screen_idle"
+    }
+  ]
+}

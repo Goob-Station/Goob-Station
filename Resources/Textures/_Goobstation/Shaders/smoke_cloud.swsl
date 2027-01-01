@@ -1,0 +1,108 @@
+uniform sampler2D FIELD;
+uniform sampler2D FLOW;
+uniform highp vec2 fieldOrigin;
+uniform highp vec2 fieldAxisX;
+uniform highp vec2 fieldAxisY;
+uniform highp vec2 fieldMin;
+uniform highp float fieldSize;
+uniform highp vec2 worldOrigin;
+uniform highp vec2 worldAxisX;
+uniform highp vec2 worldAxisY;
+
+highp float hash(highp vec2 p)
+{
+    highp vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+highp float vnoise(highp vec2 p)
+{
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    highp vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+               mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+
+highp float fbm(highp vec2 p)
+{
+    highp float sum = 0.0;
+    highp float amp = 0.5;
+    for (int i = 0; i < 4; i++)
+    {
+        sum += vnoise(p) * amp;
+        p = p * 2.03 + vec2(17.1, 9.4);
+        amp *= 0.5;
+    }
+    return sum;
+}
+
+highp vec2 toField(highp vec2 world)
+{
+    highp vec2 d = world - fieldOrigin;
+    return vec2(dot(d, fieldAxisX) / dot(fieldAxisX, fieldAxisX), dot(d, fieldAxisY) / dot(fieldAxisY, fieldAxisY));
+}
+
+highp vec4 sampleField(highp vec2 f)
+{
+    return texture2D(FIELD, f / fieldSize);
+}
+
+highp vec2 toLocal(highp vec2 f)
+{
+    return vec2(fieldMin.x + f.x, fieldMin.y - f.y);
+}
+
+uniform highp vec2 eyeWorld;
+uniform highp float blockSight;
+
+const highp float SIGHT_BLOCK = 1.4;
+const highp float FLOW_RANGE = 2.0;
+
+void fragment()
+{
+    highp vec2 world = worldOrigin + worldAxisX * Pos.x + worldAxisY * Pos.y;
+    highp vec2 f = toField(world);
+    highp vec4 flow = texture2D(FLOW, f / fieldSize);
+    highp vec2 local = toLocal(f) - (flow.rg * 2.0 - flow.a) * FLOW_RANGE;
+    highp float time = mod(TIME, 600.0);
+
+    highp vec2 drift = vec2(time * 0.06, time * 0.11);
+    highp vec2 warp = vec2(fbm(local * 0.8 + drift), fbm(local * 0.8 + vec2(3.1, 7.7) - drift)) - 0.5;
+    highp vec4 here = sampleField(f + warp * 0.45);
+    highp float density = here.a * (0.4 + 1.0 * fbm(local * 1.7 - drift * 1.5));
+    highp float cloud = 1.0 - exp(-density * 3.0);
+    highp vec3 smoke = zFromSrgb(vec4(here.rgb / max(here.a, 0.004), 1.0)).rgb;
+    highp float billow = fbm(local * 1.3 + warp * 1.5 - drift);
+    smoke *= 0.68 + 0.6 * smoothstep(0.2, 0.75, billow);
+
+    highp vec2 eye = toField(eyeWorld);
+    highp vec2 path = f - eye;
+    highp float dist = length(path);
+    highp float hidden = 0.0;
+    highp vec3 fog = smoke;
+    if (blockSight > 0.5 && dist > 0.7)
+    {
+        highp float reach = dist - 0.7;
+        highp vec2 dir = path / dist;
+        highp float stepSize = reach / 20.0;
+        highp float jitter = hash(FRAGCOORD.xy);
+        highp float optical = 0.0;
+        highp vec3 tintSum = vec3(0.0);
+        for (int i = 0; i < 20; i++)
+        {
+            highp vec4 s = sampleField(eye + dir * (float(i) + jitter) * stepSize);
+            optical += s.a * stepSize;
+            tintSum += s.rgb * stepSize;
+        }
+        hidden = 1.0 - exp(-optical * SIGHT_BLOCK);
+        if (optical > 0.001)
+            fog = zFromSrgb(vec4(tintSum / optical, 1.0)).rgb;
+    }
+
+    highp vec3 shadow = fog * 0.12;
+    highp float alpha = cloud + hidden * (1.0 - cloud);
+    highp vec3 color = (smoke * cloud + shadow * hidden * (1.0 - cloud)) / max(alpha, 0.001);
+    COLOR = vec4(color, alpha);
+}

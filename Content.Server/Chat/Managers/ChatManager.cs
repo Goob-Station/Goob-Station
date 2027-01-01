@@ -3,6 +3,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Runtime.InteropServices;
+using Content.Goobstation.Common.Chat; // Goob
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.Administration.Systems;
@@ -271,6 +272,10 @@ internal sealed partial class ChatManager : IChatManager
         {
             return;
         }
+
+        // Goob
+        var chatEv = new PlayerChatMessageEvent(player, nameof(OOCChatType.OOC), message);
+        _entityManager.EventBus.RaiseEvent(EventSource.Local, ref chatEv);
 
         Color? colorOverride = null;
         var wrappedMessage = Loc.GetString("chat-manager-send-ooc-wrap-message", ("playerName",player.Name), ("message", FormattedMessage.EscapeText(message)));

@@ -58,6 +58,7 @@ namespace Content.Server.Connection
         [Dependency] private readonly IServerDbManager _db = default!;
         [Dependency] private readonly IConfigurationManager _cfg = default!;
         [Dependency] private readonly ILocalizationManager _loc = default!;
+        [Dependency] private readonly Content.Server._Goobstation.Administration.BanScopeManager _banScope = default!; // Goob
         [Dependency] private readonly ServerDbEntryManager _serverDbEntry = default!;
         [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
         [Dependency] private readonly IGameTiming _gameTiming = default!;
@@ -229,6 +230,7 @@ namespace Content.Server.Connection
             }
 
             var bans = await _db.GetBansAsync(addr, userId, hwId, modernHwid, includeUnbanned: false);
+            bans.RemoveAll(ban => !_banScope.AppliesHere(ban)); // Goob
             if (bans.Count > 0)
             {
                 var firstBan = bans[0];

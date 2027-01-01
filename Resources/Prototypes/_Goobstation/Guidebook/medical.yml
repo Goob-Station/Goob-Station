@@ -15,3 +15,23 @@
   name: guide-entry-infectioncontrol
   text: "/ServerInfo/_Goobstation/Guidebook/Medical/InfectionControl.xml"
   filterEnabled: true
+
+- type: guideEntry
+  id: HeartProblems
+  name: guide-entry-heartproblems
+  text: "/ServerInfo/_Goobstation/Guidebook/Medical/HeartProblems.xml"
+
+- type: guideEntry
+  id: Injuries
+  name: guide-entry-injuries
+  text: "/ServerInfo/_Goobstation/Guidebook/Medical/Injuries.xml"
+
+- type: guideEntry
+  id: Diagnosis
+  name: guide-entry-diagnosis
+  text: "/ServerInfo/_Goobstation/Guidebook/Medical/Diagnosis.xml"
+
+- type: guideEntry
+  id: PatientCare
+  name: guide-entry-patientcare
+  text: "/ServerInfo/_Goobstation/Guidebook/Medical/PatientCare.xml"

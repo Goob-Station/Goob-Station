@@ -446,12 +446,6 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
         if (solution.Volume == 0)
             return false;
 
-        var splashEv = new SplashSpillEvent(entity, coordinates, solution); // Goob
-        RaiseLocalEvent(ref splashEv); // Goob
-
-        if (solution.Volume == 0) // Goob
-            return false; // Goob
-
         var spilled = solution.SplitSolution(solution.Volume);
         var targets = new List<EntityUid>();
         var reactive = new HashSet<Entity<ReactiveComponent>>();
@@ -484,6 +478,9 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
 
         _color.RaiseEffect(spilled.GetColor(_prototypeManager), targets,
             Filter.Pvs(entity, entityManager: EntityManager));
+
+        var splashEv = new SplashSpillEvent(entity, coordinates, spilled); // Goob
+        RaiseLocalEvent(ref splashEv); // Goob
 
         var wallSplash = new SplashOnWallEvent(coordinates, spilled.Clone()); // Goob
         RaiseLocalEvent(ref wallSplash); // Goob

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.FixedPoint;
+using Content.Shared._Shitmed.Body.Part;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Pain;
@@ -88,6 +89,11 @@ public partial class TraumaSystem
     public bool TraumaBlocksHealing(ProtoId<TraumaTypePrototype> traumaType)
     {
         return _prototype.TryIndex(traumaType, out var proto) && proto.BlocksHealing;
+    }
+
+    public bool IsTraumaPersistent(ProtoId<TraumaTypePrototype> traumaType)
+    {
+        return _prototype.TryIndex(traumaType, out var proto) && proto.Persistent;
     }
 
     public bool IsTraumaSurgicallyTreatable(ProtoId<TraumaTypePrototype> traumaType)
@@ -574,6 +580,9 @@ public partial class TraumaSystem
 
             containedTraumaComp.TraumaSeverity = severity;
             Dirty(trauma, containedTraumaComp);
+
+            var evReinflicted = new TraumaReinflictedEvent((trauma, containedTraumaComp), severity);
+            RaiseLocalEvent(trauma, ref evReinflicted);
             return trauma;
         }
 
@@ -653,7 +662,7 @@ public partial class TraumaSystem
     /// <summary>
     /// Inflicts a trauma from an external cause (explosion, etc.) that has no existing wound to host it.
     /// </summary>
-    public bool TryInflictTrauma(Entity<WoundableComponent> woundable, ProtoId<TraumaTypePrototype> traumaType, FixedPoint2 severity)
+    public bool TryInflictTrauma(Entity<WoundableComponent> woundable, ProtoId<TraumaTypePrototype> traumaType, FixedPoint2 severity, EntityUid? organ = null)
     {
         if (_net.IsClient
             || Comp<BodyPartComponent>(woundable).Body is not { } body
@@ -662,8 +671,7 @@ public partial class TraumaSystem
             return false;
 
         var inflicter = EnsureComp<TraumaInflicterComponent>(hostWound.Value.Owner);
-        ApplyTrauma(woundable, (hostWound.Value.Owner, inflicter), traumaType, severity);
-        return true;
+        return ApplyTrauma(woundable, (hostWound.Value.Owner, inflicter), traumaType, severity, organ);
     }
 
     /// <summary>
@@ -694,26 +702,26 @@ public partial class TraumaSystem
     /// <summary>
     /// Selects the target sub-entity for a single trauma, runs the before/apply events.
     /// </summary>
-    private void ApplyTrauma(Entity<WoundableComponent> target, Entity<TraumaInflicterComponent> inflicter, ProtoId<TraumaTypePrototype> traumaType, FixedPoint2 severity)
+    private bool ApplyTrauma(Entity<WoundableComponent> target, Entity<TraumaInflicterComponent> inflicter, ProtoId<TraumaTypePrototype> traumaType, FixedPoint2 severity, EntityUid? organ = null)
     {
         if (!_prototype.TryIndex(traumaType, out var proto)
+            || proto.OrganicOnly && Comp<BodyPartComponent>(target).PartComposition != BodyPartComposition.Organic
             || Comp<BodyPartComponent>(target).Body is { } body && AtBodyLimit(body, proto))
-            return;
+            return false;
 
-        var targetChosen = SelectTraumaTarget(target, proto.Target);
+        var targetChosen = organ ?? SelectTraumaTarget(target, proto.Target);
         if (targetChosen == null)
-            return;
+            return false;
 
         var beforeTraumaInduced = new BeforeTraumaInducedEvent(severity, targetChosen.Value, traumaType);
         RaiseLocalEvent(target, ref beforeTraumaInduced);
         if (beforeTraumaInduced.Cancelled)
-            return;
+            return false;
 
         var apply = new ApplyTraumaEvent(traumaType, target, inflicter, targetChosen.Value, severity);
         RaiseLocalEvent(target, ref apply);
 
-        if (!apply.Handled)
-            AddTrauma(targetChosen.Value, target, inflicter, traumaType, severity);
+        return apply.Handled || AddTrauma(targetChosen.Value, target, inflicter, traumaType, severity) != EntityUid.Invalid;
 
         // TODO: veins, would have been very lovely to integrate this into vascular system
         // TODO: FUCK YOURSELF

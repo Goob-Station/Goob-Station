@@ -1,0 +1,61 @@
+- type: soundCollection
+  id: ClothPickup
+  files:
+  - /Audio/_Goobstation/Items/Handling/cloth_pickup1.ogg
+  - /Audio/_Goobstation/Items/Handling/cloth_pickup2.ogg
+  - /Audio/_Goobstation/Items/Handling/cloth_pickup3.ogg
+  - /Audio/_Goobstation/Items/Handling/cloth_pickup4.ogg
+
+- type: soundCollection
+  id: ClothDrop
+  files:
+  - /Audio/_Goobstation/Items/Handling/cloth_drop1.ogg
+  - /Audio/_Goobstation/Items/Handling/cloth_drop2.ogg
+  - /Audio/_Goobstation/Items/Handling/cloth_drop3.ogg
+  - /Audio/_Goobstation/Items/Handling/cloth_drop4.ogg
+
+- type: soundCollection
+  id: HeadsetPickup
+  files:
+  - /Audio/_Goobstation/Items/Handling/headset_pickup1.ogg
+  - /Audio/_Goobstation/Items/Handling/headset_pickup2.ogg
+  - /Audio/_Goobstation/Items/Handling/headset_pickup3.ogg
+
+- type: soundCollection
+  id: HeadsetEquip
+  files:
+  - /Audio/_Goobstation/Items/Equip/headset_equip1.ogg
+  - /Audio/_Goobstation/Items/Equip/headset_equip2.ogg
+
+- type: soundCollection
+  id: LiquidSlosh
+  files:
+  - /Audio/_Goobstation/Items/Handling/default_liquid_slosh1.ogg
+  - /Audio/_Goobstation/Items/Handling/default_liquid_slosh2.ogg
+  - /Audio/_Goobstation/Items/Handling/default_liquid_slosh3.ogg
+  - /Audio/_Goobstation/Items/Handling/default_liquid_slosh4.ogg
+
+- type: soundCollection
+  id: PlasticBottleSlosh
+  files:
+  - /Audio/_Goobstation/Items/Handling/plastic_bottle_liquid_slosh1.ogg
+  - /Audio/_Goobstation/Items/Handling/plastic_bottle_liquid_slosh2.ogg
+
+- type: soundCollection
+  id: NeedlePickup
+  files:
+  - /Audio/_Goobstation/Items/Handling/needle_pickup1.ogg
+  - /Audio/_Goobstation/Items/Handling/needle_pickup2.ogg
+
+- type: soundCollection
+  id: NeedleDrop
+  files:
+  - /Audio/_Goobstation/Items/Handling/needle_drop1.ogg
+  - /Audio/_Goobstation/Items/Handling/needle_drop2.ogg
+
+- type: soundCollection
+  id: MeshPickup
+  files:
+  - /Audio/_Goobstation/Items/Handling/regen_mesh_pickup1.ogg
+  - /Audio/_Goobstation/Items/Handling/regen_mesh_pickup2.ogg
+  - /Audio/_Goobstation/Items/Handling/regen_mesh_pickup3.ogg

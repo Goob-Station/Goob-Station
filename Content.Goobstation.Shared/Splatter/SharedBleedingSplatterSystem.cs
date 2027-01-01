@@ -1,4 +1,8 @@
+using Content.Goobstation.Shared.Medical.Heart;
 using System.Numerics;
+using Content.Shared._Shitmed.Medical.Surgery.Bandages;
+using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
+using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
@@ -27,9 +31,11 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
     [Dependency] protected StandingStateSystem Standing = default!;
     [Dependency] protected MobStateSystem MobState = default!;
     [Dependency] protected SharedSplatterSystem Splatter = default!;
+    [Dependency] private CritHeartbeatRhythmSystem _rhythm = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private SharedBloodstreamSystem _bloodstream = default!;
+    [Dependency] private TraumaSystem _trauma = default!;
 
     protected static readonly ProtoId<SplatterStylePrototype> BloodStyle = "Blood";
 
@@ -60,7 +66,6 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
     private const float SmearFadeFloor = 0.4f;
     private const float ArterialFraction = 0.6f;
     private const float Heartbeat = 1.05f;
-    private const float CritHeartbeat = 1.6f;
 
     private const int SaltDripCount = 1;
     private const int SaltDrips = 2;
@@ -75,6 +80,7 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
 
     private readonly List<(BodyPartType Type, BodyPartSymmetry Symmetry, float Weight)> _parts = new();
 
+    private EntityQuery<BandagedLimbComponent> _bandagedQuery;
     private EntityQuery<WoundableComponent> _woundableQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery;
     private EntityQuery<PullableComponent> _pullableQuery;
@@ -86,6 +92,7 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
 
         UpdatesAfter.Add(typeof(SharedPhysicsSystem));
 
+        _bandagedQuery = GetEntityQuery<BandagedLimbComponent>();
         _woundableQuery = GetEntityQuery<WoundableComponent>();
         _physicsQuery = GetEntityQuery<PhysicsComponent>();
         _pullableQuery = GetEntityQuery<PullableComponent>();
@@ -159,7 +166,10 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
     private void Simulate(EntityUid uid, BloodstreamComponent blood, TransformComponent xform, EntityUid predictor, uint tick, float dt)
     {
         var net = GetNetEntity(uid);
-        var bleed = blood.BleedAmount;
+        var bleed = ExposedBleed(uid, blood);
+        if (bleed <= 0f)
+            return;
+
         var standing = !Standing.IsDown(uid);
         var velocity = _physicsQuery.TryComp(uid, out var body) ? body.LinearVelocity : Vector2.Zero;
         var speed = velocity.Length();
@@ -173,7 +183,7 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
             drips++;
         drips = Math.Min(drips, MaxDripsPerTick);
 
-        var smearStrength = SmearStrength(blood);
+        var smearStrength = SmearStrength(blood, bleed);
         var smearVariant = Math.Clamp((int) (smearStrength * SplatterShapes.SmearStrengths), 0, SplatterShapes.SmearStrengths - 1);
         var smearOffset = Vector2.Zero;
         var smearSpacing = 0f;
@@ -185,7 +195,10 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
             && TryUseSmear(uid, smearStrength, DropScale(blood), out smearIntensity);
 
         var crit = MobState.IsCritical(uid);
-        var spurt = CanSpurt(uid, blood) && IsHeartbeat(tick, net, crit, dt);
+        var rhythmic = crit || HasComp<HeartRateComponent>(uid);
+        var period = rhythmic ? _rhythm.GetPeriod(uid) : Math.Max(1u, (uint) MathF.Round(Heartbeat / dt));
+        var spurt = CanSpurt(uid, blood, bleed)
+            && (rhythmic ? _rhythm.IsBeat(uid, tick) : IsHeartbeat(tick, net, period));
 
         if (drips == 0 && !smear && !spurt)
             return;
@@ -221,12 +234,12 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
         }
 
         if (spurt)
-            Spurt(uid, blood, predictor, standing, facing, crit, bloodFactor, color, tick, net, dt);
+            Spurt(uid, blood, bleed, predictor, standing, facing, crit, bloodFactor, color, tick, net, period);
     }
 
-    private float SmearStrength(BloodstreamComponent blood)
+    private float SmearStrength(BloodstreamComponent blood, float bleed)
     {
-        var bleed = blood.BleedAmount * VolumeFactor(blood);
+        bleed *= VolumeFactor(blood);
         if (bleed < SmearMinBleed)
             return -1f;
 
@@ -335,23 +348,23 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
         return roll < 0.2f ? SplatterShape.Drip : roll < 0.72f ? SplatterShape.Drop : SplatterShape.Splat;
     }
 
-    protected bool CanSpurt(EntityUid uid, BloodstreamComponent blood)
+    protected bool CanSpurt(EntityUid uid, BloodstreamComponent blood, float bleed)
     {
         return blood.MaxBleedAmount > 0f
-            && blood.BleedAmount >= blood.MaxBleedAmount * ArterialFraction
+            && bleed >= blood.MaxBleedAmount * ArterialFraction
             && !MobState.IsDead(uid);
     }
 
-    private static bool IsHeartbeat(uint tick, NetEntity net, bool crit, float dt)
+    private static bool IsHeartbeat(uint tick, NetEntity net, uint period)
     {
-        var period = Math.Max(1, (int) MathF.Round((crit ? CritHeartbeat : Heartbeat) / dt));
-        var phase = (int) (Hash01(0, net, SaltPhase) * period);
-        return (tick + (uint) phase) % (uint) period == 0;
+        var phase = (uint) (Hash01(0, net, SaltPhase) * period);
+        return (tick + phase) % period == 0;
     }
 
     private void Spurt(
         EntityUid uid,
         BloodstreamComponent blood,
+        float bleed,
         EntityUid predictor,
         bool standing,
         Direction facing,
@@ -360,10 +373,10 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
         Color color,
         uint tick,
         NetEntity net,
-        float dt)
+        uint period)
     {
         var threshold = blood.MaxBleedAmount * ArterialFraction;
-        var strength = Math.Clamp((blood.BleedAmount - threshold) / MathF.Max(0.01f, blood.MaxBleedAmount - threshold), 0f, 1f);
+        var strength = Math.Clamp((bleed - threshold) / MathF.Max(0.01f, blood.MaxBleedAmount - threshold), 0f, 1f);
         var volume = VolumeFactor(blood);
         var scale = DropScale(blood);
         var count = Math.Max((int) MathF.Ceiling(3f * volume), (int) MathF.Round((4f + strength * 3f) * (crit ? 0.6f : 1f) * bloodFactor * volume));
@@ -380,7 +393,7 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
         var (localGround, height) = WoundOrigin(anchor, standing);
         var ground = spray.ToWorld(localGround);
 
-        var beat = tick / (uint) Math.Max(1, (int) MathF.Round((crit ? CritHeartbeat : Heartbeat) / dt));
+        var beat = tick / period;
         var outward = Outward(part, facing);
         var baseAngle = outward is { } limbOutward
             ? spray.ToWorld(limbOutward).ToAngle().Theta
@@ -480,12 +493,71 @@ public abstract partial class SharedBleedingSplatterSystem : EntitySystem
         return (new Vector2(anchor.X, groundY), anchor.Y - groundY);
     }
 
+    protected float ExposedBleed(EntityUid uid, BloodstreamComponent blood)
+    {
+        var constant = blood.BleedAmountNotFromWounds;
+        var exposed = 0f;
+        var covered = 0f;
+        var anyBandaged = false;
+        var chestBandaged = false;
+        var openTrauma = false;
+        var bandagedTrauma = false;
+
+        foreach (var (partUid, part) in _body.GetBodyChildren(uid))
+        {
+            var bandaged = _bandagedQuery.HasComp(partUid);
+            anyBandaged |= bandaged;
+            chestBandaged |= bandaged && part.PartType == BodyPartType.Chest;
+
+            if (constant > 0f && HasBleedingTrauma(partUid))
+            {
+                openTrauma |= !bandaged;
+                bandagedTrauma |= bandaged;
+            }
+
+            if (!_woundableQuery.TryComp(partUid, out var woundable))
+                continue;
+
+            if (bandaged)
+                covered += woundable.Bleeds.Float();
+            else
+                exposed += woundable.Bleeds.Float();
+        }
+
+        if (!anyBandaged)
+            return blood.BleedAmount;
+
+        if (!openTrauma && (bandagedTrauma || chestBandaged))
+            covered += constant;
+        else
+            exposed += constant;
+
+        var total = exposed + covered;
+        return total > 0f ? blood.BleedAmount * exposed / total : blood.BleedAmount;
+    }
+
+    private bool HasBleedingTrauma(EntityUid part)
+    {
+        if (!_trauma.TryGetWoundableTrauma(part, out var traumas))
+            return false;
+
+        foreach (var trauma in traumas)
+        {
+            if (HasComp<TraumaBloodlossComponent>(trauma))
+                return true;
+        }
+
+        return false;
+    }
+
     protected void CollectBleedingParts(EntityUid body)
     {
         _parts.Clear();
         foreach (var (partUid, part) in _body.GetBodyChildren(body))
         {
-            if (!_woundableQuery.TryComp(partUid, out var woundable) || woundable.Bleeds <= FixedPoint2.Zero)
+            if (_bandagedQuery.HasComp(partUid)
+                || !_woundableQuery.TryComp(partUid, out var woundable)
+                || woundable.Bleeds <= FixedPoint2.Zero)
                 continue;
 
             _parts.Add((part.PartType, part.Symmetry, woundable.Bleeds.Float()));

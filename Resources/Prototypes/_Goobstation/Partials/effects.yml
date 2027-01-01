@@ -1,0 +1,51 @@
+- type: !PartialOnly entity
+  id: Vapor
+  components:
+  - type: SprayParticles
+    effect: SprayDroplets
+
+- type: !PartialOnly entity
+  id: BigVapor
+  components:
+  - type: SprayParticles
+    effect: SprayDropletsLarge
+    count: 110
+    spread: 20
+
+- type: !PartialOnly entity
+  id: ExtinguisherSpray
+  components:
+  - type: SprayParticles
+    effect: SprayDroplets
+    count: 90
+    spread: 18
+
+- type: !PartialOnly entity
+  id: EffectSparks
+  components:
+  - type: ParticleEmitter
+    effect: SparkShower
+    additionalEffects:
+    - SparkStreaks
+    hideSprite: true
+
+- type: !PartialOnly entity
+  id: EffectHearts
+  components:
+  - type: ParticleEmitter
+    effect: RisingHearts
+    hideSprite: true
+
+- type: !PartialOnly entity
+  id: PuddleSparkle
+  components:
+  - type: ParticleEmitter
+    effect: FloorSparkle
+    hideSprite: true
+
+- type: !PartialOnly entity
+  id: WallStainSparkle
+  components:
+  - type: ParticleEmitter
+    effect: WallSparkle
+    hideSprite: true

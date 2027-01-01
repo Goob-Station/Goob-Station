@@ -370,3 +370,16 @@
       jobIcon: JobIconNanotrasen
     - type: PresetIdCard
       job: OuterCommander
+
+- type: entity
+  parent: IDCardStandard
+  id: SurgeonIDCard
+  name: surgeon ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - sprite: _Goobstation/Objects/Misc/id_cards.rsi
+      state: idsurgeon
+  - type: PresetIdCard
+    job: Surgeon

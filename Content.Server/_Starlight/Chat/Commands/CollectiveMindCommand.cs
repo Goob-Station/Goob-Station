@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common.Chat; // Goob
 using Content.Server.Chat.Systems;
 using Content.Shared.Administration;
 using Content.Shared.Chat;
@@ -61,6 +62,10 @@ namespace Content.Server.Chat.Commands
             var message = string.Join(" ", args).Trim();
             if (string.IsNullOrEmpty(message))
                 return;
+
+            // Goob
+            var chatEv = new PlayerChatMessageEvent(player, nameof(InGameICChatType.CollectiveMind), message);
+            entityManager.EventBus.RaiseEvent(EventSource.Local, ref chatEv);
 
             EntitySystem.Get<ChatSystem>().TrySendInGameICMessage(playerEntity, message, InGameICChatType.CollectiveMind, ChatTransmitRange.Normal);
         }

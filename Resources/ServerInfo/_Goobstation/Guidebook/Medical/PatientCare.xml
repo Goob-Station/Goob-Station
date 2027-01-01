@@ -1,0 +1,48 @@
+<Document>
+# Patient Equipment
+To connect a machine, drag it onto the patient, or drag the patient onto it.
+
+## IV stand
+An IV stand drips whatever is in its bag into the patient. Right-click it to change the speed, or to draw blood instead.
+
+- Blood will stop by itself once the patient is full, but other chemicals won't, so make SURE to keep an eye on them or they'll overdose.
+- Drawing blood will stop by itself once the patient is down to 75% blood.
+
+<Box>
+<GuideEntityEmbed Entity="IVStand" Caption="IV stand"/>
+<GuideEntityEmbed Entity="IVBag" Caption="empty bag"/>
+<GuideEntityEmbed Entity="IVBagBlood" Caption="O negative blood"/>
+</Box>
+
+You can build a stand out of steel and plastic, or order one from cargo.
+
+## Blood types
+Use a blood scanner to find out a patient's blood type. Giving them the wrong blood will poison them and make their heart beat faster.
+
+- [bold]O negative (O-)[/bold] is safe for everyone, so use it if you don't know their type.
+- [bold]A[/bold] can take A and O. [bold]B[/bold] can take B and O. [bold]AB[/bold] can take anything.
+- [bold]Negative[/bold] patients can only take negative blood, but positive patients can take both.
+
+Blood only works between species that share the same kind of blood, so don't try to put plant blood in a human, dummy.
+
+## Vitals monitor
+Put it on a roller bed or drag it onto a patient to see their heart rate. If the beeping gets annoying, click it to mute it.
+
+## Anesthesia machine
+This keeps a patient asleep for surgery. They need to be lying down and wearing a breath or gas mask, and the machine needs a power cell.
+
+<Box>
+<GuideEntityEmbed Entity="AnesthesiaMachine" Caption="anesthesia machine"/>
+</Box>
+
+- [bold]Light:[/bold] safe, but a painful surgery can wake them up.
+- [bold]Standard:[/bold] keeps them asleep, with a slower heartbeat.
+- [bold]Deep:[/bold] knocks them out the fastest, but [color=red]stops their breathing[/color] if you leave it on.
+
+Start on Deep, then turn it down once they're asleep. Someone should be watching the patient the whole time, and if they start suffocating, turn it down or disconnect them.
+
+## Surgery tray
+The tray carries a full set of tools, and can go in the autoclave with everything still on it. Surgeons spawn with one in their bag.
+
+<GuideEntityEmbed Entity="SurgeryTrayFilled" Caption="surgery tray"/>
+</Document>

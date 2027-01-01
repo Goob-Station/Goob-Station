@@ -6,6 +6,7 @@ using Content.Client.Administration.UI.BanList.Bans;
 using Content.Client.Administration.UI.BanList.RoleBans;
 using Content.Client.Eui;
 using Content.Shared.Administration.BanList;
+using Content.Shared.Database; // Goob
 using Content.Shared.Eui;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
@@ -93,6 +94,10 @@ public sealed class BanListEui : BaseEui
 
             line.Expires.Text += $"\n{unbanned}{unbannedBy}";
         }
+
+        // Goob
+        if (ban.Scopes.Length > 0)
+            line.Expires.Text += $"\n{Loc.GetString("ban-scope-only", ("scope", BanScopeDef.Format(ban.Scopes)))}";
 
         line.BanningAdmin.Text = ban.BanningAdminName;
     }

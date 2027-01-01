@@ -30,6 +30,7 @@ namespace Content.Server.Database
         public ServerBanExemptFlags ExemptFlags { get; }
 
         public ImmutableArray<BanRoleDef>? Roles { get; }
+        public ImmutableArray<BanScopeDef> Scopes { get; } // Goob
 
         public BanDef(
             int? id,
@@ -46,7 +47,8 @@ namespace Content.Server.Database
             NetUserId? banningAdmin,
             UnbanDef? unban,
             ServerBanExemptFlags exemptFlags = default,
-            ImmutableArray<BanRoleDef>? roles = null)
+            ImmutableArray<BanRoleDef>? roles = null,
+            ImmutableArray<BanScopeDef>? scopes = null) // Goob
         {
             if (userIds.Length == 0 && addresses.Length == 0 && hwIds.Length == 0)
             {
@@ -100,6 +102,7 @@ namespace Content.Server.Database
             }
 
             Roles = roles;
+            Scopes = scopes ?? []; // Goob
         }
 
         public string FormatBanMessage(IConfigurationManager cfg, ILocalizationManager loc)
@@ -118,6 +121,10 @@ namespace Content.Server.Database
                     ? loc.GetString("ban-banned-permanent-appeal", ("link", appeal))
                     : loc.GetString("ban-banned-permanent");
             }
+
+            // Goob
+            if (!Scopes.IsEmpty)
+                expires += "\n" + loc.GetString("ban-scope-message", ("scope", BanScopeDef.Format(Scopes)));
 
             // Goobstation change: add banning admin
             return $"""

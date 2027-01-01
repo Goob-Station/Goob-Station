@@ -229,6 +229,37 @@
   - type: SurgeryTraumaPresentCondition
     trauma: Braindeath
 
+- type: entity
+  parent: BasePartSurgery
+  id: SurgeryRepairArtery
+  name: Repair Severed Artery
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenIncision
+    steps:
+    - SurgeryStepClampInternalBleeders
+    - SurgeryStepRepairArtery
+  - type: SurgeryPartCondition
+    parts: [ Head, Groin, Arm, Leg ]
+  - type: SurgeryTraumaPresentCondition
+    trauma: VeinsDamage
+
+- type: entity
+  parent: BasePartSurgery
+  id: SurgeryRepairLung
+  name: Reinflate Collapsed Lung
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenIncision
+    steps:
+    - SurgeryStepSawBones
+    - SurgeryStepClampInternalBleeders
+    - SurgeryStepRepairLung
+  - type: SurgeryPartCondition
+    parts: [ Chest ]
+  - type: SurgeryTraumaPresentCondition
+    trauma: CollapsedLung
+
 # I fucking hate hardcoding all of this shit to accomodate for surgery BUI.
 # If anyone can give me pointers on how to make it better I'd be incredibly grateful.
 

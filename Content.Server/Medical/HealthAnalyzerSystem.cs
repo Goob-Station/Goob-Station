@@ -44,7 +44,7 @@ using Content.Shared.Chat;
 
 namespace Content.Server.Medical;
 
-public sealed class HealthAnalyzerSystem : EntitySystem
+public sealed partial class HealthAnalyzerSystem : EntitySystem
 {
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly PowerCellSystem _cell = default!;
@@ -316,6 +316,14 @@ public sealed class HealthAnalyzerSystem : EntitySystem
         var vitalDamage = FixedPoint2.Zero;
         if (TryComp<DamageableComponent>(target, out var damageableComponent))
             vitalDamage = _threshold.CheckVitalDamage(target, damageableComponent);
+
+        var advanced = analyzerComp.Advanced;
+        if (!advanced)
+        {
+            bloodAmount = float.NaN;
+            if (mode == HealthAnalyzerMode.Chemicals)
+                mode = HealthAnalyzerMode.Body;
+        }
         // Goobstation end
 
         switch (mode)
@@ -325,6 +333,8 @@ public sealed class HealthAnalyzerSystem : EntitySystem
                 FetchBodyData(target, body, out var traumas, out var pain, out bleeding);
                 if (TryComp<UnrevivableComponent>(target, out var unrevivableComp) && unrevivableComp.Analyzable)
                     unrevivable = true;
+
+                var abnormal = !advanced && (HideAdvancedTraumas(traumas) | HasAbnormalVitals(target)); // Goob
 
                 _uiSystem.ServerSendUiMessage(healthAnalyzer, HealthAnalyzerUiKey.Key, new HealthAnalyzerBodyMessage(
                     GetNetEntity(target),
@@ -339,12 +349,15 @@ public sealed class HealthAnalyzerSystem : EntitySystem
                     pain,
                     bloodLow, // Goobstation
                     part != null ? GetNetEntity(part) : null
-                ));
+                ) { Advanced = advanced, Abnormal = abnormal }); // Goob
                 break;
 
             case HealthAnalyzerMode.Organs:
                 bleeding = FetchBleedData(body);
                 var organs = FetchOrganData(target);
+                if (!advanced) // Goob
+                    HideOrganIntegrity(organs);
+
                 _uiSystem.ServerSendUiMessage(healthAnalyzer, HealthAnalyzerUiKey.Key, new HealthAnalyzerOrgansMessage(
                     GetNetEntity(target),
                     bodyTemperature,
@@ -354,7 +367,7 @@ public sealed class HealthAnalyzerSystem : EntitySystem
                     vitalDamage, // Goobstation
                     bodyStatus,
                     organs
-                ));
+                ) { Advanced = advanced }); // Goob
                 break;
 
             case HealthAnalyzerMode.Chemicals:
@@ -369,7 +382,7 @@ public sealed class HealthAnalyzerSystem : EntitySystem
                     vitalDamage, // Goobstation
                     bodyStatus,
                     chemicals
-                ));
+                ) { Advanced = advanced }); // Goob
                 break;
         }
     }
@@ -432,7 +445,7 @@ public sealed class HealthAnalyzerSystem : EntitySystem
                 }
 
                 traumasList.Add(new WoundableTraumaData(ToPrettyString(trauma),
-                        trauma.Comp.TraumaType.ToString(), trauma.Comp.TraumaSeverity, targetType: trauma.Comp.TargetType));
+                        trauma.Comp.TraumaType.ToString(), trauma.Comp.TraumaSeverity, GetInjuryStage(trauma, target), trauma.Comp.TargetType)); // Goob
             }
         }
 

@@ -90,6 +90,7 @@
 - type: particleEffect
   abstract: true
   id: ImpactDebrisChunkBase
+  affectedByAirflow: false
   renderLayer: 5
   alphaOverLifetime:
   - time: 0.0

@@ -1,0 +1,21 @@
+ui-options-graphics-preset = Graphics preset:
+ui-options-graphics-preset-auto = Automatic
+ui-options-graphics-preset-low = Low
+ui-options-graphics-preset-medium = Medium
+ui-options-graphics-preset-high = High
+ui-options-graphics-preset-ultra = Ultra
+ui-options-graphics-preset-custom = Custom
+
+ui-options-effects-label = Effects
+ui-options-soft-light = Soft light
+ui-options-bounce-light = Bounce light
+ui-options-bloom = Bloom
+ui-options-bloom-strength = Bloom strength:
+ui-options-dust-motes = Dust motes
+ui-options-area-tints = Area tints
+ui-options-vignette = Vignette
+ui-options-vignette-strength = Vignette strength:
+ui-options-film-grain = Film grain
+ui-options-film-grain-strength = Film grain strength:
+ui-options-hit-color-split = Colour split when hit
+ui-options-radiation-grain = Radiation grain

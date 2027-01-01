@@ -50,7 +50,8 @@ public sealed record BanNoteRecord(
     bool Deleted,
     PlayerRecord? UnbanningAdmin,
     DateTime? UnbanTime,
-    ImmutableArray<BanRoleDef> Roles) : IAdminRemarksRecord;
+    ImmutableArray<BanRoleDef> Roles,
+    ImmutableArray<BanScopeDef> Scopes) : IAdminRemarksRecord; // Goob
 
 public sealed record AdminNoteRecord(
     int Id,

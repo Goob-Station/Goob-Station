@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "splint taken from Baystation12 at https://github.com/Baystation12/Baystation12/blob/464342c5dc8c417b7e79d56c69aa30445bdf3b75/icons/obj/medical.dmi, chest_seal taken from NovaSector at https://github.com/NovaSector/NovaSector/blob/595a882303ba9976f223543e7fc8d152aeb1a0b2/modular_nova/modules/deforest_medical_items/icons/stack_items.dmi, penlight and penlight_light taken from tgstation at https://github.com/tgstation/tgstation/blob/b997f27bf24a0b299668e12da8c11b4449857b8a/icons/obj/lighting.dmi, rib_wrap taken from tgstation at https://github.com/tgstation/tgstation/blob/5e6de2bec2b57d84f359fced9a44c5d628a2db04/icons/obj/medical/stack_medical.dmi, neck_brace taken from Aurora.3 at https://github.com/Aurorastation/Aurora.3/blob/432eb4e0144851e9faf3a03888d4d95365506dab/icons/obj/item/clothing/accessory/offworlder.dmi, tweezers taken from TerraGov-Marine-Corps at https://github.com/tgstation/TerraGov-Marine-Corps/blob/af942b2a01eaf3ab4477e339fcd136b9a5862005/icons/obj/items/surgery_tools.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "splint"
+    },
+    {
+      "name": "chest_seal"
+    },
+    {
+      "name": "penlight"
+    },
+    {
+      "name": "penlight_light"
+    },
+    {
+      "name": "rib_wrap"
+    },
+    {
+      "name": "neck_brace"
+    },
+    {
+      "name": "tweezers"
+    }
+  ]
+}

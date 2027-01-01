@@ -1,0 +1,174 @@
+- type: entity
+  abstract: true
+  parent: [ BaseStructureDynamic, StructureWheeled ]
+  id: BasePatientStand
+  components:
+  - type: Sprite
+    noRot: true
+  - type: Appearance
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.25
+        density: 30
+        mask:
+        - MobMask
+  - type: PatientLine
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: BasePatientStand
+  id: IVStand
+  name: IV stand
+  description: A metal pole that you can hang IV bags on, which is useful since we aren't animals that go leaving our sanitized medical equipment all over the ground or anything!
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Structures/Machines/iv_stand.rsi
+    layers:
+    - state: stand
+    - state: bag
+      map: [ "enum.IVDripVisuals.Bag" ]
+      visible: false
+    - state: fill1
+      map: [ "enum.IVDripVisuals.Fill" ]
+      visible: false
+    - state: line_off
+      map: [ "enum.PatientLineVisuals.Connected" ]
+    - state: light_red
+      map: [ "enum.IVDripVisuals.Light" ]
+      shader: unshaded
+  - type: GenericVisualizer
+    visuals:
+      enum.PatientLineVisuals.Connected:
+        enum.PatientLineVisuals.Connected:
+          True: { visible: false }
+          False: { visible: true }
+      enum.IVDripVisuals.Bag:
+        enum.IVDripVisuals.Bag:
+          True: { visible: true }
+          False: { visible: false }
+      enum.IVDripVisuals.Light:
+        enum.IVDripVisuals.Light:
+          Stopped: { state: light_red }
+          Dripping: { state: light_green }
+          Drawing: { state: light_yellow }
+  - type: PatientLine
+    lineColor: "#A9C4D4"
+    lineOffset: -0.234, 0.078
+  - type: IVDrip
+    stopSound:
+      path: /Audio/Machines/twobeep.ogg
+      params:
+        volume: -6
+  - type: ItemSlots
+    slots:
+      bag:
+        name: iv-drip-slot-bag
+        whitelist:
+          components:
+          - IVBag
+  - type: ContainerContainer
+    containers:
+      bag: !type:ContainerSlot
+  - type: Construction
+    graph: IVStand
+    node: stand
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  parent: [ BasePatientStand, PowerCellSlotHighItem, ConstructibleMachine ]
+  id: AnesthesiaMachine
+  name: anesthesia machine
+  description: A portable anesthetic pump with a retractable mask that someone can pull over your face to knock you out.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Structures/Machines/anesthesia_machine.rsi
+    layers:
+    - state: stand
+    - state: tank
+    - state: mask_off
+      map: [ "enum.PatientLineVisuals.Connected" ]
+    - state: light_red
+      map: [ "light" ]
+      shader: unshaded
+  - type: GenericVisualizer
+    visuals:
+      enum.PatientLineVisuals.Connected:
+        enum.PatientLineVisuals.Connected:
+          True: { visible: false }
+          False: { visible: true }
+      enum.ToggleableVisuals.Enabled:
+        light:
+          True: { state: light_green }
+          False: { state: light_red }
+  - type: PatientLine
+    requiresLyingDown: true
+    requiresBreathMask: true
+    connectPopup: anesthesia-machine-connected
+    lineColor: "#9A1C1C"
+    lineOffset: -0.141, 0.109
+  - type: AnesthesiaMachine
+  - type: ContainerContainer
+    containers:
+      cell_slot: !type:ContainerSlot { }
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: Machine
+    board: AnesthesiaMachineCircuitboard
+  - type: ItemToggle
+    onUse: false
+    predictable: false
+    soundActivate:
+      path: /Audio/Items/Defib/defib_safety_on.ogg
+    soundDeactivate:
+      path: /Audio/Items/Defib/defib_safety_off.ogg
+  - type: ToggleCellDraw
+  - type: PowerCellDraw
+    drawRate: 1
+  - type: StaticPrice
+    price: 400
+
+- type: entity
+  parent: AnesthesiaMachine
+  id: AnesthesiaMachineEmpty
+  suffix: Empty
+  components:
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: null
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: AnesthesiaMachineCircuitboard
+  name: anesthesia machine board
+  description: A machine printed circuit board for an anesthesia machine.
+  components:
+  - type: Sprite
+    state: medical
+  - type: MachineBoard
+    prototype: AnesthesiaMachineEmpty
+    stackRequirements:
+      Manipulator: 2
+      Steel: 3
+      Plastic: 2

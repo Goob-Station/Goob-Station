@@ -96,6 +96,14 @@ public sealed partial class ConfigTabControl : BaseTabControl
             sandboxUIController.ToggleWindow();
         MenuList.AddChild(sandboxButton);
 
+        var mentorHelpButton = CreateMenuButton(
+                "MentorHelpButton",
+                Loc.GetString("ui-config-menu-mentor-help"),
+                "/Textures/Interface/students-cap.svg.192dpi.png");
+        mentorHelpButton.OnPressed += (_) =>
+            _console.ExecuteCommand("openmentorhelp");
+        MenuList.AddChild(mentorHelpButton);
+
         var ahelpButton = CreateMenuButton(
                 "AHelpButton",
                 Loc.GetString("ui-config-menu-ahelp"),

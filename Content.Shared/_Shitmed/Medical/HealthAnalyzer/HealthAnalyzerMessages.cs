@@ -21,6 +21,8 @@ public abstract class HealthAnalyzerBaseMessage : BoundUserInterfaceMessage
     public Dictionary<TargetBodyPart, WoundableSeverity>? Body;
     public Dictionary<TargetBodyPart, bool> Bleeding;
     public readonly FixedPoint2 VitalDamage; // Goobstation
+    public bool Advanced;
+    public bool Abnormal;
 
     public HealthAnalyzerBaseMessage(
         NetEntity? targetEntity,

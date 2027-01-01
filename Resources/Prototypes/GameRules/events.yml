@@ -783,6 +783,7 @@
       roleLoadout:
       - RoleSurvivalNukie
       components:
+      - type: SiteInfectionImmune # Goobstation
       - type: NukeOperative
       - type: RandomMetadata
         nameSegments:

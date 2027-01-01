@@ -61,6 +61,7 @@ public abstract partial class SharedEntityHeaterSystem : EntitySystem
         // disable heating element glowing layer if theres no power
         // doesn't actually change the setting since that would be annoying
         var setting = args.Powered ? ent.Comp.Setting : EntityHeaterSetting.Off;
+        _ambient.SetAmbience(ent, setting != EntityHeaterSetting.Off); // Goob
         _appearance.SetData(ent, EntityHeaterVisuals.Setting, setting);
     }
 
@@ -74,7 +75,10 @@ public abstract partial class SharedEntityHeaterSystem : EntitySystem
 
         // Only show the glowing heating element layer if there's power
         if (_receiver.IsPowered(ent.Owner))
+        { // Goob
             _appearance.SetData(ent, EntityHeaterVisuals.Setting, setting);
+            _ambient.SetAmbience(ent, setting != EntityHeaterSetting.Off); // Goob
+        } // Goob
     }
 
     protected float SettingPower(EntityHeaterSetting setting, float max)

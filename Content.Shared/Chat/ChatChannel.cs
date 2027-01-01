@@ -98,6 +98,8 @@ namespace Content.Shared.Chat
         /// </summary>
         Telepathic = 1 << 16, // Goobstation - Starlight collective mind port
 
+        Mentor = 1 << 17, // Goob - wouldnt it be fucking cool if we could just like, specify players or a pvs filter that can receive chat messages instead of specifying 30 fucking channels. whatever dude who even cares. kill me.
+
         /// <summary>
         ///     Channels considered to be IC.
         /// </summary>

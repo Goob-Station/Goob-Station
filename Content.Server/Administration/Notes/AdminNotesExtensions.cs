@@ -73,7 +73,8 @@ public static class AdminNotesExtensions
             bannedRoles,
             unbannedTime,
             unbannedByName,
-            seen
+            seen,
+            (note as BanNoteRecord)?.Scopes.ToArray() // Goob
         );
     }
 }

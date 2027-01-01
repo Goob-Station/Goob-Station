@@ -222,6 +222,46 @@
 
 - type: entity
   parent: SurgeryStepBase
+  id: SurgeryStepRepairArtery
+  name: Suture the artery
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Tending
+    duration: 5
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/hemostat.rsi
+    state: hemostat
+  - type: SurgeryStepPainInflicter
+    amount: 20
+    painType: TraumaticPain
+    sleepModifier: 0
+  - type: SurgeryTraumaTreatmentStep
+    traumaType: VeinsDamage
+    amount: 60
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepRepairLung
+  name: Reinflate the lung
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Tending
+    duration: 5
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/hemostat.rsi
+    state: hemostat
+  - type: SurgeryStepPainInflicter
+    amount: 20
+    painType: TraumaticPain
+    sleepModifier: 0
+  - type: SurgeryTraumaTreatmentStep
+    traumaType: CollapsedLung
+    amount: 60
+
+- type: entity
+  parent: SurgeryStepBase
   id: SurgeryStepPriseOpenBones
   name: Prise the bones open
   components:

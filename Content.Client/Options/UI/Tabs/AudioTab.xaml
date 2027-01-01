@@ -6,6 +6,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
          xmlns:ui="clr-namespace:Content.Client.Options.UI">
     <BoxContainer Orientation="Vertical">
+        <ScrollContainer VerticalExpand="True"> <!-- Goob -->
         <BoxContainer Orientation="Vertical" Margin="8 8 8 8" VerticalExpand="True">
             <Label Text="{Loc 'ui-options-volume-label'}"
                    StyleClasses="LabelKeyText"/>
@@ -20,10 +21,29 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <ui:OptionSlider Name="SliderVolumeInterface" Title="{Loc 'ui-options-interface-volume'}" />
                 <ui:OptionSlider Name="SliderVolumeVoiceChat" Title="{Loc 'ui-options-voice-chat-volume'}" />
                 <ui:OptionSlider Name="SliderVolumeBarks" Title="{Loc 'ui-options-barks-volume'}" /><!-- Goob Station - Barks -->
+                <!-- Goob start -->
+                <ui:OptionSlider Name="SliderVolumeEffects" Title="{Loc 'ui-options-effects-volume'}" />
+                <ui:OptionSlider Name="SliderVolumeFootsteps" Title="{Loc 'ui-options-footsteps-volume'}" />
+                <ui:OptionSlider Name="SliderVolumeHandling" Title="{Loc 'ui-options-handling-volume'}" />
+                <ui:OptionSlider Name="SliderVolumeCombat" Title="{Loc 'ui-options-combat-volume'}" />
+                <ui:OptionSlider Name="SliderVolumeVoices" Title="{Loc 'ui-options-voices-volume'}" />
+                <ui:OptionSlider Name="SliderVolumeAnnouncements" Title="{Loc 'ui-options-announcements-volume'}" />
+                <ui:OptionSlider Name="SliderVolumeStationHum" Title="{Loc 'ui-options-station-hum-volume'}" />
+                <ui:OptionSlider Name="SliderVolumeEnvironment" Title="{Loc 'ui-options-environment-volume'}" />
+                <ui:OptionSlider Name="SliderVolumeEarRing" Title="{Loc 'ui-options-ear-ring-volume'}" />
+                <ui:OptionSlider Name="SliderVolumeHeartbeat" Title="{Loc 'ui-options-heartbeat-volume'}" />
+                <!-- Goob end -->
                 <ui:OptionSlider Name="SliderMaxAmbienceSounds" Title="{Loc 'ui-options-ambience-max-sounds'}"
                                  Margin="0 0 0 8" />
                 <ui:OptionSlider Name="SliderHighlightVolume" Title="{Loc 'ui-options-highlight-volume'}" /> <!-- Goobstation - Highlight chat Ping/Audio! -->
 
+                <!-- Goob start -->
+                <ui:OptionDropDown Name="DropDownAudioDevice" Title="{Loc 'ui-options-audio-device'}" />
+                <CheckBox Name="HrtfCheckBox" Text="{Loc 'ui-options-audio-hrtf'}" />
+                <CheckBox Name="MuteUnfocusedCheckBox" Text="{Loc 'ui-options-mute-unfocused'}" />
+                <CheckBox Name="SoundPropagationCheckBox" Text="{Loc 'ui-options-sound-propagation'}" />
+                <CheckBox Name="RoomEchoCheckBox" Text="{Loc 'ui-options-room-echo'}" />
+                <!-- Goob end -->
                 <CheckBox Name="HearSelfCheckBox" Text="{Loc 'ui-options-hear-self'}" />
                 <CheckBox Name="LobbyMusicCheckBox" Text="{Loc 'ui-options-lobby-music'}" />
                 <CheckBox Name="RestartSoundsCheckBox" Text="{Loc 'ui-options-restart-sounds'}" />
@@ -32,6 +52,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <CheckBox Name="BwoinkSoundCheckBox" Text="{Loc 'ui-options-bwoink-sound'}" />
             </BoxContainer>
         </BoxContainer>
+        </ScrollContainer> <!-- Goob -->
         <ui:OptionsTabControlRow Name="Control" Access="Public" />
     </BoxContainer>
 </Control>

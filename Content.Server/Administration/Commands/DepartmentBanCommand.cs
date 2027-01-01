@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 
+using Content.Server._Goobstation.Administration; // Goob
 using Content.Server.Administration.Managers;
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
@@ -18,6 +19,7 @@ public sealed class DepartmentBanCommand : IConsoleCommand
     [Dependency] private readonly IPlayerLocator _locator = default!;
     [Dependency] private readonly IBanManager _banManager = default!;
     [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private readonly BanScopeManager _banScope = default!; // Goob
 
     public string Command => "departmentban";
     public string Description => Loc.GetString("cmd-departmentban-desc");
@@ -34,6 +36,15 @@ public sealed class DepartmentBanCommand : IConsoleCommand
             Logger.WarningS("admin.department_ban", "Department ban severity could not be parsed from config! Defaulting to medium.");
             severity = NoteSeverity.Medium;
         }
+
+        // Goob start
+        string? scope = null;
+        if (args.Length == 6)
+        {
+            scope = args[5];
+            args = args[..5];
+        }
+        // Goob end
 
         switch (args.Length)
         {
@@ -107,6 +118,9 @@ public sealed class DepartmentBanCommand : IConsoleCommand
             banInfo.AddJob(job);
         }
 
+        if (!await _banScope.TryAddScopeArgument(shell, banInfo, scope)) // Goob
+            return;
+
         _banManager.CreateRoleBan(banInfo);
     }
 
@@ -139,6 +153,7 @@ public sealed class DepartmentBanCommand : IConsoleCommand
             3 => CompletionResult.FromHint(Loc.GetString("cmd-roleban-hint-3")),
             4 => CompletionResult.FromHintOptions(durOpts, Loc.GetString("cmd-roleban-hint-4")),
             5 => CompletionResult.FromHintOptions(severities, Loc.GetString("cmd-roleban-hint-5")),
+            6 => _banScope.GetCompletion(), // Goob
             _ => CompletionResult.Empty
         };
     }

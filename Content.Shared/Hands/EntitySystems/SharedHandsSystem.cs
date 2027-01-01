@@ -167,7 +167,7 @@ public abstract partial class SharedHandsSystem
 
         foreach (var hand in EnumerateHands(ent))
         {
-            if (HandIsEmpty(ent, hand))
+            if (HandIsEmpty(ent, hand) && IsHandUsable(ent, hand)) // Goob
             {
                 emptyHand = hand;
                 return true;
@@ -448,7 +448,7 @@ public abstract partial class SharedHandsSystem
         var free = 0;
         foreach (var name in ent.Comp.Hands.Keys)
         {
-            if (HandIsEmpty(ent, name))
+            if (HandIsEmpty(ent, name) && IsHandUsable(ent, name)) // Goob
                 free++;
         }
 
@@ -466,6 +466,9 @@ public abstract partial class SharedHandsSystem
         foreach (var name in hands.Comp.Hands.Keys)
         {
             if (except != null && GetHeldItem(hands.AsNullable(), name) == except)
+                continue;
+
+            if (!IsHandUsable(hands.AsNullable(), name)) // Goob
                 continue;
 
             if (HandIsEmpty(hands.AsNullable(), name) || CanDropHeld(hands, name))

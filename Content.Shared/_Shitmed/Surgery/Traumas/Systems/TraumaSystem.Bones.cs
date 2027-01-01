@@ -38,6 +38,9 @@ public partial class TraumaSystem
             || args.NewSeverity < args.OldSeverity)
             return;
 
+        if (!bone.Comp.Cast || args.NewSeverity == BoneSeverity.Broken)
+            SetSplinted(bone.AsNullable(), false);
+
         var bodyComp = Comp<BodyPartComponent>(bone.Comp.BoneWoundable.Value);
 
         if (!bodyComp.Body.HasValue)
@@ -73,6 +76,8 @@ public partial class TraumaSystem
 
         if (args.NewIntegrity == bone.Comp.IntegrityCap)
         {
+            SetSplinted(bone.AsNullable(), false);
+
             if (bodyComp.PartType == BodyPartType.Hand)
                 _virtual.DeleteInHandsMatching(bodyComp.Body.Value, bone);
 
@@ -93,13 +98,15 @@ public partial class TraumaSystem
 
     private void OnGetDoAfterDelayMultiplier(Entity<BoneComponent> bone, ref GetDoAfterDelayMultiplierEvent args)
     {
-        args.Multiplier *= bone.Comp.BoneSeverity switch
+        var multiplier = bone.Comp.BoneSeverity switch
         {
             BoneSeverity.Damaged => 1.09f,
             BoneSeverity.Cracked => 1.19f,
             BoneSeverity.Broken => 1.33f,
             _ => 1f,
         };
+
+        args.Multiplier *= bone.Comp.Splinted ? 1f + (multiplier - 1f) * SplintPenaltyMultiplier : multiplier;
     }
 
     private void OnAttemptHandsMelee(Entity<BoneComponent> bone, ref AttemptHandsMeleeEvent args)
@@ -110,6 +117,9 @@ public partial class TraumaSystem
             BoneSeverity.Broken => 0.25f,
             _ => 0f,
         };
+
+        if (bone.Comp.Splinted)
+            odds *= SplintPenaltyMultiplier;
 
         if (odds == 0f
             || args.Handled
@@ -133,6 +143,9 @@ public partial class TraumaSystem
             BoneSeverity.Broken => 0.25f,
             _ => 0f,
         };
+
+        if (bone.Comp.Splinted)
+            odds *= SplintPenaltyMultiplier;
 
         if (odds == 0f
             || args.Handled
@@ -324,6 +337,9 @@ public partial class TraumaSystem
                         BoneSeverity.Broken => 0.55f,
                         _ => penalty,
                     };
+
+                    if (footBone.Splinted)
+                        penalty = MathF.Max(penalty, SplintedFootPenalty);
                 }
             }
             else
@@ -336,6 +352,15 @@ public partial class TraumaSystem
             partWalkSpeed *= penalty;
             partSprintSpeed *= penalty;
             partAcceleration *= penalty;
+
+            if (boneComp.Splinted && boneComp.BoneSeverity != BoneSeverity.Normal)
+            {
+                var divisor = SplintedLegDivisor(boneComp.BoneSeverity);
+                walkSpeed += partWalkSpeed / divisor;
+                sprintSpeed += partSprintSpeed / divisor;
+                acceleration += partAcceleration / divisor;
+                continue;
+            }
 
             switch (boneComp.BoneSeverity)
             {

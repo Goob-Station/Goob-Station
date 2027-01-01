@@ -15,3 +15,11 @@
     sprite: /Textures/_Goobstation/Interface/Misc/job_icons.rsi
     state: trainer
   jobName: job-name-nct
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconSurgeon
+  icon:
+    sprite: _Goobstation/Interface/Misc/job_icons.rsi
+    state: Surgeon
+  jobName: job-name-surgeon

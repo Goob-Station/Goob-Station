@@ -17,6 +17,7 @@ public static class ChatChannelExtensions
             ChatChannel.AdminAlert => Color.Red,
             ChatChannel.AdminChat => Color.HotPink,
             ChatChannel.Whisper => Color.DarkGray,
+            ChatChannel.Mentor => Color.DeepSkyBlue, // Goob
             _ => Color.LightGray
         };
     }

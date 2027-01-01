@@ -1,0 +1,206 @@
+- type: entity
+  parent: BaseHealingItem
+  id: Splint
+  name: splint
+  description: Modular splints capable of supporting and immobilizing bones in both limbs and appendages.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Medical/first_aid.rsi
+    state: splint
+  - type: Item
+    heldPrefix: gauze
+  - type: TraumaTreatmentItem
+    traumaType: BoneDamage
+    allowedParts: [ Arm, Hand, Leg, Foot ]
+    delay: 5
+    nothingPopup: splint-nothing
+    startPopup: splint-start
+    successPopup: splint-success
+    startSound:
+      path: /Audio/Items/Medical/brutepack_begin.ogg
+    endSound:
+      path: /Audio/Items/Medical/brutepack_end.ogg
+
+- type: entity
+  parent: BaseHealingItem
+  id: PlasterCast
+  name: plaster cast
+  description: Heavy, itchy and hard as a rock. Everyone will want to sign it.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medical.rsi
+    state: cast
+  - type: Item
+    heldPrefix: gauze
+  - type: TraumaTreatmentItem
+    traumaType: BoneDamage
+    allowedParts: [ Arm, Hand, Leg, Foot ]
+    delay: 12
+    cast: true
+    nothingPopup: plaster-cast-nothing
+    startPopup: plaster-cast-start
+    successPopup: plaster-cast-success
+    startSound:
+      path: /Audio/Items/Medical/brutepack_begin.ogg
+    endSound:
+      path: /Audio/Items/Medical/brutepack_end.ogg
+
+- type: entity
+  parent: BaseHealingItem
+  id: RibWrap
+  name: rib wrap
+  description: A roll of elastic cloth, perfect for stabilizing all kinds of wounds, from cuts and burns, to broken bones.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Medical/first_aid.rsi
+    state: rib_wrap
+  - type: Item
+    heldPrefix: gauze
+  - type: TraumaTreatmentItem
+    traumaType: BoneDamage
+    allowedParts: [ Chest, Groin ]
+    delay: 5
+    nothingPopup: rib-wrap-nothing
+    startPopup: rib-wrap-start
+    successPopup: rib-wrap-success
+    startSound:
+      path: /Audio/Items/Medical/brutepack_begin.ogg
+    endSound:
+      path: /Audio/Items/Medical/brutepack_end.ogg
+
+- type: entity
+  parent: BaseHealingItem
+  id: NeckBrace
+  name: neck brace
+  description: A lightweight polymer frame meant to brace and hold someone's neck upright comfortably.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Medical/first_aid.rsi
+    state: neck_brace
+  - type: Item
+    heldPrefix: gauze
+  - type: TraumaTreatmentItem
+    traumaType: BoneDamage
+    allowedParts: [ Head ]
+    delay: 5
+    nothingPopup: neck-brace-nothing
+    startPopup: neck-brace-start
+    successPopup: neck-brace-success
+    startSound:
+      path: /Audio/Items/Medical/brutepack_begin.ogg
+    endSound:
+      path: /Audio/Items/Medical/brutepack_end.ogg
+
+- type: entity
+  parent: BaseItem
+  id: MedicalTweezers
+  name: tweezers
+  description: Pointy steel tweezers. For splinters, and things much worse than splinters.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Medical/first_aid.rsi
+    state: tweezers
+  - type: Item
+    size: Small
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/hemostat.rsi
+    heldPrefix: hemostat
+  - type: TraumaTreatmentItem
+    traumaType: Shrapnel
+    allowedParts: [ Arm, Hand, Leg, Foot ]
+    delay: 10
+    removesTrauma: true
+    consumed: false
+    pain: 25
+    nothingPopup: shrapnel-nothing
+    startPopup: shrapnel-start
+    successPopup: shrapnel-success
+    startSound:
+      path: /Audio/_Shitmed/Medical/Surgery/retractor1.ogg
+    endSound:
+      path: /Audio/_Shitmed/Medical/Surgery/hemostat1.ogg
+
+- type: entity
+  parent: BaseHealingItem
+  id: ChestSeal
+  name: chest seal
+  description: A sticky patch for people with more holes in their chest than usual.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Medical/first_aid.rsi
+    state: chest_seal
+  - type: Item
+    heldPrefix: gauze
+  - type: TraumaTreatmentItem
+    traumaType: CollapsedLung
+    allowedParts: [ Chest ]
+    delay: 3
+    nothingPopup: chest-seal-nothing
+    startPopup: chest-seal-start
+    successPopup: chest-seal-success
+    startSound:
+      path: /Audio/Items/Medical/brutepack_begin.ogg
+    endSound:
+      path: /Audio/Items/Medical/brutepack_end.ogg
+
+- type: entity
+  parent: BaseItem
+  id: Penlight
+  name: penlight
+  description: A pen-sized light, used by medical staff to check the condition of eyes, brain, and the overall awareness of patients.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Medical/first_aid.rsi
+    layers:
+    - state: penlight
+    - state: penlight_light
+      shader: unshaded
+  - type: Item
+    size: Tiny
+  - type: Penlight
+    constricting:
+    - Heroin
+    - Morphine
+    dilating:
+    - Desoxyephedrine
+    - Ephedrine
+    - Stimulants
+    - SpaceDrugs
+    - THC
+
+- type: entity
+  parent: BaseItem
+  id: BloodScanner
+  name: blood scanner
+  description: A hand-held reagent scanner which identifies chemical agents and blood types.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Medical/blood_scanner.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+    heldPrefix: analyzer
+  - type: BloodScanner
+    tearDamage:
+      types:
+        Piercing: 3
+    scanSound:
+      path: /Audio/Items/Medical/healthscanner.ogg
+  - type: ActivatableUI
+    key: enum.BloodScannerUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.BloodScannerUiKey.Key:
+        type: BloodScannerBoundUserInterface
+
+- type: entity
+  parent: HandheldHealthAnalyzer
+  id: AdvancedHealthAnalyzer
+  name: advanced health analyzer
+  description: A hand-held body scanner able to distinguish vital signs of the subject with high accuracy.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Medical/advanced_health_analyzer.rsi
+  - type: Item
+    sprite: _Goobstation/Objects/Specific/Medical/advanced_health_analyzer.rsi
+  - type: HealthAnalyzer
+    advanced: true

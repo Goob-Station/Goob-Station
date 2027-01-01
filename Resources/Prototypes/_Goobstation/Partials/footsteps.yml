@@ -1,0 +1,214 @@
+- type: !PartialOnly soundCollection
+  id: FootstepHeavy
+  files: !Clear
+  - /Audio/_Goobstation/Effects/Footsteps/suitstep1.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/suitstep2.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/suitstep3.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/suitstep4.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/suitstep5.ogg
+
+- type: !PartialOnly soundCollection
+  id: FootstepTile
+  files: !Clear
+  - /Audio/_Goobstation/Effects/Footsteps/tile1.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/tile2.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/tile3.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/tile4.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/tile5.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/tile6.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/tile7.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/tile8.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/tile9.ogg
+
+- type: !PartialOnly soundCollection
+  id: FootstepFloor
+  files: !Clear
+  - /Audio/_Goobstation/Effects/Footsteps/floor1.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/floor2.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/floor3.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/floor4.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/floor5.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/floor6.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/floor7.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/floor8.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/floor9.ogg
+
+- type: !PartialOnly soundCollection
+  id: FootstepCatwalk
+  files: !Clear
+  - /Audio/_Goobstation/Effects/Footsteps/catwalk1.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/catwalk2.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/catwalk3.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/catwalk4.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/catwalk5.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/catwalk6.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/catwalk7.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/catwalk8.ogg
+
+- type: !PartialOnly soundCollection
+  id: FootstepWood
+  files: !Clear
+  - /Audio/_Goobstation/Effects/Footsteps/wood1.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/wood2.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/wood3.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/wood4.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/wood5.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/wood6.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/wood7.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/wood8.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/wood9.ogg
+
+- type: !PartialOnly soundCollection
+  id: FootstepAsteroid
+  files: !Clear
+  - /Audio/_Goobstation/Effects/Footsteps/asteroid1.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/asteroid2.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/asteroid3.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/asteroid4.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/asteroid5.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/asteroid6.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/asteroid7.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/asteroid8.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/asteroid9.ogg
+
+- type: !PartialOnly soundCollection
+  id: FootstepGrass
+  files: !Clear
+  - /Audio/_Goobstation/Effects/Footsteps/grass1.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/grass2.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/grass3.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/grass4.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/grass5.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/grass6.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/grass7.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/grass8.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/grass9.ogg
+
+- type: !PartialOnly soundCollection
+  id: BarestepHard
+  files: !Clear
+  - /Audio/_Goobstation/Effects/Footsteps/barehard1.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/barehard2.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/barehard3.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/barehard4.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/barehard5.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/barehard6.ogg
+
+- type: !PartialOnly soundCollection
+  id: BarestepWood
+  files: !Clear
+  - /Audio/_Goobstation/Effects/Footsteps/barewood1.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/barewood2.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/barewood3.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/barewood4.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/barewood5.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/barewood6.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/barewood7.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/barewood8.ogg
+
+- type: !PartialOnly soundCollection
+  id: BarestepCarpet
+  files: !Clear
+  - /Audio/_Goobstation/Effects/Footsteps/barecarpet1.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/barecarpet2.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/barecarpet3.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/barecarpet4.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/barecarpet5.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/barecarpet6.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/barecarpet7.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/barecarpet8.ogg
+
+- type: !PartialOnly tile
+  id: FloorGlass
+  footstepSounds:
+    collection: FootstepGlass
+
+- type: !PartialOnly tile
+  id: FloorRGlass
+  footstepSounds:
+    collection: FootstepGlass
+
+- type: !PartialOnly tile
+  id: FloorConcrete
+  footstepSounds:
+    collection: FootstepConcrete
+
+- type: !PartialOnly tile
+  id: FloorConcreteMono
+  footstepSounds:
+    collection: FootstepConcrete
+
+- type: !PartialOnly tile
+  id: FloorConcreteSmooth
+  footstepSounds:
+    collection: FootstepConcrete
+
+- type: !PartialOnly tile
+  id: FloorGrayConcrete
+  footstepSounds:
+    collection: FootstepConcrete
+
+- type: !PartialOnly tile
+  id: FloorGrayConcreteMono
+  footstepSounds:
+    collection: FootstepConcrete
+
+- type: !PartialOnly tile
+  id: FloorGrayConcreteSmooth
+  footstepSounds:
+    collection: FootstepConcrete
+
+- type: !PartialOnly tile
+  id: FloorOldConcrete
+  footstepSounds:
+    collection: FootstepConcrete
+
+- type: !PartialOnly tile
+  id: FloorOldConcreteMono
+  footstepSounds:
+    collection: FootstepConcrete
+
+- type: !PartialOnly tile
+  id: FloorOldConcreteSmooth
+  footstepSounds:
+    collection: FootstepConcrete
+
+- type: !PartialOnly tile
+  id: FloorIronsandConcrete
+  footstepSounds:
+    collection: FootstepConcrete
+
+- type: !PartialOnly tile
+  id: FloorIronsandConcreteMono
+  footstepSounds:
+    collection: FootstepConcrete
+
+- type: !PartialOnly tile
+  id: FloorIronsandConcreteSmooth
+  footstepSounds:
+    collection: FootstepConcrete
+
+- type: !PartialOnly tile
+  id: FloorAsphalt
+  footstepSounds:
+    collection: FootstepConcrete
+
+- type: !PartialOnly tile
+  id: FloorWhiteMarble
+  footstepSounds:
+    collection: FootstepConcrete
+
+- type: !PartialOnly tile
+  id: FloorDarkMarble
+  footstepSounds:
+    collection: FootstepConcrete
+
+- type: !PartialOnly tile
+  id: FloorPlasmaMarble
+  footstepSounds:
+    collection: FootstepConcrete
+
+- type: !PartialOnly tile
+  id: FloorUraniumMarble
+  footstepSounds:
+    collection: FootstepConcrete

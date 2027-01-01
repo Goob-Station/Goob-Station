@@ -1,0 +1,9 @@
+- files: ["breach_wind.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from Paradise Station (effects/wind/wind_5_1.ogg), trimmed, downmixed to mono and crossfaded into a seamless loop by Starlight"
+  source: "https://github.com/ParadiseSS13/Paradise/tree/master/sound/effects/wind"
+
+- files: ["decompression1.ogg", "decompression2.ogg", "decompression3.ogg"]
+  license: "CC0-1.0"
+  copyright: "Starlight: synthesized filtered-noise hiss over a low thump made from Kenney's Impact Sounds (impactPunch_heavy, pitched down)"
+  source: "https://kenney.nl/assets/impact-sounds"

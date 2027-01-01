@@ -39,6 +39,24 @@ SPDX-License-Identifier: MIT
                     <Label Text="{Loc ban-panel-severity}" />
                     <OptionButton Name="SeverityOption" />
                 </BoxContainer>
+                <!-- Goob start -->
+                <BoxContainer Orientation="Horizontal" Margin="4">
+                    <Label Text="{Loc ban-scope-panel-label}" Margin="0 0 8 0" />
+                    <OptionButton Name="ScopeOption" />
+                </BoxContainer>
+                <BoxContainer Name="ScopeContainer" Orientation="Vertical" Margin="4 0" Visible="False">
+                    <BoxContainer Name="ScopeTagsRow" Orientation="Horizontal">
+                        <Label Text="{Loc ban-scope-panel-tags}" MinWidth="70" />
+                        <GridContainer Name="ScopeTags" Columns="3" />
+                    </BoxContainer>
+                    <BoxContainer Name="ScopeServersRow" Orientation="Horizontal">
+                        <Label Text="{Loc ban-scope-panel-servers}" MinWidth="70" />
+                        <ScrollContainer HorizontalExpand="True" MinHeight="60" HScrollEnabled="False">
+                            <GridContainer Name="ScopeServers" Columns="2" />
+                        </ScrollContainer>
+                    </BoxContainer>
+                </BoxContainer>
+                <!-- Goob end -->
                 <cc:HSeparator Margin="1"/>
                 <TextEdit Name="ReasonTextEdit" MinHeight="100" VerticalExpand="True" HorizontalExpand="True" />
             </BoxContainer>

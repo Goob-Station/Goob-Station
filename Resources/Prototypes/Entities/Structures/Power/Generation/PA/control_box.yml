@@ -6,6 +6,12 @@
   name: PA control computer
   description: This controls the density of the particles.
   components:
+  - type: AmbientSound # Goob
+    enabled: false
+    range: 8
+    volume: -6
+    sound:
+      path: /Audio/_Goobstation/Ambience/Machines/pa_hum.ogg
   - type: Sprite
     sprite: Structures/Power/Generation/PA/control_box.rsi
   - type: ParticleAcceleratorControlBox

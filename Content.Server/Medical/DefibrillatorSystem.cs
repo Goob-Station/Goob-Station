@@ -40,7 +40,7 @@ namespace Content.Server.Medical;
 /// <summary>
 /// This handles interactions and logic relating to <see cref="DefibrillatorComponent"/>
 /// </summary>
-public sealed class DefibrillatorSystem : EntitySystem
+public sealed partial class DefibrillatorSystem : EntitySystem
 {
     [Dependency] private readonly ChatSystem _chatManager = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
@@ -124,10 +124,10 @@ public sealed class DefibrillatorSystem : EntitySystem
         if (!_powerCell.HasActivatableCharge(uid, user: user))
             return false;
 
-        if (!targetCanBeAlive && _mobState.IsAlive(target, mobState))
+        if (!targetCanBeAlive && _mobState.IsAlive(target, mobState) && !HasTreatableRhythm(target)) // Goob
             return false;
 
-        if (!targetCanBeAlive && !component.CanDefibCrit && _mobState.IsCritical(target, mobState))
+        if (!targetCanBeAlive && !component.CanDefibCrit && _mobState.IsCritical(target, mobState) && !HasTreatableRhythm(target)) // Goob
             return false;
 
         return true;
@@ -225,6 +225,11 @@ public sealed class DefibrillatorSystem : EntitySystem
             _chatManager.TrySendInGameICMessage(uid, Loc.GetString(unrevivable.ReasonMessage),
                 InGameICChatType.Speak, true);
         }
+        else if (IsTooWeakToRevive(uid, target, mob)) // Goob
+        {
+            _chatManager.TrySendInGameICMessage(uid, Loc.GetString("defibrillator-too-weak"),
+                InGameICChatType.Speak, true);
+        }
         else
         {
             // Shitmed Change Start
@@ -248,7 +253,8 @@ public sealed class DefibrillatorSystem : EntitySystem
                 TryComp<DamageableComponent>(target, out var damageableComponent) &&
                 _mobThreshold.CheckVitalDamage(target, damageableComponent) < threshold) // GoobStation
             {
-                _mobState.ChangeMobState(target, MobState.Critical, mob, uid);
+                if (!_mobState.IsAlive(target, mob)) // Goob
+                    _mobState.ChangeMobState(target, MobState.Critical, mob, uid);
                 dead = false;
             }
 

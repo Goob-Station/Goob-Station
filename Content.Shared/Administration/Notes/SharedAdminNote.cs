@@ -26,5 +26,6 @@ public sealed record SharedAdminNote(
     ImmutableArray<BanRoleDef>? BannedRoles, // Only valid for role bans. List of banned roles
     DateTime? UnbannedTime, // Only valid for bans. Set if unbanned
     string? UnbannedByName, // Only valid for bans. Set if unbanned
-    bool? Seen // Only valid for messages, otherwise should be null. Has the user seen this message?
+    bool? Seen, // Only valid for messages, otherwise should be null. Has the user seen this message?
+    BanScopeDef[]? BanScopes = null // Goob
     );

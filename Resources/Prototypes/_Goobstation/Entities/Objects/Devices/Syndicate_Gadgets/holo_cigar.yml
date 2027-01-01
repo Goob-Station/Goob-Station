@@ -20,6 +20,28 @@
     heldPrefix: unlit
   - type: Appearance
   - type: BurnStateVisuals
+  - type: AppearanceParticles
+    key: enum.SmokingVisuals.Smoking
+    iconPixel: 3, 20
+    states:
+      Lit:
+      - CigaretteSmoke
+    heldPixels:
+      left:
+        South: 24, 21
+        North: 6, 21
+        East: 21, 21
+        West: 15, 21
+      right:
+        South: 6, 21
+        North: 24, 21
+        East: 16, 21
+        West: 10, 21
+      mask:
+        South: 11, 8
+        North: 19.5, 6
+        East: 22, 8
+        West: 9, 8
   - type: HoloCigar
   - type: ClothingGrantComponent
     component:

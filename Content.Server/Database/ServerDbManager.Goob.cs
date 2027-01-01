@@ -6,6 +6,10 @@ namespace Content.Server.Database;
 
 public partial interface IServerDbManager
 {
+    Task<List<string>> GetServerNamesAsync(CancellationToken cancel = default);
+
+    Task<List<string>> GetRoleWhitelistedNamesAsync(string role, CancellationToken cancel = default);
+
     Task<List<AchievementProgress>> GetAchievementProgressAsync(NetUserId userId, CancellationToken cancel = default);
 
     Task AddAchievementProgressAsync(NetUserId userId, string achievementId, int delta, DateTime? unlockedAt);
@@ -15,6 +19,18 @@ public partial interface IServerDbManager
 
 public sealed partial class ServerDbManager
 {
+    public Task<List<string>> GetServerNamesAsync(CancellationToken cancel = default)
+    {
+        DbReadOpsMetric.Inc();
+        return RunDbCommand(() => _db.GetServerNamesAsync(cancel));
+    }
+
+    public Task<List<string>> GetRoleWhitelistedNamesAsync(string role, CancellationToken cancel = default)
+    {
+        DbReadOpsMetric.Inc();
+        return RunDbCommand(() => _db.GetRoleWhitelistedNamesAsync(role, cancel));
+    }
+
     public Task<List<AchievementProgress>> GetAchievementProgressAsync(NetUserId userId, CancellationToken cancel = default)
     {
         DbReadOpsMetric.Inc();

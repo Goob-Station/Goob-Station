@@ -80,6 +80,27 @@
             False: {visible: false}
           unfoldedLayer:
             True: {visible: false}
+    # Goobstation start
+    - type: RollerBedMount
+    - type: ItemSlots
+      slots:
+        vitals_monitor:
+          name: vitals-monitor-slot
+          whitelist:
+            components:
+            - VitalsMonitor
+    - type: ContainerContainer
+      containers:
+        vitals_monitor: !type:ContainerSlot
+    - type: ItemMapper
+      sprite: _Goobstation/Objects/Specific/Medical/vitals_monitor.rsi
+      containerWhitelist: [ vitals_monitor ]
+      mapLayers:
+        mounted:
+          whitelist:
+            components:
+            - VitalsMonitor
+    # Goobstation end
     - type: StaticPrice
       price: 120
 

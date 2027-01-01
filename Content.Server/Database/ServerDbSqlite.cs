@@ -188,6 +188,7 @@ namespace Content.Server.Database
                             RoleId = brd.RoleId
                         })
                         .ToList(),
+                Scopes = [..ban.Scopes.Select(s => new BanScope { Type = s.Type, Value = s.Value })], // Goob
             };
             db.SqliteDbContext.Ban.Add(banEntity);
 
@@ -248,7 +249,8 @@ namespace Content.Server.Database
                 aUid,
                 unban,
                 ban.ExemptFlags,
-                roles);
+                roles,
+                [..ban.Scopes!.Select(s => new BanScopeDef(s.Type, s.Value))]); // Goob
         }
 
         private static UnbanDef? ConvertUnban(Unban? unban)

@@ -1,0 +1,46 @@
+<Document>
+# Injuries
+Bruise packs and ointment can't fix everything. The injuries here all need their own kind of treatment.
+
+## Bleeding
+Wrap the bleeding limb in gauze. It'll slow the bleeding right away, and stop it completely after a while.
+
+Gauze soaks up blood and falls off once it's full, so keep an eye on it and change it when it gets bloody. Getting cut or stabbed again will wear it out faster. Cloth works in a pinch, but it's not as good.
+
+## Severed artery
+You'll know it when you see it, blood will be spurting out of them. Right-click the patient and press on the wound to hold the bleeding back, or put a tourniquet on it until you can get them to surgery.
+
+## Dislocated limb
+The limb will be sitting at a wrong angle. You can't hold anything with a fucked up arm, and a bum leg will slow you down.
+
+Right-click the patient to pop it back in. You can do it to yourself, but it takes twice as long and has a chance to fail.
+
+## Broken bones
+Splints go on arms and legs, rib wraps go on the ribs and hips, and a neck brace is for a broken skull. Minor fractures will then heal by themselves in a few minutes.
+
+Plaster casts take longer to put on, but the limb heals twice as fast and the cast will survive small hits.
+
+If the bone is fully broken, it has to be repaired in surgery first.
+
+Bones won't heal while the patient is running around, so tell them to slow down. Resting in a bed makes them heal twice as fast.
+
+## Shrapnel
+You can pull it out of arms and legs with tweezers or a hemostat. If it's in the chest, groin or head, they'll need surgery.
+
+## Collapsed lung
+Caused by getting stabbed or shot in the chest. The patient will struggle to breathe, and it gets worse with time. A chest seal will stop it from getting any worse, but you'll need surgery to reinflate the lung.
+
+## Concussion
+Caused by taking hard hits to the head, and it'll make the patient dizzy and slow. It heals with time, or four times as fast if they're asleep. Mannitol helps too.
+
+<Box>
+<GuideEntityEmbed Entity="Gauze" Caption="gauze"/>
+<GuideEntityEmbed Entity="Splint" Caption="splint"/>
+<GuideEntityEmbed Entity="PlasterCast" Caption="plaster cast"/>
+<GuideEntityEmbed Entity="RibWrap" Caption="rib wrap"/>
+<GuideEntityEmbed Entity="NeckBrace" Caption="neck brace"/>
+<GuideEntityEmbed Entity="MedicalTweezers" Caption="tweezers"/>
+<GuideEntityEmbed Entity="ChestSeal" Caption="chest seal"/>
+<GuideReagentEmbed Reagent="Mannitol"/>
+</Box>
+</Document>

@@ -8,6 +8,28 @@ namespace Content.Server.Database;
 
 public abstract partial class ServerDbBase
 {
+    public async Task<List<string>> GetServerNamesAsync(CancellationToken cancel)
+    {
+        await using var db = await GetDb(cancel);
+
+        return await db.DbContext.Server
+            .Select(s => s.Name)
+            .Distinct()
+            .OrderBy(name => name)
+            .ToListAsync(cancel);
+    }
+
+    public async Task<List<string>> GetRoleWhitelistedNamesAsync(string role, CancellationToken cancel)
+    {
+        await using var db = await GetDb(cancel);
+
+        return await db.DbContext.RoleWhitelists
+            .Where(w => w.RoleId == role)
+            .Select(w => w.Player.LastSeenUserName)
+            .OrderBy(name => name)
+            .ToListAsync(cancel);
+    }
+
     public async Task<List<AchievementProgress>> GetAchievementProgressAsync(NetUserId userId, CancellationToken cancel)
     {
         await using var db = await GetDb(cancel);

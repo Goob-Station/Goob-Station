@@ -226,6 +226,20 @@
   - type: Hemostat
   - type: Tweezers # Shitmed
   - type: Tending # Shitmed
+  - type: TraumaTreatmentItem # Goobstation - start
+    traumaType: Shrapnel
+    allowedParts: [ Arm, Hand, Leg, Foot ]
+    delay: 10
+    removesTrauma: true
+    consumed: false
+    pain: 25
+    nothingPopup: shrapnel-nothing
+    startPopup: shrapnel-start
+    successPopup: shrapnel-success
+    startSound:
+      path: /Audio/_Shitmed/Medical/Surgery/retractor1.ogg
+    endSound:
+      path: /Audio/_Shitmed/Medical/Surgery/hemostat1.ogg # Goobstation - end
 
 # Saws
 

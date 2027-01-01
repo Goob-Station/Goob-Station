@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 using System.Numerics;
+using Content.Goobstation.Common.Medical;
 using Content.Shared.Mobs;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -49,6 +50,8 @@ public sealed class DamageOverlay : Overlay
     private float _oldCritLevel = 0f;
 
     public float DeadLevel = 1f;
+
+    private const float SoftCritDarkness = 0.6f; // Goob
 
     public DamageOverlay()
     {
@@ -172,7 +175,10 @@ public sealed class DamageOverlay : Overlay
             _oldPainLevel = PainLevel;
         }
 
-        level = State != MobState.Critical ? _oldOxygenLevel : 1f;
+        // Goobstation start
+        var critDarkness = _entityManager.HasComponent<SoftCritComponent>(_playerManager.LocalEntity) ? SoftCritDarkness : 1f;
+        level = State != MobState.Critical ? _oldOxygenLevel : critDarkness;
+        // Goobstation end
 
         if (level > 0f)
         {

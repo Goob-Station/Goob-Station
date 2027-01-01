@@ -46,6 +46,13 @@ public sealed partial class AdminNotesLinePopup : Popup
             : Loc.GetString("admin-notes-expires", ("expires", note.ExpiryTime.Value.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")));
         NoteTextEdit.InsertAtCursor(note.Message);
 
+        // Goob
+        if (note.BanScopes is { Length: > 0 } scopes)
+        {
+            BanScopeLabel.Text = Loc.GetString("ban-scope-only", ("scope", BanScopeDef.Format(scopes)));
+            BanScopeLabel.Visible = true;
+        }
+
         if (note.NoteType is NoteType.ServerBan or NoteType.RoleBan)
         {
             DeleteButton.Text = Loc.GetString("admin-notes-hide");

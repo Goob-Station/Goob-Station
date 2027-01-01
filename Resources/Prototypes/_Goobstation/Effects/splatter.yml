@@ -80,6 +80,7 @@
 - type: particleEffect
   abstract: true
   id: SplatterDropletBase
+  affectedByAirflow: false
   renderLayer: 2
   startColor: "#FFFFFFFF"
   endColor: "#FFFFFFFF"
@@ -122,6 +123,7 @@
 
 - type: particleEffect
   id: SplatterLandCrown
+  affectedByAirflow: false
   inheritColor: true
   renderLayer: 1
   sprite:
@@ -143,6 +145,7 @@
 
 - type: particleEffect
   id: SplatterLandSplash
+  affectedByAirflow: false
   inheritColor: true
   renderLayer: 1
   sprite:
@@ -177,6 +180,7 @@
 
 - type: particleEffect
   id: SplatterMist
+  affectedByAirflow: false
   renderLayer: 3
   sprite:
     sprite: _Goobstation/Effects/splatter_particles.rsi
@@ -209,6 +213,7 @@
 - type: particleEffect
   abstract: true
   id: SplatterChunkBase
+  affectedByAirflow: false
   renderLayer: 2
   shader: WetParticle
   randomFrame: true

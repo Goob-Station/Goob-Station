@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Arm and leg splints and head, chest, arm and leg gauze taken from NovaSector at https://github.com/NovaSector/NovaSector/blob/1fd989ca3d3249928da200ac0389e813a973441c/modular_nova/modules/medical/icons/on_limb_overlays.dmi, Splint_Head taken from Aurora.3 at https://github.com/Aurorastation/Aurora.3/blob/432eb4e0144851e9faf3a03888d4d95365506dab/icons/obj/item/clothing/accessory/offworlder.dmi, bloody gauze recolored from the gauze, casts, wraps, hand and foot splints, and hand, foot and groin gauze made by @Gaming420 on Discord for Goob Station",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "Splint_LArm",
+      "directions": 4
+    },
+    {
+      "name": "Splint_RArm",
+      "directions": 4
+    },
+    {
+      "name": "Splint_LLeg",
+      "directions": 4
+    },
+    {
+      "name": "Splint_RLeg",
+      "directions": 4
+    },
+    {
+      "name": "Cast_LArm",
+      "directions": 4
+    },
+    {
+      "name": "Cast_RArm",
+      "directions": 4
+    },
+    {
+      "name": "Cast_LHand",
+      "directions": 4
+    },
+    {
+      "name": "Splint_LHand",
+      "directions": 4
+    },
+    {
+      "name": "Cast_RHand",
+      "directions": 4
+    },
+    {
+      "name": "Splint_RHand",
+      "directions": 4
+    },
+    {
+      "name": "Cast_LLeg",
+      "directions": 4
+    },
+    {
+      "name": "Cast_RLeg",
+      "directions": 4
+    },
+    {
+      "name": "Cast_LFoot",
+      "directions": 4
+    },
+    {
+      "name": "Splint_LFoot",
+      "directions": 4
+    },
+    {
+      "name": "Cast_RFoot",
+      "directions": 4
+    },
+    {
+      "name": "Splint_RFoot",
+      "directions": 4
+    },
+    {
+      "name": "Splint_Chest",
+      "directions": 4
+    },
+    {
+      "name": "Splint_Groin",
+      "directions": 4
+    },
+    {
+      "name": "Splint_Head",
+      "directions": 4
+    },
+    {
+      "name": "Gauze_Head",
+      "directions": 4
+    },
+    {
+      "name": "Gauze_Chest",
+      "directions": 4
+    },
+    {
+      "name": "Gauze_LArm",
+      "directions": 4
+    },
+    {
+      "name": "Gauze_RArm",
+      "directions": 4
+    },
+    {
+      "name": "Gauze_LLeg",
+      "directions": 4
+    },
+    {
+      "name": "Gauze_RLeg",
+      "directions": 4
+    },
+    {
+      "name": "Gauze_LHand",
+      "directions": 4
+    },
+    {
+      "name": "Gauze_RHand",
+      "directions": 4
+    },
+    {
+      "name": "Gauze_LFoot",
+      "directions": 4
+    },
+    {
+      "name": "Gauze_RFoot",
+      "directions": 4
+    },
+    {
+      "name": "Gauze_Groin",
+      "directions": 4
+    },
+    {
+      "name": "BloodyGauze_Head",
+      "directions": 4
+    },
+    {
+      "name": "BloodyGauze_Chest",
+      "directions": 4
+    },
+    {
+      "name": "BloodyGauze_LArm",
+      "directions": 4
+    },
+    {
+      "name": "BloodyGauze_RArm",
+      "directions": 4
+    },
+    {
+      "name": "BloodyGauze_LLeg",
+      "directions": 4
+    },
+    {
+      "name": "BloodyGauze_RLeg",
+      "directions": 4
+    },
+    {
+      "name": "BloodyGauze_LHand",
+      "directions": 4
+    },
+    {
+      "name": "BloodyGauze_RHand",
+      "directions": 4
+    },
+    {
+      "name": "BloodyGauze_LFoot",
+      "directions": 4
+    },
+    {
+      "name": "BloodyGauze_RFoot",
+      "directions": 4
+    },
+    {
+      "name": "BloodyGauze_Groin",
+      "directions": 4
+    }
+  ]
+}
