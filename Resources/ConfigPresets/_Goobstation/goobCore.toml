@@ -79,6 +79,7 @@ flavor_text = true
 
 [ban]
 hardware_ids = true
+known_tags = "lrp,mrp"
 
 [rmc]
 patron_lobby_message_time_seconds = 10

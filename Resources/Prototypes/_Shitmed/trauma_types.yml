@@ -45,12 +45,75 @@
 
 - type: traumaType
   id: VeinsDamage
-  severityGate: 10
+  severityGate: 12
   target: Woundable
   traumaEntity: VeinsDamage
+  persistent: true
+  organicOnly: true
+  maxPerBody: 2
   causes:
   - !type:WoundSeverityCause
-    damageTypes: [ Blunt, Piercing, Slash, Heat, Ion, Cold, Shock, Cellular, Caustic, Radiation, Poison ]
+    damageTypes: [ Piercing, Slash ]
+    allowedParts: [ Head, Groin, Arm, Leg ]
+    chance: !type:FlatTraumaChance
+      chance: 0
+  treatment: !type:SurgicalTreatment
+
+- type: traumaType
+  id: Dislocation
+  severityGate: 12
+  target: Woundable
+  traumaEntity: TraumaDislocation
+  persistent: true
+  organicOnly: true
+  maxPerBody: 2
+  causes:
+  - !type:WoundSeverityCause
+    damageTypes: [ Blunt ]
+    allowedParts: [ Arm, Leg ]
+    chance: !type:FlatTraumaChance
+      chance: 0.05
+  - !type:ImpactCause
+    allowedParts: [ Arm, Leg ]
+    minSpeed: 7
+    chance: 0.2
+
+- type: traumaType
+  id: Concussion
+  severityGate: 15
+  target: Woundable
+  traumaEntity: TraumaConcussion
+  persistent: true
+  advancedScanOnly: true
+  organicOnly: true
+  causes:
+  - !type:WoundSeverityCause
+    damageTypes: [ Blunt ]
+    allowedParts: [ Head ]
+    chance: !type:FlatTraumaChance
+      chance: 0.2
+  - !type:ExplosionCause
+    allowedParts: [ Head ]
+    minDamage: 30
+    chance: 0.4
+    scaleWithDamage: true
+
+- type: traumaType
+  id: CollapsedLung
+  severityGate: 12
+  target: Woundable
+  traumaEntity: TraumaCollapsedLung
+  persistent: true
+  advancedScanOnly: true
+  organicOnly: true
+  maxPerBody: 1
+  causes:
+  - !type:WoundSeverityCause
+    damageTypes: [ Piercing ]
+    allowedParts: [ Chest ]
+    chance: !type:FlatTraumaChance
+      chance: 0.07
+  treatment: !type:SurgicalTreatment
 
 - type: traumaType
   id: Shrapnel

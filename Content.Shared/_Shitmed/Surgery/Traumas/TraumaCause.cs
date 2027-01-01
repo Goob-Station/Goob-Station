@@ -49,6 +49,15 @@ public sealed partial class ExplosionCause : TraumaCause
 
 /// <summary>
 /// Inflicts a trauma when a wound of a matching damage type gains severity.
+public sealed partial class ImpactCause : TraumaCause
+{
+    [DataField]
+    public float MinSpeed = 7f;
+
+    [DataField]
+    public float Chance = 0.2f;
+}
+
 public sealed partial class WoundSeverityCause : TraumaCause
 {
     /// <summary>

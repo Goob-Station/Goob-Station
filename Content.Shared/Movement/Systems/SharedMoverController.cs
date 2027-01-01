@@ -451,6 +451,8 @@ public abstract partial class SharedMoverController : VirtualController
                 {
                     _audio.PlayPredicted(sound, uid, uid, audioParams);
                 }
+
+                PlayFootstepLayers(uid, relaySource ?? uid, audioParams); // Goob
             }
         }
     }
@@ -713,7 +715,7 @@ public abstract partial class SharedMoverController : VirtualController
         if (tileDef == null)
             return false;
 
-        sound = haveShoes ? tileDef.FootstepSounds : tileDef.BarestepSounds;
+        sound = GetTileStepSound(tileDef, haveShoes); // Goob
         return sound != null;
     }
 
@@ -837,6 +839,8 @@ public abstract partial class SharedMoverController : VirtualController
                 {
                     _audio.PlayPredicted(sound, uid, uid, audioParams);
                 }
+
+                PlayFootstepLayers(uid, relayTarget?.Source ?? uid, audioParams); // Goob
             }
 
             // If we're sliding...

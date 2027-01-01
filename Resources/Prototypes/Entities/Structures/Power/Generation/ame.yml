@@ -7,6 +7,12 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: AmbientSound # Goob
+    enabled: false
+    range: 6
+    volume: -8
+    sound:
+      path: /Audio/_Goobstation/Ambience/Machines/ame_reactor.ogg
   - type: Clickable
   - type: InteractionOutline
   - type: Sprite

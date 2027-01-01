@@ -78,6 +78,7 @@
       roleLoadout:
       - RoleSurvivalNukie
       components:
+      - type: SiteInfectionImmune
       - type: NukeOperative
       - type: RandomMetadata
         nameSegments:
@@ -543,6 +544,7 @@
       roleLoadout:
       - RoleSurvivalNukie
       components:
+      - type: SiteInfectionImmune
       - type: RandomMetadata
         nameSegments:
         - NamesSyndicateNormal

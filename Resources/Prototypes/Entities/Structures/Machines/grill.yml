@@ -6,6 +6,12 @@
   name: electric grill
   description: A microwave? No, a real man cooks steaks on a grill!
   components:
+  - type: AmbientSound # Goob
+    enabled: false
+    range: 4
+    volume: -6
+    sound:
+      path: /Audio/_Goobstation/Ambience/Machines/grill_sizzle.ogg
   - type: Sprite
     # TODO: draw a sprite
     sprite: Structures/Machines/electric_grill.rsi

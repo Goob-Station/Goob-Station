@@ -1,0 +1,15 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+                      Title="{Loc 'blood-scanner-title'}"
+                      SetSize="300 320">
+    <BoxContainer Orientation="Vertical" Margin="12" SeparationOverride="6">
+        <Label Name="PatientLabel" HorizontalAlignment="Center" ClipText="True" Text="{Loc 'blood-scanner-no-reading'}" />
+        <Label Name="BloodLabel" StyleClasses="LabelHeadingBigger" HorizontalAlignment="Center" />
+        <Label Name="TypeLabel" HorizontalAlignment="Center" />
+        <Label Name="OxygenLabel" HorizontalAlignment="Center" Visible="False" FontColorOverride="Orange" Text="{Loc 'blood-scanner-low-oxygen'}" />
+        <Label Text="{Loc 'blood-scanner-chemicals'}" />
+        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+            <BoxContainer Name="ReagentContainer" Orientation="Vertical" HorizontalExpand="True" />
+        </ScrollContainer>
+    </BoxContainer>
+</controls:FancyWindow>

@@ -71,3 +71,9 @@ loadout-group-virologist-id = Virologist ID
 
 #RadioHost
 loadout-group-radiohost-jumpsuit = Shirt
+
+# Surgeon
+loadout-group-surgeon-head = Surgeon head
+loadout-group-surgeon-jumpsuit = Surgeon jumpsuit
+loadout-group-surgeon-outerclothing = Surgeon outer clothing
+loadout-group-surgeon-id = Surgeon ID

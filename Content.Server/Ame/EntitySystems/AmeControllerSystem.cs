@@ -20,7 +20,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Ame.EntitySystems;
 
-public sealed class AmeControllerSystem : EntitySystem
+public sealed partial class AmeControllerSystem : EntitySystem
 {
     [Dependency] private readonly IAdminLogManager _adminLogger = default!;
     [Dependency] private readonly IGameTiming _gameTiming = default!;
@@ -237,6 +237,7 @@ public sealed class AmeControllerSystem : EntitySystem
             powerOut.MaxSupply = 0;
 
         UpdateUi(uid, controller);
+        UpdateAmbience((uid, controller)); // Goob
 
         _itemSlots.SetLock(uid, controller.FuelSlot, value);
 
@@ -326,6 +327,7 @@ public sealed class AmeControllerSystem : EntitySystem
     private void OnPowerChanged(EntityUid uid, AmeControllerComponent comp, ref PowerChangedEvent args)
     {
         UpdateUi(uid, comp);
+        UpdateAmbience((uid, comp)); // Goob
     }
 
     private void OnUiButtonPressed(EntityUid uid, AmeControllerComponent comp, UiButtonPressedMessage msg)

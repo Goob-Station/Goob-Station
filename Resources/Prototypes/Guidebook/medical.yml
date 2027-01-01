@@ -12,6 +12,10 @@
   - Surgery # Shitmed Change
   - MedicalPatches # Fix for Medicine Patches
   - Virology # Goobstation
+  - HeartProblems # Goobstation
+  - Injuries # Goobstation
+  - Diagnosis # Goobstation
+  - PatientCare # Goobstation
 
 - type: guideEntry
   id: MedicalDoctor

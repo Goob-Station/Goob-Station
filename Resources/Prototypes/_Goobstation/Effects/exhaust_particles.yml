@@ -1,0 +1,126 @@
+- type: particleEffect
+  id: JetpackExhaust
+  sprite:
+    sprite: Effects/chemsmoke.rsi
+    state: chemsmoke_white
+  alphaOverLifetime:
+  - time: 0.0
+    value: 0.0
+  - time: 0.1
+    value: 1.0
+  - time: 1.0
+    value: 0.0
+  sizeOverLifetime:
+  - time: 0.0
+    value: 0.5
+  - time: 1.0
+    value: 1.6
+  shader: unshaded
+  startColor: "#DDEBFF90"
+  endColor: "#DDEBFF00"
+  lifetime: 1.2
+  lifetimeVariance: 0.3
+  speed: 0.8
+  speedVariance: 0.3
+  particleSize: 0.4
+  sizeVariance: 0.2
+  emissionRate: 40
+  maxCount: 70
+  burst: false
+  drag: 1.0
+  noiseStrength: 0.12
+  spreadAngle: 30
+  startRotationVariance: 180
+  rotationSpeedVariance: 40
+  shape:
+    type: CircleFill
+    radius: 0.08
+
+- type: particleEffect
+  id: ThrusterExhaust
+  affectedByAirflow: false
+  sprite:
+    sprite: Effects/chemsmoke.rsi
+    state: chemsmoke_white
+  alphaOverLifetime:
+  - time: 0.0
+    value: 0.0
+  - time: 0.1
+    value: 1.0
+  - time: 1.0
+    value: 0.0
+  sizeOverLifetime:
+  - time: 0.0
+    value: 0.5
+  - time: 1.0
+    value: 2.0
+  startColor: "#7FB0F080"
+  endColor: "#7FB0F000"
+  shader: unshaded
+  lifetime: 0.7
+  lifetimeVariance: 0.2
+  speed: 4.5
+  speedVariance: 1.0
+  particleSize: 0.5
+  sizeVariance: 0.2
+  emissionRate: 26
+  maxCount: 26
+  burst: false
+  drag: 1.2
+  spreadAngle: 14
+  startRotationVariance: 180
+  rotationSpeedVariance: 60
+  shape:
+    type: CircleFill
+    radius: 0.2
+
+- type: particleEffect
+  id: ThrusterEmbers
+  affectedByAirflow: false
+  sprite:
+    sprite: _Starfall/Particles/generic.rsi
+    state: curl
+  colorOverLifetime:
+  - time: 0.0
+    color: "#FFFFFFFF"
+  - time: 0.4
+    color: "#8FC0FFFF"
+  - time: 1.0
+    color: "#3F7FE000"
+  shader: unshaded
+  lifetime: 0.6
+  lifetimeVariance: 0.25
+  speed: 5.5
+  speedVariance: 2
+  particleSize: 1
+  emissionRate: 14
+  maxCount: 14
+  burst: false
+  drag: 0.8
+  noiseStrength: 0.6
+  spreadAngle: 24
+  shape:
+    type: CircleFill
+    radius: 0.25
+
+- type: particleEffect
+  parent: ThrusterExhaust
+  id: ThrusterExhaustLarge
+  particleSize: 1.0
+  emissionRate: 34
+  maxCount: 36
+  lifetime: 0.9
+  speed: 6
+  shape:
+    type: CircleFill
+    radius: 0.5
+
+- type: particleEffect
+  parent: ThrusterEmbers
+  id: ThrusterEmbersLarge
+  emissionRate: 24
+  maxCount: 26
+  speed: 7
+  shape:
+    type: CircleFill
+    radius: 0.55

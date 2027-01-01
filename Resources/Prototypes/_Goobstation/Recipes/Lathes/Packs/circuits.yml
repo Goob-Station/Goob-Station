@@ -12,6 +12,8 @@
   recipes:
   - OperatingTableCircuitboard
   - AutoclaveMachineCircuitboard
+  - LifeSupportMachineCircuitboard
+  - AnesthesiaMachineCircuitboard
 
 - type: latheRecipePack
   id: ServiceBoardsStaticGoob

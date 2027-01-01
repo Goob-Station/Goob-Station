@@ -1,6 +1,8 @@
 using Content.Shared.Damage;
+using Content.Shared.Item;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
@@ -41,6 +43,9 @@ public sealed partial class WashingMachineComponent : Component
 
     [DataField]
     public float ResidueWash = 0.4f;
+
+    [DataField]
+    public ProtoId<ItemSizePrototype> MaxMobSize = "Small";
 
     [ViewVariables]
     public TimeSpan NextTick;

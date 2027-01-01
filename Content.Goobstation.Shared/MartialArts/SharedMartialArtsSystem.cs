@@ -14,6 +14,7 @@ using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared._White.BackStab;
 using Content.Shared._White.Grab;
+using Content.Shared._EinsteinEngines.Contests;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Alert;
@@ -91,6 +92,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
     [Dependency] private NpcFactionSystem _faction = default!;
     [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private TraumaSystem _trauma = default!;
+    [Dependency] private ContestsSystem _contests = default!;
     [Dependency] private MobThresholdSystem _mobThreshold = default!;
     [Dependency] private SharedSprintingSystem _sprinting = default!;
     [Dependency] private InventorySystem _inventory = default!;

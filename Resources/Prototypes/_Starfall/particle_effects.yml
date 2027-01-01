@@ -33,6 +33,7 @@
 
 - type: particleEffect
   id: SfGibMist
+  affectedByAirflow: false
   sprite:
     sprite: _Starfall/Particles/generic.rsi
     state: soft_dot_big

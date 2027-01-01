@@ -168,6 +168,7 @@ public sealed class Ban
     public List<BanHwid>? Hwids { get; set; }
     public List<BanRole>? Roles { get; set; }
     public List<ServerBanHit>? BanHits { get; set; }
+    public List<BanScope>? Scopes { get; set; } // Goob
 }
 
 /// <summary>

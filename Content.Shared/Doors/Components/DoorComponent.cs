@@ -140,9 +140,24 @@ public sealed partial class DoorComponent : Component
     #region Graphics
 
     /// <summary>
-    /// The key used when playing door opening/closing/emagging/deny animations.
+    /// The animation key used when the door is opening.
     /// </summary>
-    public const string AnimationKey = "door_animation";
+    public const string OpenKey = "door_animation_open";
+
+    /// <summary>
+    /// The animation key used when the door is closing.
+    /// </summary>
+    public const string CloseKey = "door_animation_close";
+
+    /// <summary>
+    /// The animation key used when the door has denied someone access.
+    /// </summary>
+    public const string DenyKey = "door_animation_deny";
+
+    /// <summary>
+    /// The animation key used when the door has been emagged.
+    /// </summary>
+    public const string EmagKey = "door_animation_emag";
 
     /// <summary>
     /// The sprite state used for the door when it's open.

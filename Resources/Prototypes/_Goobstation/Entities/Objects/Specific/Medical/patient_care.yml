@@ -1,0 +1,154 @@
+- type: entity
+  parent: BaseItem
+  id: IVBag
+  name: IV bag
+  description: Contains fluids used for transfusions.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Medical/iv_bag.rsi
+    layers:
+    - state: icon
+    - state: fill1
+      map: [ "enum.SolutionContainerLayers.Fill" ]
+      visible: false
+  - type: Appearance
+  - type: Item
+    size: Small
+  - type: IVBag
+  - type: SolutionContainerManager
+    solutions:
+      bag:
+        maxVol: 200
+  - type: SolutionContainerVisuals
+    maxFillLevels: 6
+    fillBaseName: fill
+    solutionName: bag
+  - type: RefillableSolution
+    solution: bag
+  - type: DrainableSolution
+    solution: bag
+  - type: DrawableSolution
+    solution: bag
+  - type: InjectableSolution
+    solution: bag
+  - type: ExaminableSolution
+    solution: bag
+    exactVolume: true
+  - type: SolutionTransfer
+    canChangeTransferAmount: true
+  - type: SolutionItemStatus
+    solution: bag
+  - type: UserInterface
+    interfaces:
+      enum.TransferAmountUiKey.Key:
+        type: TransferAmountBoundUserInterface
+  - type: StaticPrice
+    price: 10
+
+- type: entity
+  parent: IVBag
+  id: IVBagBlood
+  suffix: Blood
+  description: Contains blood used for transfusion. Must be attached to an IV drip.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      bag:
+        maxVol: 200
+        reagents:
+        - ReagentId: Blood
+          Quantity: 200
+  - type: Label
+    currentLabel: O-
+
+- type: entity
+  parent: IVBag
+  id: IVBagSaline
+  suffix: Saline
+  description: A small bag of saline for attaching to drips. Re-hydrates a patient and helps with increasing blood volume.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      bag:
+        maxVol: 200
+        reagents:
+        - ReagentId: Saline
+          Quantity: 200
+  - type: Label
+    currentLabel: saline
+
+- type: entity
+  parent: BaseItem
+  id: VitalsMonitor
+  name: vitals monitor
+  description: A vitals monitor, used to track a patient's vitality.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Medical/vitals_monitor.rsi
+    layers:
+    - state: icon
+    - state: screen_idle
+      map: [ "enum.PatientLineVisuals.Screen" ]
+      shader: unshaded
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PatientLineVisuals.Screen:
+        enum.PatientLineVisuals.Screen:
+          Off: { state: screen_idle }
+          Idle: { state: screen_idle }
+          Alive: { state: screen_alive }
+          Critical: { state: screen_critical }
+          Dead: { state: screen_dead }
+  - type: Item
+    size: Normal
+    sprite: Objects/Specific/Medical/healthanalyzer.rsi
+    heldPrefix: analyzer
+  - type: PatientLine
+    canHitch: false
+    lineColor: "#5AB0B4"
+    lineOffset: -0.266, -0.078
+  - type: VitalsMonitor
+    beatSound:
+      path: /Audio/Machines/quickbeep.ogg
+      params:
+        volume: -10
+        maxDistance: 6
+    alarmSound:
+      path: /Audio/Machines/twobeep.ogg
+      params:
+        volume: -3
+        maxDistance: 10
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: BaseItem
+  id: TriageTag
+  name: triage tags
+  description: Ostensibly used to sort patients by treatment priority for quick and efficient processing. The tragedy of Sisyphus.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Medical/triage_tag.rsi
+    layers:
+    - state: green
+      map: [ "enum.TriageTagVisuals.Level" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.TriageTagVisuals.Level:
+        enum.TriageTagVisuals.Level:
+          Green: { state: green }
+          Yellow: { state: yellow }
+          Red: { state: red }
+          Black: { state: black }
+  - type: Item
+    size: Tiny
+  - type: TriageTag
+    whitelist:
+      components:
+      - MobState
+      tags:
+      - BodyBag
+  - type: StaticPrice
+    price: 5

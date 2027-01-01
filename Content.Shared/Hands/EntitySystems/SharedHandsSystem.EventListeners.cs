@@ -32,7 +32,7 @@ public abstract partial class SharedHandsSystem
 
     private void OnKnockedDownRefresh(Entity<HandsComponent> ent, ref KnockedDownRefreshEvent args)
     {
-        var freeHands = CountFreeHands(ent.AsNullable());
+        var freeHands = GetEmptyHandCount(ent.AsNullable()); // Goob
         var totalHands = GetHandCount(ent.AsNullable());
 
         // Can't crawl around without any hands.

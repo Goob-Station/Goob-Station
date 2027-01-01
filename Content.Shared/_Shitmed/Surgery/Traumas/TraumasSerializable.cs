@@ -53,6 +53,9 @@ public record struct TraumaInducedEvent(Entity<TraumaComponent> Trauma, EntityUi
 [ByRefEvent]
 public record struct TraumaBeingRemovedEvent(Entity<TraumaComponent> Trauma, EntityUid TraumaTarget, FixedPoint2 TraumaSeverity, ProtoId<TraumaTypePrototype> TraumaType);
 
+[ByRefEvent]
+public record struct TraumaReinflictedEvent(Entity<TraumaComponent> Trauma, FixedPoint2 TraumaSeverity);
+
 #endregion
 
 #region Bones
@@ -71,5 +74,8 @@ public record struct BoneIntegrityChangedEvent(Entity<BoneComponent> Bone, Fixed
 
 [ByRefEvent]
 public record struct BoneSeverityChangedEvent(Entity<BoneComponent> Bone, BoneSeverity OldSeverity, BoneSeverity NewSeverity);
+
+[ByRefEvent]
+public readonly record struct LimbDressingChangedEvent(EntityUid Body);
 
 #endregion

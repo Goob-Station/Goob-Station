@@ -6,6 +6,7 @@ using Content.Shared.Body.Systems;
 using Content.Shared._Shitmed.Body.Organ;
 using Content.Server._Shitmed.DelayedDeath;
 using Content.Shared.Body.Components;
+using Content.Goobstation.Shared.Medical.Heart;
 
 namespace Content.Server._Shitmed.Body.Organ;
 
@@ -20,19 +21,31 @@ public sealed class HeartSystem : EntitySystem
         SubscribeLocalEvent<HeartComponent, OrganRemovedFromBodyEvent>(HandleRemoval);
     }
 
-    private void HandleRemoval(EntityUid uid, HeartComponent _, ref OrganRemovedFromBodyEvent args)
+    private void HandleRemoval(EntityUid uid, HeartComponent heart, ref OrganRemovedFromBodyEvent args)
     {
         if (TerminatingOrDeleted(uid) || TerminatingOrDeleted(args.OldBody))
             return;
+
+        if (TryComp<HeartRateComponent>(args.OldBody, out var rate) && rate.Heart == uid)
+        {
+            rate.Heart = null;
+            RemComp<CardiacArrestComponent>(args.OldBody);
+        }
 
         // TODO: Add some form of very violent bleeding effect.
         EnsureComp<DelayedDeathComponent>(args.OldBody);
     }
 
-    private void HandleAddition(EntityUid uid, HeartComponent _, ref OrganAddedToBodyEvent args)
+    private void HandleAddition(EntityUid uid, HeartComponent heart, ref OrganAddedToBodyEvent args)
     {
         if (TerminatingOrDeleted(uid) || TerminatingOrDeleted(args.Body))
             return;
+
+        if (heart.HasPulse)
+        {
+            EnsureComp<HeartRateComponent>(args.Body).Heart = uid;
+            EnsureComp<BrainOxygenComponent>(args.Body);
+        }
 
         if (_bodySystem.TryGetBodyOrganEntityComps<BrainComponent>(args.Body, out var _))
             RemComp<DelayedDeathComponent>(args.Body);

@@ -1,0 +1,39 @@
+- type: areaTint
+  id: Space
+  rules: InSpace
+  priority: 50
+  tint: "#eaf1ff"
+  contrast: 1.06
+  saturation: 0.92
+
+- type: areaTint
+  id: Morgue
+  rules: NearMorgue
+  priority: 40
+  tint: "#e4efee"
+  shadows: "#05090a"
+  saturation: 0.82
+
+- type: areaTint
+  id: Chapel
+  rules: NearPrayable
+  priority: 30
+  tint: "#fff0dc"
+  shadows: "#080504"
+  saturation: 0.95
+
+- type: areaTint
+  id: Medical
+  rules: NearMedical
+  priority: 20
+  tint: "#eef6ff"
+  saturation: 0.96
+
+- type: areaTint
+  id: Maintenance
+  rules: InStationMaintenance
+  priority: 10
+  tint: "#fbf3e2"
+  shadows: "#060503"
+  saturation: 0.88
+  contrast: 1.05

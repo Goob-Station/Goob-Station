@@ -237,7 +237,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                             <Label Name="StatusLabel"/>
                             <Label Text="{Loc 'health-analyzer-window-entity-temperature-text'}"/>
                             <Label Name="TemperatureLabel"/>
-                            <Label Text="{Loc 'health-analyzer-window-entity-blood-level-text'}"/>
+                            <Label Name="BloodLabelHeading" Text="{Loc 'health-analyzer-window-entity-blood-level-text'}"/> <!-- Goobstation -->
                             <Label Name="BloodLabel"/>
                             <Label Name="DamageLabelHeading" Text="{Loc 'health-analyzer-window-entity-damage-total-text'}"/>
                             <Label Name="DamageLabel"/>

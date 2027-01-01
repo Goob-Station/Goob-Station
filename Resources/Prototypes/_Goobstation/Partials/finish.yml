@@ -1,0 +1,7 @@
+- type: !PartialOnly tile
+  id: FloorGlass
+  showsSpace: true
+
+- type: !PartialOnly tile
+  id: FloorRGlass
+  showsSpace: true

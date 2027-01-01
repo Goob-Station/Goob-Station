@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Single shapes cut out of existing sprites. heart from Effects/hearts.rsi: Created by TheShuEd (github) for ss14 (CC-BY-SA-3.0). plus from _Goobstation/Blob/heals.rsi: Made by kirillcas (CC-BY-SA-3.0). glint from Fluids/wet_floor_sparkles.rsi: https://github.com/tgstation/tgstation/commit/505e4414959d598c0d677a9bc734067a7bb513cd (CC-BY-SA-3.0). speck made for Goob-Station.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "heart",
+      "delays": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "plus",
+      "delays": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "glint",
+      "delays": [
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "speck"
+    }
+  ]
+}

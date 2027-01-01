@@ -20,6 +20,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             <Label Name="EditedByLabel"/>
             <Label Name="EditedAtLabel"/>
             <Label Name="ExpiryTimeLabel"/>
+            <Label Name="BanScopeLabel" Visible="False"/> <!-- Goob -->
             <TextEdit Name="NoteTextEdit" Editable="False" MinHeight="24" />
             <BoxContainer Orientation="Horizontal">
                 <Button Name="EditButton" Text="{Loc admin-notes-edit}"/>

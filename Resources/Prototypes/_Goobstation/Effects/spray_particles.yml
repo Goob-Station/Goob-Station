@@ -1,0 +1,25 @@
+- type: particleEffect
+  id: SprayDroplets
+  affectedByAirflow: false
+  ignoreQualitySettings: true
+  sprite:
+    sprite: _Goobstation/Effects/particle_shapes.rsi
+    state: speck
+  startColor: "#FFFFFFFF"
+  endColor: "#FFFFFFFF"
+  alphaOverLifetime:
+  - time: 0.0
+    value: 0.9
+  - time: 0.5
+    value: 0.8
+  - time: 1.0
+    value: 0.0
+  particleSize: 0.75
+  sizeVariance: 0.3
+  emissionRate: 0
+  drag: 2.5
+
+- type: particleEffect
+  parent: SprayDroplets
+  id: SprayDropletsLarge
+  particleSize: 1

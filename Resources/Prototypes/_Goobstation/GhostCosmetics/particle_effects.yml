@@ -1,6 +1,7 @@
 
 - type: particleEffect
   id: GhostParticlesSparkles
+  affectedByAirflow: false
   sprite:
     sprite: _Starfall/Particles/generic.rsi
     state: cross
@@ -38,6 +39,7 @@
 
 - type: particleEffect
   id: GhostParticlesEmbers
+  affectedByAirflow: false
   sprite:
     sprite: _Starfall/Particles/generic.rsi
     state: dot
@@ -70,6 +72,7 @@
 
 - type: particleEffect
   id: GhostParticlesEctoplasm
+  affectedByAirflow: false
   sprite:
     sprite: _Starfall/Particles/generic.rsi
     state: drop
@@ -99,6 +102,7 @@
 
 - type: particleEffect
   id: GhostParticlesFrost
+  affectedByAirflow: false
   sprite:
     sprite: _Starfall/Particles/generic.rsi
     state: soft_dot
@@ -130,6 +134,7 @@
 
 - type: particleEffect
   id: GhostParticlesGloom
+  affectedByAirflow: false
   sprite:
     sprite: Effects/chemsmoke.rsi
     state: chemsmoke

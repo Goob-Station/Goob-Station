@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made by dlooodyspy(1439558070773747785) on discord for Inky station, weak state recolored for Goob Station",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "racing"
+    },
+    {
+      "name": "stopped"
+    },
+    {
+      "name": "weak"
+    }
+  ]
+}

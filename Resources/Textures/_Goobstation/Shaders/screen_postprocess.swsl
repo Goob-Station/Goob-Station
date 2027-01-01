@@ -1,0 +1,195 @@
+light_mode unshaded;
+blend_mode none;
+
+uniform sampler2D SCREEN_TEXTURE;
+uniform sampler2D LIGHT_TEXTURE;
+uniform sampler2D BLOOM_TEXTURE;
+
+uniform highp float lightAvailable;
+uniform highp float bloom;
+uniform highp float vignette;
+uniform highp vec3 gradeTint;
+uniform highp vec3 gradeShadows;
+uniform highp float gradeSaturation;
+uniform highp float gradeContrast;
+uniform highp float grain;
+uniform highp float colorSplit;
+uniform highp float radiationGrain;
+uniform highp float dust;
+uniform highp vec2 worldOrigin;
+uniform highp vec2 worldAxisX;
+uniform highp vec2 worldAxisY;
+uniform sampler2D FIELD;
+uniform highp float windAvailable;
+uniform highp vec2 fieldOrigin;
+uniform highp vec2 fieldAxisX;
+uniform highp vec2 fieldAxisY;
+uniform highp float fieldSize;
+uniform sampler2D FOV_TEXTURE;
+uniform highp float fovEnabled;
+uniform highp vec2 eyePosition;
+
+const highp vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+
+highp float hash(highp vec2 p)
+{
+    highp vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+const highp float SPRITE_PIXELS = 32.0;
+const highp float DUST_DENSITY = 0.3;
+
+highp float dustLayer(highp vec2 world, highp float time, highp float cellSize, highp float seed, highp vec2 drift)
+{
+    highp vec2 shift = drift * time;
+    highp vec2 cell = floor(world / cellSize + shift);
+    highp float id = hash(cell + seed);
+    if (id > DUST_DENSITY)
+        return 0.0;
+
+    highp vec2 spot = 0.2 + 0.6 * vec2(hash(cell + seed + 7.1), hash(cell + seed + 13.7));
+    highp vec2 wobble = 0.12 * vec2(sin(time * 0.9 + id * 40.0), cos(time * 0.7 + id * 25.0));
+    highp vec2 mote = (cell + spot + wobble - shift) * cellSize;
+
+    highp vec2 offset = floor(world * SPRITE_PIXELS) - floor(mote * SPRITE_PIXELS);
+    if (offset.x != 0.0 || offset.y != 0.0)
+        return 0.0;
+
+    return 0.5 + 0.5 * sin(time * 1.7 + id * 60.0);
+}
+
+const highp float WIND_CELL = 0.6;
+const highp float WIND_SPEED = 0.65;
+const highp float WIND_PERIOD = 1.8;
+
+highp vec3 windAt(highp vec2 world)
+{
+    highp vec2 d = world - fieldOrigin;
+    highp vec2 f = vec2(dot(d, fieldAxisX) / dot(fieldAxisX, fieldAxisX), dot(d, fieldAxisY) / dot(fieldAxisY, fieldAxisY));
+    highp vec4 flow = texture2D(FIELD, f / fieldSize);
+    return vec3(flow.rg * 2.0 - flow.a, flow.b);
+}
+
+highp float windLayer(highp vec2 world, highp float time)
+{
+    highp vec2 home = floor(world / WIND_CELL);
+    highp vec2 pixel = floor(world * SPRITE_PIXELS);
+    highp float total = 0.0;
+    for (int x = 0; x < 3; x++)
+    {
+        for (int y = 0; y < 3; y++)
+        {
+            highp vec2 cell = home + vec2(float(x), float(y)) - 1.0;
+            highp float id = hash(cell + 23.0);
+            highp float turn = time / WIND_PERIOD + id;
+            highp float phase = fract(turn);
+            highp float seed = mod(floor(turn), 61.0) * 3.7;
+            highp vec2 spot = vec2(hash(cell + seed + 7.1), hash(cell + seed + 13.7));
+            highp vec2 start = (cell + spot) * WIND_CELL;
+            highp vec2 mote = start + windAt(start).xy * WIND_SPEED * WIND_PERIOD * (phase - 0.5);
+            highp vec2 offset = pixel - floor(mote * SPRITE_PIXELS);
+            if (offset.x == 0.0 && offset.y == 0.0)
+                total += smoothstep(0.0, 0.25, phase) * (1.0 - smoothstep(0.75, 1.0, phase)) * (0.5 + 0.5 * id);
+        }
+    }
+    return total;
+}
+
+const highp float PI = 3.1415926535897932384626433;
+
+highp float fovVisibility(highp vec2 diff)
+{
+    highp float angle = atan(diff.y, -diff.x) / PI;
+    highp vec2 moments = zClydeShadowDepthUnpack(texture2D(FOV_TEXTURE, vec2((angle + 1.0) / 2.0, 0.25)));
+    highp float dist = length(diff);
+    highp float lit = float(dist <= moments.x);
+    highp float variance = max(moments.y - moments.x * moments.x, 0.0);
+    highp float d = dist - moments.x;
+    return max(lit, variance / (variance + d * d));
+}
+
+bool hardFovVisible(highp vec2 diff)
+{
+    highp float angle = atan(diff.y, -diff.x) / PI;
+    highp vec2 moments = zClydeShadowDepthUnpack(texture2D(FOV_TEXTURE, vec2((angle + 1.0) / 2.0, 0.75)));
+    return moments.x - 0.75 / 32.0 >= length(diff);
+}
+
+void fragment()
+{
+    highp vec2 world = worldOrigin + worldAxisX * Pos.x + worldAxisY * Pos.y;
+    highp float visible = fovEnabled > 0.5 ? fovVisibility(world - eyePosition) : 1.0;
+    highp float onScreen = fovEnabled > 0.5 && !hardFovVisible(world - eyePosition) ? 0.0 : 1.0;
+    highp float time = mod(TIME, 3600.0);
+
+    highp vec4 screen = zTextureSpec(SCREEN_TEXTURE, Pos);
+    highp vec3 color = screen.rgb;
+
+    if (colorSplit > 0.0)
+    {
+        highp vec2 shift = (Pos - 0.5) * colorSplit * 0.02;
+        color.r = zTextureSpec(SCREEN_TEXTURE, Pos + shift).r;
+        color.b = zTextureSpec(SCREEN_TEXTURE, Pos - shift).b;
+    }
+
+    if (dust > 0.0 && lightAvailable > 0.5)
+    {
+        highp vec3 lightRgb = texture2D(LIGHT_TEXTURE, Pos).rgb;
+        highp float peak = max(lightRgb.r, max(lightRgb.g, lightRgb.b));
+        highp float swept = windAvailable > 0.5 ? smoothstep(0.0, 1.0, windAt(world).z) : 0.0;
+        highp float lit = smoothstep(mix(0.5, 0.05, swept), mix(1.2, 0.4, swept), peak) * onScreen;
+        if (lit > 0.0)
+        {
+            highp float mote = (dustLayer(world, time, 0.55, 0.0, vec2(0.03, -0.045))
+                + 0.7 * dustLayer(world, time, 0.37, 91.0, vec2(-0.05, -0.02))) * (1.0 - swept);
+            if (swept > 0.0)
+                mote += windLayer(world, time) * swept;
+            color += lightRgb / peak * mote * lit * dust * 0.35 * visible;
+        }
+    }
+
+    if (bloom > 0.0)
+    {
+        highp vec3 halo = texture2D(BLOOM_TEXTURE, Pos).rgb * bloom * visible;
+        color = 1.0 - (1.0 - color) * (1.0 - clamp(halo, 0.0, 1.0));
+    }
+
+    {
+        highp float luma = dot(color, LUMA);
+        color = max(mix(vec3(luma), color, gradeSaturation), 0.0);
+        if (gradeContrast != 1.0 && luma > 0.0001)
+            color *= 0.214 * pow(luma / 0.214, gradeContrast) / luma;
+        color *= gradeTint;
+        color += gradeShadows * (1.0 - clamp(color, 0.0, 1.0));
+    }
+
+    if (vignette > 0.0)
+    {
+        highp float aspect = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
+        highp vec2 centered = (Pos - 0.5) * vec2(aspect, 1.0);
+        highp float dist = length(centered) / length(vec2(0.5 * aspect, 0.5));
+        color *= 1.0 - vignette * smoothstep(0.4, 1.0, dist);
+    }
+
+    if (grain > 0.0)
+    {
+        highp float frame = mod(floor(TIME * 24.0), 241.0);
+        highp vec2 cell = mod(FRAGCOORD.xy, 1024.0) + frame * vec2(17.0, 31.0);
+        highp float noise = hash(cell) - 0.5;
+        highp float luma = dot(color, LUMA);
+        color += noise * grain * smoothstep(0.0, 0.25, luma) * (1.0 - 0.5 * luma);
+    }
+
+    if (radiationGrain > 0.0)
+    {
+        highp float frame = mod(floor(TIME * 18.0), 241.0);
+        highp vec2 cell = mod(floor(FRAGCOORD.xy / 2.0), 512.0) + frame * vec2(13.0, 37.0);
+        highp float noise = hash(cell);
+        color += (noise - 0.5) * 0.18 * radiationGrain;
+        color += vec3(0.75, 1.0, 0.7) * step(1.0 - 0.012 * radiationGrain, noise) * (0.4 + 0.6 * hash(cell + 5.3));
+    }
+
+    COLOR = vec4(clamp(color, 0.0, 1.0), screen.a);
+}

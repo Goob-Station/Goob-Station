@@ -1,0 +1,144 @@
+- type: soundCollection
+  id: FootstepGlass
+  files:
+  - /Audio/_Goobstation/Effects/Footsteps/glass1.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/glass2.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/glass3.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/glass4.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/glass5.ogg
+
+- type: soundCollection
+  id: FootstepLayerHeavy
+  files:
+  - /Audio/_Goobstation/Effects/Footsteps/layer_heavy1.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/layer_heavy2.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/layer_heavy3.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/layer_heavy4.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/layer_heavy5.ogg
+
+- type: soundCollection
+  id: FootstepConcrete
+  files:
+  - /Audio/_Goobstation/Effects/Footsteps/concrete1.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/concrete2.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/concrete3.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/concrete4.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/concrete5.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/concrete6.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/concrete7.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/concrete8.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/concrete9.ogg
+
+- type: soundCollection
+  id: BarestepMetal
+  files:
+  - /Audio/_Goobstation/Effects/Footsteps/baremetal1.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baremetal2.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baremetal3.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baremetal4.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baremetal5.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baremetal6.ogg
+
+- type: soundCollection
+  id: BarestepGrate
+  files:
+  - /Audio/_Goobstation/Effects/Footsteps/baregrate1.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregrate2.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregrate3.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregrate4.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregrate5.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregrate6.ogg
+
+- type: soundCollection
+  id: BarestepGlass
+  files:
+  - /Audio/_Goobstation/Effects/Footsteps/bareglass1.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/bareglass2.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/bareglass3.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/bareglass4.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/bareglass5.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/bareglass6.ogg
+
+- type: soundCollection
+  id: BarestepGrass
+  files:
+  - /Audio/_Goobstation/Effects/Footsteps/baregrass1.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregrass2.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregrass3.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregrass4.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregrass5.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregrass6.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregrass7.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregrass8.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregrass9.ogg
+
+- type: soundCollection
+  id: BarestepGravel
+  files:
+  - /Audio/_Goobstation/Effects/Footsteps/baregravel1.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregravel2.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregravel3.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregravel4.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregravel5.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregravel6.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregravel7.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregravel8.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregravel9.ogg
+  - /Audio/_Goobstation/Effects/Footsteps/baregravel10.ogg
+
+- type: barestepSound
+  id: FootstepFloor
+  sound:
+    collection: BarestepMetal
+
+- type: barestepSound
+  id: FootstepPlating
+  sound:
+    collection: BarestepMetal
+
+- type: barestepSound
+  id: FootstepHull
+  sound:
+    collection: BarestepMetal
+
+- type: barestepSound
+  id: FootstepCatwalk
+  sound:
+    collection: BarestepGrate
+
+- type: barestepSound
+  id: FootstepGlass
+  sound:
+    collection: BarestepGlass
+
+- type: barestepSound
+  id: FootstepWood
+  sound:
+    collection: BarestepWood
+
+- type: barestepSound
+  id: FootstepCarpet
+  sound:
+    collection: BarestepCarpet
+
+- type: barestepSound
+  id: FootstepGrass
+  sound:
+    collection: BarestepGrass
+
+- type: barestepSound
+  id: FootstepAsteroid
+  sound:
+    collection: BarestepGravel
+
+- type: barestepSound
+  id: FootstepSnow
+  sound:
+    collection: FootstepSnow
+    params:
+      volume: -3
+
+- type: barestepSound
+  id: FootstepWater
+  sound:
+    collection: FootstepWater

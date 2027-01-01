@@ -1,0 +1,34 @@
+<Document>
+# Finding the Problem
+There isn't one tool that shows everything. If the basic analyzer says [color=yellow]Abnormal readings[/color], something is wrong that it can't detect, so you'll have to check the patient with a more specific tool.
+
+<Box>
+<GuideEntityEmbed Entity="HandheldHealthAnalyzer" Caption="health analyzer"/>
+<GuideEntityEmbed Entity="AdvancedHealthAnalyzer" Caption="advanced analyzer"/>
+<GuideEntityEmbed Entity="BloodScanner" Caption="blood scanner"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ClothingNeckStethoscope" Caption="stethoscope"/>
+<GuideEntityEmbed Entity="Penlight" Caption="penlight"/>
+<GuideEntityEmbed Entity="VitalsMonitor" Caption="vitals monitor"/>
+</Box>
+
+- [bold]Health analyzer:[/bold] shows damage and wounds, and tells you if something else is wrong.
+- [bold]Advanced health analyzer:[/bold] shows all of the above, plus heart rate, brain oxygen, concussions and collapsed lungs.
+- [bold]Blood scanner:[/bold] shows the patient's exact blood level, their blood type, any chemicals in it, and whether it's low on oxygen.
+- [bold]Stethoscope:[/bold] lets you hear if the heart is steady, racing, weak or damaged, and if a lung has collapsed.
+- [bold]Penlight:[/bold] lets you check their pupils. Uneven pupils mean a concussion, and if they don't react at all, the brain is in trouble for one reason or another.
+- [bold]Vitals monitor:[/bold] shows their heart rate live.
+
+## Triage tags
+When you have more patients than doctors, tag them so everyone knows who to treat first.
+
+<GuideEntityEmbed Entity="TriageTag" Caption="triage tags"/>
+
+- [color=#5cc85c]Green:[/color] minor injuries, they can wait.
+- [color=#f0d048]Yellow:[/color] needs treatment soon.
+- [color=#de423c]Red:[/color] will die if they don't get help now.
+- [color=#8a8a98]Black:[/color] dead, or can't be saved right now.
+
+Click them with the same color again to take the tag off.
+</Document>

@@ -117,22 +117,7 @@ public sealed partial class ItemStatusPanel : Control
         {
             ClearOldStatus();
             _entity = null;
-
-            if (hand?.EmptyLabel is { } label)
-            {
-                ItemNameLabel.Visible = true;
-                NoItemLabel.Visible = false;
-
-                ItemNameLabel.Text = Loc.GetString(label);
-            }
-            else
-            {
-                ItemNameLabel.Visible = false;
-                NoItemLabel.Visible = true;
-
-                ItemNameLabel.Text = "";
-            }
-
+            UpdateEmptyLabel(hand); // Goob
             return;
         }
 

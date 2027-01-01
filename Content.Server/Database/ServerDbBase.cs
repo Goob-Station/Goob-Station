@@ -525,6 +525,7 @@ namespace Content.Server.Database
                 b => b.Hwids!,
                 b => b.Unban!,
                 b => b.Addresses!,
+                b => b.Scopes!, // Goob
             ];
 
             if (type != BanType.Server)
@@ -1581,6 +1582,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
                 .Include(ban => ban.Players)
                 .Include(ban => ban.Roles)
                 .Include(ban => ban.Hwids)
+                .Include(ban => ban.Scopes) // Goob
                 .Include(ban => ban.CreatedBy)
                 .Include(ban => ban.LastEditedBy)
                 .Include(ban => ban.Unban);
@@ -1612,7 +1614,8 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
                         ban.Unban.UnbanningAdmin.Value,
                         await dbContext.Player.SingleOrDefaultAsync(p => p.UserId == ban.Unban.UnbanningAdmin.Value)),
                 NormalizeDatabaseTime(ban.Unban?.UnbanTime),
-                [..ban.Roles!.Select(br => new BanRoleDef(br.RoleType, br.RoleId))]);
+                [..ban.Roles!.Select(br => new BanRoleDef(br.RoleType, br.RoleId))],
+                [..ban.Scopes!.Select(s => new BanScopeDef(s.Type, s.Value))]); // Goob
         }
 
         // These two are here because they get converted into notes later

@@ -1,0 +1,14 @@
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterApronSurgeon
+  name: surgeon's apron
+  description: A sterile blue surgical apron.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Clothing/OuterClothing/Misc/apron_surgeon.rsi
+  - type: Clothing
+    sprite: _Goobstation/Clothing/OuterClothing/Misc/apron_surgeon.rsi
+  - type: Tag
+    tags:
+    - Apron
+    - WhitelistChameleon

@@ -298,15 +298,19 @@ public sealed partial class BleedingSplatterSystem : SharedBleedingSplatterSyste
             expected = FixedPoint2.New(blood.BleedAmount * 2f + 0.5f);
         }
 
-        if (blood.BleedAmount > 0f && now >= state.NextSoak && HasBlood(uid))
+        var bleed = ExposedBleed(uid, blood);
+        if (bleed > 0f && now >= state.NextSoak && HasBlood(uid))
         {
             state.NextSoak = now + SoakInterval;
-            _stains.StainMob(uid, Reference(blood), blood.BleedAmount * SoakPerBleed, SoakRegion(MostBleedingPart(uid)));
+            _stains.StainMob(uid, Reference(blood), bleed * SoakPerBleed, SoakRegion(MostBleedingPart(uid)));
         }
 
-        var excess = reservoir.Volume - state.LastReservoir - expected;
+        var gained = reservoir.Volume - state.LastReservoir;
+        var excess = gained - expected;
         if (excess >= GushThreshold && HasBlood(uid))
             Gush(uid, blood, state, reservoirEnt.Value, excess.Float(), now);
+        else if (gained > FixedPoint2.Zero && bleed < blood.BleedAmount)
+            _solution.SplitSolution(reservoirEnt.Value, gained * (1f - bleed / blood.BleedAmount));
 
         state.LastReservoir = reservoir.Volume;
     }

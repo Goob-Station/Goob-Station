@@ -243,7 +243,8 @@ namespace Content.Server.Database
                 aUid,
                 unbanDef,
                 ban.ExemptFlags,
-                roles);
+                roles,
+                [..ban.Scopes!.Select(s => new BanScopeDef(s.Type, s.Value))]); // Goob
         }
 
         private static UnbanDef? ConvertUnban(Unban? unban)
@@ -291,6 +292,7 @@ namespace Content.Server.Database
                             RoleId = brd.RoleId
                         })
                         .ToList(),
+                Scopes = [..ban.Scopes.Select(s => new BanScope { Type = s.Type, Value = s.Value })], // Goob
             };
             db.PgDbContext.Ban.Add(banEntity);
 

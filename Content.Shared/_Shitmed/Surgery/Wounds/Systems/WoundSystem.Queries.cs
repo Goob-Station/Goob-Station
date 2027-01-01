@@ -456,7 +456,8 @@ public sealed partial class WoundSystem
         // We prevent removal if theres at least one wound holding traumas left.
         foreach (var trauma in _trauma.GetAllWoundTraumas(woundEntity))
         {
-            if (_trauma.TraumaBlocksHealing(trauma.Comp.TraumaType))
+            if (_trauma.TraumaBlocksHealing(trauma.Comp.TraumaType)
+                || _trauma.IsTraumaPersistent(trauma.Comp.TraumaType))
                 return false;
         }
 

@@ -214,3 +214,104 @@
   completetime: 6
   materials:
     Plastic: 500
+
+- type: latheRecipe
+  id: Splint
+  result: Splint
+  completetime: 2
+  materials:
+    Steel: 100
+    Cloth: 50
+
+- type: latheRecipe
+  id: PlasterCast
+  result: PlasterCast
+  completetime: 2
+  materials:
+    Plastic: 100
+    Cloth: 100
+
+- type: latheRecipe
+  id: RibWrap
+  result: RibWrap
+  completetime: 2
+  materials:
+    Cloth: 100
+
+- type: latheRecipe
+  id: NeckBrace
+  result: NeckBrace
+  completetime: 2
+  materials:
+    Plastic: 150
+    Cloth: 50
+
+- type: latheRecipe
+  id: MedicalTweezers
+  result: MedicalTweezers
+  completetime: 2
+  materials:
+    Steel: 100
+
+- type: latheRecipe
+  id: ChestSeal
+  result: ChestSeal
+  completetime: 2
+  materials:
+    Plastic: 200
+
+- type: latheRecipe
+  id: Penlight
+  result: Penlight
+  completetime: 2
+  materials:
+    Plastic: 100
+    Glass: 50
+
+- type: latheRecipe
+  id: BloodScanner
+  result: BloodScanner
+  completetime: 2
+  materials:
+    Steel: 100
+    Glass: 50
+
+- type: latheRecipe
+  id: AdvancedHealthAnalyzer
+  result: AdvancedHealthAnalyzer
+  completetime: 5
+  materials:
+    Steel: 250
+    Glass: 125
+    Silver: 100
+    Gold: 75
+
+- type: latheRecipe
+  id: SurgeryTray
+  result: SurgeryTray
+  completetime: 4
+  materials:
+    Steel: 100
+    Silver: 100
+
+- type: latheRecipe
+  id: IVBag
+  result: IVBag
+  completetime: 1
+  materials:
+    Plastic: 50
+
+- type: latheRecipe
+  id: VitalsMonitor
+  result: VitalsMonitor
+  completetime: 3
+  materials:
+    Steel: 150
+    Glass: 100
+
+- type: latheRecipe
+  id: TriageTag
+  result: TriageTag
+  completetime: 1
+  materials:
+    Plastic: 25

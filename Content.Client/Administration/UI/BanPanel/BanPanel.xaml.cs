@@ -153,6 +153,8 @@ public sealed partial class BanPanel : DefaultWindow
         TypeOption.AddItem(Loc.GetString("ban-panel-server"), (int) Types.Server);
         TypeOption.AddItem(Loc.GetString("ban-panel-role"), (int) Types.Role);
 
+        InitializeScopes(); // Goob
+
         ReasonTextEdit.Placeholder = new Rope.Leaf(Loc.GetString("ban-panel-reason"));
 
         var departmentJobs = _protoMan.EnumeratePrototypes<DepartmentPrototype>()
@@ -609,6 +611,9 @@ public sealed partial class BanPanel : DefaultWindow
             return;
         }
 
+        if (!TryGetScopes(out var scopes)) // Goob
+            return;
+
         var reason = Rope.Collapse(ReasonTextEdit.TextRope);
         if (string.IsNullOrWhiteSpace(reason))
         {
@@ -647,7 +652,8 @@ public sealed partial class BanPanel : DefaultWindow
             severity,
             jobs,
             antags,
-            erase
+            erase,
+            scopes // Goob
         );
 
         BanSubmitted?.Invoke(ban);

@@ -1,0 +1,106 @@
+- type: rules
+  id: OnStationGrid
+  rules:
+  - !type:InSpaceRule
+    inverted: true
+  - !type:OnMapGridRule
+    inverted: true
+
+- type: rules
+  id: InStationMaintenance
+  rules:
+  - !type:InSpaceRule
+    inverted: true
+  - !type:OnMapGridRule
+    inverted: true
+  - !type:NearbyTilesPercentRule
+    ignoreAnchored: true
+    percent: 0.25
+    tiles:
+    - Plating
+    range: 2
+
+- type: soundCollection
+  id: StationHum
+  files:
+  - /Audio/Ambience/shipambience.ogg
+
+- type: soundCollection
+  id: MaintenanceNoises
+  files:
+  - /Audio/_Goobstation/Ambience/OneShots/creak1.ogg
+  - /Audio/_Goobstation/Ambience/OneShots/creak2.ogg
+  - /Audio/_Goobstation/Ambience/OneShots/creak3.ogg
+  - /Audio/_Goobstation/Ambience/OneShots/pop1.ogg
+  - /Audio/_Goobstation/Ambience/OneShots/pop2.ogg
+  - /Audio/_Goobstation/Ambience/OneShots/pop3.ogg
+  - /Audio/_Goobstation/Ambience/OneShots/bang.ogg
+  - /Audio/_Goobstation/Ambience/OneShots/gas_hissing.ogg
+  - /Audio/_Goobstation/Ambience/OneShots/doorcreaky.ogg
+
+- type: soundCollection
+  id: HullStress
+  files:
+  - /Audio/_Goobstation/Ambience/OneShots/pop1.ogg
+  - /Audio/_Goobstation/Ambience/OneShots/pop2.ogg
+  - /Audio/_Goobstation/Ambience/OneShots/pop3.ogg
+  - /Audio/_Goobstation/Ambience/OneShots/creak3.ogg
+
+- type: soundCollection
+  id: BreachDecompression
+  files:
+  - /Audio/_Goobstation/Effects/Breach/decompression1.ogg
+  - /Audio/_Goobstation/Effects/Breach/decompression2.ogg
+  - /Audio/_Goobstation/Effects/Breach/decompression3.ogg
+
+- type: ambientLoop
+  id: StationHum
+  priority: 1
+  rules: OnStationGrid
+  sound:
+    collection: StationHum
+    params:
+      volume: -10
+
+- type: ambientLoop
+  id: MaintenanceHum
+  priority: 2
+  rules: InStationMaintenance
+  sound:
+    path: /Audio/_Goobstation/Ambience/Loops/maint_hum.ogg
+    params:
+      volume: -12
+
+- type: ambientOneShot
+  id: MaintenanceNoises
+  rules: InStationMaintenance
+  minInterval: 20
+  maxInterval: 60
+  sound:
+    collection: MaintenanceNoises
+    params:
+      volume: -3
+      variation: 0.15
+
+- type: ambientOneShot
+  id: HullStress
+  rules: OnStationGrid
+  minInterval: 120
+  maxInterval: 300
+  minDistance: 4
+  maxDistance: 9
+  sound:
+    collection: HullStress
+    params:
+      volume: -9
+      variation: 0.1
+
+- type: entity
+  id: BreachWindSound
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: AmbientSound
+    range: 9
+    volume: -6
+    sound:
+      path: /Audio/_Goobstation/Effects/Breach/breach_wind.ogg

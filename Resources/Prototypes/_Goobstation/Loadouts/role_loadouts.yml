@@ -180,3 +180,24 @@
    - VirologyEnvirohelm
    - VirologyEnvirosuit
    - VirologyEnvirogloves
+
+- type: roleLoadout
+  id: JobSurgeon
+  groups:
+  - GroupTankHarness
+  - SurgeonHead
+  - MedicalMask
+  - SurgeonJumpsuit
+  - MedicalGloves
+  - MedicalBackpack
+  - SurgeonOuterClothing
+  - MedicalShoes
+  - SurgeonPDA
+  - MedicalEyewear
+  - SurvivalMedical
+  - Trinkets
+  - Animals
+  - GroupSpeciesBreathToolMedical
+  - MedicalDoctorEnvirohelm
+  - MedicalDoctorEnvirosuit
+  - MedicalDoctorEnvirogloves

@@ -3,6 +3,7 @@
   id: MobHumanTunnelClown
   name: Tunnel clown
   components:
+  - type: SiteInfectionImmune
   - type: RandomHumanoidAppearance
     randomizeName: true
   - type: Loadout
@@ -14,6 +15,7 @@
   id: MobHumanSingulothKnight
   name: Singuloth Knight
   components:
+  - type: SiteInfectionImmune
   - type: RandomHumanoidAppearance
     randomizeName: true
   - type: Loadout
@@ -24,6 +26,7 @@
   id: MobHumanDarkLord
   name: The Dark Lord
   components:
+  - type: SiteInfectionImmune
   - type: ActionGrant
     actions:
     - ActionLightningBolt
@@ -38,6 +41,7 @@
   id: MobHumanChosenOne
   name: The chosen one
   components:
+  - type: SiteInfectionImmune
   - type: ActionGrant
     actions:
     - ActionRepulseNoRobes
@@ -53,6 +57,7 @@
   id: MobHumanMimeAssassin
   name: Mime assassin
   components:
+  - type: SiteInfectionImmune
   - type: AutoImplant
     implants:
     - FreedomImplanter
@@ -69,6 +74,7 @@
   id: MobHumanDarkPriest
   name: Dark Priest
   components:
+  - type: SiteInfectionImmune
   - type: RandomHumanoidAppearance
     randomizeName: true
   - type: Loadout
@@ -79,6 +85,7 @@
   id: MobVoxRaider
   name: Vox Raider
   components:
+  - type: SiteInfectionImmune
   - type: AutoImplant
     implants:
     - DeathAcidifierImplant
@@ -95,6 +102,7 @@
   id: SantaClaus
   name: Santa Claus
   components:
+  - type: SiteInfectionImmune
   - type: Santa # no shit
   - type: VentCrawler # wee
   - type: PressureImmunity # christmas magic

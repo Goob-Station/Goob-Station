@@ -107,6 +107,17 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         HorizontalExpand="True"
         AppendStyleClass="{x:Static style:StyleClass.ButtonSquare}"
         />
+    <!-- Goob -->
+    <ui:MenuButton
+        Name="MentorHelpButton"
+        Access="Public"
+        Icon="{xe:Tex '/Textures/Interface/students-cap.svg.192dpi.png'}"
+        BoundKey = "{x:Static is:ContentKeyFunctions.OpenMentorHelp}"
+        ToolTip="{Loc 'ui-options-function-open-mentor-help'}"
+        MinSize="42 64"
+        HorizontalExpand="True"
+        AppendStyleClass="{x:Static style:StyleClass.ButtonSquare}"
+        />
     <ui:MenuButton
         Name="AHelpButton"
         Access="Internal"
