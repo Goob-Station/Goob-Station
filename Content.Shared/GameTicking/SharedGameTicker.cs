@@ -248,7 +248,7 @@ namespace Content.Shared.GameTicking
             PlayerCount = playerCount;
             AllPlayersEndInfo = allPlayersEndInfo;
             RestartSound = restartSound;
-            StationGradeData = stationGradeData;
+            StationGradeData = stationGradeData; // Goob
         }
     }
 
