@@ -1,16 +1,17 @@
-using Content.Goobstation.Shared.Wraith.Components;
 using Content.Goobstation.Server.Wraith.GameTicking;
-using Content.Goobstation.Shared.Wraith.WraithPoints;
+using Content.Goobstation.Shared.Wraith.Components;
 using Content.Goobstation.Shared.Wraith.Events;
+using Content.Goobstation.Shared.Wraith.WraithPoints;
 using Content.Server.Actions;
+using Content.Server.Chat.Systems;
 using Content.Server.Mind;
 using Content.Shared._White.RadialSelector;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Content.Shared.Popups;
+using Content.Shared.Prototypes;
 using Robust.Server.GameObjects;
 using Robust.Shared.Prototypes;
-using Content.Shared.Prototypes;
 
 namespace Content.Goobstation.Server.Wraith;
 
@@ -29,6 +30,7 @@ public sealed partial class WraithEvolveSystem : EntitySystem
     [Dependency] private ISharedAdminLogManager _admin = default!;
     [Dependency] private WraithEvolveRuleSystem _wraithEvolveRule = default!;
     [Dependency] private WraithPointsSystem _wraithPoints = default!;
+    [Dependency] private ChatSystem _chat = default!;
     /// <inheritdoc/>
     public override void Initialize()
     {
@@ -100,6 +102,8 @@ public sealed partial class WraithEvolveSystem : EntitySystem
 
         CopyComps(uid, newForm);
 
+        AnnounceEvolution(ent, newForm, evolve);
+
         // Restore progression after the new form has initialized
         if (HasComp<WraithPointsComponent>(newForm))
             _wraithPoints.ChangeWraithPoints(currentWp, newForm);
@@ -111,6 +115,16 @@ public sealed partial class WraithEvolveSystem : EntitySystem
 
         RemComp<EvolveComponent>(newForm);
         Del(uid);
+    }
+
+    private void AnnounceEvolution(Entity<EvolveComponent> ent, EntityUid newForm, EntProtoId evolve)
+    {
+        if (!ent.Comp.Announcements.TryGetValue(evolve, out var message))
+        {
+            return;
+        }
+
+        _chat.DispatchGlobalAnnouncement(Loc.GetString(message), Name(newForm), true, ent.Comp.AnnouncementSound, ent.Comp.AnnouncementColor);
     }
 
     private static bool IsAvailableEvolution(List<RadialSelectorEntry> entries, string evolve)

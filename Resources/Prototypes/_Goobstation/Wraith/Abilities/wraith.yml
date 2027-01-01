@@ -50,6 +50,9 @@
     - prototype: MobWraithHarbinger
     - prototype: MobWraithPlague
   # - prototype: MobWraithTrickster
+    announcements:
+      MobWraithHarbinger: wraith-evolve-announcement-harbinger
+      MobWraithPlague: wraith-evolve-announcement-plaguebringer
   - type: ActionGrant
     actions:
     - ActionAbsorbCorpse

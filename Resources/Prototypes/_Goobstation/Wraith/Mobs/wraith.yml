@@ -6,7 +6,7 @@
   - Incorporeal
   - BaseMob
   name: Wraith
-  description: A VERY spooky ghostie.
+  description: A powerful entity that sends shivers down your back.
   components:
   - type: MindContainer
   - type: MindExaminable #show that its dead
@@ -161,6 +161,7 @@
   id: MobWraithPlague
   parent: MobWraith
   name: Plaguebringer
+  description: Bringer of rot.
   components:
   - type: Wraith
     abilities: PlaguebringerAbilities
@@ -186,6 +187,7 @@
   id: MobWraithHarbinger
   parent: MobWraith
   name: Harbinger of the Void
+  description: A new dawn shall come.
   components:
   - type: Wraith
     abilities: HarbingerAbilities

@@ -1,4 +1,5 @@
 using Content.Shared._White.RadialSelector;
+using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
@@ -24,6 +25,18 @@ public sealed partial class EvolveComponent : Component
 
     [ViewVariables]
     public EntProtoId ActionId = "ActionEvolve";
+
+    /// <summary>
+    /// The message announced to everyone for each evolution path.
+    /// </summary>
+    [DataField]
+    public Dictionary<EntProtoId, LocId> Announcements = new();
+
+    [DataField]
+    public SoundSpecifier AnnouncementSound = new SoundPathSpecifier("/Audio/_Goobstation/Wraith/Ambience/Void_Hisses.ogg");
+
+    [DataField]
+    public Color AnnouncementColor = Color.Pink;
 }
 
 /// <summary>
