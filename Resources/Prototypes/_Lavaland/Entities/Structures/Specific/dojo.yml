@@ -1,0 +1,242 @@
+- type: entity
+  parent: BaseStructure
+  id: DojoKatanaStand
+  name: katana stand
+  description: A stand for displaying a katana.
+  components:
+  - type: Sprite
+    sprite: _Lavaland/Structures/Specific/dojo.rsi
+    layers:
+    - state: katanastand0
+    - state: katanastand1
+      map:
+      - katanastand1
+      visible: false
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ItemSlots
+    slots:
+      katana:
+        name: katana
+        ejectOnInteract: true
+        whitelist:
+          components:
+          - MeleeWeapon
+  - type: ContainerContainer
+    containers:
+      katana: !type:ContainerSlot
+  - type: ItemMapper
+    containerWhitelist:
+    - katana
+    mapLayers:
+      katanastand1:
+        whitelist:
+          components:
+          - MeleeWeapon
+  - type: Appearance
+
+- type: entity
+  parent: DojoKatanaStand
+  id: DojoKatanaStandFilled
+  suffix: Filled
+  components:
+  - type: ContainerFill
+    containers:
+      katana:
+      - Katana
+
+- type: entity
+  parent: BaseItem
+  id: DojoScroll
+  name: scroll
+  description: A rolled up scroll. Use it in your hand to open or close it.
+  components:
+  - type: Sprite
+    sprite: _Lavaland/Structures/Specific/dojo.rsi
+    layers:
+    - state: scroll
+      map:
+      - base
+  - type: ItemToggle
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        base:
+          True:
+            state: scroll_open
+          False:
+            state: scroll
+
+- type: entity
+  parent: BaseStructureDynamic
+  id: DojoAnvil
+  name: anvil
+  description: A heavy block of iron for shaping metal.
+  components:
+  - type: Sprite
+    sprite: _Lavaland/Structures/Specific/dojo.rsi
+    state: anvil
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Anchorable
+  - type: EnchantingTable # Cause why not
+  - type: RecallPrayable
+
+- type: entity
+  parent: BaseStructure
+  id: DojoBirdhouse
+  name: birdhouse
+  description: A small birdhouse. Nobody seems to be home.
+  components:
+  - type: Sprite
+    sprite: _Lavaland/Structures/Specific/dojo.rsi
+    state: birdhouse
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+
+- type: entity
+  parent: BaseStructure
+  id: DojoHibachi
+  name: hibachi
+  description: A traditional heating vessel for burning charcoal.
+  components:
+  - type: Sprite
+    sprite: _Lavaland/Structures/Specific/dojo.rsi
+    state: hibachi
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: PointLight
+    radius: 3
+    energy: 1
+    color: "#ff8844"
+
+- type: entity
+  parent: BaseStructure
+  id: DojoTetsubin
+  name: tetsubin
+  description: A cast iron kettle, ready for tea.
+  components:
+  - type: Sprite
+    sprite: _Lavaland/Structures/Specific/dojo.rsi
+    state: tetsubin
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+
+- type: entity
+  parent: BaseStructure
+  id: DojoStoneEdge
+  name: stone edge
+  description: A stone border.
+  components:
+  - type: Sprite
+    sprite: _Lavaland/Structures/Specific/dojo.rsi
+    state: stone_edge
+    drawdepth: FloorObjects
+
+- type: entity
+  parent: BaseStructure
+  id: DojoBellows
+  name: bellows
+  description: Used to feed air into a forge.
+  components:
+  - type: Sprite
+    sprite: _Lavaland/Structures/Specific/dojo.rsi
+    state: bellows
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+
+- type: entity
+  parent: BaseItem
+  id: DojoRake
+  name: rake
+  description: A rake for tending gardens.
+  components:
+  - type: Sprite
+    sprite: _Lavaland/Structures/Specific/dojo.rsi
+    state: rake
+
+- type: entity
+  parent: BaseStructure
+  id: DojoSwordWallRack
+  name: sword wall rack
+  description: A wall mounted rack for displaying swords.
+  components:
+  - type: Sprite
+    sprite: _Lavaland/Structures/Specific/dojo.rsi
+    state: sword_wall_rack
+    drawdepth: WallMountedItems
+
+- type: entity
+  parent: BaseItem
+  id: DojoWhetstone
+  name: whetstone
+  description: A stone for sharpening blades.
+  components:
+  - type: Sprite
+    sprite: _Lavaland/Structures/Specific/dojo.rsi
+    state: whetstone

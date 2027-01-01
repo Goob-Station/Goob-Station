@@ -151,6 +151,9 @@
     - Back
     - Belt
   - type: DisarmMalus
+  - type: Tag # Goobstation - for the sheath
+    tags:
+    - Katana
 
 - type: entity
   name: energy katana

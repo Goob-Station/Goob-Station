@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Sprited by OnsenCapy",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "tomb",
+      "directions": 4
+    },
+    {
+      "name": "tomb_large",
+      "directions": 4
+    }
+  ]
+}

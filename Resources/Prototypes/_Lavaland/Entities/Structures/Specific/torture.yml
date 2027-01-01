@@ -1,0 +1,96 @@
+- type: entity
+  parent: BaseStructure
+  id: UristBonfireStake
+  name: tortured soul
+  description: Be grateful it wasn't you.
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.4
+        mask:
+        - Impassable
+        layer:
+        - Opaque
+        - BulletImpassable
+  - type: Sprite
+    noRot: true
+    sprite: _Lavaland/Structures/Specific/bonfire.rsi
+    layers:
+    - state: corpse_bonfire1
+      map: ["random"]
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 50
+        behaviors:
+        - !type:PlaySoundBehavior
+          sound:
+            collection: WoodDestroy
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+  - type: RandomSprite
+    available:
+    - random:
+        corpse_bonfire2: ""
+        corpse_bonfire3: ""
+        corpse_bonfire4: ""
+        corpse_bonfire5: ""
+        corpse_bonfire6: ""
+        corpse_bonfire7: ""
+
+- type: entity
+  parent: BaseStructure
+  id: UristBonfireBurnt
+  name: tortured soul
+  description: Have you tried CPR?
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.4
+        mask:
+        - Impassable
+        layer:
+        - Opaque
+        - BulletImpassable
+  - type: Sprite
+    noRot: true
+    sprite: _Lavaland/Structures/Specific/bonfire.rsi
+    layers:
+    - state: burned_corpse_bonfire
+  - type: PointLight
+    radius: 5
+    energy: 3
+    color: "#FFC90C"
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 50
+        behaviors:
+        - !type:PlaySoundBehavior
+          sound:
+            collection: WoodDestroy
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+  - type: AmbientSound
+    volume: -5
+    range: 5
+    sound:
+      path: /Audio/Ambience/Objects/fireplace.ogg
+  - type: AlwaysHot
+  - type: IgnitionSource
+    temperature: 700
+    ignited: true

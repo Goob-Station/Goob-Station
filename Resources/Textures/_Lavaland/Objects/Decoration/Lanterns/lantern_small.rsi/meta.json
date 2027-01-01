@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "license": "CC-BY-3.0",
+  "copyright": "Sprited by OnsenCapy",
+  "size": {
+    "x": 16,
+    "y": 16
+  },
+  "states":
+  [
+    {
+      "name": "lantern_small"
+    }
+  ]
+}

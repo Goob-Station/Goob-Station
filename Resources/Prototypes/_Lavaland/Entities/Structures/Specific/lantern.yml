@@ -1,0 +1,64 @@
+- type: entity
+  id: FloatingLantern
+  parent: BaseStructure
+  name: tōrō nagashi
+  description: A paper lantern that can float in the wind, if the conditions are right.
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: _Lavaland/Objects/Decoration/Lanterns/lantern.rsi
+    state: lantern
+  - type: PointLight
+    radius: 7
+    energy: 3
+    color: orange
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 100
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 20
+        behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+  - type: AlwaysHot
+
+- type: entity
+  id: FloatingLanternSmall
+  parent: FloatingLantern
+  name: small tōrō nagashi
+  description: A large torch fashioned from wood and iron.
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: _Lavaland/Objects/Decoration/Lanterns/lantern_small.rsi
+    state: lantern_small
+    drawdepth: Overdoors 
+  - type: PointLight
+    radius: 4
+    energy: 2
+    color: orange
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        density: 100
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 10
+        behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]

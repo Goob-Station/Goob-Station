@@ -1,0 +1,32 @@
+- type: tile
+  id: FloorNecro1
+  name: tiles-necro-1
+  sprite: /Textures/_Lavaland/Tiles/Necro/necro1.png
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepSlime
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+
+- type: tile
+  id: FloorNecro2
+  name: tiles-necro-2
+  sprite: /Textures/_Lavaland/Tiles/Necro/necro2.png
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepSlime
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+
+- type: tile
+  id: FloorNecro3
+  name: tiles-necro-3
+  sprite: /Textures/_Lavaland/Tiles/Necro/necro3.png
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepSlime
+  heatCapacity: 10000
+  weather: true
+  indestructible: true

@@ -499,3 +499,88 @@
     tags:
     - UtilityBelt
     - WhitelistChameleon
+
+- type: entity
+  abstract: true
+  parent: [ ClothingBeltBase, ClothingSlotBase, BaseMinorContraband ]
+  id: ClothingBeltKatanaSheathBase
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Belt/katana_sheath.rsi
+  - type: Clothing
+    sprite: _Goobstation/Clothing/Belt/katana_sheath.rsi
+  - type: Item
+    size: Ginormous
+  - type: ItemSlots
+    slots:
+      item:
+        name: Katana
+        insertVerbText: sheath-insert-verb
+        ejectVerbText: sheath-eject-verb
+        insertSound: /Audio/Items/sheath.ogg
+        ejectSound: /Audio/Items/unsheath.ogg
+        whitelist:
+          tags:
+          - Katana
+        blacklist:
+          components:
+          - EnergyKatana
+  - type: Appearance
+
+- type: entity
+  parent: ClothingBeltKatanaSheathBase
+  id: ClothingBeltKatanaSheath
+  name: katana sheath
+  description: A sheath made to hold a katana.
+  components:
+  - type: Sprite
+    state: katana_sheath
+  - type: Item
+    heldPrefix: katana
+  - type: Clothing
+    equippedPrefix: katana
+  - type: ItemMapper
+    mapLayers:
+      katana_sheath-full:
+        whitelist:
+          tags:
+          - Katana
+
+- type: entity
+  parent: ClothingBeltKatanaSheath
+  id: ClothingBeltKatanaSheathFilled
+  suffix: Filled
+  components:
+  - type: ContainerFill
+    containers:
+      item:
+      - Katana
+
+- type: entity
+  parent: ClothingBeltKatanaSheathBase
+  id: ClothingBeltHanzoSheath
+  name: hanzo sheath
+  description: An elegant sheath made to hold a katana.
+  components:
+  - type: Sprite
+    state: hanzo_sheath
+  - type: Item
+    heldPrefix: hanzo
+  - type: Clothing
+    equippedPrefix: hanzo
+  - type: ItemMapper
+    mapLayers:
+      hanzo_sheath-full:
+        whitelist:
+          tags:
+          - Katana
+
+- type: entity
+  parent: ClothingBeltHanzoSheath
+  id: ClothingBeltHanzoSheathFilled
+  suffix: Filled
+  components:
+  - type: ContainerFill
+    containers:
+      item:
+      - Katana

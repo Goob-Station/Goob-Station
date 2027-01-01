@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Just a mish mash of the Urist and bonfire sprites, edited by OnsenCapy",
+  "size": {
+    "x": 32,
+    "y": 64
+  },
+  "states": [
+    {
+      "name": "corpse_bonfire1"
+    },
+    {
+      "name": "corpse_bonfire2"
+    },
+    {
+      "name": "corpse_bonfire3"
+    },
+    {
+      "name": "corpse_bonfire4"
+    },
+    {
+      "name": "corpse_bonfire5"
+    },
+    {
+      "name": "corpse_bonfire6"
+    },
+    {
+      "name": "corpse_bonfire7"
+    },
+    {
+      "name": "burned_corpse_bonfire",
+      "delays": [
+        [
+          0.3,
+          0.3,
+          0.3
+        ]
+      ]
+    }
+  ]
+}

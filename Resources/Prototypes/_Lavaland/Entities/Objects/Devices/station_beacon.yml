@@ -169,3 +169,11 @@
   components:
   - type: NavMapBeacon
     defaultText: station-beacon-ruin-snow-biodome
+
+- type: entity
+  parent: DefaultStationBeaconLavalandRuin
+  id: DefaultStationBeaconRuinOniVillage
+  suffix: Oni village
+  components:
+  - type: NavMapBeacon
+    defaultText: station-beacon-ruin-oni-village-arena
