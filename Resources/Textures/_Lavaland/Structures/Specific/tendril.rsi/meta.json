@@ -1,14 +1,38 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from ss220",
+    "copyright": "Taken from TGstation https://github.com/tgstation/tgstation/blob/dc71312d275895d1c6c4c44e660151ff928a2df8/icons/mob/simple/lavaland/tendril.dmi",
     "size": {
-        "x": 32,
-        "y": 43
+        "x": 48,
+        "y": 64
     },
     "states": [
-        {
-            "name": "tendril"
-        }
+    {
+      "name": "tendril",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    }
     ]
 }
