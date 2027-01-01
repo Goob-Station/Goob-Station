@@ -28,6 +28,7 @@ public sealed class BanPanelEui : BaseEui
         }
 
         BanPanel.UpdateBanFlag(s.HasBan);
+        BanPanel.UpdateScopeOptions(s.ScopeTags, s.ScopeServers); // Goob
         BanPanel.UpdatePlayerData(s.PlayerName);
     }
 

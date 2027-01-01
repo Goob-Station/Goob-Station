@@ -1,0 +1,136 @@
+light_mode unshaded;
+blend_mode none;
+
+uniform sampler2D LIGHT_TEXTURE;
+uniform highp vec2 targetSize;
+uniform highp float maxDistance;
+uniform lowp int rays;
+uniform sampler2D HISTORY_TEXTURE;
+uniform highp float historyWeight;
+uniform highp float feedback;
+uniform sampler2D EMISSION_TEXTURE;
+uniform highp float emissionGain;
+uniform sampler2D ALBEDO_TEXTURE;
+uniform highp float surfaceTint;
+uniform highp float floorBounce;
+uniform highp float frame;
+
+const lowp int MAX_RAYS = 32;
+const lowp int MAX_STEPS = 32;
+const highp float TAU = 6.28318530718;
+const highp vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+
+highp vec3 surfaceColour(highp vec2 uv)
+{
+    highp vec4 albedo = texture2D(ALBEDO_TEXTURE, uv);
+    highp float luma = dot(albedo.rgb, LUMA);
+    highp vec3 tint = luma > 0.01 ? min(albedo.rgb / luma, vec3(2.0)) : vec3(1.0);
+    return mix(vec3(1.0), tint, surfaceTint * albedo.a);
+}
+
+highp float ign(highp vec2 p)
+{
+    return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715))));
+}
+
+highp float wallDistance(highp vec2 p, out highp vec2 wall)
+{
+    highp vec4 seed = texture2D(TEXTURE, (floor(p) + 0.5) / targetSize);
+    wall = seed.xy;
+    if (seed.x < 0.25)
+        return maxDistance;
+
+    return distance(seed.xy, p);
+}
+
+void fragment()
+{
+    highp vec2 origin = FRAGCOORD.xy;
+    highp vec2 wall;
+    highp vec3 sum = vec3(0.0);
+    highp float count = float(rays);
+    highp float escaped = 0.0;
+    highp vec3 floorSum = vec3(0.0);
+
+    if (wallDistance(origin, wall) >= 0.5)
+    {
+        highp float jitter = fract(ign(origin) + frame * 0.61803398875);
+
+        for (int i = 0; i < MAX_RAYS; i++)
+        {
+            if (i >= rays)
+                break;
+
+            highp float angle = (float(i) + jitter) / count * TAU;
+            highp vec2 dir = vec2(cos(angle), sin(angle));
+            highp float travelled = 0.0;
+
+            for (int j = 0; j < MAX_STEPS; j++)
+            {
+                highp vec2 p = origin + dir * travelled;
+                if (p.x < 0.0 || p.y < 0.0 || p.x >= targetSize.x || p.y >= targetSize.y)
+                {
+                    escaped += 1.0;
+                    break;
+                }
+
+                highp float d = wallDistance(p, wall);
+                if (d < 1.0)
+                {
+                    highp vec3 bounced = texture2D(LIGHT_TEXTURE, wall / targetSize).rgb;
+                    if (surfaceTint > 0.0)
+                    {
+                        highp float before = dot(bounced, LUMA);
+                        bounced *= surfaceColour(wall / targetSize);
+                        highp float after = dot(bounced, LUMA);
+                        bounced *= after > 0.0001 ? before / after : 0.0;
+                    }
+
+                    if (emissionGain > 0.0)
+                        bounced += texture2D(EMISSION_TEXTURE, wall / targetSize).rgb * emissionGain;
+
+                    if (feedback > 0.0)
+                    {
+                        highp vec2 front = clamp(p - dir * 1.5, vec2(0.5), targetSize - 0.5);
+                        highp vec4 previous = texture2D(HISTORY_TEXTURE, front / targetSize);
+                        bounced += previous.rgb * previous.a * feedback;
+                    }
+
+                    sum += bounced;
+                    break;
+                }
+
+                highp float stepLength = min(max(d - 0.5, 1.0), maxDistance - travelled);
+                if (floorBounce > 0.0)
+                {
+                    highp float exitX = dir.x > 0.0 ? (targetSize.x - p.x) / dir.x
+                        : dir.x < 0.0 ? -p.x / dir.x : maxDistance;
+                    highp float exitY = dir.y > 0.0 ? (targetSize.y - p.y) / dir.y
+                        : dir.y < 0.0 ? -p.y / dir.y : maxDistance;
+                    highp float inside = clamp(min(exitX, exitY), 0.0, stepLength);
+
+                    highp vec2 middle = (p + dir * inside * 0.5) / targetSize;
+                    highp vec4 floorColour = texture2D(ALBEDO_TEXTURE, middle);
+                    highp vec3 light = texture2D(LIGHT_TEXTURE, middle).rgb;
+                    highp float lightLuma = dot(light, LUMA);
+                    if (lightLuma > 0.0001)
+                    {
+                        highp vec3 weighted = light * floorColour.rgb;
+                        highp vec3 shift = weighted - light * (dot(weighted, LUMA) / lightLuma);
+                        floorSum += shift * floorColour.a * inside;
+                    }
+                }
+
+                travelled += stepLength;
+                if (travelled >= maxDistance)
+                    break;
+            }
+        }
+    }
+
+    highp vec4 history = texture2D(HISTORY_TEXTURE, origin / targetSize);
+    highp float known = count - escaped;
+    highp vec3 traced = known > 0.5 ? sum / known : vec3(0.0);
+    traced += floorSum * (floorBounce / (count * maxDistance));
+    COLOR = vec4(mix(traced, history.rgb, historyWeight * history.a), 1.0);
+}

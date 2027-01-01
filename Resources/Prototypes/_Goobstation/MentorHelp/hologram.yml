@@ -1,0 +1,36 @@
+- type: entity
+  parent: [ Incorporeal, BaseMob ]
+  id: MentorHologram
+  name: mentor hologram
+  description: A friendly projection, here to lend a hand.
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: MentorHologram
+    actions:
+    - ActionMentorHighlight
+    - ActionMentorReturn
+  - type: Sprite
+    sprite: _Goobstation/Mobs/Silicon/pai_hologram.rsi
+    layers:
+    - map: [ "base" ]
+      state: repairbot
+      shader: unshaded
+  - type: SpriteMovement
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 15
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 6
+  - type: TypingIndicator
+    proto: robot
+  - type: Speech
+    speechVerb: Robotic
+  - type: VoiceChatEffect
+    effect: Robot
+  - type: EventHorizonIgnore

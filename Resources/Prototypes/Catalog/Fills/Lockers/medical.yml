@@ -65,6 +65,7 @@
       - id: UniformScrubsColorPurple
         weight: 0.05
     - id: BoxSterileMask # Goobstation
+    - id: TriageTag # Goobstation
     - id: JetInjector
 
 - type: entity
@@ -134,6 +135,7 @@
     - id: BoxLatexGloves # Goobstation
     - id: ClothingHeadsetMedical
     - id: BoxSterileMask # Goobstation
+    - id: TriageTag # Goobstation
     - id: HandheldGPSBasic
     - id: MedkitFilled
       prob: 0.3
@@ -158,6 +160,7 @@
       - id: BoxLatexGloves # Goobstation
       - id: ClothingHeadsetMedical
       - id: BoxSterileMask # Goobstation
+      - id: TriageTag # Goobstation
       - id: HandheldGPSBasic
       - id: MedkitFilled
         prob: 0.3

@@ -1,0 +1,239 @@
+- type: !PartialOnly entity
+  id: BaseSmokable
+  components:
+  - type: AppearanceParticles
+    key: enum.SmokingVisuals.Smoking
+    iconPixel: 11, 21
+    states:
+      Lit:
+      - CigaretteSmoke
+    heldPixels:
+      left:
+        South: 24, 21
+        North: 6, 21
+        East: 21, 21
+        West: 15, 21
+      right:
+        South: 6, 21
+        North: 24, 21
+        East: 16, 21
+        West: 10, 21
+      mask:
+        South: 11, 8
+        North: 19.5, 6
+        East: 22, 8
+        West: 9, 8
+
+- type: !PartialOnly entity
+  id: Joint
+  components:
+  - type: AppearanceParticles
+    iconPixel: 8, 21
+
+- type: !PartialOnly entity
+  id: BluntCigar
+  components:
+  - type: AppearanceParticles
+    iconPixel: 8, 21
+
+- type: !PartialOnly entity
+  id: Cigar
+  components:
+  - type: AppearanceParticles
+    iconPixel: 9, 21
+
+- type: !PartialOnly entity
+  id: SmokingPipe
+  components:
+  - type: AppearanceParticles
+    iconPixel: 10, 13
+
+- type: !PartialOnly entity
+  id: Lighter
+  components:
+  - type: AppearanceParticles
+    key: enum.ToggleableVisuals.Enabled
+    tintFromLight: true
+    iconPixel: 15, 7
+    states:
+      True:
+      - LighterFlame
+      - LighterSparks
+    heldPixels:
+      left:
+        South: 22, 17
+        North: 7, 17
+        East: 20, 17
+        West: 15, 16
+      right:
+        South: 6, 16
+        North: 23, 17
+        East: 16, 17
+        West: 9, 16
+
+- type: !PartialOnly entity
+  id: FlippoLighter
+  components:
+  - type: AppearanceParticles
+    key: enum.ToggleableVisuals.Enabled
+    tintFromLight: true
+    iconPixel: 15, 7
+    states:
+      True:
+      - LighterFlame
+      - LighterSparks
+    heldPixels:
+      left:
+        South: 22, 17
+        North: 7, 17
+        East: 20, 17
+        West: 15, 16
+      right:
+        South: 6, 16
+        North: 23, 17
+        East: 16, 17
+        West: 9, 16
+
+- type: !PartialOnly entity
+  id: BaseBrandedLighter
+  components:
+  - type: AppearanceParticles
+    key: enum.ToggleableVisuals.Enabled
+    tintFromLight: true
+    iconPixel: 15, 7
+    states:
+      True:
+      - LighterFlame
+      - LighterSparks
+    heldPixels:
+      left:
+        South: 22, 17
+        North: 7, 17
+        East: 20, 17
+        West: 15, 16
+      right:
+        South: 6, 16
+        North: 23, 17
+        East: 16, 17
+        West: 9, 16
+
+- type: !PartialOnly entity
+  id: KitchenElectricGrill
+  components:
+  - type: AppearanceParticles
+    key: enum.EntityHeaterVisuals.Setting
+    placedStates:
+      Low:
+      - CookingSteam
+      Medium:
+      - CookingSteam
+      - CookingSizzle
+      High:
+      - CookingSmoke
+      - CookingSizzle
+
+- type: !PartialOnly entity
+  id: Thruster
+  components:
+  - type: AppearanceParticles
+    key: enum.ThrusterVisualState.Thrusting
+    requiredKey: enum.ThrusterVisualState.State
+    offset: 0, 1.1
+    direction: 0, 1
+    states:
+      True:
+      - ThrusterExhaust
+      - ThrusterEmbers
+
+- type: !PartialOnly entity
+  id: DebugThruster
+  components:
+  - type: AppearanceParticles
+    key: enum.ThrusterVisualState.Thrusting
+    requiredKey: enum.ThrusterVisualState.State
+    offset: 0, 1.1
+    direction: 0, 1
+    states:
+      True:
+      - ThrusterExhaust
+      - ThrusterEmbers
+
+- type: !PartialOnly entity
+  id: ThrusterShuttleEvac
+  components:
+  - type: AppearanceParticles
+    key: enum.ThrusterVisualState.Thrusting
+    requiredKey: enum.ThrusterVisualState.State
+    offset: 0, 1.1
+    direction: 0, 1
+    states:
+      True:
+      - ThrusterExhaust
+      - ThrusterEmbers
+
+- type: !PartialOnly entity
+  id: ThrusterLarge
+  components:
+  - type: AppearanceParticles
+    key: enum.ThrusterVisualState.Thrusting
+    requiredKey: enum.ThrusterVisualState.State
+    offset: 0, 2
+    direction: 0, 1
+    states:
+      True:
+      - ThrusterExhaustLarge
+      - ThrusterEmbersLarge
+
+- type: !PartialOnly entity
+  id: Candle
+  components:
+  - type: AppearanceParticles
+    key: enum.FireVisuals.OnFire
+    iconPixel: 16, 6
+    endEffects:
+    - SnuffSmoke
+    states:
+      True:
+      - CandleFlicker
+      - CandleSmoke
+    heldPixels:
+      left:
+        South: 22, 12
+        North: 8, 12
+        West: 14, 12
+      right:
+        South: 9, 12
+        North: 23, 13
+        East: 18, 12
+
+- type: !PartialOnly entity
+  id: CandleSmall
+  components:
+  - type: AppearanceParticles
+    iconPixel: 16, 8
+
+- type: !PartialOnly entity
+  id: Torch
+  components:
+  - type: AppearanceParticles
+    key: enum.ExpendableLightVisuals.State
+    iconPixel: 16, 9
+    endEffects:
+    - SnuffSmoke
+    states:
+      Lit:
+      - TorchEmbers
+      - TorchSmoke
+      Fading:
+      - TorchSmoke
+    heldPixels:
+      left:
+        South: 24, 8
+        North: 6, 8
+        East: 23, 8
+        West: 13, 8
+      right:
+        South: 6, 8
+        North: 24, 8
+        East: 18, 8
+        West: 8, 8

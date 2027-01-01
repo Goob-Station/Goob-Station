@@ -94,7 +94,7 @@ public sealed class EntityStorageSystem : SharedEntityStorageSystem
     {
         if (TryComp<EntityStorageComponent>(component.Storage, out var storage) && storage.Airtight)
         {
-            args.Gas = storage.Air;
+            args.Gas ??= storage.Air; // Goob
         }
     }
 

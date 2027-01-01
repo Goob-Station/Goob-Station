@@ -21,7 +21,7 @@ using static Content.Shared.MedicalScanner.SharedMedicalScannerComponent; // Hmm
 
 namespace Content.Server.Medical
 {
-    public sealed class MedicalScannerSystem : EntitySystem
+    public sealed partial class MedicalScannerSystem : EntitySystem
     {
         [Dependency] private readonly DeviceLinkSystem _signalSystem = default!;
         [Dependency] private readonly ActionBlockerSystem _blocker = default!;
@@ -200,6 +200,7 @@ namespace Content.Server.Medical
         {
             if (TryComp<AppearanceComponent>(uid, out var appearance))
             {
+                UpdateAmbience((uid, scannerComponent)); // Goob
                 _appearance.SetData(uid, MedicalScannerVisuals.Status, GetStatus(uid, scannerComponent), appearance);
             }
         }

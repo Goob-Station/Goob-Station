@@ -160,6 +160,9 @@ namespace Content.Shared.Roles
         /// </summary>
         [DataField]
         public int Goobcoins { get; private set; } = 1;
+
+        [DataField]
+        public ProtoId<JobPrototype>? SpawnPointJob { get; private set; } // Goob
     }
 
     /// <summary>

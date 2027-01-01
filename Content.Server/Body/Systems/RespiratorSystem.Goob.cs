@@ -3,6 +3,7 @@ using Content.Goobstation.Common.Grab;
 using Content.Goobstation.Common.MartialArts;
 using Content.Goobstation.Shared.Body;
 using Content.Goobstation.Shared.GrabIntent;
+using Content.Goobstation.Shared.Medical.Heart;
 using Content.Server.Body.Components;
 using Content.Shared._DV.CosmicCult.Components;
 using Content.Shared._Shitmed.Body.Components;
@@ -32,8 +33,17 @@ public sealed partial class RespiratorSystem
         var airEv = new CheckNeedsAirEvent();
         RaiseLocalEvent(uid, ref airEv);
 
-        if (airEv.Cancelled)
+        if (airEv.Cancelled || HasComp<LifeSupportedComponent>(uid))
             return true;
+
+        if (TryComp<CardiacArrestComponent>(uid, out var arrest) && _gameTiming.CurTime >= arrest.SustainedUntil)
+            return false;
+
+        var breathEv = new BreathAttemptEvent();
+        RaiseLocalEvent(uid, ref breathEv);
+
+        if (breathEv.Cancelled)
+            return false;
 
         if (respirator.Saturation < respirator.SuffocationThreshold)
             return false;

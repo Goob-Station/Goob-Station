@@ -59,6 +59,15 @@ public sealed partial class TraumaTypePrototype : IPrototype
     [DataField]
     public int? MaxPerBody;
 
+    [DataField]
+    public bool Persistent;
+
+    [DataField]
+    public bool OrganicOnly;
+
+    [DataField]
+    public bool AdvancedScanOnly;
+
     /// <summary>
     /// How this trauma can be treated / removed. Null means it is not treatable on its own (e.g. it clears when the underlying bone/organ heals).
     /// </summary>

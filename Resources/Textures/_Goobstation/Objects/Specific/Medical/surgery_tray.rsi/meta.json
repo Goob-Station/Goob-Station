@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/blob/1dc351eb868ad2e62db16da9622946e96a62a4bd/icons/obj/medical/medicart.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "cart",
+      "directions": 4
+    },
+    {
+      "name": "tray"
+    },
+    {
+      "name": "drill"
+    },
+    {
+      "name": "saw"
+    },
+    {
+      "name": "hemostat"
+    },
+    {
+      "name": "retractor"
+    },
+    {
+      "name": "scalpel"
+    },
+    {
+      "name": "cautery"
+    },
+    {
+      "name": "bonesetter"
+    },
+    {
+      "name": "stitches"
+    },
+    {
+      "name": "gel"
+    }
+  ]
+}

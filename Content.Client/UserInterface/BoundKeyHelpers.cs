@@ -7,12 +7,12 @@ using Robust.Shared.Utility;
 
 namespace Content.Client.UserInterface;
 
-public static class BoundKeyHelper
+public static partial class BoundKeyHelper // Goob
 {
-    public static string ShortKeyName(BoundKeyFunction keyFunction)
+    public static string ShortKeyName(BoundKeyFunction keyFunction, bool showModifiers = false) // Goob
     {
         // need to use shortened key names so they fit in the buttons.
-        return TryGetShortKeyName(keyFunction, out var name) ? name : " ";
+        return TryGetShortKeyName(keyFunction, out var name, showModifiers) ? name : " ";
     }
 
     public static bool IsBound(BoundKeyFunction keyFunction)
@@ -26,14 +26,16 @@ public static class BoundKeyHelper
         return name.Length > 3 ? null : name;
     }
 
-    public static bool TryGetShortKeyName(BoundKeyFunction keyFunction, [NotNullWhen(true)] out string? name)
+    public static bool TryGetShortKeyName(BoundKeyFunction keyFunction, [NotNullWhen(true)] out string? name, bool showModifiers = false) // Goob
     {
         if (IoCManager.Resolve<IInputManager>().TryGetKeyBinding(keyFunction, out var binding))
         {
             // can't possibly fit a modifier key in the top button, so omit it
             var key = binding.BaseKey;
-            if (binding.Mod1 != Keyboard.Key.Unknown || binding.Mod2 != Keyboard.Key.Unknown ||
+            var modifiers = string.Empty; // Goob
+            if ((binding.Mod1 != Keyboard.Key.Unknown || binding.Mod2 != Keyboard.Key.Unknown ||
                 binding.Mod3 != Keyboard.Key.Unknown)
+                && (!showModifiers || !TryGetModifierSymbols(binding, out modifiers))) // Goob
             {
                 name = null;
                 return false;
@@ -102,8 +104,12 @@ public static class BoundKeyHelper
                 Keyboard.Key.PageUp => "PgU",
                 Keyboard.Key.RBracket => "]",
                 Keyboard.Key.SemiColon => ";",
-                _ => DefaultShortKeyName(keyFunction)
+                _ => modifiers.Length == 0 ? DefaultShortKeyName(keyFunction) : ShortBaseKeyName(key) // Goob
             };
+
+            if (name != null) // Goob
+                name = modifiers + name;
+
             return name != null;
         }
 

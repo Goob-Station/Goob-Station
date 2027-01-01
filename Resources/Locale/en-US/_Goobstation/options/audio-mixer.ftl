@@ -1,0 +1,16 @@
+ui-options-effects-volume = Other effects volume:
+ui-options-footsteps-volume = Footsteps volume:
+ui-options-handling-volume = Item handling volume:
+ui-options-combat-volume = Combat volume:
+ui-options-voices-volume = Voices and animals volume:
+ui-options-announcements-volume = Announcements volume:
+ui-options-station-hum-volume = Station hum volume:
+ui-options-environment-volume = Creaks and hisses volume:
+ui-options-ear-ring-volume = Ear ringing volume:
+ui-options-heartbeat-volume = Heartbeat volume:
+ui-options-audio-device = Output device:
+ui-options-audio-device-default = System default
+ui-options-audio-hrtf = Headphone 3D audio (requires restart)
+ui-options-mute-unfocused = Mute when the window loses focus
+ui-options-sound-propagation = Sound travels around walls
+ui-options-room-echo = Echo in large rooms

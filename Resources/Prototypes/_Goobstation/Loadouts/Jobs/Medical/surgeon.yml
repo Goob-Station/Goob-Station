@@ -1,0 +1,19 @@
+- type: loadout
+  id: SurgeonScrubs
+  equipment:
+    jumpsuit: UniformScrubsSurgeon
+
+- type: loadout
+  id: SurgeonScrubsNavy
+  equipment:
+    jumpsuit: UniformScrubsSurgeonNavy
+
+- type: loadout
+  id: SurgeonApron
+  equipment:
+    outerClothing: ClothingOuterApronSurgeon
+
+- type: loadout
+  id: SurgeonPDA
+  equipment:
+    id: SurgeonPDA

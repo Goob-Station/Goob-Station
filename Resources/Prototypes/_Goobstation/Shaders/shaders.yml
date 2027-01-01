@@ -135,3 +135,23 @@
   id: WetParticle
   kind: source
   path: "/Textures/_Goobstation/Shaders/wet_particle.swsl"
+
+- type: shader
+  id: EntityHighlight
+  kind: source
+  path: "/Textures/Shaders/outline.swsl"
+  params:
+    outline_color: "#3FA9FFFF"
+    light_boost: 2
+    light_gamma: 0.9
+    light_whitepoint: 1
+
+- type: shader
+  id: GreyscalePartial
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/greyscale_partial.swsl"
+
+- type: shader
+  id: Concussion
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/concussion.swsl"

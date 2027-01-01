@@ -41,3 +41,5 @@ job-description-radiohost = Host the stations local radio station, play vinyls, 
 
 # Viro
 job-description-virologist = Study spreading viruses, produce cures for ailing crewmembers, experiment in creating beneficial viruses. Make sure pandemics don't spread.
+
+job-description-surgeon = Set bones, dig out shrapnel, replace organs and put severed limbs back on. Keep your tools sterile and your patients asleep.

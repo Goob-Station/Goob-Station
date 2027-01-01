@@ -359,6 +359,12 @@
         damage:
           types:
             Asphyxiation: 5
+      - !type:AdjustHeartRate # Goobstation
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Yowie ]
+          inverted: true
+        amount: 12
   plantMetabolism:
   - !type:PlantAdjustToxins
     amount: 10

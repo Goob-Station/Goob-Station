@@ -25,6 +25,12 @@
         whitelist:
           components:
           - Defibrillator
+  # Goobstation start
+  - type: Charger
+    slotId: ItemCabinet
+    chargeRate: 1
+    portable: true
+  # Goobstation end
   - type: Destructible
     thresholds:
     - trigger: !type:DamageTrigger

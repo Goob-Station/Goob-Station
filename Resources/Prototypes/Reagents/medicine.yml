@@ -459,6 +459,8 @@
   metabolisms:
     Medicine:
       effects:
+      - !type:AdjustHeartRate # Goobstation
+        restartChance: 0.03
       - !type:SuppressPain
         conditions:
         - !type:MobStateCondition
@@ -624,6 +626,9 @@
     Medicine:
       metabolismRate: 0.1 # Smaller doses stabilize critical people for longer. Gives it a specific usecase as to not be entirely outclassed by dex+
       effects:
+      - !type:AdjustHeartRate # Goobstation
+        amount: -6
+        floor: 80
       - !type:HealthChange
         conditions:
           # they gotta be in crit first
@@ -1750,6 +1755,8 @@
   metabolisms:
     Medicine:
       effects:
+      - !type:AdjustConcussion # Goobstation
+        amount: -0.03
       - !type:PopupMessage
         conditions:
         - !type:ReagentCondition

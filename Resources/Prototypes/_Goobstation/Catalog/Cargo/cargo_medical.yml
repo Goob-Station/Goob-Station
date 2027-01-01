@@ -17,3 +17,43 @@
   cost: 2500
   category: cargoproduct-category-name-medical
   group: market
+
+- type: cargoProduct
+  id: MedicalLifeSupport
+  icon:
+    sprite: _Goobstation/Structures/Machines/life_support.rsi
+    state: base
+  product: LifeSupportMachine
+  cost: 2500
+  category: cargoproduct-category-name-medical
+  group: market
+
+- type: cargoProduct
+  id: MedicalIVStand
+  icon:
+    sprite: _Goobstation/Structures/Machines/iv_stand.rsi
+    state: stand
+  product: IVStand
+  cost: 300
+  category: cargoproduct-category-name-medical
+  group: market
+
+- type: cargoProduct
+  id: MedicalAnesthesiaMachine
+  icon:
+    sprite: _Goobstation/Structures/Machines/anesthesia_machine.rsi
+    state: stand
+  product: AnesthesiaMachine
+  cost: 1500
+  category: cargoproduct-category-name-medical
+  group: market
+
+- type: cargoProduct
+  id: MedicalBloodBags
+  icon:
+    sprite: _Goobstation/Objects/Specific/Medical/iv_bag.rsi
+    state: icon
+  product: CrateMedicalBloodBags
+  cost: 800
+  category: cargoproduct-category-name-medical
+  group: market

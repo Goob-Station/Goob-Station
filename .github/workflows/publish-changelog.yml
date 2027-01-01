@@ -1,0 +1,40 @@
+name: Publish Changelog
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  publish-changelog:
+    if: github.ref_name == 'master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+
+    steps:
+    - uses: actions/checkout@v4.2.2
+
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y python3-requests python3-yaml
+
+    - name: Publish changelog (Discord)
+      run: |
+        if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+          echo "::error::CHANGELOG_DISCORD_WEBHOOK is not set"
+          exit 1
+        fi
+        Tools/actions_changelogs_since_last_run.py
+      env:
+        GITHUB_TOKEN: ${{ secrets.BOT_TOKEN }}
+        DISCORD_WEBHOOK_URL: ${{ secrets.CHANGELOG_DISCORD_WEBHOOK }}
+
+    - name: Mark changelog as published
+      run: |
+        git tag -f changelog-published
+        git push -f origin refs/tags/changelog-published

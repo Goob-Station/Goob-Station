@@ -181,6 +181,8 @@ namespace Content.Client.HealthAnalyzer.UI
                 ? $"{msg.BloodLevel * 100:F1} %"
                 : Loc.GetString("health-analyzer-window-entity-unknown-value-text");
 
+            SetupScanDetail(msg.Advanced); // Goob
+
             StatusLabel.Text =
                 _entityManager.TryGetComponent<MobStateComponent>(_target.Value, out var mobStateComponent)
                     ? GetStatus(mobStateComponent.CurrentState)
@@ -322,6 +324,7 @@ namespace Content.Client.HealthAnalyzer.UI
                 });
             }*/
 
+            AddVitalConditions(_target.Value, msg); // Goob
             AddContaminationConditions(_target.Value, part); // Goob
 
             if (ConditionsListContainer.ChildCount == 0)
@@ -355,7 +358,10 @@ namespace Content.Client.HealthAnalyzer.UI
                     || data.IntegrityCap == 0) // avoid division by zero
                     continue;
 
-                DrawOrganDiagnostics(organEnt, organName, data.Integrity / data.IntegrityCap * 100);
+                if (msg.Advanced) // Goob
+                    DrawOrganDiagnostics(organEnt, organName, data.Integrity / data.IntegrityCap * 100);
+                else
+                    DrawRoughOrganDiagnostics(organEnt, organName, data.Severity);
 
                 if (_entityManager.HasComponent<RottingComponent>(organEnt))
                 {

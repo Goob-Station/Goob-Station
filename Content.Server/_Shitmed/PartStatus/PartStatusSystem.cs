@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using Content.Server.Body.Systems;
 using Content.Server.Chat.Managers;
+using Content.Shared._Shitmed.Medical.Surgery.Bandages;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
@@ -142,6 +143,8 @@ public sealed class PartStatusSystem : EntitySystem
 
             TryComp<BoneComponent>(woundable.Comp.Bone.ContainedEntities.FirstOrNull(), out var bone);
 
+            TryComp<BandagedLimbComponent>(woundable, out var bandage);
+
             var partName = bodyPartComponent.ParentSlot?.Id ?? bodyPartComponent.PartType.ToString().ToLower();
             var (damageSeverities, isBleeding) = AnalyzeWounds(woundable);
 
@@ -152,10 +155,30 @@ public sealed class PartStatusSystem : EntitySystem
                 woundable.Comp.WoundableSeverity,
                 damageSeverities,
                 bone?.BoneSeverity ?? BoneSeverity.Normal,
-                isBleeding));
+                isBleeding,
+                CollectTraumas(woundable),
+                bone?.Splinted ?? false,
+                bone?.Cast ?? false,
+                bandage != null,
+                bandage?.Bloody ?? false));
         }
 
         return partStatusSet;
+    }
+
+    private List<ProtoId<TraumaTypePrototype>> CollectTraumas(EntityUid woundable)
+    {
+        var types = new List<ProtoId<TraumaTypePrototype>>();
+        if (!_trauma.TryGetWoundableTrauma(woundable, out var traumas))
+            return types;
+
+        foreach (var trauma in traumas)
+        {
+            if (!types.Contains(trauma.Comp.TraumaType))
+                types.Add(trauma.Comp.TraumaType);
+        }
+
+        return types;
     }
 
     private (Dictionary<string, WoundSeverity> DamageSeverities, bool IsBleeding) AnalyzeWounds(
@@ -201,7 +224,12 @@ public sealed class PartStatusSystem : EntitySystem
             titlestring += "-styleless";
         }
 
-        message.AddText(Loc.GetString(titlestring, ("entity", Identity.Name(entity, EntityManager))));
+        var name = Identity.Name(entity, EntityManager);
+        if (styling)
+            message.AddMarkupOrThrow(Loc.GetString(titlestring, ("entity", FormattedMessage.EscapeText(name))));
+        else
+            message.AddText(Loc.GetString(titlestring, ("entity", name)));
+
         message.PushNewline();
         AddLine(message);
         CreateBodyPartMessage(partStatusSet, entity == examiner, ref message, !styling);
@@ -240,10 +268,15 @@ public sealed class PartStatusSystem : EntitySystem
                 locString += "-styleless";
             }
 
-            message.AddText("    " + Loc.GetString(locString,
+            var line = "    " + Loc.GetString(locString,
                 ("possessive", possessive),
                 ("part", partStatus.PartName),
-                ("status", statusDescription)));
+                ("status", statusDescription));
+
+            if (styleless)
+                message.AddText(line);
+            else
+                message.AddMarkupOrThrow(line);
 
             message.PushNewline();
         }
@@ -259,6 +292,7 @@ public sealed class PartStatusSystem : EntitySystem
         if (overallSeverity != WoundSeverity.Healed)
         {
             var localeText = $"inspect-wound-{overallSeverity.ToString().ToLower()}";
+            sb.Append(Loc.GetString("inspect-part-status-is"));
             sb.Append(Loc.GetString(localeText));
             hasStatus = true;
         }
@@ -280,8 +314,6 @@ public sealed class PartStatusSystem : EntitySystem
         {
             if (hasStatus)
                 sb.Append(Loc.GetString("inspect-part-status-conjunction2"));
-            else
-                sb.Append(Loc.GetString("inspect-part-status-conjunction3"));
             sb.Append(string.Join(Loc.GetString("inspect-part-status-comma"), traumaDescriptions));
             hasStatus = true;
         }
@@ -335,13 +367,32 @@ public sealed class PartStatusSystem : EntitySystem
     {
         var descriptions = new List<string>();
 
-        // TODO: Dehardcode this guscode from bone traumas when we actually have more organ traumas.
-
         // Add bone trauma
         if (partStatus.BoneSeverity > BoneSeverity.Normal)
         {
             var localeText = inspectingSelf ? "self-inspect-trauma-BoneDamage" : "inspect-trauma-BoneDamage";
             descriptions.Add(Loc.GetString(localeText));
+        }
+
+        if (partStatus.Splinted)
+        {
+            var support = partStatus.Cast
+                ? "cast"
+                : partStatus.PartType is BodyPartType.Head or BodyPartType.Chest or BodyPartType.Groin ? "brace" : "splint";
+            descriptions.Add(Loc.GetString($"inspect-bone-support-{support}"));
+        }
+
+        if (partStatus.Bandaged)
+            descriptions.Add(Loc.GetString(partStatus.BandageBloody ? "inspect-bandage-bloody" : "inspect-bandage"));
+
+        foreach (var type in partStatus.Traumas)
+        {
+            if (type == TraumaSystem.BoneDamage)
+                continue;
+
+            var prefix = inspectingSelf ? "self-inspect-trauma" : "inspect-trauma";
+            if (Loc.TryGetString($"{prefix}-{type}", out var description))
+                descriptions.Add(description);
         }
 
         // Add bleeding status

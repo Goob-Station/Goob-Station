@@ -33,6 +33,8 @@ hud-chatbox-select-channel-OOC = OOC
 hud-chatbox-select-channel-Damage = Damage
 # Goobstation - Starlight collective mind port
 hud-chatbox-select-channel-CollectiveMind = Collective Mind
+# Goob
+hud-chatbox-select-channel-Mentor = Mentor
 hud-chatbox-select-channel-Visual = Actions
 hud-chatbox-select-channel-Radio = Radio
 
@@ -50,6 +52,8 @@ hud-chatbox-channel-Notifications = Notifications
 hud-chatbox-channel-Server = Server
 # Goobstation - Starlight collective mind port
 hud-chatbox-channel-CollectiveMind = Collective Mind
+# Goob
+hud-chatbox-channel-Mentor = Mentor Help
 hud-chatbox-channel-Visual = Actions
 hud-chatbox-channel-Damage = Damage
 hud-chatbox-channel-Unspecified = Unspecified

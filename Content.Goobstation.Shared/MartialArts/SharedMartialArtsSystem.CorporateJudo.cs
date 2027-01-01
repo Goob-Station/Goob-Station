@@ -5,6 +5,8 @@ using Content.Goobstation.Common.MartialArts;
 using Content.Goobstation.Shared.GrabIntent;
 using Content.Goobstation.Shared.MartialArts.Components;
 using Content.Goobstation.Shared.MartialArts.Events;
+using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
+using Content.Shared.Body.Part;
 using Content.Shared.Clothing;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Events;
@@ -17,6 +19,7 @@ using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.Audio;
+using Robust.Shared.Random;
 
 namespace Content.Goobstation.Shared.MartialArts;
 
@@ -172,10 +175,37 @@ public partial class SharedMartialArtsSystem
             _grab.TrySetGrabStages((ent, puller, grabIntent), (target, pullable, grabbable), GrabStage.Suffocate);
 
         _stun.TryKnockdown(target, knockdownTime, true, true, proto.DropItems);
+        TryDislocateArm(ent, target);
 
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Weapons/genhit3.ogg"), target);
         ComboPopup(ent, target, proto.Name);
         ent.Comp.LastAttacks.Clear();
+    }
+
+    private const float ArmbarDislocationChance = 0.35f;
+    private const float ArmbarMassExponent = 3f;
+    private const float ArmbarMinChance = 0.05f;
+    private const float ArmbarMaxChance = 0.95f;
+
+    private void TryDislocateArm(EntityUid user, EntityUid target)
+    {
+        if (_netManager.IsClient)
+            return;
+
+        var massRatio = _contests.MassContest(user, target, bypassClamp: true);
+        var chance = ArmbarDislocationChance * MathF.Pow(massRatio, ArmbarMassExponent);
+        if (!_random.Prob(Math.Clamp(chance, ArmbarMinChance, ArmbarMaxChance)))
+            return;
+
+        var arms = new List<Entity<WoundableComponent>>();
+        foreach (var (uid, _) in _body.GetBodyChildrenOfType(target, BodyPartType.Arm))
+        {
+            if (TryComp<WoundableComponent>(uid, out var woundable))
+                arms.Add((uid, woundable));
+        }
+
+        if (arms.Count > 0)
+            _trauma.TryInflictTrauma(_random.Pick(arms), "Dislocation", 12);
     }
 
     private void OnJudoWheelThrow(Entity<CanPerformComboComponent> ent, ref JudoWheelThrowPerformedEvent args)

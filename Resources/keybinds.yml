@@ -263,6 +263,11 @@ binds:
 - function: OpenAHelp
   type: State
   key: F1
+# Goob
+- function: OpenMentorHelp
+  type: State
+  key: F1
+  mod1: Shift
 - function: OpenInventoryMenu
   type: State
   key: I

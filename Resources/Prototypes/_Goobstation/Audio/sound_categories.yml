@@ -1,0 +1,77 @@
+- type: soundCategory
+  id: Footsteps
+  category: Footsteps
+  paths:
+  - /Audio/Effects/Footsteps/
+  - /Audio/_Goobstation/Effects/Footsteps/
+
+- type: soundCategory
+  id: Handling
+  category: Handling
+  paths:
+  - /Audio/_Goobstation/Items/Handling/
+  - /Audio/_Goobstation/Items/Equip/
+  - /Audio/Effects/drop.ogg
+  - /Audio/Items/jumpsuit_equip.ogg
+  - /Audio/Items/belt_equip.ogg
+  - /Audio/Items/crowbar_drop.ogg
+  - /Audio/Items/matchbox_drop.ogg
+  - /Audio/Items/multitool_drop.ogg
+  - /Audio/Items/screwdriver_drop.ogg
+  - /Audio/Items/toolbox_drop.ogg
+  - /Audio/Items/welder_drop.ogg
+  - /Audio/Items/wirecutter_drop.ogg
+  - /Audio/Items/wrench_drop.ogg
+
+- type: soundCategory
+  id: Combat
+  category: Combat
+  paths:
+  - /Audio/Weapons/
+  - /Audio/_Goobstation/Weapons/
+  - /Audio/Effects/gen_hit.ogg
+  - /Audio/Effects/hit_kick.ogg
+  - /Audio/Effects/weak_hit1.ogg
+  - /Audio/Effects/weak_hit2.ogg
+  - /Audio/Effects/thudswoosh.ogg
+  - /Audio/Effects/flash_bang.ogg
+
+- type: soundCategory
+  id: Voice
+  category: Voice
+  paths:
+  - /Audio/Voice/
+  - /Audio/_Goobstation/Voice/
+  - /Audio/Animals/
+  - /Audio/_Goobstation/Animals/
+  - /Audio/Effects/Emotes/
+
+- type: soundCategory
+  id: Announcement
+  category: Announcement
+  paths:
+  - /Audio/Announcements/
+  - /Audio/_Goobstation/Announcements/
+  - /Audio/Misc/notice1.ogg
+  - /Audio/Misc/notice2.ogg
+  - /Audio/Misc/redalert.ogg
+  - /Audio/Misc/bluealert.ogg
+  - /Audio/Misc/delta.ogg
+  - /Audio/Misc/epsilon.ogg
+  - /Audio/Misc/gamma.ogg
+
+- type: soundCategory
+  id: Ignore
+  category: Ignore
+  paths:
+  - /Audio/Ambience/
+  - /Audio/_Goobstation/Ambience/
+  - /Audio/Jukebox/
+  - /Audio/Lobby/
+  - /Audio/_Goobstation/Lobby/
+  - /Audio/_Goobstation/Music/
+  - /Audio/_Goobstation/Nullspace/
+  - /Audio/_Goobstation/RadioStation/
+  - /Audio/_Goobstation/StationEvents/
+  - /Audio/MidiCustom/
+  - /Audio/StationEvents/

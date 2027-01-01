@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common.CCVar; // Goob
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.EntitySystems;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Robust.Client.GameObjects;
+using Robust.Shared.Configuration; // Goob
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Components;
@@ -14,6 +16,7 @@ namespace Content.Client.Movement.Systems;
 
 public sealed class JetpackSystem : SharedJetpackSystem
 {
+    [Dependency] private readonly IConfigurationManager _cfg = default!; // Goob
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly ClothingSystem _clothing = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
@@ -44,6 +47,9 @@ public sealed class JetpackSystem : SharedJetpackSystem
         base.Update(frameTime);
 
         if (!_timing.IsFirstTimePredicted)
+            return;
+
+        if (_cfg.GetCVar(GoobCVars.ParticleQuality) > 0) // Goob
             return;
 
         // TODO: Please don't copy-paste this I beg

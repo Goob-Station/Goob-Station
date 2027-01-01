@@ -38,9 +38,9 @@ public sealed class MovementAdjustSystem : EntitySystem
         var factor = (xscale + yscale) / 2;
         factor = Math.Clamp(factor, ent.Comp.Min, ent.Comp.Max);
 
-        var newSprintSpeedMultiplier = sprinting.SprintSpeedMultiplier * factor;
-
-        sprinting.SprintSpeedMultiplier = newSprintSpeedMultiplier;
+        sprinting.SprintSpeedMultiplier *= factor / ent.Comp.AppliedFactor;
+        ent.Comp.AppliedFactor = factor;
+        Dirty(ent, sprinting);
 
         return true;
     }
@@ -67,11 +67,11 @@ public sealed class MovementAdjustSystem : EntitySystem
         var staminaDrainFactor = Math.Clamp(factor, ent.Comp.MinStaminaDrainFactor, ent.Comp.MaxStaminaDrainFactor);
         var speedFactor = Math.Clamp(factor, ent.Comp.MinSpeedFactor, ent.Comp.MaxSpeedFactor);
 
-        var newStaminaDrainMultiplier = flight.StaminaDrainMultiplier * staminaDrainFactor;
-        var newFlightSpeedMultiplier = flight.SpeedModifier * speedFactor;
-
-        flight.StaminaDrainMultiplier = newStaminaDrainMultiplier;
-        flight.SpeedModifier = newFlightSpeedMultiplier;
+        flight.StaminaDrainMultiplier *= staminaDrainFactor / ent.Comp.AppliedStaminaDrainFactor;
+        flight.SpeedModifier *= speedFactor / ent.Comp.AppliedSpeedFactor;
+        ent.Comp.AppliedStaminaDrainFactor = staminaDrainFactor;
+        ent.Comp.AppliedSpeedFactor = speedFactor;
+        Dirty(ent, flight);
 
         return true;
     }

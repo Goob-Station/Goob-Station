@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 
+using Content.Shared.Holiday;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.Holiday;

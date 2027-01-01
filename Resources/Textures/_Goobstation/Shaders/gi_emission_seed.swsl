@@ -1,0 +1,13 @@
+light_mode unshaded;
+blend_mode none;
+
+uniform highp vec2 targetSize;
+
+void fragment()
+{
+    highp vec3 glow = zTextureSpec(TEXTURE, FRAGCOORD.xy / targetSize).rgb;
+    if (max(glow.r, max(glow.g, glow.b)) < 0.001)
+        discard;
+
+    COLOR = vec4(FRAGCOORD.xy, 0.0, 1.0);
+}

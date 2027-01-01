@@ -1,0 +1,16 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+                      Title="{Loc 'manual-defibrillator-title'}"
+                      SetSize="300 230"
+                      Resizable="False">
+    <BoxContainer Orientation="Vertical" Margin="12" SeparationOverride="6">
+        <Label Name="PatientLabel" HorizontalAlignment="Center" ClipText="True" />
+        <Label Name="RateLabel" StyleClasses="LabelHeadingBigger" HorizontalAlignment="Center" />
+        <Label Name="RhythmLabel" HorizontalAlignment="Center" />
+        <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 8 0 0">
+            <Button Name="LowButton" Text="{Loc 'manual-defibrillator-low'}" HorizontalExpand="True" ToggleMode="True" StyleClasses="OpenRight" />
+            <Button Name="StandardButton" Text="{Loc 'manual-defibrillator-standard'}" HorizontalExpand="True" ToggleMode="True" StyleClasses="OpenBoth" />
+            <Button Name="HighButton" Text="{Loc 'manual-defibrillator-high'}" HorizontalExpand="True" ToggleMode="True" StyleClasses="OpenLeft" />
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

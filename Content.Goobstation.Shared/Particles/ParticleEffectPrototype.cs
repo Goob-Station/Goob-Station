@@ -300,6 +300,9 @@ public sealed partial class ParticleEffectPrototype : IPrototype, IInheritingPro
     [DataField]
     public float InheritVelocity { get; private set; }
 
+    [DataField]
+    public bool AffectedByAirflow { get; private set; } = true;
+
     #endregion
     #region Height
 

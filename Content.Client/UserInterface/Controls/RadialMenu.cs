@@ -428,10 +428,10 @@ public class RadialMenuButtonWithSector : RadialMenuButton, IRadialMenuItemWithS
     private bool _isWholeCircle;
     private Vector2? _parentCenter;
 
-    private Color _backgroundColorSrgb = Color.ToSrgb(new Color(70, 73, 102, 128));
-    private Color _hoverBackgroundColorSrgb = Color.ToSrgb(new Color(87, 91, 127, 128));
-    private Color _borderColorSrgb = Color.ToSrgb(new Color(173, 216, 230, 70));
-    private Color _hoverBorderColorSrgb = Color.ToSrgb(new Color(87, 91, 127, 128));
+    private Color _backgroundColor = new Color(70, 73, 102, 128);
+    private Color _hoverBackgroundColor = new Color(87, 91, 127, 128);
+    private Color _borderColor = new Color(173, 216, 230, 70);
+    private Color _hoverBorderColor = new Color(87, 91, 127, 128);
 
     /// <summary>
     /// Marker, that controls if border of segment should be rendered. Is false by default.
@@ -448,39 +448,39 @@ public class RadialMenuButtonWithSector : RadialMenuButton, IRadialMenuItemWithS
     public bool DrawBackground { get; set; } = true;
 
     /// <summary>
-    /// Color of background in non-hovered state. Accepts RGB color, works with sRGB for DrawPrimitive internally.
+    /// Color of background in non-hovered state.
     /// </summary>
     public Color BackgroundColor
     {
-        get => Color.FromSrgb(_backgroundColorSrgb);
-        set => _backgroundColorSrgb = Color.ToSrgb(value);
+        get => _backgroundColor;
+        set => _backgroundColor = value;
     }
 
     /// <summary>
-    /// Color of background in hovered state. Accepts RGB color, works with sRGB for DrawPrimitive internally.
+    /// Color of background in hovered state.
     /// </summary>
     public Color HoverBackgroundColor
     {
-        get => Color.FromSrgb(_hoverBackgroundColorSrgb);
-        set => _hoverBackgroundColorSrgb = Color.ToSrgb(value);
+        get => _hoverBackgroundColor;
+        set => _hoverBackgroundColor = value;
     }
 
     /// <summary>
-    /// Color of button border. Accepts RGB color, works with sRGB for DrawPrimitive internally.
+    /// Color of button border.
     /// </summary>
     public Color BorderColor
     {
-        get => Color.FromSrgb(_borderColorSrgb);
-        set => _borderColorSrgb = Color.ToSrgb(value);
+        get => _borderColor;
+        set => _borderColor = value;
     }
 
     /// <summary>
-    /// Color of button border when button is hovered. Accepts RGB color, works with sRGB for DrawPrimitive internally.
+    /// Color of button border when button is hovered.
     /// </summary>
     public Color HoverBorderColor
     {
-        get => Color.FromSrgb(_hoverBorderColorSrgb);
-        set => _hoverBorderColorSrgb = Color.ToSrgb(value);
+        get => _hoverBorderColor;
+        set => _hoverBorderColor = value;
     }
 
     /// <summary>
@@ -546,8 +546,8 @@ public class RadialMenuButtonWithSector : RadialMenuButton, IRadialMenuItemWithS
         if (DrawBackground)
         {
             var segmentColor = DrawMode == DrawModeEnum.Hover
-                ? _hoverBackgroundColorSrgb
-                : _backgroundColorSrgb;
+                ? _hoverBackgroundColor
+                : _backgroundColor;
 
             DrawAnnulusSector(handle, containerCenter, _innerRadius * UIScale, _outerRadius * UIScale, angleFrom, angleTo, segmentColor);
         }
@@ -555,8 +555,8 @@ public class RadialMenuButtonWithSector : RadialMenuButton, IRadialMenuItemWithS
         if (DrawBorder)
         {
             var borderColor = DrawMode == DrawModeEnum.Hover
-                ? _hoverBorderColorSrgb
-                : _borderColorSrgb;
+                ? _hoverBorderColor
+                : _borderColor;
             DrawAnnulusSector(handle, containerCenter, _innerRadius * UIScale, _outerRadius * UIScale, angleFrom, angleTo, borderColor, false);
         }
 

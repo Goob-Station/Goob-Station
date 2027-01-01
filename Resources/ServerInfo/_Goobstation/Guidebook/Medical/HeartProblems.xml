@@ -1,0 +1,39 @@
+<Document>
+# Heart Problems
+A healthy heart beats about 75 times a minute. Running, blood loss and stimulants can drastically increase it, while sleep and anesthesia bring it down.
+
+Past 180 BPM the heart starts [color=yellow]racing[/color]. It won't calm down by itself, and after about half a minute it'll reach 280 and stop. This is called [color=red]cardiac arrest[/color]. The patient will collapse, their brain will run out of oxygen, and they'll slowly die.
+
+## What causes it
+- Strong electric shocks.
+- Taking too many stimulants, or mixing different ones.
+- Heartbreaker toxin.
+- A damaged heart.
+- Running around or taking stimulants too soon after a cardiac arrest.
+
+## A racing heart
+You have about 30 seconds before it stops, so be quick. Either of these will work:
+- Give them inaprovaline to slow the heart down.
+- Shock them with the defibrillator on Low.
+
+## A stopped heart
+- Start CPR right away. It'll keep the brain alive, and on rare occasions it can restart the heart.
+- Shock them with the defibrillator on Standard. If their heart is damaged this only works about half the time, so keep trying.
+- Shocking them on High will always restart the heart, but it damages it too.
+- Epinephrine has a small chance to restart the heart by itself. For the best odds, give it to them while someone is doing CPR.
+
+<Box>
+<GuideEntityEmbed Entity="Defibrillator" Caption="defibrillator"/>
+<GuideEntityEmbed Entity="LifeSupportMachine" Caption="life support"/>
+</Box>
+
+A life support machine will keep the patient alive while you work on their heart, or if you don't have time to fix it right away.
+
+## Recovery
+A restarted heart stays weak for about five minutes. Until it recovers, running too long or taking stimulants can set it racing again.
+
+Tell the patient to take it easy. If you strap them to a bed they'll recover about three times as fast.
+
+## Critical patients
+Someone who has only just gone critical can still crawl and whisper. If they're bleeding, crawling or getting dragged around makes them lose even more blood, so carry them or use a roller bed.
+</Document>

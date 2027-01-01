@@ -8,6 +8,9 @@ public sealed partial class HealthAnalyzerComponent
     /// Whether the health analyzer has a speaker. For body scanner.
     /// </summary>
     [DataField]
+    public bool Advanced;
+
+    [DataField]
     public bool HasSpeaker = false;
 
     /// <summary>

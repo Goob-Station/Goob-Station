@@ -1,0 +1,143 @@
+- type: entity
+  parent: [ BaseStorageItem, BaseDeployFoldable ]
+  id: SurgeryTray
+  name: surgery tray
+  description: A DeForest-brand medical cart. It is a folding model, meaning the wheels on the bottom can be retracted and the body used as a tray.
+  components:
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Medical/surgery_tray.rsi
+    noRot: true
+    layers:
+    - state: cart
+      map: [ "unfoldedLayer" ]
+      visible: false
+    - state: tray
+      map: [ "foldedLayer" ]
+  - type: Appearance
+  - type: Item
+    size: Huge
+    shape:
+    - 0,0,3,2
+  - type: HeldSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.9
+  - type: Foldable
+    folded: true
+  - type: Pullable
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,7,3
+    whitelist:
+      tags:
+      - SurgeryTool
+      - Spray
+      components:
+      - BloodScanner
+      - Disposable
+      - Penlight
+      - TraumaTreatmentItem
+  - type: ItemMapper
+    sprite: _Goobstation/Objects/Specific/Medical/surgery_tray.rsi
+    containerWhitelist: [ storagebase ]
+    mapLayers:
+      drill:
+        whitelist:
+          components:
+          - Drill
+      saw:
+        whitelist:
+          components:
+          - BoneSaw
+      hemostat:
+        whitelist:
+          components:
+          - Hemostat
+      retractor:
+        whitelist:
+          components:
+          - Retractor
+      scalpel:
+        whitelist:
+          components:
+          - Scalpel
+      cautery:
+        whitelist:
+          components:
+          - Cautery
+      bonesetter:
+        whitelist:
+          components:
+          - BoneSetter
+      stitches:
+        whitelist:
+          components:
+          - Stitches
+      gel:
+        whitelist:
+          components:
+          - BoneGel
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 20
+        mask:
+        - MobMask
+  - type: Damageable
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 80
+
+- type: entity
+  parent: SurgeryTray
+  id: SurgeryTrayDeployed
+  suffix: Deployed
+  components:
+  - type: Foldable
+    folded: false
+
+- type: entity
+  parent: SurgeryTray
+  id: SurgeryTrayFilled
+  suffix: Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: Scalpel
+        - id: Hemostat
+        - id: Retractor
+        - id: Cautery
+        - id: Drill
+        - id: SawElectric
+        - id: Bonesetter
+        - id: BoneGel
+        - id: MedicalStitches
+
+- type: entity
+  parent: SurgeryTrayFilled
+  id: SurgeryTrayFilledDeployed
+  suffix: Filled, Deployed
+  components:
+  - type: Foldable
+    folded: false

@@ -14,11 +14,15 @@ public sealed class BanPanelEuiState : EuiStateBase
 {
     public string PlayerName { get; set; }
     public bool HasBan { get; set; }
+    public string[] ScopeTags { get; set; } // Goob
+    public string[] ScopeServers { get; set; } // Goob
 
-    public BanPanelEuiState(string playerName, bool hasBan)
+    public BanPanelEuiState(string playerName, bool hasBan, string[] scopeTags, string[] scopeServers) // Goob
     {
         PlayerName = playerName;
         HasBan = hasBan;
+        ScopeTags = scopeTags; // Goob
+        ScopeServers = scopeServers; // Goob
     }
 }
 
@@ -59,7 +63,8 @@ public sealed record Ban
         NoteSeverity severity,
         ProtoId<JobPrototype>[]? bannedJobs,
         ProtoId<AntagPrototype>[]? bannedAntags,
-        bool erase)
+        bool erase,
+        BanScopeDef[]? scopes = null) // Goob
     {
         Target = target;
         IpAddress = ipAddressTuple?.Item1.ToString();
@@ -73,6 +78,7 @@ public sealed record Ban
         BannedJobs = bannedJobs;
         BannedAntags = bannedAntags;
         Erase = erase;
+        Scopes = scopes; // Goob
     }
 
     public readonly string? Target;
@@ -87,4 +93,5 @@ public sealed record Ban
     public readonly ProtoId<JobPrototype>[]? BannedJobs;
     public readonly ProtoId<AntagPrototype>[]? BannedAntags;
     public readonly bool Erase;
+    public readonly BanScopeDef[]? Scopes; // Goob
 }

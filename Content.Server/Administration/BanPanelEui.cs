@@ -2,6 +2,7 @@
 
 using System.Net;
 using System.Net.Sockets;
+using Content.Server._Goobstation.Administration; // Goob
 using Content.Server.Administration.Managers;
 using Content.Server.Administration.Systems;
 using Content.Server.Chat.Managers;
@@ -21,6 +22,7 @@ public sealed class BanPanelEui : BaseEui
     [Dependency] private readonly IPlayerLocator _playerLocator = default!;
     [Dependency] private readonly IChatManager _chat = default!;
     [Dependency] private readonly IAdminManager _admins = default!;
+    [Dependency] private readonly BanScopeManager _banScope = default!; // Goob
 
     private readonly ISawmill _sawmill;
 
@@ -28,6 +30,7 @@ public sealed class BanPanelEui : BaseEui
     private string PlayerName { get; set; } = string.Empty;
     private IPAddress? LastAddress { get; set; }
     private ImmutableTypedHwid? LastHwid { get; set; }
+    private string[] _scopeServers = []; // Goob
     private const int Ipv4_CIDR = CreateBanInfo.DefaultMaskIpv4;
     private const int Ipv6_CIDR = CreateBanInfo.DefaultMaskIpv6;
 
@@ -41,7 +44,7 @@ public sealed class BanPanelEui : BaseEui
     public override EuiStateBase GetNewState()
     {
         var hasBan = _admins.HasAdminFlag(Player, AdminFlags.Ban);
-        return new BanPanelEuiState(PlayerName, hasBan);
+        return new BanPanelEuiState(PlayerName, hasBan, _banScope.GetSelectableTags(), _scopeServers); // Goob
     }
 
     public override void HandleMessage(EuiMessageBase msg)
@@ -83,6 +86,13 @@ public sealed class BanPanelEui : BaseEui
         banInfo.WithSeverity(ban.Severity);
         if (ban.BanDurationMinutes > 0)
             banInfo.WithMinutes(ban.BanDurationMinutes);
+
+        // Goob
+        if (ban.Scopes != null && await _banScope.TryAddScopes(banInfo, ban.Scopes) is { } scopeError)
+        {
+            _chat.DispatchServerMessage(Player, scopeError);
+            return;
+        }
 
         (IPAddress, int)? addressRange = null;
         if (ban.IpAddress is not null)
@@ -187,6 +197,11 @@ public sealed class BanPanelEui : BaseEui
     {
         base.Opened();
         _admins.OnPermsChanged += OnPermsChanged;
+
+        // Goob
+        _scopeServers = await _banScope.GetSelectableServers();
+        if (!IsShutDown)
+            StateDirty();
     }
 
     public override void Closed()

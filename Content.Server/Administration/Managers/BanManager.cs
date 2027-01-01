@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Server._Goobstation.Administration; // Goob
 using Content.Server.Chat.Managers;
 using Content.Server.Database;
 using Content.Server.GameTicking;
@@ -41,6 +42,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
     [Dependency] private readonly IEntitySystemManager _systems = default!;
     [Dependency] private readonly ITaskManager _taskManager = default!;
     [Dependency] private readonly UserDbDataManager _userDbData = default!;
+    [Dependency] private readonly BanScopeManager _banScope = default!; // Goob
 
     private ISawmill _sawmill = default!;
 
@@ -54,6 +56,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
 
     public void Initialize()
     {
+        _banScope.Initialize(); // Goob
         _netManager.RegisterNetMessage<MsgRoleBans>();
 
         _db.SubscribeToJsonNotification<BanNotificationData>(
@@ -85,6 +88,9 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
         var userRoleBans = new List<BanDef>();
         foreach (var ban in roleBans)
         {
+            if (!_banScope.AppliesHere(ban)) // Goob
+                continue;
+
             userRoleBans.Add(ban);
         }
 
@@ -168,6 +174,8 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
             ("hwid", hwidString),
             ("reason", banInfo.Reason));
 
+        logMessage += FormatScopeSuffix(banDef); // Goob
+
         _sawmill.Info(logMessage);
         _chat.SendAdminAlert(logMessage);
 
@@ -188,6 +196,9 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
 
     private void KickMatchingConnectedPlayers(BanDef def, string source)
     {
+        if (!_banScope.AppliesHere(def)) // Goob
+            return;
+
         foreach (var player in _playerManager.Sessions)
         {
             if (BanMatchesPlayer(player, def))
@@ -253,7 +264,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
             ("target", targetName),
             ("role", string.Join(", ", roleDefs)),
             ("reason", banInfo.Reason),
-            ("length", length)));
+            ("length", length)) + FormatScopeSuffix(banDef)); // Goob
 
         foreach (var (userId, _) in banInfo.Users)
         {
@@ -302,7 +313,8 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
             GetSeverityForServerBan(banInfo, CCVars.ServerBanDefaultSeverity),
             banInfo.BanningAdmin,
             null,
-            roles: roleBans), expires);
+            roles: roleBans,
+            scopes: [..banInfo.Scopes]), expires); // Goob
     }
 
     private async Task<TimeSpan> GetPlayTime(CreateBanInfo banInfo)
@@ -350,6 +362,9 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
     private async Task AddRoleBan(BanDef banDef)
     {
         banDef = await _db.AddBanAsync(banDef);
+
+        if (!_banScope.AppliesHere(banDef)) // Goob
+            return;
 
         foreach (var user in banDef.UserIds)
         {

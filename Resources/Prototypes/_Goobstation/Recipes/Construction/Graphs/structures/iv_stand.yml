@@ -1,0 +1,30 @@
+- type: constructionGraph
+  id: IVStand
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: stand
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 1
+      - material: Plastic
+        amount: 1
+        doAfter: 1
+  - node: stand
+    entity: IVStand
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:SpawnPrototype
+        prototype: SheetPlastic1
+        amount: 1
+      - !type:EmptyAllContainers {}
+      - !type:DestroyEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 2

@@ -507,6 +507,20 @@ public sealed class HandsUIController : UIController, IOnStateEntered<GameplaySt
     {
         base.FrameUpdate(args);
 
+        // Goobstation
+        foreach (var (name, button) in _handLookup)
+        {
+            LocId? reason = null;
+            button.SetDisabled(_player.LocalEntity is { } player
+                && !_handsSystem.IsHandUsable(player, name, out reason)
+                && reason != null);
+
+            if (name == _statusHandLeft?.SlotName)
+                HandsGui?.SetPanelDisabledLeft(reason);
+            else if (name == _statusHandRight?.SlotName)
+                HandsGui?.SetPanelDisabledRight(reason);
+        }
+
         // TODO this should be event based but 2 systems modify the same component differently for some reason
         foreach (var container in _handsContainers)
         {

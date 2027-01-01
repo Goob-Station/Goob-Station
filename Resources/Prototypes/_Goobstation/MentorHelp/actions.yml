@@ -1,0 +1,30 @@
+- type: entity
+  parent: BaseMentalAction
+  id: ActionMentorHighlight
+  name: Highlight
+  description: Make something glow for the player you're helping.
+  components:
+  - type: Action
+    icon: { sprite: Interface/Actions/actions_ai.rsi, state: camera_light }
+    itemIconStyle: NoItem
+    useDelay: 0.5
+  - type: TargetAction
+    checkCanAccess: false
+    range: 16
+    repeat: true
+  - type: EntityTargetAction
+    canTargetSelf: false
+    rotateOnUse: false
+    event: !type:MentorHighlightActionEvent
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionMentorReturn
+  name: Return
+  description: Stop appearing and go back to where you were.
+  components:
+  - type: Action
+    icon: { sprite: _Goobstation/Interface/Actions/pai.rsi, state: pai_holoform }
+    itemIconStyle: NoItem
+  - type: InstantAction
+    event: !type:MentorReturnActionEvent

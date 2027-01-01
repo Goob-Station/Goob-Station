@@ -195,6 +195,9 @@
       - shader: unshaded
         sprite: _Goobstation/Wizard/Effects/effects.rsi
         state: sparks
+  - type: ParticleEmitter
+    effect: SparkTrail
+    hideSprite: true
   - type: AnimationPlayer
   - type: PointLight
     enabled: true

@@ -83,6 +83,7 @@
         - id: BoxLatexGloves
         - id: BoxSterileMask
         - id: MegaSprayBottleSterilizine # Goobstation
+        - id: SurgeryTray # Goobstation
         - id: NitrousOxideTankFilled # Goobstation
         - id: ClothingMaskBreath # Goobstation
 

@@ -93,6 +93,7 @@
 
 - type: particleEffect
   id: ShowerDroplets
+  affectedByAirflow: false
   renderLayer: 4
   sprite:
     sprite: _Goobstation/Effects/splatter_particles.rsi
@@ -134,6 +135,7 @@
 
 - type: particleEffect
   id: ShowerSplash
+  affectedByAirflow: false
   renderLayer: 3
   sprite:
     sprite: _Goobstation/Effects/splatter_particles.rsi

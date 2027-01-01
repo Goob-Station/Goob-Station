@@ -28160,3 +28160,205 @@ Entries:
         a small bug fix with stomach contents of bongles.
   id: 3114
   time: '2026-12-30T16:13:45.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Add
+      message: >-
+        Large rooms now echo and sounds travel around walls and through doorways
+        instead of straight through them
+    - type: Add
+      message: >-
+        Added hum to the station, creaks and hisses in maintenance, wind rushes
+        during breaches, and running sounds for more machines
+    - type: Add
+      message: Added ear ringing from explosions
+    - type: Add
+      message: Added a heart beat sfx when youre crit
+    - type: Add
+      message: >-
+        Added more footstep sounds for different floors, and more pickup, drop
+        and equip sounds
+    - type: Add
+      message: >-
+        Added audio options for output device, headphone 3D audio, muting while
+        unfocused, and volume by type of sound
+    - type: Add
+      message: >-
+        Added bloom, soft light, bounce light, dust motes, area tints, vignette
+        and film grain. Each can be turned off in the graphics options (dust
+        motes help you see spacing! may want to keep them on!)
+    - type: Add
+      message: >-
+        Added Low, Medium, High and Ultra graphics presets and an automatic one
+        that picks based on your frame rate
+    - type: Add
+      message: Added a sharpness slider
+    - type: Add
+      message: Added several screen effects when you get hit based on damage
+    - type: Add
+      message: Added a static overlay that appears when you are getting irradiated
+    - type: Add
+      message: >-
+        Hot gas now shimmers, and rooms gradually lose their colour as they lose
+        air
+    - type: Add
+      message: Moving air now also moves particles
+    - type: Add
+      message: You can now see your breath in the cold
+    - type: Add
+      message: >-
+        Smoke now reacts to mobs and bullets moving through them (CS2 devs you
+        aint shit!!)
+    - type: Tweak
+      message: Smoke now spreads smoothly instead of jumping from tile to tile
+    - type: Tweak
+      message: >-
+        Foam now has a dynamic shader for it instead of slop sprites, and
+        cleanades get bubblees
+    - type: Tweak
+      message: Spray bottles and fire extinguishers now use particles
+    - type: Tweak
+      message: >-
+        Cigarettes, lighters, candles, torches, grills, jetpacks, thrusters and
+        sparks now use particle effects
+    - type: Tweak
+      message: Space now casts a faint light and ambient occlusion has been improved
+    - type: Tweak
+      message: Lights and temporary effects now fade out instead of vanishing instantly
+    - type: Fix
+      message: >-
+        Fixed door animations glitching when a door changes direction partway
+        through
+    - type: Add
+      message: Added mentor help, press Shift+F1 to open it.
+    - type: Add
+      message: >-
+        Added per-server/roleplay-level bans. Expect NITRP to be more heavily
+        enforced on MRP.
+    - type: Add
+      message: >-
+        Added heart rates. Blood loss, running, electric shocks, stimulants and
+        heart damage can make your heart rate up, and eventually go into cardiac
+        arrest
+    - type: Add
+      message: >-
+        Added cardiac arrest. Your brain runs out of oxygen while your heart is
+        stopped, so get CPR, a defibrillator or life support quickly
+    - type: Add
+      message: >-
+        Defibrillators now have a manual mode with a BPM readout and Low,
+        Standard and High settings
+    - type: Add
+      message: >-
+        Restarted hearts stay weak for a few minutes. Rest in a bed, and avoid
+        running or stimulants
+    - type: Add
+      message: Added soft crit.
+    - type: Add
+      message: >-
+        Added severed arteries, dislocated limbs, collapsed lungs and
+        concussions, along with ways to treat them
+    - type: Add
+      message: Added several non-surgical options to heal injuries, read the guidebook.
+    - type: Add
+      message: >-
+        Added penlights, blood scanners and the advanced health analyzer. The
+        advanced analyzer needs Advanced Treatment research (or u can just be
+        cmo because they start with one)
+    - type: Add
+      message: >-
+        Added IV stands and IV bags for dripping blood or chemicals into
+        patients, or drawing blood from donors
+    - type: Add
+      message: Added blood types
+    - type: Add
+      message: >-
+        Added life support and anesthesia machines that medical can order from
+        cargo
+    - type: Add
+      message: >-
+        Added vitals monitors which clip to roller beds and display the patients
+        heart rate
+    - type: Add
+      message: Added triage tags which work on patients and body bags
+    - type: Add
+      message: Added the surgeon job, which needs 15 hours of medical playtime
+    - type: Add
+      message: Added surgery trays
+    - type: Add
+      message: >-
+        Added guidebook pages for heart problems, injuries, diagnosis and
+        patient equipment
+    - type: Tweak
+      message: >-
+        Gauze now wraps around bleeding limbs and slowly reduces bleeding until
+        it stops instead of directly reducing the amount of blood and instantly
+        being consumed.
+    - type: Tweak
+      message: Gauze no longer heals slash and piercing damage on people.
+    - type: Tweak
+      message: Cloth now works like gauze but is weaker
+    - type: Tweak
+      message: >-
+        Too much ephedrine, desoxyephedrine or stimulants can now cause cardiac
+        arrest, especially if you mix them
+    - type: Tweak
+      message: Bleeding now speeds up and slows down with your heart rate
+    - type: Tweak
+      message: >-
+        Dragging someone who's bleeding, or crawling in soft crit, now causes
+        more blood loss. Carry them or use a roller bed
+        instead!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! READ THIS ITS
+        IMPORTANT!!!!!!!!!!!!!
+    - type: Tweak
+      message: >-
+        Basic health analyzers no longer show everything, use the blood
+        scanners, penlights, and stethoscopes until you get advanced scanners
+    - type: Tweak
+      message: Stethoscopes now let you hear heart and lung problems
+    - type: Tweak
+      message: Heads are now much harder to cut off
+    - type: Tweak
+      message: Compact defibrillators now take 8 seconds between shocks, up from 5
+    - type: Add
+      message: >-
+        The medical techfab can print boards for life support and anesthesia
+        machines
+    - type: Tweak
+      message: >-
+        Blood packs now fill a lot less blood, consider using IV drips for
+        people missing a lot of blood!
+    - type: Tweak
+      message: >-
+        Body bags hold very little air, so living people inside suffocate after
+        about 10 seconds
+    - type: Fix
+      message: Internals now work inside closed lockers, crates and body bags
+    - type: Tweak
+      message: >-
+        Only tiny to small mobs fit in non-emagged washing machines now. Get
+        naked.
+    - type: Tweak
+      message: Several antags are now immune to wound infections.
+    - type: Fix
+      message: Artifacts can be triggered by splashes again.
+    - type: Add
+      message: Stasis beds now slow down infections.
+  id: 3115
+  time: '2027-01-01T16:20:56.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: Re-enabled height/width sliders
+    - type: Fix
+      message: >-
+        Fixed hitboxes and harpy flight speed changing more than they should
+        based on character size
+    - type: Fix
+      message: Clones now get the right hitbox for their size
+    - type: Fix
+      message: Default characters no longer start at their species' minimum size
+    - type: Tweak
+      message: Blood volume now depends on your character's size and weight
+  id: 3116
+  time: '2027-01-01T20:50:31.0000000+00:00'

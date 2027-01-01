@@ -1,0 +1,91 @@
+- type: entity
+  parent: [ BaseStructureDynamic, StructureWheeled, PowerCellSlotHighItem, ConstructibleMachine ]
+  id: LifeSupportMachine
+  name: life support machine
+  description: Breathes and pumps for people who have given up on both.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Structures/Machines/life_support.rsi
+    noRot: true
+    layers:
+    - state: base
+    - state: "off"
+      map: [ "enum.PatientLineVisuals.Screen" ]
+      shader: unshaded
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PatientLineVisuals.Screen:
+        enum.PatientLineVisuals.Screen:
+          Off: { state: "off" }
+          Idle: { state: on-indifferent }
+          Alive: { state: on-alive }
+          Critical: { state: on-crit }
+          Dead: { state: on-dead }
+  - type: LifeSupportMachine
+  - type: ContainerContainer
+    containers:
+      cell_slot: !type:ContainerSlot { }
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: Machine
+    board: LifeSupportMachineCircuitboard
+  - type: PatientLine
+    connectPopup: life-support-connected
+    lineColor: "#B4BCC6"
+    lineOffset: -0.359, 0.016
+  - type: ItemToggle
+    onUse: false
+    predictable: false
+    soundActivate:
+      path: /Audio/Items/Defib/defib_safety_on.ogg
+    soundDeactivate:
+      path: /Audio/Items/Defib/defib_safety_off.ogg
+  - type: ToggleCellDraw
+  - type: PowerCellDraw
+    drawRate: 1
+  - type: InteractionOutline
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: LifeSupportMachine
+  id: LifeSupportMachineEmpty
+  suffix: Empty
+  components:
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: null
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: LifeSupportMachineCircuitboard
+  name: life support machine board
+  description: A machine printed circuit board for a life support machine.
+  components:
+  - type: Sprite
+    state: medical
+  - type: MachineBoard
+    prototype: LifeSupportMachineEmpty
+    stackRequirements:
+      Manipulator: 2
+      Glass: 2
+      Cable: 3

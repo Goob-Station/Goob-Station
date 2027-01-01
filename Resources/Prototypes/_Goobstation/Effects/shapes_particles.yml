@@ -1,0 +1,79 @@
+- type: particleEffect
+  id: RisingHearts
+  affectedByAirflow: false
+  sprite:
+    sprite: _Goobstation/Effects/particle_shapes.rsi
+    state: heart
+  alphaOverLifetime:
+  - time: 0.0
+    value: 0.0
+  - time: 0.1
+    value: 1.0
+  - time: 0.7
+    value: 1.0
+  - time: 1.0
+    value: 0.0
+  randomFrame: true
+  startColor: "#FFFFFFFF"
+  endColor: "#FFFFFFFF"
+  lifetime: 1.0
+  lifetimeVariance: 0.3
+  speed: 0.5
+  speedVariance: 0.2
+  particleSize: 1
+  emissionRate: 14
+  maxCount: 7
+  burst: false
+  duration: 0.45
+  gravity: -0.3
+  noiseStrength: 0.35
+  noiseFrequency: 1.2
+  spreadAngle: 60
+  shape:
+    type: Box
+    boxExtents: 0.35, 0.25
+
+- type: particleEffect
+  parent: RisingHearts
+  id: RisingPluses
+  sprite:
+    sprite: _Goobstation/Effects/particle_shapes.rsi
+    state: plus
+  emissionRate: 10
+  maxCount: 4
+  lifetime: 0.8
+  lifetimeVariance: 0.2
+
+- type: particleEffect
+  id: FloorSparkle
+  affectedByAirflow: false
+  sprite:
+    sprite: _Goobstation/Effects/particle_shapes.rsi
+    state: glint
+  alphaOverLifetime:
+  - time: 0.0
+    value: 0.0
+  - time: 0.4
+    value: 1.0
+  - time: 1.0
+    value: 0.0
+  randomFrame: true
+  startColor: "#FFFFFFC0"
+  endColor: "#FFFFFFC0"
+  lifetime: 0.45
+  lifetimeVariance: 0.15
+  speed: 0
+  speedVariance: 0
+  particleSize: 1
+  emissionRate: 9
+  maxCount: 8
+  burst: false
+  settleOnFloor: true
+  shape:
+    type: Box
+    boxExtents: 0.42, 0.42
+
+- type: particleEffect
+  parent: FloorSparkle
+  id: WallSparkle
+  settleOnFloor: false

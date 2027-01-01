@@ -49,6 +49,8 @@
   - type: EntityStorage
     capacity: 1
     isCollidableWhenOpen: true
+    air: # Goobstation
+      volume: 1
     # Goobstation - immersive sim, everything can go in
     #whitelist: # Use a tag whitelist rather than filtering for PerishableComponent to avoid chefs using body bags for food preservation
     #  tags:
@@ -84,6 +86,9 @@
   - type: Pullable
   - type: Carriable # Goob
     pickupDurationMultiplier: 0.8
+  - type: StatusIcon # Goobstation
+    bounds: -0.5,-0.5,0.5,0.5
+  - type: TriageTagStorage # Goobstation
   - type: AntiRottingContainer
   - type: ContainerContainer
     containers:

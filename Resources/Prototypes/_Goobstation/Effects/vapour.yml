@@ -1,0 +1,255 @@
+- type: particleEffect
+  id: BreathFog
+  sprite:
+    sprite: Effects/chemsmoke.rsi
+    state: chemsmoke_white
+  startColor: "#E8F4FF66"
+  endColor: "#E8F4FF00"
+  sizeOverLifetime:
+  - time: 0.0
+    value: 0.4
+  - time: 1.0
+    value: 1.3
+  alphaOverLifetime:
+  - time: 0.0
+    value: 0.0
+  - time: 0.15
+    value: 0.7
+  - time: 1.0
+    value: 0.0
+  lifetime: 1.1
+  lifetimeVariance: 0.3
+  speed: 0.65
+  speedVariance: 0.1
+  particleSize: 0.22
+  sizeVariance: 0.06
+  emissionRate: 10
+  maxCount: 3
+  burst: true
+  gravity: -0.04
+  drag: 1.4
+  noiseStrength: 0.05
+  noiseFrequency: 0.6
+  spreadAngle: 24
+  startRotationVariance: 180
+  rotationSpeedVariance: 30
+  shape:
+    type: Point
+
+- type: particleEffect
+  id: CigaretteSmoke
+  sprite:
+    sprite: Effects/chemsmoke.rsi
+    state: chemsmoke_white
+  startColor: "#C8C8CC70"
+  endColor: "#C8C8CC00"
+  sizeOverLifetime:
+  - time: 0.0
+    value: 0.35
+  - time: 1.0
+    value: 1.5
+  alphaOverLifetime:
+  - time: 0.0
+    value: 0.0
+  - time: 0.15
+    value: 0.6
+  - time: 1.0
+    value: 0.0
+  lifetime: 1.8
+  lifetimeVariance: 0.5
+  speed: 0.2
+  speedVariance: 0.05
+  particleSize: 0.14
+  sizeVariance: 0.05
+  emissionRate: 4
+  maxCount: 10
+  burst: false
+  gravity: -0.2
+  drag: 0.3
+  noiseStrength: 0.12
+  noiseFrequency: 0.6
+  spreadAngle: 15
+  startRotationVariance: 180
+  rotationSpeedVariance: 30
+  shape:
+    type: Point
+
+- type: particleEffect
+  id: CookingSteam
+  sprite:
+    sprite: Effects/chemsmoke.rsi
+    state: chemsmoke_white
+  startColor: "#FFFFFF60"
+  endColor: "#FFFFFF00"
+  sizeOverLifetime:
+  - time: 0.0
+    value: 0.5
+  - time: 1.0
+    value: 1.5
+  alphaOverLifetime:
+  - time: 0.0
+    value: 0.0
+  - time: 0.15
+    value: 0.6
+  - time: 1.0
+    value: 0.0
+  lifetime: 1.6
+  lifetimeVariance: 0.4
+  speed: 0.3
+  speedVariance: 0.1
+  particleSize: 0.28
+  sizeVariance: 0.08
+  emissionRate: 5
+  maxCount: 12
+  burst: false
+  gravity: -0.25
+  drag: 0.3
+  noiseStrength: 0.08
+  noiseFrequency: 0.6
+  spreadAngle: 20
+  startRotationVariance: 180
+  rotationSpeedVariance: 30
+  shape:
+    type: CircleFill
+    radius: 0.2
+
+- type: particleEffect
+  id: CookingSmoke
+  sprite:
+    sprite: Effects/chemsmoke.rsi
+    state: chemsmoke_white
+  startColor: "#8A858070"
+  endColor: "#6A656000"
+  sizeOverLifetime:
+  - time: 0.0
+    value: 0.5
+  - time: 1.0
+    value: 1.6
+  alphaOverLifetime:
+  - time: 0.0
+    value: 0.0
+  - time: 0.15
+    value: 0.6
+  - time: 1.0
+    value: 0.0
+  lifetime: 2.0
+  lifetimeVariance: 0.5
+  speed: 0.3
+  speedVariance: 0.1
+  particleSize: 0.3
+  sizeVariance: 0.1
+  emissionRate: 5
+  maxCount: 14
+  burst: false
+  gravity: -0.3
+  drag: 0.25
+  noiseStrength: 0.1
+  noiseFrequency: 0.6
+  spreadAngle: 20
+  startRotationVariance: 180
+  rotationSpeedVariance: 30
+  shape:
+    type: CircleFill
+    radius: 0.25
+
+- type: particleEffect
+  id: CookingSizzle
+  sprite:
+    sprite: _Starfall/Particles/generic.rsi
+    state: soft_dot_big
+  startColor: "#FFE9B8C0"
+  endColor: "#FFC86A00"
+  sizeOverLifetime:
+  - time: 0.0
+    value: 1.0
+  - time: 1.0
+    value: 0.4
+  alphaOverLifetime:
+  - time: 0.0
+    value: 0.0
+  - time: 0.15
+    value: 1.0
+  - time: 1.0
+    value: 0.0
+  lifetime: 0.35
+  lifetimeVariance: 0.1
+  speed: 0.7
+  speedVariance: 0.3
+  particleSize: 0.07
+  sizeVariance: 0.02
+  emissionRate: 9
+  maxCount: 8
+  burst: false
+  gravity: 1.2
+  drag: 0.2
+  noiseStrength: 0.0
+  noiseFrequency: 0.6
+  spreadAngle: 60
+  startRotationVariance: 180
+  rotationSpeedVariance: 30
+  shape:
+    type: CircleFill
+    radius: 0.18
+
+- type: particleEffect
+  id: LighterFlame
+  sprite:
+    sprite: _Starfall/Particles/generic.rsi
+    state: soft_dot_big
+  shader: unshaded
+  startColor: "#FFFFFFFF"
+  endColor: "#FFFFFF00"
+  sizeOverLifetime:
+  - time: 0.0
+    value: 1.0
+  - time: 1.0
+    value: 0.25
+  alphaOverLifetime:
+  - time: 0.0
+    value: 0.0
+  - time: 0.15
+    value: 1.0
+  - time: 1.0
+    value: 0.0
+  lifetime: 0.5
+  lifetimeVariance: 0.15
+  speed: 0.35
+  speedVariance: 0.1
+  particleSize: 0.15
+  sizeVariance: 0.04
+  emissionRate: 16
+  maxCount: 12
+  burst: false
+  gravity: -0.7
+  drag: 0.2
+  noiseStrength: 0.15
+  noiseFrequency: 1.5
+  spreadAngle: 25
+  startRotationVariance: 180
+  rotationSpeedVariance: 30
+  shape:
+    type: Point
+
+- type: particleEffect
+  id: LighterSparks
+  sprite:
+    sprite: _Starfall/Particles/generic.rsi
+    state: dot
+  shader: unshaded
+  startColor: "#FFFFFFFF"
+  endColor: "#FFFFFF00"
+  lifetime: 0.6
+  lifetimeVariance: 0.25
+  speed: 0.6
+  speedVariance: 0.3
+  particleSize: 1.2
+  emissionRate: 4
+  maxCount: 5
+  burst: false
+  gravity: -0.3
+  drag: 0.4
+  noiseStrength: 0.5
+  noiseFrequency: 1.5
+  spreadAngle: 50
+  shape:
+    type: Point

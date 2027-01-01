@@ -369,3 +369,22 @@
       map: [ "enum.PdaVisualLayers.Pen" ]
   - type: Pda
     id: OuterCommandIDCard
+
+- type: entity
+  parent: BaseMedicalPDA
+  id: SurgeonPDA
+  name: surgeon PDA
+  description: Wiped down so often the buttons are starting to fade.
+  components:
+  - type: Pda
+    id: SurgeonIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-medical
+  - type: PdaBorderColor
+    borderColor: "#d7d7d0"
+    accentVColor: "#2f6b62"
+  - type: Icon
+    state: pda-medical

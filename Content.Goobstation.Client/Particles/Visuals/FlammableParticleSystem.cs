@@ -41,6 +41,9 @@ public sealed partial class FlammableParticleSystem : EntitySystem
 
     private void OnAppearanceChange(Entity<FlammableComponent> ent, ref AppearanceChangeEvent args)
     {
+        if (TryComp(ent, out AppearanceParticlesComponent? custom) && custom.Key.Equals(FireVisuals.OnFire))
+            return;
+
         if (!_appearance.TryGetData(ent, FireVisuals.OnFire, out bool onFire))
             onFire = false;
 

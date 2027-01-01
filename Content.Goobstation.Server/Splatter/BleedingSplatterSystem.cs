@@ -156,7 +156,7 @@ public sealed partial class BleedingSplatterSystem : SharedBleedingSplatterSyste
         var volume = VolumeFactor(ent.Comp);
         var dropScale = DropScale(ent.Comp);
         var count = Math.Clamp((int) (damage * 0.3f * BloodFactor(ent) * volume), (int) MathF.Ceiling(2f * volume), 10);
-        var pool = TakeBlood(ent, ent.Comp, bloodEnt.Value, MathF.Min(damage * 0.035f, 1.6f), count);
+        var pool = TakeBlood(ent, ent.Comp, bloodEnt.Value, MathF.Min(damage * 0.035f, 1.6f) * ent.Comp.VolumeScale, count);
         if (!Splatter.TryCreateSpray(ent, BloodStyle, BloodColor(ent.Comp), pool, _random.Next(), out var spray))
             return;
 
@@ -209,8 +209,8 @@ public sealed partial class BleedingSplatterSystem : SharedBleedingSplatterSyste
 
         var color = BloodColor(ent.Comp);
         var factor = BloodFactor(ent);
-        var count = (int) ((args.Destroyed ? 26 : 18) * factor);
-        var pool = TakeBlood(ent, ent.Comp, bloodEnt.Value, args.Destroyed ? 5f : 3.5f, count);
+        var count = (int) ((args.Destroyed ? 26 : 18) * factor * ent.Comp.VolumeScale);
+        var pool = TakeBlood(ent, ent.Comp, bloodEnt.Value, (args.Destroyed ? 5f : 3.5f) * ent.Comp.VolumeScale, count);
 
         if (Splatter.TryCreateSpray(ent, BloodStyle, color, pool, _random.Next(), out var spray))
         {
@@ -234,7 +234,7 @@ public sealed partial class BleedingSplatterSystem : SharedBleedingSplatterSyste
         if (args.Destroyed || TerminatingOrDeleted(args.Part))
             return;
 
-        var blood = TakeBlood(ent, ent.Comp, bloodEnt.Value, 2f, 1);
+        var blood = TakeBlood(ent, ent.Comp, bloodEnt.Value, 2f * ent.Comp.VolumeScale, 1);
         if (blood.Volume <= FixedPoint2.Zero)
             return;
 
@@ -254,7 +254,7 @@ public sealed partial class BleedingSplatterSystem : SharedBleedingSplatterSyste
 
         var count = Math.Clamp((int) (args.Volume / 7f), 14, 38);
         var pool = Reference(ent.Comp).Clone();
-        pool.ScaleTo(FixedPoint2.New(MathF.Min(args.Volume * 0.04f, 6f)));
+        pool.ScaleTo(FixedPoint2.New(MathF.Min(args.Volume * 0.04f, 6f * ent.Comp.VolumeScale)));
 
         if (!Splatter.TryCreateSpray(ent, BloodStyle, BloodColor(ent.Comp), pool, _random.Next(), out var spray))
             return;
@@ -295,18 +295,22 @@ public sealed partial class BleedingSplatterSystem : SharedBleedingSplatterSyste
         if (blood.NextUpdate != state.LastBleedTick)
         {
             state.LastBleedTick = blood.NextUpdate;
-            expected = FixedPoint2.New(blood.BleedAmount * 2f + 0.5f);
+            expected = FixedPoint2.New((blood.BleedAmount * 2f + 0.5f) * blood.VolumeScale);
         }
 
-        if (blood.BleedAmount > 0f && now >= state.NextSoak && HasBlood(uid))
+        var bleed = ExposedBleed(uid, blood);
+        if (bleed > 0f && now >= state.NextSoak && HasBlood(uid))
         {
             state.NextSoak = now + SoakInterval;
-            _stains.StainMob(uid, Reference(blood), blood.BleedAmount * SoakPerBleed, SoakRegion(MostBleedingPart(uid)));
+            _stains.StainMob(uid, Reference(blood), bleed * SoakPerBleed, SoakRegion(MostBleedingPart(uid)));
         }
 
-        var excess = reservoir.Volume - state.LastReservoir - expected;
-        if (excess >= GushThreshold && HasBlood(uid))
+        var gained = reservoir.Volume - state.LastReservoir;
+        var excess = gained - expected;
+        if (excess >= GushThreshold * blood.VolumeScale && HasBlood(uid))
             Gush(uid, blood, state, reservoirEnt.Value, excess.Float(), now);
+        else if (gained > FixedPoint2.Zero && bleed < blood.BleedAmount)
+            _solution.SplitSolution(reservoirEnt.Value, gained * (1f - bleed / blood.BleedAmount));
 
         state.LastReservoir = reservoir.Volume;
     }
@@ -332,10 +336,11 @@ public sealed partial class BleedingSplatterSystem : SharedBleedingSplatterSyste
         TimeSpan now)
     {
         var direction = RecentHitDirection(state, now) ?? _random.NextAngle().ToVec();
+        var relative = amount / blood.VolumeScale;
         var factor = BloodFactor(uid);
         var volume = VolumeFactor(blood);
         var dropScale = DropScale(blood);
-        var count = Math.Clamp((int) (amount * 1.7f * factor * volume), (int) MathF.Ceiling(3f * volume), 12);
+        var count = Math.Clamp((int) (relative * 1.7f * factor * volume), (int) MathF.Ceiling(3f * volume), 12);
         var pool = TakeBlood(uid, blood, reservoir, amount * 0.85f, count);
         if (!Splatter.TryCreateSpray(uid, BloodStyle, BloodColor(blood), pool, _random.Next(), out var spray))
             return;
@@ -346,11 +351,11 @@ public sealed partial class BleedingSplatterSystem : SharedBleedingSplatterSyste
         var (localGround, height) = WoundOrigin(anchor, standing);
         var ground = spray.ToWorld(localGround);
 
-        AddCone(spray, ground, height, direction, 0.8f, count, 0.2f, MathF.Min(0.45f + amount * 0.08f, 1.4f) * (0.7f + 0.3f * factor) * dropScale, 0.18f, 0.22f, 0.12f);
+        AddCone(spray, ground, height, direction, 0.8f, count, 0.2f, MathF.Min(0.45f + relative * 0.08f, 1.4f) * (0.7f + 0.3f * factor) * dropScale, 0.18f, 0.22f, 0.12f);
         spray.Direction = direction;
         spray.EmitOffset = ground;
         spray.EmitHeight = height;
-        spray.Mist = Math.Clamp(amount / 7f, 0.2f, 0.9f) * volume;
+        spray.Mist = Math.Clamp(relative / 7f, 0.2f, 0.9f) * volume;
         Splatter.Launch(spray);
     }
 

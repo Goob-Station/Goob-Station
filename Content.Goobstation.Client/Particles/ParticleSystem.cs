@@ -686,6 +686,7 @@ public sealed partial class ParticleSystem : EntitySystem
         // (which read _globalBudget - _liveParticleCount) see the freed-up capacity immediately.
         // liveCount is the post-tick number of survivors used to enforce MaxCount below.
         var liveCount = 0;
+        var airflow = GetAirflow(emitter);
         var dtSpan = TimeSpan.FromSeconds(dt);
         foreach (var p in emitter.Particles)
         {
@@ -720,6 +721,7 @@ public sealed partial class ParticleSystem : EntitySystem
                 QueueSubEmitter(proto.SubEmitterOnBounce, p, emitter, eyeAngle);
             }
 
+            ApplyAirflow(p, emitter, airflow, dt, eyeAngle);
             liveCount++;
         }
 
