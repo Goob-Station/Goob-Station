@@ -11,6 +11,7 @@
       department: Command
       time: 10h # Goobstation
   guides: [ Revolutionaries ]
+  creditImage: /Textures/_Trauma/EndCredits/Antags/revolution.png # Trauma
 
 - type: antag
   id: Rev

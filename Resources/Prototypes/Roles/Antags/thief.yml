@@ -10,6 +10,7 @@
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 1h
+  creditImage: /Textures/_Trauma/EndCredits/Antags/thief.png # Trauma
 
 - type: startingGear
   id: ThiefGear
