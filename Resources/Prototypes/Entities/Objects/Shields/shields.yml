@@ -151,6 +151,9 @@
     - type: Item
       sprite: _Goobstation/Objects/Shields/riotbulletshield.rsi #Goobstation
       heldPrefix: ballistic
+    - type: Tag # Goobstation
+      tags:
+      - BallisticShield
     - type: Blocking
       passiveBlockModifier:
         coefficients:

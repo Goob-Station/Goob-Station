@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Sprited by OnsenCapy, inhands by TiniestShark (GitHub)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "mag-1"
+    },
+    {
+      "name": "base"
+    },
+    {
+      "name": "inhand-left-mag",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right-mag",
+      "directions": 4
+    }
+  ]
+}

@@ -37,6 +37,7 @@ research-technology-experimental-science = Experimental Science
 research-technology-xeno-compatibility = Xeno Compatibility
 research-technology-rescue = Advanced Rescue Equipment
 research-technology-energy-bolt-weaponry = Energy Bolt Weaponry
+research-technology-heavy-sidearms = Heavy Sidearms
 research-technology-pinpointing = Pinpointing Technologies
 research-technology-mag-fed-pistol = Energy Cell Handguns
 research-technology-mag-fed-smg = Energy Cell Sub Machine Guns

@@ -93,6 +93,9 @@
   - type: Tag
     tags:
     - BolaEnergy
+  - type: CartridgeAmmo
+    proto: BolaEnergy
+    deleteOnSpawn: true
   - type: LandAtCursor
   - type: Fixtures
     fixtures:

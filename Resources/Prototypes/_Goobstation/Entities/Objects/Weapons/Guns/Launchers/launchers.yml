@@ -4,7 +4,7 @@
   name: GL-06 RGL
   parent: [WeaponFlareGun, BaseGunWieldable, BaseSecurityContraband]
   id: WeaponLauncherNonLethal
-  description: A single shot, break action riot grenade launcher designed for crowd control and law enforcement use. The built in safety prevents the use of lethal grenades.
+  description: A single shot, break action riot grenade launcher designed for crowd control and law enforcement use. The built in safety prevents the use of lethal grenades. It can even hold energy bolas.
   components:
   - type: Sprite
     sprite: _Goobstation/Objects/Weapons/Guns/Launchers/riotlauncher.rsi
@@ -30,6 +30,7 @@
         whitelist:
           tags:
             - NonLethalGrenade
+            - BolaEnergy
 
 - type: entity
   name: M172 LAW
