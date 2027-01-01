@@ -14,6 +14,7 @@ using Robust.Shared.Containers;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Network;
+using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
 namespace Content.Shared.Hands.EntitySystems;
@@ -25,6 +26,7 @@ public abstract partial class SharedHandsSystem
     [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
     [Dependency] protected readonly SharedContainerSystem ContainerSystem = default!;
     [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly InventorySystem _inventory = default!;
     [Dependency] private readonly SharedStorageSystem _storage = default!;
     [Dependency] protected readonly SharedTransformSystem TransformSystem = default!;
@@ -114,14 +116,17 @@ public abstract partial class SharedHandsSystem
 
         OnPlayerRemoveHand?.Invoke((ent, ent.Comp), handName);
 
-        TryDrop(ent, handName, null, false);
+        // The server's state already has the item in its new place.
+        if (!_timing.ApplyingState)
+            TryDrop(ent, handName, null, false);
 
         if (!ent.Comp.Hands.Remove(handName))
             return;
 
         if (ContainerSystem.TryGetContainer(ent, handName, out var container))
         {
-            ContainerSystem.EmptyContainer(container, force: true); // Goob - fix glued item deleted on hand remove
+            if (!_timing.ApplyingState) // Goob
+                ContainerSystem.EmptyContainer(container, force: true); // Goob - fix glued item deleted on hand remove
             ContainerSystem.ShutdownContainer(container);
         }
 

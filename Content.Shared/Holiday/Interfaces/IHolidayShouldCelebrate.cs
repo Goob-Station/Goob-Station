@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-namespace Content.Server.Holiday.Interfaces
+namespace Content.Shared.Holiday.Interfaces
 {
     [ImplicitDataDefinitionForInheritors]
     public partial interface IHolidayShouldCelebrate

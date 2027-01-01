@@ -184,6 +184,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
 
         _identity.QueueIdentityUpdate(target);
         Dirty(target, targetHumanoid);
+        _heightAdjust.SetScale(target, new Vector2(targetHumanoid.Width, targetHumanoid.Height)); // Goob
         RaiseMarkingsChanged(target); // Goob
     }
 
@@ -455,8 +456,9 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
             return;
 
         var species = _proto.Index(humanoid.Species);
-        humanoid.Height = Math.Clamp(scale.Y, species.MinHeight, species.MaxHeight);
-        humanoid.Width = Math.Clamp(scale.X, species.MinWidth, species.MaxWidth);
+        var size = GetValidSize(species, scale);
+        humanoid.Height = size.Y;
+        humanoid.Width = size.X;
 
         if (sync)
             Dirty(uid, humanoid);

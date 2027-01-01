@@ -17,4 +17,7 @@ public sealed partial class BloodstreamComponent
 
     [DataField, AutoNetworkedField]
     public float BleedAmountNotFromWounds;
+
+    [DataField, AutoNetworkedField]
+    public float VolumeScale = 1f;
 }

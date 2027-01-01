@@ -11,9 +11,9 @@ namespace Content.Client.SurveillanceCamera.UI
         public SurveillanceCameraConsoleNavMapControl() : base()
         {
             // Set colors
-            TileColor = new Color(30, 57, 67);
+            TileColor = new Color(3, 10, 14);
             WallColor = new Color(192, 192, 192);
-            BackgroundColor = Color.FromSrgb(TileColor.WithAlpha(BackgroundOpacity));
+            BackgroundColor = TileColor.WithAlpha(BackgroundOpacity);
         }
 
         protected override void UpdateNavMap()

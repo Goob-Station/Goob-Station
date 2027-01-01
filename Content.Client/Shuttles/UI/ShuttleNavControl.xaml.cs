@@ -499,7 +499,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
             {
                 var consolePositionWorld = _transform.GetWorldPosition((EntityUid)_consoleEntity);
                 var p = Vector2.Transform(consolePositionWorld, worldToShuttle * shuttleToView);
-                handle.DrawCircle(p, 5, Color.ToSrgb(Color.Cyan), true);
+                handle.DrawCircle(p, 5, Color.Cyan, true);
             }
         }
 
@@ -742,7 +742,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
                     continue;
                 }
 
-                var color = Color.ToSrgb(state.HighlightedColor);
+                var color = state.HighlightedColor;
 
                 var verts = new[]
                 {

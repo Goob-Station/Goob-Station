@@ -111,11 +111,10 @@ public sealed partial class MeteorParallaxOverlay : Overlay
         var length = m.TrailLength * m.Scale;
 
         var drawColor = MeteorColor(m, cfg, time);
-        var headColor = Color.FromSrgb(drawColor);
-        var tailColor = headColor.WithAlpha(0f);
+        var tailColor = drawColor.WithAlpha(0f);
 
-        _trailVerts[0] = new DrawVertexUV2DColor(center + perp * halfWidth, headColor);
-        _trailVerts[1] = new DrawVertexUV2DColor(center - perp * halfWidth, headColor);
+        _trailVerts[0] = new DrawVertexUV2DColor(center + perp * halfWidth, drawColor);
+        _trailVerts[1] = new DrawVertexUV2DColor(center - perp * halfWidth, drawColor);
         _trailVerts[2] = new DrawVertexUV2DColor(center - dir * length, tailColor);
         handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, Texture.White, _trailVerts);
 
