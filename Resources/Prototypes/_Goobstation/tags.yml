@@ -664,7 +664,10 @@
 
 - type: Tag
   id: WeaponRifleLecter
-
+  
+- type: Tag
+  id: WeaponRifleDoublier
+  
 - type: Tag
   id: Flash
 

@@ -365,6 +365,17 @@
     - ClothingBeltHolsterFilledBlueshield # Pistol, 1+2 lethal speedloaders and 1 disabler speedloader
 
 - type: selectableSet
+  id: BSOBreakActionSet
+  name: selectable-set-blueshield-breakaction-name
+  description: selectable-set-blueshield-breakaction-description
+  sprite:
+    sprite: _Goobstation/Objects/Weapons/Guns/Rifles/doublier.rsi
+    state: icon
+  content:
+    - WeaponRifleDoublier
+    - MagazineBoxMagnum
+
+- type: selectableSet
   id: BSOCQCSet
   name: selectable-set-blueshield-dragon-name
   description: selectable-set-blueshield-dragon-description

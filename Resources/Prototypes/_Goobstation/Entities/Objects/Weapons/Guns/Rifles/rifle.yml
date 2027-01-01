@@ -203,3 +203,29 @@
     steps: 1
     zeroVisible: true
   - type: Appearance
+
+- type: entity
+  name: Doublier
+  parent: [ BaseWeaponShotgun, BaseCentcommContraband ] #Needs baseweaponshotgun for the loading mechanic, still a rifle at heart though.
+  id: WeaponRifleDoublier
+  description: A pocked sized break action that fires nearly as fast as the triggers pulled. Paired with other weapons, however it performs fine on its own. Chambered in .45 Magnum.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Weapons/Guns/Rifles/doublier.rsi
+  - type: Clothing
+    sprite: _Goobstation/Objects/Weapons/Guns/Rifles/doublier.rsi
+  - type: Item
+    size: Small
+    shape:
+    - 0,0,2,0
+    sprite: _Goobstation/Objects/Weapons/Guns/Rifles/doublier.rsi
+  - type: Gun
+    fireRate: 3.5
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/revolver.ogg
+  - type: BallisticAmmoProvider
+    capacity: 2
+    whitelist:
+      tags:
+        - CartridgeMagnum
+    proto: CartridgeMagnum
