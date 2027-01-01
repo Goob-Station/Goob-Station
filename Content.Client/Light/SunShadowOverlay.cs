@@ -61,6 +61,7 @@ public sealed class SunShadowOverlay : Overlay
 
         if (res.Target?.Size != targetSize)
         {
+            res.Target?.Dispose(); // Goob
             res.Target = _clyde
                 .CreateRenderTarget(targetSize,
                     new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb),
@@ -68,6 +69,7 @@ public sealed class SunShadowOverlay : Overlay
 
             if (res.BlurTarget?.Size != targetSize)
             {
+                res.BlurTarget?.Dispose(); // Goob
                 res.BlurTarget = _clyde
                     .CreateRenderTarget(targetSize, new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb), name: "sun-shadow-blur");
             }

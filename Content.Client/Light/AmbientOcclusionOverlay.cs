@@ -20,7 +20,7 @@ namespace Content.Client.Light;
 public sealed partial class AmbientOcclusionOverlay : Overlay
 {
     private static readonly ProtoId<ShaderPrototype> UnshadedShader = "unshaded";
-    private static readonly ProtoId<ShaderPrototype> StencilMaskShader = "StencilMask";
+    private static readonly ProtoId<ShaderPrototype> StencilMaskShader = "TileMaskStencil"; // Goob
     private static readonly ProtoId<ShaderPrototype> StencilEqualDrawShader = "StencilEqualDraw";
     private const float BlurMultiplier = 7f;
 

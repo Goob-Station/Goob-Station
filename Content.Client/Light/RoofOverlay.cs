@@ -60,10 +60,11 @@ public sealed partial class RoofOverlay : Overlay
 
         _grids.Clear();
         _mapSystem.FindGridsIntersecting(args.MapId, bounds, ref _grids, approx: true, includeMap: true);
-        var lightScale = viewport.LightRenderTarget.Size / (Vector2) viewport.Size;
+        var lightScale = BeforeLightTargetOverlay.GetScale(viewport); // Goob
         var scale = viewport.RenderScale / (Vector2.One / lightScale);
 
-        worldHandle.RenderInRenderTarget(target,
+        if (AnyGridHas<ImplicitRoofComponent>()) // Goob
+            worldHandle.RenderInRenderTarget(target,
             () =>
             {
                 var invMatrix = target.GetWorldToLocalMatrix(eye, scale);
@@ -89,16 +90,19 @@ public sealed partial class RoofOverlay : Overlay
                             continue;
 
                         var local = _lookup.GetLocalBounds(tileRef, grid.Comp.TileSize);
-                        worldHandle.DrawRect(local, color);
+                        _rects.Add(new WorldRect(local, color)); // Goob
                     }
+
+                    FlushRects(worldHandle); // Goob
 
                     // Don't need it for the next stage.
                     _grids.RemoveAt(i);
                     i--;
                 }
-            }, null);
+            }, lightoverlay.BeginDraw(lightRes, args.MapUid)); // Goob
 
-        worldHandle.RenderInRenderTarget(target,
+        if (AnyGridHas<RoofComponent>()) // Goob
+            worldHandle.RenderInRenderTarget(target,
             () =>
             {
                 var invMatrix = target.GetWorldToLocalMatrix(eye, scale);
@@ -130,10 +134,12 @@ public sealed partial class RoofOverlay : Overlay
                         }
 
                         var local = _lookup.GetLocalBounds(tileRef, grid.Comp.TileSize);
-                        worldHandle.DrawRect(local, color.Value);
+                        _rects.Add(new WorldRect(local, color.Value)); // Goob
                     }
+
+                    FlushRects(worldHandle); // Goob
                 }
-            }, null);
+            }, lightoverlay.BeginDraw(lightRes, args.MapUid)); // Goob
 
         worldHandle.SetTransform(Matrix3x2.Identity);
     }

@@ -20,6 +20,6 @@ void fragment()
     highp float peak = max(glow.r, max(glow.g, glow.b));
     glow *= smoothstep(threshold, threshold + 0.25, peak);
 
-    glow *= step(0.5, texture2D(STENCIL_TEXTURE, uv).a);
+    glow *= step(0.5, texture2D(STENCIL_TEXTURE, uv).b);
     COLOR = vec4(glow, 1.0);
 }

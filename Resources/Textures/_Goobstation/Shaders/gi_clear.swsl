@@ -6,7 +6,7 @@ uniform highp vec2 targetSize;
 
 void fragment()
 {
-    if (texture2D(STENCIL_TEXTURE, FRAGCOORD.xy / targetSize).a < 0.5)
+    if (texture2D(STENCIL_TEXTURE, FRAGCOORD.xy / targetSize).r < 0.5)
         discard;
 
     COLOR = vec4(0.0);

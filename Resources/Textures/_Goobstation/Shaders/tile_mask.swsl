@@ -1,0 +1,7 @@
+light_mode unshaded;
+blend_mode add;
+
+void fragment()
+{
+    COLOR = zTextureSpec(TEXTURE, UV);
+}

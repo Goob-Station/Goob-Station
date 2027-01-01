@@ -1,6 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
-using Content.Shared.Maps;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Map;
@@ -25,7 +24,6 @@ public sealed partial class PostProcessOverlay
     private readonly ShaderInstance _emissionShader;
     private readonly ShaderInstance _albedoShader;
     private readonly ShaderInstance _maskShader;
-    private readonly Predicate<Tile> _isStationTile;
     private readonly HashSet<Entity<SpriteComponent>> _movingSprites = new();
     private readonly List<Box2Rotated> _movingSpriteBounds = new();
 
@@ -64,7 +62,7 @@ public sealed partial class PostProcessOverlay
         var handle = args.WorldHandle;
         var matrix = res.Emission!.GetWorldToLocalMatrix(viewport.Eye!, viewport.RenderScale * (size / (Vector2) viewport.Size));
         var bounds = args.WorldBounds.Enlarged(1f);
-        var station = _gridStencil.GetTileStencil(args, "station-tiles", _isStationTile).Texture;
+        var station = _gridStencil.GetNonSpaceStencil(args).Texture;
         var light = viewport.LightRenderTarget.Texture;
 
         _emissionShader.SetParameter("SCREEN_TEXTURE", ScreenTexture!);
@@ -160,11 +158,6 @@ public sealed partial class PostProcessOverlay
         }
 
         _movingSprites.Clear();
-    }
-
-    private bool IsStationTile(Tile tile)
-    {
-        return !tile.IsEmpty && _tileDefs[tile.TypeId] is not ContentTileDefinition { ShowsSpace: true };
     }
 
     private Vector3 GetSpaceLight(EntityUid map)
