@@ -35,6 +35,18 @@ using Content.Goobstation.Shared.Mind.Components;
 using Content.Server.Maps;
 using Content.Shared.Maps;
 using Content.Shared.Damage.Components;
+using Content.Shared.Humanoid;
+using Content.Shared.Mobs.Systems;
+using Content.Goobstation.Common.StationGrade;
+using Content.Goobstation.Shared.Economy;
+using Content.Server.Cargo.Systems;
+using Content.Server.Power.Components;
+using Content.Shared.Cargo;
+using Content.Shared.Cuffs;
+using Content.Shared.Cuffs.Components;
+using Content.Shared.Fluids.Components;
+using Content.Shared.Power.EntitySystems;
+using Content.Shared.Research.Components;
 
 namespace Content.Server.GameTicking
 {
@@ -43,6 +55,12 @@ namespace Content.Server.GameTicking
         [Dependency] private readonly DiscordWebhook _discord = default!;
         [Dependency] private readonly RoleSystem _role = default!;
         [Dependency] private readonly ITaskManager _taskManager = default!;
+
+        [Dependency] private StationGradeSystem _stationGrade = default!; // Goob
+        [Dependency] private MobStateSystem _mobState = default!;
+        [Dependency] private SharedCuffableSystem _cuffable = default!;
+        [Dependency] private SharedPowerReceiverSystem _power = default!;
+        [Dependency] private CargoSystem _cargo = default!;
 
         private static readonly Counter RoundNumberMetric = Metrics.CreateCounter(
             "ss14_round_number",
@@ -632,6 +650,100 @@ namespace Content.Server.GameTicking
             var listOfPlayerInfoFinal = listOfPlayerInfo.OrderBy(pi => pi.PlayerOOCName).ToArray();
             var sound = RoundEndSoundCollection == null ? null : _audio.ResolveSound(new SoundCollectionSpecifier(RoundEndSoundCollection));
 
+            // <Goob>
+
+            int total = 0;
+            int alive = 0;
+
+            int apcs = 0;
+            int poweredApcs = 0;
+
+            int researchPoints = 0;
+            int researchCausilities = 0;
+
+            int puddles = 0;
+
+            float totalMoney = 0;
+
+            int antags = 0;
+            int capturedAntags = 0;
+
+            var aliveQuery = EntityQueryEnumerator<MindComponent>();
+            var apcQuery = EntityQueryEnumerator<ApcComponent>();
+            var stationQuery = EntityQueryEnumerator<StationEconomyComponent>();
+            var puddleQuery = EntityQuery<PuddleComponent>();
+            var researchServerQuery = EntityQueryEnumerator<ResearchServerComponent>();
+
+            puddles = puddleQuery.Count();
+
+            while (researchServerQuery.MoveNext(out var server))
+            {
+                researchPoints += server.Points;
+            }
+
+            while (stationQuery.MoveNext(out var uid, out var station))
+            {
+                totalMoney = _cargo.GetBalanceFromAccount(uid, station.TreasuryAccount);
+                break;
+            }
+
+            while (apcQuery.MoveNext(out var uid, out _))
+            {
+                apcs++;
+
+                if (_power.IsPowered(uid))
+                    poweredApcs++;
+            }
+
+            while (aliveQuery.MoveNext(out var uid, out var mind))
+            {
+                // Get rid of unimportant people
+                var userId = mind.UserId ?? mind.OriginalOwnerUserId;
+
+                var connected = false;
+                var observer = _role.MindHasRole<ObserverRoleComponent>(uid);
+
+                if (userId != null && _playerManager.ValidSessionId(userId.Value))
+                {
+                    connected = true;
+                }
+
+                if (!connected || observer)
+                    continue;
+
+                // Then actually add the stuff
+
+                total++;
+
+                if (!_mobState.IsDead(uid))
+                    alive++;
+
+                if (_roles.MindIsAntagonist(uid))
+                {
+                    antags++;
+
+                    if (TryComp<CuffableComponent>(uid, out var cuffable) && _cuffable.IsCuffed((uid, cuffable)))
+                    {
+                        capturedAntags++;
+                    }
+                }
+            }
+
+            var stationGradeData = new StationGradeData()
+            {
+                TotalPlayers = total,
+                AlivePlayers = alive,
+                Antags = antags,
+                AntagsInCustody = capturedAntags,
+                Puddles = puddles,
+                PoweredApcs = poweredApcs,
+                TotalApcs = apcs,
+                TotalMoneyMade = totalMoney,
+                ResearchPoints = researchPoints,
+            };
+
+            // </Goob>
+
             var roundEndMessageEvent = new RoundEndMessageEvent(
                 gamemodeTitle,
                 roundEndText,
@@ -639,7 +751,8 @@ namespace Content.Server.GameTicking
                 RoundId,
                 listOfPlayerInfoFinal.Length,
                 listOfPlayerInfoFinal,
-                sound
+                sound,
+                stationGradeData // Goob
             );
             RaiseNetworkEvent(roundEndMessageEvent);
             RaiseLocalEvent(roundEndMessageEvent);
