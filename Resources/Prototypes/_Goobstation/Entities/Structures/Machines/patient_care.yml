@@ -90,7 +90,7 @@
     graph: IVStand
     node: stand
   - type: StaticPrice
-    price: 40
+    price: 50
 
 - type: entity
   parent: [ BasePatientStand, PowerCellSlotHighItem, ConstructibleMachine ]

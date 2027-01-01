@@ -76,6 +76,9 @@ public sealed partial class EnvironmentAmbienceSystem : EntitySystem
     {
         base.Update(frameTime);
 
+        if (_player.LocalEntity == null)
+            StopLoops();
+
         if (!_timing.IsFirstTimePredicted || _timing.RealTime < _nextCheck)
             return;
 
@@ -135,6 +138,16 @@ public sealed partial class EnvironmentAmbienceSystem : EntitySystem
         var stream = _audio.PlayGlobal(loop.Sound, Filter.Local(), false, loop.Sound.Params.WithLoop(true));
         if (stream != null)
             _playing.Add(new PlayingLoop(stream.Value.Entity, loop));
+    }
+
+    private void StopLoops()
+    {
+        foreach (var loop in _playing)
+        {
+            QueueDel(loop.Entity);
+        }
+
+        _playing.Clear();
     }
 
     private void PlayOneShot(AmbientOneShotPrototype oneShot, EntityUid player)
