@@ -89,6 +89,9 @@
           whitelist:
             components:
             - VitalsMonitor
+    - type: ContainerContainer
+      containers:
+        vitals_monitor: !type:ContainerSlot
     - type: ItemMapper
       sprite: _Goobstation/Objects/Specific/Medical/vitals_monitor.rsi
       containerWhitelist: [ vitals_monitor ]

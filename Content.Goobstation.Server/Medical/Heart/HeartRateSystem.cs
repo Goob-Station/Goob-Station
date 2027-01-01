@@ -8,6 +8,7 @@ using Content.Shared._Shitmed.Medical.Surgery.Traumas;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
 using Content.Shared.Alert;
 using Content.Shared.Bed.Sleep;
+using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Systems;
 using Content.Shared.Damage.Components;
@@ -154,7 +155,9 @@ public sealed partial class HeartRateSystem : EntitySystem
 
     private float GetTargetRate(EntityUid uid, HeartComponent organ, MobStateComponent mobState)
     {
-        var bloodLoss = Math.Clamp((BloodLossStart - _bloodstream.GetBloodLevel(uid)) / BloodLossRange, 0f, 1f);
+        var bloodLoss = HasComp<BloodstreamComponent>(uid)
+            ? Math.Clamp((BloodLossStart - _bloodstream.GetBloodLevel(uid)) / BloodLossRange, 0f, 1f)
+            : 0f;
         var target = organ.RestingRate + bloodLoss * BloodLossRate;
 
         if (_mobState.IsCritical(uid, mobState))

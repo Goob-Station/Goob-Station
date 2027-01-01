@@ -83,6 +83,9 @@
         whitelist:
           components:
           - IVBag
+  - type: ContainerContainer
+    containers:
+      bag: !type:ContainerSlot
   - type: Construction
     graph: IVStand
     node: stand
