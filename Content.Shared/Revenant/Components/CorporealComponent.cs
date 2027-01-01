@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: MIT
 
+using Robust.Shared.GameStates;
+
 namespace Content.Shared.Revenant.Components;
 
 /// <summary>
 /// Makes the target solid, visible, and applies a slowdown.
 /// Meant to be used in conjunction with statusEffectSystem
 /// </summary>
-[RegisterComponent, AutoGenerateComponentState] // Goob
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState] // Goob
 public sealed partial class CorporealComponent : Component
 {
     /// <summary>
