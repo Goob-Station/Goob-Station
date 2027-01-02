@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Made by PuroSlavKing (github) for SS14, Vulp version made by YERO, feroxi by RedTerror",
+  "copyright": "Made by PuroSlavKing (github) for SS14, Vulp version made by YERO, feroxi by RedTerror. Anom edit by Doop.",
   "size": {
     "x": 32,
     "y": 32
@@ -27,6 +27,14 @@
     },
     {
       "name": "on-equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "on-equipped-HELMET-anomalocarid",
+      "directions": 4
+    },
+    {
+      "name": "off-equipped-HELMET-anomalocarid",
       "directions": 4
     },
     {

@@ -1,0 +1,5 @@
+- type: entity
+  save: false
+  parent: BaseMobAnomalocarid
+  id: MobAnomalocarid
+  name: Urist McBlblbl

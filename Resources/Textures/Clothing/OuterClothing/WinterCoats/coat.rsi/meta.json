@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/77cff42b6c514e73881a885036be4b4dd2949f62. equipped-OUTERCLOTHING-vox state taken from /vg/station at commit https://github.com/vgstation-coders/vgstation13/commit/31d6576ba8102135d058ef49c3cb6ecbe8db8a79, equipped-OUTERCLOTHING-resomi made by Pofitlo",
+    "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/77cff42b6c514e73881a885036be4b4dd2949f62. equipped-OUTERCLOTHING-vox state taken from /vg/station at commit https://github.com/vgstation-coders/vgstation13/commit/31d6576ba8102135d058ef49c3cb6ecbe8db8a79, equipped-OUTERCLOTHING-resomi made by Pofitlo. anom states by atdoop (github) for impstation.",
     "size": {
         "x": 32,
         "y": 32
@@ -20,6 +20,10 @@
         },
         {
             "name": "equipped-OUTERCLOTHING-resomi",
+            "directions": 4
+        },
+        {
+            "name": "equipped-OUTERCLOTHING-anomalocarid",
             "directions": 4
         },
         {
@@ -57,6 +61,18 @@
         },
         {
             "name": "winterbits-equipped-OUTERCLOTHING-vox",
+            "directions": 4
+        },
+        {
+            "name": "coatybits-equipped-OUTERCLOTHING-anomalocarid",
+            "directions": 4
+        },
+        {
+            "name": "winterbits-equipped-OUTERCLOTHING-anomalocarid",
+            "directions": 4
+        },
+        {
+            "name": "winterbits-tan-equipped-OUTERCLOTHING-anomalocarid",
             "directions": 4
         },
         {
