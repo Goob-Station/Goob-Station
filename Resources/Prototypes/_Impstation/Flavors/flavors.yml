@@ -1,0 +1,4 @@
+- type: flavor
+  id: hardtack
+  flavorType: Complex
+  description: flavor-complex-hardtack
