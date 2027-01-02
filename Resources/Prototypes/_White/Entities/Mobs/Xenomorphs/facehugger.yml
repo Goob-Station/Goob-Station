@@ -148,3 +148,20 @@
     canEmag: false
     canExamine: false
   - type: FaceHuggerLeap
+
+- type: entity
+  parent: MobXenomorphFaceHugger
+  id: MobXenomorphFaceHuggerSentient
+  components:
+  - type: GhostRole
+    allowMovement: true
+    allowSpeech: true
+    makeSentient: true
+    name: ghost-role-information-xenomorph-facehugger-name
+    description: ghost-role-information-xenomorph-facehugger-description
+    rules: ghost-role-information-rules-default-xeno
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+    raffle:
+      settings: insta
+  - type: GhostTakeoverAvailable
