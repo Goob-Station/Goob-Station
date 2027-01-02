@@ -44,6 +44,9 @@
     FacialHair:
       points: 1
       required: false
+    UndergarmentTop:
+      points: 1
+      required: false
     Head:
       points: 3
       required: false
@@ -57,6 +60,9 @@
       defaultMarkings: [ FeroxiSnout ]
     Chest:
       points: 3
+      required: false
+    Overlay:
+      points: 2
       required: false
     Arms:
       points: 4

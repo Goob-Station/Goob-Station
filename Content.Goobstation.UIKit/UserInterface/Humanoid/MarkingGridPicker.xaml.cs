@@ -341,6 +341,8 @@ public sealed partial class MarkingGridPicker : BoxContainer
         QueueDoll();
 
         var region = HumanoidTileArt.IsHeadCategory(_selectedCategory) ? HumanoidTileArt.HeadRegion : HumanoidTileArt.FullBody;
+        var direction = _prototypeManager.Index<SpeciesPrototype>(_currentSpecies)
+            .MarkingPreviewDirections.GetValueOrDefault(_selectedCategory, Direction.South);
 
         var anyAnimated = false;
         foreach (var proto in GetMarkings(_selectedCategory).Values.OrderBy(p => Loc.GetString($"marking-{p.ID}")))
@@ -352,12 +354,12 @@ public sealed partial class MarkingGridPicker : BoxContainer
             var layers = new List<MarkingTileLayer>();
             for (var i = 0; i < art.Sprites.Count; i++)
             {
-                var animation = art == animated ? _sprite.RsiStateLike(art.Sprites[i]) : null;
-                layers.Add(new MarkingTileLayer(_sprite.Frame0(art.Sprites[i]), MarkingTileTint.Marking, i, HumanoidTileArt.SlotFor(art, i), animation));
+                var state = _sprite.RsiStateLike(art.Sprites[i]);
+                layers.Add(new MarkingTileLayer(state.TextureFor(direction), MarkingTileTint.Marking, i, HumanoidTileArt.SlotFor(art, i), art == animated ? state : null));
             }
 
             var colors = new MarkingTileColors();
-            var tile = new MarkingTile(proto.ID, Loc.GetString($"marking-{proto.ID}"), colors, layers, region, _doll.Entity, MarkingTile.WideTileWidth, _selectedCategory)
+            var tile = new MarkingTile(proto.ID, Loc.GetString($"marking-{proto.ID}"), colors, layers, region, _doll.Entity, MarkingTile.WideTileWidth, _selectedCategory, direction)
             {
                 Animated = animated != null,
             };

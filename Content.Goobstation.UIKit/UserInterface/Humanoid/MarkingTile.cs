@@ -55,7 +55,7 @@ public sealed class MarkingTile : ContainerButton
 
     public event Action<MarkingTile>? RightClicked;
 
-    public MarkingTile(string? markingId, string displayName, MarkingTileColors colors, List<MarkingTileLayer> layers, UIBox2 region, EntityUid? doll, float width = TileWidth, MarkingCategories? hiddenCategory = null)
+    public MarkingTile(string? markingId, string displayName, MarkingTileColors colors, List<MarkingTileLayer> layers, UIBox2 region, EntityUid? doll, float width = TileWidth, MarkingCategories? hiddenCategory = null, Direction direction = Direction.South)
     {
         MarkingId = markingId;
         DisplayName = displayName;
@@ -64,7 +64,7 @@ public sealed class MarkingTile : ContainerButton
         StyleClasses.Add(HullStyleClasses.Slot);
         ToolTip = displayName;
 
-        _art = new LayeredTextureControl(colors, layers, region, doll, hiddenCategory)
+        _art = new LayeredTextureControl(colors, layers, region, doll, hiddenCategory, direction)
         {
             SetSize = new Vector2(ArtSize, ArtSize),
             HorizontalAlignment = HAlignment.Center,

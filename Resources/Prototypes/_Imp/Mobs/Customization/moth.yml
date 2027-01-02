@@ -762,8 +762,8 @@
     beetle_neck: TailBehindBackpack
     beetle_primary_behind: TailBehind
     beetle_primary_front: TailBehindBackpack
-    beetle_secondary_behind: TailBehind
     beetle_secondary_front: TailBehindBackpack
+    beetle_tertiary_behind: TailBehind
   colorLinks:
     beetle_primary_behind: beetle_primary_front
   sprites:

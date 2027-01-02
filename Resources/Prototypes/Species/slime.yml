@@ -18,13 +18,16 @@
     TailOversuit: MobHumanoidAnyMarking # floof
     Face: MobHumanoidAnyMarking
     Head: MobSlimeHead
+    HeadTop: MobHumanoidAnyMarking
     HeadSide: MobHumanoidAnyMarking
+    Snout: MobHumanoidAnyMarking
     Hair: MobSlimeMarkingFollowSkin
     FacialHair: MobSlimeMarkingFollowSkin
     UndergarmentTop: MobHumanoidAnyMarking
     UndergarmentBottom: MobHumanoidAnyMarking
     Chest: MobSlimeChest
     Groin: MobSlimeGroin
+    Tail: MobHumanoidAnyMarking
     Eyes: MobHumanoidEyes
     LArm: MobSlimeLArm
     RArm: MobSlimeRArm
@@ -38,11 +41,29 @@
 - type: markingPoints
   id: MobSlimeMarkingLimits
   points:
+    Face:
+      points: 1
+      required: false
+    Head:
+      points: 4
+      required: false
+    Overlay:
+      points: 2
+      required: false
+    HeadTop:
+      points: 1
+      required: false
     Hair:
       points: 1
       required: false
     HeadSide:
       points: 3
+      required: false
+    Snout:
+      points: 1
+      required: false
+    Tail:
+      points: 1
       required: false
     FacialHair:
       points: 1

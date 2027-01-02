@@ -37,8 +37,8 @@
 
 - type: marking
   id: RMCLizardChestDragonwings
-  bodyPart: Tail
-  markingCategory: Tail
+  bodyPart: Wings
+  markingCategory: Wings
   speciesRestriction: [Reptilian]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/FractalSector/_RMC14/Mobs/Customization/reptilian.rsi

@@ -21,6 +21,7 @@
     TailOversuit: MobHumanoidAnyMarking # floof
     TailBehindBackpack: MobHumanoidAnyMarking # imp
     Head: MobReptilianHead
+    Wings: MobHumanoidAnyMarking
     Face: MobHumanoidAnyMarking # Goob?
     Snout: MobHumanoidAnyMarking
     UndergarmentTop: MobHumanoidAnyMarking
@@ -44,6 +45,15 @@
   id: MobReptilianMarkingLimits
   onlyWhitelisted: true
   points:
+    Face:
+      points: 1
+      required: false
+    Head:
+      points: 4
+      required: false
+    Overlay:
+      points: 2
+      required: false
     Hair:
       points: 0
       required: false

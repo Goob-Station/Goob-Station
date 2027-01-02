@@ -55,6 +55,15 @@
 - type: markingPoints
   id: MobHumanMarkingLimits
   points:
+    Face:
+      points: 1
+      required: false
+    Head:
+      points: 4
+      required: false
+    Overlay:
+      points: 2
+      required: false
     Hair:
       points: 1
       required: false
