@@ -1,0 +1,145 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BoxSurvivalSlotsDiscount
+  id: BoxSurvivalSlotsEngineeringDiscount
+  suffix: Extended Discount
+  components:
+  - type: ContainerFill
+    containers:
+      watercube:
+      - DanWaterBottleCube
+      hardtack:
+      - FoodSnackHardtack
+      flare:
+      - Flare
+      tank:
+      - ExtendedEmergencyOxygenTankFilled
+      mask:
+      - ClothingMaskBreath
+      discountpen:
+      - EmergencyMedipenDiscountDan
+      spacepen:
+      - SpaceMedipen
+  - type: Sprite
+    state: box_discount
+
+- type: entity
+  parent: BoxSurvivalSlotsDiscount
+  id: BoxSurvivalSlotsSecurityDiscount
+  suffix: Security Discount
+  components:
+  - type: ContainerFill
+    containers:
+      watercube:
+      - DanWaterBottleCube
+      hardtack:
+      - FoodSnackHardtack
+      flare:
+      - Flare
+      tank:
+      - ExtendedEmergencyOxygenTankFilled
+      mask:
+      - ClothingMaskGasSecurity
+      discountpen:
+      - EmergencyMedipenDiscountDan
+      spacepen:
+      - SpaceMedipen
+  - type: Sprite
+    state: box_discount
+
+- type: entity
+  parent: BoxSurvivalSlotsDiscount
+  id: BoxSurvivalSlotsMedicalDiscount
+  suffix: Medical Discount
+  components:
+  - type: ContainerFill
+    containers:
+      watercube:
+      - DanWaterBottleCube
+      hardtack:
+      - FoodSnackHardtack
+      flare:
+      - Flare
+      tank:
+      - EmergencyOxygenTankFilled
+      mask:
+      - ClothingMaskBreathMedical
+      discountpen:
+      - EmergencyMedipenDiscountDan
+      spacepen:
+      - SpaceMedipen
+  - type: Sprite
+    state: box_discount
+
+- type: entity
+  parent: BoxSurvivalSlotsDiscount
+  id: BoxHugSlotsDiscount
+  suffix: Emergency Discount
+  components:
+  - type: ContainerFill
+    containers:
+      watercube:
+      - DanWaterBottleCube
+      hardtack:
+      - FoodSnackHardtack
+      flare:
+      - Flare
+      tank:
+      - EmergencyOxygenTankFilled
+      mask:
+      - ClothingMaskBreathMedical
+      discountpen:
+      - EmergencyMedipenDiscountDan
+      spacepen:
+      - SpaceMedipen
+  - type: Sprite
+    state: box_discount
+
+- type: entity
+  parent: BoxSurvivalSlotsDiscount
+  id: BoxSurvivalSlotsSyndicateDiscount
+  suffix: Syndicate Discount
+  components:
+  - type: ContainerFill
+    containers:
+      watercube:
+      - DanWaterBottleCube
+      hardtack:
+      - FoodSnackHardtack
+      flare:
+      - Flare
+      tank:
+      - ExtendedEmergencyOxygenTankFilled
+      mask:
+      - ClothingMaskGasSyndicate
+      discountpen:
+      - EmergencyMedipenDiscountDan
+      spacepen:
+      - SpaceMedipen
+  - type: Sprite
+    state: box_discount
+
+- type: entity
+  parent: BoxSurvivalSlotsDiscount
+  id: BoxMimeSlotsDiscount
+  suffix: Mime, Emergency Discount
+  components:
+  - type: ContainerFill
+    containers:
+      watercube:
+      - DanWaterBottleCube
+      hardtack:
+      - FoodSnackHardtack
+      flare:
+      - Flare
+      tank:
+      - EmergencyOxygenTankFilled
+      mask:
+      - ClothingMaskBreathMedical
+      discountpen:
+      - EmergencyMedipenDiscountDan
+      spacepen:
+      - SpaceMedipen
+  - type: Sprite
+    state: box_discount

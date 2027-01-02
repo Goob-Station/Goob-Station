@@ -1,0 +1,95 @@
+# Species
+- type: loadoutEffectGroup
+  id: Discount
+  effects:
+  - !type:SpeciesLoadoutEffect
+    species:
+    - Anomalocarid
+
+# Basic
+- type: loadout
+  id: EmergencyDiscount
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Discount
+  storage:
+    back:
+    - BoxSurvivalSlotsDiscount
+
+# Clown
+- type: loadout
+  id: EmergencyDiscountClown
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Discount
+  storage:
+    back:
+    - BoxHugSlotsDiscount
+
+# Mime
+- type: loadout
+  id: EmergencyDiscountMime
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Discount
+  storage:
+    back:
+    - BoxMimeSlotsDiscount
+
+# Engineering / Extended
+- type: loadout
+  id: EmergencyDiscountExtended
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Discount
+  storage:
+    back:
+    - BoxSurvivalSlotsEngineeringDiscount
+
+# Medical
+- type: loadout
+  id: EmergencyDiscountMedical
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Discount
+  storage:
+    back:
+    - BoxSurvivalSlotsMedicalDiscount
+
+# Security
+- type: loadout
+  id: EmergencyDiscountSecurity
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Discount
+  storage:
+    back:
+    - BoxSurvivalSlotsSecurityDiscount
+
+# Syndicate
+- type: loadout
+  id: EmergencyDiscountSyndicate
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Discount
+  storage:
+    back:
+    - BoxSurvivalSlotsDiscount
+
+# Full EVA Tank, Any Species
+- type: loadout
+  id: LoadoutSpeciesEVADiscount
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Discount
+  equipment:
+    suitstorage: OxygenTankFilled
+
+# Species-appropriate Double Emergency Tank in Pocket 1
+- type: loadout
+  id: LoadoutSpeciesPocketDoubleOxygenDiscount
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Discount
+  equipment:
+    pocket1: DoubleEmergencyOxygenTankFilled

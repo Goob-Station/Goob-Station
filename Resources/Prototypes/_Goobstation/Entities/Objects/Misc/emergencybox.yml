@@ -104,6 +104,10 @@
           - FoodSnack
           - BreadEmergency
           - FoodTinMRE
+      hardtack:
+        whitelist:
+          tags:
+          - FoodSnackHardtack
       flare:
         whitelist:
           tags:
@@ -112,6 +116,10 @@
         whitelist:
           tags:
           - EmergencyMedipen
+      discountpen:
+        whitelist:
+          tags:
+          - EmergencyMedipenDiscountDan
       spacepen:
         whitelist:
           tags:
@@ -120,6 +128,10 @@
         whitelist:
           tags:
           - DrinkBottle
+      watercube:
+        whitelist:
+          tags:
+          - RehydratableItem
       mask:
         whitelist:
           tags:
@@ -746,3 +758,83 @@
       - CableApcStack10
   - type: Sprite
     state: box_silicon
+
+- type: entity
+  parent: BoxSurvivalSlots
+  id: BoxSurvivalSlotsDiscount
+  name: Discount Dan™'s survival box
+  description: All that you need incase of a disaster!.. probably.
+  components:
+  - type: ContainerContainer
+    containers:
+      watercube: !type:ContainerSlot
+      hardtack: !type:ContainerSlot
+      flare: !type:ContainerSlot
+      tank: !type:ContainerSlot
+      mask: !type:ContainerSlot
+      discountpen: !type:ContainerSlot
+      spacepen: !type:ContainerSlot
+  - type: ItemSlots
+    slots:
+      watercube:
+        ejectOnInteract: false
+        whitelist:
+          tags:
+          - RehydratableItem
+      hardtack:
+        ejectOnInteract: false
+        whitelist:
+          tags:
+          - FoodSnackHardtack
+      flare:
+        ejectOnInteract: false
+        whitelist:
+          tags:
+          - Flare
+      tank:
+        ejectOnInteract: false
+        whitelist:
+          tags:
+          - EmergencyOxygenTank
+          - ExtendedEmergencyOxygenTank
+          - ClownEmergencyOxygenTank
+          - EmergencyNitrogenTank
+          - ExtendedEmergencyNitrogenTank
+          - EmergencyPlasmaTank
+          - ExtendedEmergencyPlasmaTank
+          - EmergencyWaterVaporTank
+      mask:
+        ejectOnInteract: false
+        whitelist:
+          tags:
+          - BreathMask
+          - SecurityBreathMask
+          - SyndicateBreathMask
+      discountpen:
+        ejectOnInteract: false
+        whitelist:
+          tags:
+          - EmergencyMedipenDiscountDan
+      spacepen:
+        ejectOnInteract: false
+        whitelist:
+          tags:
+          - SpaceMedipen
+  - type: ContainerFill
+    containers:
+      watercube:
+      - DanWaterBottleCube
+      hardtack:
+      - FoodSnackHardtack
+      flare:
+      - Flare
+      tank:
+      - EmergencyOxygenTankFilled
+      mask:
+      - ClothingMaskBreath
+      discountpen:
+      - EmergencyMedipenDiscountDan
+      spacepen:
+      - SpaceMedipen
+  - type: Sprite
+    state: box_discount

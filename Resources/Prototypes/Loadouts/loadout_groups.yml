@@ -123,6 +123,7 @@
   - LoadoutSpeciesPlasma # Goobstation
   - EmergencyWaterVapor # Delta-V
   - EmergencySilicon
+  - EmergencyDiscount # Impstation
 
 # nitrogen or oxygen tank, depending on what your species needs
 - type: loadoutGroup
@@ -133,6 +134,7 @@
   - LoadoutSpeciesEVANitrogen
   - LoadoutSpeciesEVAOxygen
   - LoadoutSpeciesEVAWaterVapor
+  - LoadoutSpeciesEVADiscount # Imp
 
 # vox get a nitrogen tank, other species get nothing
 - type: loadoutGroup
@@ -150,6 +152,7 @@
   - LoadoutSpeciesPocketDoubleNitrogen
   - LoadoutSpeciesPocketDoubleOxygen
   - LoadoutSpeciesPocketDoubleWaterVapor
+  - LoadoutSpeciesPocketDoubleOxygenDiscount # Imp
 
 # Command
 - type: loadoutGroup
@@ -675,6 +678,7 @@
   - LoadoutSpeciesPlasma # Goobstation
   - EmergencyWaterVaporClown # Delta-V
   - EmergencySilicon
+  - EmergencyDiscountClown # Imp
 
 - type: loadoutGroup
   id: ClownJobTrinkets
@@ -745,6 +749,7 @@
   - LoadoutSpeciesPlasma # Goobstation
   - EmergencyWaterVaporMime # Delta-V
   - EmergencySilicon
+  - EmergencyDiscountMime # Imp
 
 - type: loadoutGroup
   id: MimeJobTrinkets
@@ -1514,6 +1519,7 @@
   - LoadoutSpeciesPlasma # Goobstation
   - EmergencyWaterVaporSecurity # Delta-V
   - EmergencySilicon
+  - EmergencyDiscountSecurity # Imp
 
 # Medical
 - type: loadoutGroup
@@ -1765,6 +1771,7 @@
   - LoadoutSpeciesPlasma # Goobstation
   - EmergencyWaterVaporMedical # Delta-V
   - EmergencySilicon
+  - EmergencyDiscountMedical # Imp
 
 # Wildcards
 - type: loadoutGroup
@@ -1810,6 +1817,7 @@
   - LoadoutSpeciesPlasma # Goobstation
   - EmergencyWaterVaporSyndicate # Delta-V
   - EmergencySilicon
+  - EmergencyDiscountSyndicate # Imp
 
 - type: loadoutGroup
   id: SurvivalMilitaryDouble

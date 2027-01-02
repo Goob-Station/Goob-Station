@@ -42,6 +42,9 @@
       "name": "box_extend"
     },
     {
+      "name": "box_discount"
+    },
+    {
       "name": "flare"
     },
     {
@@ -57,13 +60,22 @@
       "name": "emergencypen"
     },
     {
+      "name": "discountpen"
+    },
+    {
       "name": "spacepen"
     },
     {
       "name": "nutriblock"
     },
     {
+      "name": "hardtack"
+    },
+    {
       "name": "water"
+    },
+    {
+      "name": "watercube"
     },
     {
       "name": "oxy"
