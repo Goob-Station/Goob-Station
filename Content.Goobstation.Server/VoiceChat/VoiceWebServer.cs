@@ -20,7 +20,7 @@ public abstract record VoiceWebEvent(NetUserId User);
 
 public sealed record VoiceWebConnectionChanged(NetUserId User) : VoiceWebEvent(User);
 
-public sealed record VoiceWebFrame(NetUserId User, ushort Sequence, byte Flags, byte[] Payload, byte[] Raw) : VoiceWebEvent(User);
+public sealed record VoiceWebFrame(NetUserId User, ushort Sequence, byte Flags, byte[] Payload, byte[] Raw, long Received) : VoiceWebEvent(User);
 
 public sealed record VoiceWebEffectSelected(NetUserId User, VoiceEffect Effect) : VoiceWebEvent(User);
 
@@ -40,6 +40,7 @@ public sealed class VoiceWebServer : IDisposable
     private const double FrameBurst = 30;
     private const double FramesPerSecond = 55;
 
+    private static readonly TimeSpan MaxFrameAge = TimeSpan.FromMilliseconds(250);
     private static readonly TimeSpan HandshakeTimeout = TimeSpan.FromSeconds(10);
     private static readonly TimeSpan AuthFailureWindow = TimeSpan.FromMinutes(5);
     private const int MaxAuthFailures = 10;
@@ -90,13 +91,17 @@ public sealed class VoiceWebServer : IDisposable
 
     public bool TryDequeue(out VoiceWebEvent ev)
     {
-        if (!_events.TryDequeue(out ev!))
-            return false;
+        while (_events.TryDequeue(out ev!))
+        {
+            if (ev is not VoiceWebFrame frame)
+                return true;
 
-        if (ev is VoiceWebFrame)
             Interlocked.Decrement(ref _queuedFrames);
+            if (Stopwatch.GetElapsedTime(frame.Received) <= MaxFrameAge)
+                return true;
+        }
 
-        return true;
+        return false;
     }
 
     public void Disconnect(NetUserId user)
@@ -367,7 +372,7 @@ public sealed class VoiceWebServer : IDisposable
         var data = connection.ApplyEffect(payload, effect);
 
         var sequence = (ushort) (message[0] | (message[1] << 8));
-        _events.Enqueue(new VoiceWebFrame(connection.User, sequence, message[2], data, raw));
+        _events.Enqueue(new VoiceWebFrame(connection.User, sequence, message[2], data, raw, Stopwatch.GetTimestamp()));
     }
 
     private void HandleText(Connection connection, byte[] buffer, int count)
