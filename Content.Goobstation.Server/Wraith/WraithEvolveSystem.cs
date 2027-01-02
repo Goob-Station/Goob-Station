@@ -98,7 +98,8 @@ public sealed partial class WraithEvolveSystem : EntitySystem
         _mind.TransferTo(mindUid, newForm, mind: mind);
         _mind.UnVisit(mindUid, mind);
 
-        _wraithEvolveRule.SpawnERTChaplain();
+        // Uncomment for massive nerf to evolved Wraith
+        //_wraithEvolveRule.SpawnERTChaplain();
 
         CopyComps(uid, newForm);
 
