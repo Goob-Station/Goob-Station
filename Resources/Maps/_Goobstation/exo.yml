@@ -1,10 +1,10 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 297.0.1
+  engineVersion: 297.0.4
   forkId: ""
   forkVersion: ""
-  time: 12/14/2026 16:07:09
+  time: 12/25/2026 20:44:54
   entityCount: 20503
 maps:
 - 1
@@ -6147,6 +6147,7 @@ entities:
       chunkHistory: {}
     - type: FTLDrive
     - type: ExplosionAirtightGrid
+    - type: GridSplitNode
 - proto: ActionStethoscope
   entities:
   - uid: 6661
@@ -9383,7 +9384,7 @@ entities:
     - type: Transform
       parent: 2
       pos: 27.5,-102.5
-- proto: AirlockExternalGlassShuttleMining
+- proto: AirlockExternalGlassShuttleMiningFilled
   entities:
   - uid: 6173
     components:
@@ -10199,7 +10200,7 @@ entities:
       pos: 11.5,-30.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -265569.53
+      secondsUntilStateChange: -265661.25
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -10568,7 +10569,7 @@ entities:
       pos: 34.5,-36.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -41067.227
+      secondsUntilStateChange: -41158.938
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -98558,7 +98559,7 @@ entities:
     components:
     - type: Transform
       parent: 2
-      pos: 31.506905,-93.55939
+      pos: 31.232275,-93.37928
   - uid: 18995
     components:
     - type: Transform
