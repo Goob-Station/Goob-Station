@@ -1,5 +1,6 @@
 using Content.Shared.Damage;
 using Content.Shared.Tag;
+using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -30,11 +31,8 @@ public sealed partial class RevenantShockwaveComponent : Component
     [DataField]
     public TimeSpan KnockdownDuration = TimeSpan.FromSeconds(10f);
 
-    [ViewVariables]
-    public ProtoId<TagPrototype> WindowTag = "Window";
-
-    [ViewVariables]
-    public ProtoId<TagPrototype> WallTag = "Wall";
+    [DataField(required: true)]
+    public EntityWhitelist StructureWhitelist = default!;
 
     /// <summary>
     /// Damage dealt to windows and walls

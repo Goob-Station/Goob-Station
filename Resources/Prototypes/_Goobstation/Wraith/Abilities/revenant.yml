@@ -18,6 +18,10 @@
     structureDamage:
       types:
         Structural: 80
+    structureWhitelist:
+      tags:
+      - Window
+      - Wall
   - type: RevenantPush
     damageWhenThrown:
       groups:

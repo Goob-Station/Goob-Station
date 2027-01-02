@@ -1,5 +1,5 @@
 - type: entity
-  parent: CrayonInfinite
+  parent: BaseItem
   id: CrayonBlood
   categories: [ HideSpawnMenu ]
   name: bloody crayon
@@ -9,10 +9,22 @@
     sprite: Objects/Fun/crayons.rsi
     state: red
   - type: Item
+    sprite: Objects/Fun/crayons.rsi
+    size: Tiny
     heldPrefix: bloody
   - type: Crayon
-    deleteEmpty: false
     color: '#a70000'
-    selectableColor: false
-  - type: AutoRecharge
-    rechargeDuration: 10
+    selectedState: like
+  - type: UserInterface
+    interfaces:
+      enum.CrayonUiKey.Key:
+        type: CrayonBoundUserInterface
+  - type: Tag
+    tags:
+    - Write
+    - Crayon
+    - CrayonRed
+    - Recyclable
+    - Trash
+  - type: SpaceGarbage
+  - type: Unremoveable # no dropping your magic crayon

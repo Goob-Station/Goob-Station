@@ -25,7 +25,7 @@ public sealed partial class AbsorbCorpseComponent : Component
     /// How much to add to the generation rate of WP of the entity
     /// </summary>
     [DataField]
-    public FixedPoint2 WpPassiveAdd = 0.4;
+    public FixedPoint2 WpPassiveAdd = 0.5;
 
     /// <summary>
     /// If the target has this much of X chem in their body, it hurts the wraith.
@@ -38,6 +38,12 @@ public sealed partial class AbsorbCorpseComponent : Component
     /// </summary>
     [DataField]
     public FixedPoint2 ChemToRemove = 999;
+
+    /// <summary>
+    /// How long the doafter of absorbing the corpse is
+    /// </summary>
+    [DataField]
+    public TimeSpan AbsorbDoAfter = TimeSpan.FromSeconds(8);
 
     /// <summary>
     ///  Damage to deal to the wraith.

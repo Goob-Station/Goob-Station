@@ -13,3 +13,14 @@ wraith-absorb-fresh = This body is too fresh. It needs to be poisoned or rotten 
 wraith-absorb-already = This corpse has already been absorbed!
 
 wraith-evolve-not-enough = You need at least {$corpseCount} corpses to evolve!
+
+wraith-evolve-announcement-plaguebringer =
+    Seven bowls were filled, and I have come to pour them out.
+    Where I drift, flesh sours and hope turns to mold.
+    Weep and despair, for I am the Plaguebringer, and soon all that you hold dear shall bloom with decay.
+
+wraith-evolve-announcement-harbinger =
+    A new dawn shall rise over the endless void.
+    Kneel or flee, it matters not, for my legions rise, the stars go out, and the end walks beside me.
+    For I am the Harbinger, and only death do I bring.
+

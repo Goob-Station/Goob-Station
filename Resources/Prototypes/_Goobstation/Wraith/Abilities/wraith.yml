@@ -31,31 +31,35 @@
         Blunt: 25
   - type: PossessObject
   - type: SpookMark
-  #- type: WraithCommand
-  #  blacklist:
-  #    components:
-  #    - MobState
-  #    - Body
-  #    - Food
-  #    - EntityStorage
-  #    - Solution
-  #    - ReagentDispenser
-  #    tags:
-  #    - ChemDispensable
-  #  searchRange: 7
-  #  stunDuration: 5
+  - type: WraithCommand
+    blacklist:
+      components:
+      - MobState
+      - Body
+      - Edible
+      - EntityStorage
+      - Solution
+      - ReagentDispenser
+      tags:
+      - ChemDispensable
+    searchRange: 7
+    stunDuration: 1
   - type: Evolve
+    corpsesRequired: 6
     availableEvolutions:
     - prototype: MobWraithHarbinger
     - prototype: MobWraithPlague
   # - prototype: MobWraithTrickster
+    announcements:
+      MobWraithHarbinger: wraith-evolve-announcement-harbinger
+      MobWraithPlague: wraith-evolve-announcement-plaguebringer
   - type: ActionGrant
     actions:
     - ActionAbsorbCorpse
     - ActionPossessObject
     - ActionDecay
-   # - ActionCommand
-   # - ActionAnimateObject
+    - ActionCommand
+    - ActionAnimateObject
     - ActionWraithWhisper
     - ActionBloodWriting
     - ActionSpook
@@ -89,14 +93,14 @@
   components:
   - type: SummonPlagueRat
   - type: SummonRotHulk
-    searchRadius: 9
   - type: Defile
     reagents:
-      BuzzochloricBees: 10
-      Bleach: 10
-      Ash: 10
-      Vomit: 10
-      Toxin: 10
+      BuzzochloricBees: 20
+      Bleach: 20
+      Toxin: 20
+      Lipolicide: 20
+      Mold: 20
+      Hemorrhinol: 20
   - type: ActionGrant
     actions:
     - ActionCurseBlindness

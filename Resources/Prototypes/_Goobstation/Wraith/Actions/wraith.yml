@@ -65,7 +65,7 @@
   - type: Action
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wraith/wraithsoulsucc1.ogg
-    useDelay: 45
+    useDelay: 30
     itemIconStyle: BigAction
     icon:
       sprite: _Goobstation/Wraith/actions.rsi
@@ -86,7 +86,12 @@
   - type: ActionWraithPoints
     wpConsume: 20
   - type: ActionUseDelayOnUse
-    useDelayAccumulator: 45
+    useDelayAccumulator: 35
+  - type: ActionUserWhitelist
+    whitelist:
+      components:
+      - Corporeal
+    popup: wraith-must-be-corporeal
 
 - type: entity
   id: ActionSpook
@@ -97,7 +102,7 @@
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wraith/wraithspook1.ogg
     itemIconStyle: BigAction
-    useDelay: 30
+    useDelay: 20
     icon:
       sprite: _Goobstation/Wraith/actions.rsi
       state: spook
@@ -107,6 +112,11 @@
     event: !type:SpookEvent
   - type: ActionWraithPoints
     wpConsume: 20
+  - type: ActionUserWhitelist
+    whitelist:
+      components:
+      - Corporeal
+    popup: wraith-must-be-corporeal
 
 - type: entity
   id: ActionDecay
@@ -116,7 +126,7 @@
   - type: Action
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wraith/wraithstaminadrain.ogg
-    useDelay: 60
+    useDelay: 40
     itemIconStyle: BigAction
     icon:
       sprite: _Goobstation/Wraith/actions.rsi
@@ -139,7 +149,7 @@
   description: Command a few objects to hurl themselves at the target location.
   components:
   - type: Action
-    useDelay: 40
+    useDelay: 30
     itemIconStyle: BigAction
     icon:
       sprite: _Goobstation/Wraith/actions.rsi
@@ -154,6 +164,11 @@
     event: !type:WraithCommandEvent
   - type: ActionWraithPoints
     wpConsume: 50
+  - type: ActionUserWhitelist
+    whitelist:
+      components:
+      - Corporeal
+    popup: wraith-must-be-corporeal
 
 - type: entity
   id: ActionAnimateObject
@@ -164,12 +179,17 @@
   - type: Action
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wraith/wraithlivingobject.ogg
-    useDelay: 60
+    useDelay: 45
     icon:
       sprite: _Goobstation/Wraith/actions.rsi
       state: anim_object
   - type: ActionWraithPoints
     wpConsume: 200
+  - type: ActionUserWhitelist
+    whitelist:
+      components:
+      - Corporeal
+    popup: wraith-must-be-corporeal
 
 - type: entity
   id: ActionPossessObject
@@ -177,7 +197,7 @@
   description: Possess and control an everyday object. Freakout level high.
   components:
   - type: ActionWraithPoints
-    wpConsume: 300
+    wpConsume: 600
   - type: Action
     itemIconStyle: BigAction
     useDelay: 150
@@ -236,7 +256,7 @@
         thresholds:
         - trigger:
             !type:DamageTrigger
-            damage: 300 #Easily killable with holy damage so it has to be somewhat high for it to be worth the wraith risking it
+            damage: 50
           behaviors:
           - !type:DoActsBehavior
             acts: ["Destruction"]
@@ -259,7 +279,7 @@
 - type: entity
   id: ActionEvolve
   name: Evolve
-  description: Choose a form to evolve into once you have absorbed at least 3 souls.
+  description: Choose a form to evolve into.
   components:
   - type: Action
     useDelay: 0
@@ -309,7 +329,7 @@
   - type: Action
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wraith/wraithportal.ogg
-    useDelay: 180
+    useDelay: 150
     icon:
       sprite: _Goobstation/Wraith/actions.rsi
       state: open_portal
@@ -319,9 +339,12 @@
     whitelist:
       components:
       - Corporeal
+    blacklist:
+      components:
+      - WeakToHoly
     popup: wraith-must-be-corporeal
   - type: ActionWraithPoints
-    wpConsume: 150
+    wpConsume: 160
 
 - type: entity
   id: ActionSummonVoidCreature
@@ -329,7 +352,7 @@
   description: Attempt to breach the veil between worlds to allow a lesser void creature to enter this realm.
   components:
   - type: Action
-    useDelay: 150
+    useDelay: 120
     icon:
       sprite: _Goobstation/Wraith/actions.rsi
       state: summon_creature
@@ -503,7 +526,7 @@
   description: Attempt to breach the veil between worlds to allow a plague rat to enter this realm.
   components:
   - type: Action
-    useDelay: 150
+    useDelay: 240
     icon:
       sprite: _Goobstation/Wraith/actions.rsi
       state: summon_rats

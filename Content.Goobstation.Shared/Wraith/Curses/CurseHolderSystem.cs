@@ -34,7 +34,7 @@ public abstract partial class SharedCurseHolderSystem : EntitySystem
         while (eqe.MoveNext(out var uid, out var curseHolder))
         {
             if (curseHolder.ActiveCurses.Count == 0)
-                return;
+                continue;
 
             foreach (var curse in curseHolder.ActiveCurses)
             {

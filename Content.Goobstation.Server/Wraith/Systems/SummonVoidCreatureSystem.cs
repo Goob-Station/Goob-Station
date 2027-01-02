@@ -3,6 +3,7 @@ using Content.Goobstation.Shared.Wraith.Components.Mobs;
 using Content.Goobstation.Shared.Wraith.Events;
 using Content.Server.Actions;
 using Content.Server.Mind;
+using Content.Shared.Prototypes;
 using Content.Shared._White.RadialSelector;
 using Robust.Server.GameObjects;
 using Robust.Shared.Prototypes;
@@ -52,18 +53,18 @@ public sealed partial class SummonVoidCreatureSystem : EntitySystem
     private void OnSummonVoidCreatureSelected(Entity<ChooseVoidCreatureComponent> ent, ref RadialSelectorSelectedMessage args)
     {
         if (args.SelectedItem is not { } proto
-            || !IsAvailableSummon(ent.Comp.AvailableSummons, proto)
-            || !_proto.TryIndex(proto, out _)
+            || !_proto.TryIndex(proto, out var summon)
+            || !summon.HasComponent<WraithMinionComponent>()
             || !_mind.TryGetMind(ent.Owner, out var mindUid, out var mind))
             return;
 
         var coordinates = _transform.GetMoverCoordinates(ent.Owner);
-        var newForm = Spawn(proto, coordinates);
+        var newForm = SpawnAtPosition(proto, coordinates);
 
         _mind.TransferTo(mindUid, newForm, mind: mind);
         _mind.UnVisit(mindUid, mind);
 
-        EntityManager.CopyComponents(ent.Owner, newForm);
+        CopyComps(ent.Owner, newForm);
         RemComp<ChooseVoidCreatureComponent>(newForm);
 
         _ui.CloseUi(ent.Owner, RadialSelectorUiKey.Key, args.Actor);

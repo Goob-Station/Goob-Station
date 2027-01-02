@@ -109,6 +109,11 @@ namespace Content.Server.Bible
                 return;
             }
 
+            // <Goob>
+            var bibleUsedEv = new BibleUsedEvent(args.User);
+            RaiseLocalEvent(args.Target.Value, ref bibleUsedEv);
+            // </Goob>
+
             if (!HasComp<BibleUserComponent>(args.User))
             {
                 _popupSystem.PopupEntity(Loc.GetString("bible-sizzle", ("bible", uid)), args.User, args.User); // Goob - Fix (missing loc argument)

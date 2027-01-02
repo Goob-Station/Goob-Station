@@ -62,7 +62,7 @@
       - Spectral
     damage:
       types:
-        Structural: 4
+        Structural: 1 # 10 steps
   - type: StatusEffectOnCollideGhost
     whitelist:
       tags:

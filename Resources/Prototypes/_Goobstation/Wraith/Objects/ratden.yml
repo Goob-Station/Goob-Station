@@ -19,7 +19,7 @@
     prototypes:
     - MobMadRat
     intervalSeconds: 30
-    maximumEntitiesSpawned: 2
+    maximumEntitiesSpawned: 5
   - type: Transform
     anchored: True
   - type: InteractionOutline
@@ -57,7 +57,7 @@
     thresholds:
       - trigger:
           !type:DamageTrigger
-          damage: 25
+          damage: 10
         behaviors:
           - !type:DoActsBehavior
             acts: [ "Destruction" ]

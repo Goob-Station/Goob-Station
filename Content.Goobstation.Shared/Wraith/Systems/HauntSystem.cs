@@ -1,15 +1,17 @@
 using Content.Goobstation.Shared.Wraith.Components;
 using Content.Goobstation.Shared.Wraith.Events;
 using Content.Goobstation.Shared.Wraith.WraithPoints;
-using Content.Shared.Interaction;
-using Robust.Shared.Timing;
 using Content.Shared.Actions;
 using Content.Shared.Flash.Components;
 using Content.Shared.Humanoid;
+using Content.Shared.Interaction;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Revenant.Components;
 using Content.Shared.StatusEffect;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
+using Content.Shared.FixedPoint;
 
 namespace Content.Goobstation.Shared.Wraith.Systems;
 //Partially ported from Impstation
@@ -29,6 +31,9 @@ public sealed partial class HauntSystem : EntitySystem
 
     private readonly HashSet<Entity<HumanoidAppearanceComponent>> _humanoid = new();
     private readonly HashSet<Entity<StatusEffectsComponent>> _statusEffects = new();
+
+    private static readonly ProtoId<StatusEffectPrototype> CorporealEffect = "Corporeal";
+
     public override void Initialize()
     {
         base.Initialize();
@@ -50,19 +55,14 @@ public sealed partial class HauntSystem : EntitySystem
         while (query.MoveNext(out var uid, out var haunt))
         {
             if (_timing.CurTime >= haunt.NextHauntWpRegenUpdate && haunt.WpBoostActive)
-            {
-                // reset
-                _wraithPointsSystem.SetWpRate(haunt.OriginalWpRegen, uid);
-                haunt.WpBoostActive = false;
-                Dirty(uid, haunt);
-            }
+                RemoveHauntWpBoost((uid, haunt));
 
             if (!haunt.Active)
                 continue;
 
             if (_timing.CurTime >= haunt.NextHauntUpdate)
             {
-                RemComp<CorporealComponent>(uid);
+                _statusEffectsOld.TryRemoveStatusEffect(uid, CorporealEffect);
                 haunt.Active = false;
                 _actions.StartUseDelay(haunt.ActionEnt);
 
@@ -85,6 +85,7 @@ public sealed partial class HauntSystem : EntitySystem
 
                     EnsureComp<HauntedComponent>(entity);
                     _wraithPointsSystem.AdjustWpGenerationRate(haunt.HauntWpRegenPerWitness, uid);
+                    haunt.HauntWpRegenApplied += haunt.HauntWpRegenPerWitness;
                 }
 
                 haunt.WitnessNextUpdate = _timing.CurTime + haunt.WitnessUpdate;
@@ -93,12 +94,25 @@ public sealed partial class HauntSystem : EntitySystem
         }
     }
 
+    /// <summary>
+    /// Removes the temporary WP regeneration added by Haunt
+    /// </summary>
+    private void RemoveHauntWpBoost(Entity<HauntComponent> ent)
+    {
+        if (ent.Comp.HauntWpRegenApplied != FixedPoint2.Zero)
+            _wraithPointsSystem.AdjustWpGenerationRate(-ent.Comp.HauntWpRegenApplied, ent.Owner);
+
+        ent.Comp.HauntWpRegenApplied = FixedPoint2.Zero;
+        ent.Comp.WpBoostActive = false;
+        Dirty(ent);
+    }
+
     private void OnHaunt(Entity<HauntComponent> ent, ref HauntEvent args)
     {
         if (ent.Comp.Active)
         {
-            _statusEffectsOld.TryRemoveStatusEffect(ent.Owner, ent.Comp.CorporealEffect);
-            _wraithPointsSystem.SetWpRate(ent.Comp.OriginalWpRegen, ent.Owner);
+            _statusEffectsOld.TryRemoveStatusEffect(ent.Owner, CorporealEffect);
+            RemoveHauntWpBoost(ent);
             ent.Comp.Active = false;
             ent.Comp.WpBoostActive = false;
             args.Handled = true;
@@ -119,18 +133,18 @@ public sealed partial class HauntSystem : EntitySystem
                 true);
 
         // we don't have corporeal so add it
-        _statusEffectsOld.TryAddStatusEffect<CorporealComponent>(ent.Owner, ent.Comp.CorporealEffect, ent.Comp.HauntCorporealDuration, true);
+        _statusEffectsOld.TryAddStatusEffect<CorporealComponent>(ent.Owner, CorporealEffect, ent.Comp.HauntCorporealDuration, true);
 
-        // set original rate for resetting it after boost
-        ent.Comp.OriginalWpRegen = _wraithPointsSystem.GetCurrentWpRate(ent.Owner);
+        var now = _timing.CurTime;
 
-        // activate the haunt timer and start tracking people
+        // Start a fresh temporary boost for this activation.
+        ent.Comp.HauntWpRegenApplied = FixedPoint2.Zero;
         ent.Comp.Active = true;
-        ent.Comp.NextHauntUpdate = _timing.CurTime + ent.Comp.HauntDuration;
-        ent.Comp.WitnessNextUpdate = _timing.CurTime + ent.Comp.WitnessUpdate;
+        ent.Comp.NextHauntUpdate = now + ent.Comp.HauntDuration;
+        ent.Comp.WitnessNextUpdate = now + ent.Comp.WitnessUpdate;
 
         // boost wp regen per witness
-        ent.Comp.NextHauntWpRegenUpdate = _timing.CurTime + ent.Comp.HauntWpRegenDuration;
+        ent.Comp.NextHauntWpRegenUpdate = now + ent.Comp.HauntWpRegenDuration;
         ent.Comp.WpBoostActive = true;
         Dirty(ent);
     }
