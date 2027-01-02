@@ -28362,3 +28362,12 @@ Entries:
       message: Blood volume now depends on your character's size and weight
   id: 3116
   time: '2027-01-01T20:50:31.0000000+00:00'
+- author: Durk
+  changes:
+    - type: Tweak
+      message: >-
+        New visuals should be significantly less GPU intensive, try different
+        graphics levels and stuff if you were lagging before u might be able to
+        set them higher, should be better.... i hope
+  id: 3117
+  time: '2027-01-02T00:42:24.0000000+00:00'
