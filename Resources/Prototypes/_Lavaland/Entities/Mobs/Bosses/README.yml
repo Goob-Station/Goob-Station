@@ -1,0 +1,267 @@
+# So you want to make a new Megafauna huh? Well it ain't exactly your lucky day, but imma try to explain to the best of my ability how to get this stuff together.
+#
+# First thing's first you gotta make the entity mob itself. Use LavalandMobBase as the parent and then just populate the entity's components as you wish.
+#
+# The most important components that you need to add are, in no particular order
+#
+# 1 - MegafaunaAI: This controls what actions the Megafauna can use. You'll have to define the actions through the usage of selectors. Just look at how Hierophant does it.
+# 2 - Agressive: This is what makes all the systems stick together, without Agressive, things like BossMusic or MegafaunaAI won't mark you as the agressor and thus the fight won't start. Also lets you set a deaggro range.
+# 3 - BossMusic: I mean, kinda optional technically but you should add one. Make a prototype telling which song to use and then slap it into your Megafauna.
+# 4 - MobPhases: Optional. Controls the transition from the Megafauna from one phase to the next. This can allow you to gate certain actions behind certain boss phases.
+# 5 - MobPhaseSprite: Optional. Allows you to change the sprite of your Megafauna when changing phases.
+# 6 - MobPhaseMusic: Optional. Allows you to pause, resume or swap songs that play during the fight when changing phases.
+# 7 - MobSpeech: Optional. This is the most optional of all, but if you want your Megafauna to have dialogue such as reacting when a player dies or just saying whatever, you use this.
+# 8 - AngerPlayerScaling: Makes the Megafauna use actions more often and increases health of Megafauna based on number of players in the fight.
+# 9 - MegafaunaFieldGenerator: Optional.Creates a square shaped arena around the Megafauna. Or, well, creates a square of entities. You could put anything here, including donuts. But ideally use a wall that is indestructible.
+# 10 - MegafaunaAnchor: Keeps the Megafauna anchored and immobile until the fight starts.
+# 11 - MegafaunaGodmode: Keeps the Megafauna immortal from all damage sources unless it is coming from a player.
+# 12 - MegafaunaRejuvenate: Heals the Megafauna fully if all players nearby die and the fight ends. Also resets the phase back to 1 though expect some bugs with this.
+# 13 - Anger: Makes megafauna stronger when it takes more damage. You toss in the total health of the Megafauna here so it can accuratelly multiply the health of the Megafauna. Keep in mind this does not actually serve as replacement for health.
+# 14 - Fauna: This is kind of just fluff, marks the mob as fauna. A few systems here and there use the FaunaComponent to check for stuff to avoid applying to, so put this on your megafauna too.
+# 15 - SpawnLootOnDeath: Kinda self explanatory but it pretty much deletes the mob and spawns something in.
+# 16 - MegafaunaBlink: Optional. As far as I could tell, this system teleports the boss to a home marker when the fight ends. I'm honestly not sure this is ever needed outside of hierophant.
+#
+# You're gonna want to slap all of the non-optional components into your entity, and ideally some of the optional ones too for flare.
+#
+#
+# ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#
+# For MobPhases, each phase can have its own health pool.
+#
+#    - type: MobThresholds
+#      thresholds:
+#        0: Alive
+#        2000: Dead          # Phase 1 uses 2000 health
+#    - type: MobPhases
+#      phases:
+#        1:
+#          nextPhase: 2      # When phase 1 runs out of health, goes to phase 2
+#        2:
+#          nextPhase: 3
+#          thresholds:
+#            Dead: 3000      # Phase 2 gets a new pool of 3000 health
+#        3:
+#          thresholds:
+#            Dead: 4000      # If there is no next phase then the boss automatically dies here upon running out of health.
+#
+# Some words of warning: The new phase's dead must be HIGHER than the damage the boss has already taken. There's technically a safe guard for this but all it does is prevent the boss from instantly dying. Pay attention to how you use this.
+# Also don't put Destructible on the megafauna I don't think this needs to be said but you never know. Destructible will override this and just delete the boss.
+#
+# There's no logic for doing fakeout deaths by spawning loot mid phase transition so don't even bother.
+#
+# You can still also hook them up the old way, the method above is for when the boss tops up their health during phase transitions. This will be the simpler implementation.
+#
+#    - type: MobPhases
+#      phaseThresholds:
+#        0: 1
+#        1000: 2             # at 1000 damage, the boss enters phase 2
+#        2000: 3
+#
+# Pick either or, don't mix em.
+#
+# You can also do transitions, they are like, moments inbetween phases.
+#
+#        2:
+#          thresholds:
+#            Dead: 3000
+#          transition:
+#            duration: 6            # This is seconds. If put in 0 here it will be instant.
+#            invulnerable: true     # can't take damage during the transition
+#            freeze: true           # can't move and can't pick new actions. Though if it was already using an action that will still finish unless you code specifically for it to stop mid action if it switches phases.
+#            restoreHealthTo: 1     # Range between 0 and 1, surely you know fractions. The boss will heal this percentage of their health, for example 0.5 is 50%.
+#
+#  If duration is 0, the boss switches phase instantly, and thus heals instantly. That being said you NEED to put duration over 0 if you want to do a transitional music change and a transitional sprite.
+#
+# ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#
+# MobPhaseModifier goes in a list inside a phase. They change their values when switching phases.
+#
+#        2:
+#          modifiers:
+#          - !type:MovementSpeedPhaseModifier
+#            walkSpeed: 3
+#            sprintSpeed: 4.5
+#            acceleration: 20       # optional
+#          - !type:DamageablePhaseModifier
+#            damageModifierSet: Durkium
+#          - !type:SpeechSoundsPhaseModifier
+#            speechSounds: Mothroach
+#          - !type:FootstepsPhaseModifier
+#            sound:
+#              collection: FootstepThud
+#
+#  MovementSpeedPhaseModifier   Changes walk speed, sprint speed, acceleration.
+#  DamageablePhaseModifier      Changes the damage modifier and container. Ideally DON'T change the container, only the modifier. Changing the container can get wonky, but if you must, then it is here. It can be used for phase-specific weaknesses.
+#  SpeechSoundsPhaseModifier    Changes the sounds the boss makes when it talks for maximum LARP.
+#  FootstepsPhaseModifier       Changes footstep sounds. If the boss has no FootstepModifier this will do nothing.
+#  (If you add more modifiers in the future, then add their explanation here)
+#
+# If you don't set anything the boss will just use the values from the previous phase (duh).
+#
+# ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#
+# MobPhaseSprite lets you change the sprite of a mob per phase, it's not too complicated to use.
+#
+#    - type: MobPhaseSprite
+#      transitions:             # shown only WHILE changing into the phase.
+#        2:
+#        - layer: 0
+#          rsi: /Textures/_Goobstation/Mobs/Demons/glutton.rsi
+#          state: glutton_dead
+#      phases:                  # shown once the phase has started
+#        2:
+#        - layer: 0
+#          rsi: /Textures/_Goobstation/Mobs/Demons/glutton.rsi
+#          state: glutton
+#          offset: 0, 0.25      # You can move the sprite around if you need an offset.
+#          scale: 1.5, 1.5      # this looks wonky but if you want to be my guest
+#
+# If you put in a phase but don't give it a sprite, nothing will happen. As it should.
+# Different sprite sizes will NOT line up on their own, that's why I'm telling you to use the offset.
+# To circumvent this issue you can just put all the sprites in the same path, even if one sprite is much smaller, save them on the same canvas size. It will save you a few headaches.
+# Don't use DamageStateVisuals because it probably will override this.
+#
+# ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#
+# BossMusic at its base still works the same, but now there's MobPhaseMusic which lets ya configure per phase music, and even lets you mess around with the music like pausing.
+#
+#    - type: BossMusic
+#      soundId: Hierophant      # ID of the song that the fight starts with
+#    - type: MobPhaseMusic
+#      phases:
+#        2:
+#          pauseOnTransition: true   # Fade out during the transition.
+#          pauseFadeTime: 1          # Seconds to fade out the music.
+#          resumeDelay: 3            # How long it takes for music to start playing again.
+#          resumeFadeTime: 4         # Seconds to fade back in.
+#          resumePosition: 30        # This lets you resume the music at a specific time frame for when the song has a epic part you want to skip to for the new phase.
+#          music: TiderAnthem        # You can switch out the song instead. Optional of course.
+#          swapFadeTime: 1           # How long it takes for old song to fade when swapping.
+#
+#  Keep resumeDelay LARGER than pauseFadeTime, or the music comes back before it has finished fading out and you get some badly edited stuff.
+#  The pause only happens if the phase has a transition with duration above 0 like I said above.
+#
+#  And just to state the obvious, songs themselves are bossMusic prototypes:
+#
+#    - type: bossMusic
+#      id: FloorCluwne
+#      fade: true               # Fades in at start
+#      sound:
+#        path: /Audio/_Goobstation/Lavaland/FloorCluwne.ogg
+#      fadeInTime: 3
+#      fadeOutTime: 3
+#
+# Please do not just slap the song file path and expect it to work. K thanks.
+#
+# ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#
+# MobSpeech (do I just copy paste what I wrote above and put it in these parts?) let's your mob speak. It even works with the barks Durk introduced (Don't forget to add SpeechSynthesis to the mob proto).
+#
+# For speech to work, you need three separate things:
+#
+# Topic prototypes that are basically subjects the boss can talk about.
+# MobSpeechComponent (:godo:)
+# FTL file with the dialogue.
+#
+# The topics kinda work like so:
+#
+#    - type: mobSpeechTopic
+#      id: MobSpeechIdle              # Random dialogue on random timer.
+#
+#    - type: mobSpeechTopic
+#      id: MobSpeechPhaseChange       # Phase change specific dialogue.
+#
+#    - type: mobSpeechTopic
+#      id: MobSpeechWitnessCrit       # A player went crit near the boss.
+#
+#    - type: mobSpeechTopic
+#      id: MobSpeechWitnessDeath      # A player died (skill issue) near the boss.
+#
+# For the record, these four topics ALREADY EXIST. Don't define them again.
+# You only write a mobSpeechTopic prototype for a NEW topic of your own. Got it?
+#
+# Then ya hook them up like so:
+#
+#    - type: MobSpeech
+#      idleTopic: MobSpeechIdle
+#      phaseChangeTopic: MobSpeechPhaseChange
+#      minIdleDelay: 20               # Config the time inbetween the idle lines.
+#      maxIdleDelay: 60
+#      minSpeechGap: 2                # Minimum seconds between ANY two lines.
+#      witnessRange: 10               # Maximum distance it can be from an event to react.
+#      topics:
+#        MobSpeechIdle:
+#        - lines:
+#          - boss-idle-1           # These are picked at random.
+#          - boss-idle-2           
+#        MobSpeechPhaseChange:
+#        - phases:
+#          - 2                        # In this example, this dialogue will be said when entering phase 2.
+#          lines:
+#          - boss-phase-two
+#        MobSpeechWitnessCrit:
+#        - cooldown: 20               # So we don't spam it if a player keeps coming back from crit, you can set a cooldown.
+#          chance: 0.5                # Or you could just make it be rare.
+#          lines:
+#          - boss-crit
+#      sequences:                     # lines said in ORDER for like, telling a story.
+#      - range: 6                     # Starts when a player is this close.
+#        lineDelay: 6                 # Seconds between lines.
+#        startDelay: 1                # Seconds before the first line so the player can properly approach.
+#        phases:
+#        - 1                          # Optionally, only in the following phases.
+#        lines:
+#        - boss-intro-1
+#        - boss-intro-2
+#        - boss-intro-3
+#        resumeLines:                 # If the player leaves mid story and comes back you can have them say stuff like "That was rude. As I was saying...".
+#        - boss-intro-resume
+#
+# The boss also needs the Speech component for it to work.
+#
+# ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#
+# Attacks are chosen by megafauna selectors. Add a MegafaunaPhaseCondition to the selector's conditions to say in which phases the attack can be used.
+#
+#    - type: megafaunaSelector
+#      id: ActionFlamingSlashSelector
+#      selector: !type:PerformActionSelector
+#        actionId: ActionFlamingSlash
+#        conditions:
+#        - !type:MegafaunaPhaseCondition
+#          phases:
+#          - 3
+#          - 4
+#
+# You can also use a range like so, whichever you prefer.
+#
+#        - !type:MegafaunaPhaseCondition
+#          minPhase: 2
+#          maxPhase: 4
+#
+# Use invert: true if you want to flip the logic, for example "this action can be used in all phases except this one". Again, whichever you prefer.
+#
+# 
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
