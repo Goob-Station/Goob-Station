@@ -59,3 +59,6 @@ JobMercenaryCaptain = Mercenary Captain
 JobRoboticist = Roboticist
 JobRadioHost = Radio Host
 JobVirologist = Virologist
+
+job-name-surgeon = Surgeon
+JobSurgeon = Surgeon

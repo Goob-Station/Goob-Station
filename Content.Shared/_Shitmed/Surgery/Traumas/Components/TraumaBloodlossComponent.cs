@@ -10,4 +10,7 @@ public sealed partial class TraumaBloodlossComponent : Component
     /// </summary>
     [DataField]
     public float Amount = 0.6f;
+
+    [ViewVariables]
+    public TimeSpan SuppressedUntil;
 }

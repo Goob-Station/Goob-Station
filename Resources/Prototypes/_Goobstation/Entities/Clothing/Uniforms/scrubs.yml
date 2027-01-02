@@ -1,0 +1,20 @@
+- type: entity
+  parent: ClothingUniformBase
+  id: UniformScrubsSurgeon
+  name: surgeon's scrubs
+  description: It's made of a special fiber that provides minor protection against biohazards. Specially fitted to ensure surgical precision.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Uniforms/Scrubs/surgeon.rsi
+  - type: Clothing
+    sprite: _Goobstation/Clothing/Uniforms/Scrubs/surgeon.rsi
+
+- type: entity
+  parent: UniformScrubsSurgeon
+  id: UniformScrubsSurgeonNavy
+  name: navy surgeon's scrubs
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Uniforms/Scrubs/surgeon_navy.rsi
+  - type: Clothing
+    sprite: _Goobstation/Clothing/Uniforms/Scrubs/surgeon_navy.rsi

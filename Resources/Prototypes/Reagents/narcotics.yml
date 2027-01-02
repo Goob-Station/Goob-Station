@@ -49,6 +49,35 @@
             Asphyxiation: 2
     Narcotic:
       effects:
+      # Goobstation start
+      - !type:AdjustHeartRate
+        amount: 4
+        cap: 150
+      - !type:AdjustHeartRate
+        conditions:
+        - !type:ReagentCondition
+          reagent: Desoxyephedrine
+          min: 10
+        amount: 10
+      - !type:AdjustHeartRate
+        conditions:
+        - !type:ReagentCondition
+          reagent: Desoxyephedrine
+          min: 5
+        - !type:ReagentCondition
+          reagent: Ephedrine
+          min: 5
+        amount: 5
+      - !type:AdjustHeartRate
+        conditions:
+        - !type:ReagentCondition
+          reagent: Desoxyephedrine
+          min: 5
+        - !type:ReagentCondition
+          reagent: Stimulants
+          min: 5
+        amount: 5
+      # Goobstation end
       # Main effects
       - !type:MovementSpeedModifier
         walkSpeedModifier: 1.35
@@ -106,6 +135,35 @@
   metabolisms:
     Narcotic:
       effects:
+      # Goobstation start
+      - !type:AdjustHeartRate
+        amount: 4
+        cap: 130
+      - !type:AdjustHeartRate
+        conditions:
+        - !type:ReagentCondition
+          reagent: Ephedrine
+          min: 14
+        amount: 10
+      - !type:AdjustHeartRate
+        conditions:
+        - !type:ReagentCondition
+          reagent: Ephedrine
+          min: 5
+        - !type:ReagentCondition
+          reagent: Desoxyephedrine
+          min: 5
+        amount: 5
+      - !type:AdjustHeartRate
+        conditions:
+        - !type:ReagentCondition
+          reagent: Ephedrine
+          min: 5
+        - !type:ReagentCondition
+          reagent: Stimulants
+          min: 5
+        amount: 5
+      # Goobstation end
       # Main effects
       - !type:HealthChange
         conditions:
@@ -197,6 +255,35 @@
     Narcotic:
       metabolismRate: 0.25
       effects:
+      # Goobstation start
+      - !type:AdjustHeartRate
+        amount: 4
+        cap: 140
+      - !type:AdjustHeartRate
+        conditions:
+        - !type:ReagentCondition
+          reagent: Stimulants
+          min: 14
+        amount: 10
+      - !type:AdjustHeartRate
+        conditions:
+        - !type:ReagentCondition
+          reagent: Stimulants
+          min: 5
+        - !type:ReagentCondition
+          reagent: Desoxyephedrine
+          min: 5
+        amount: 5
+      - !type:AdjustHeartRate
+        conditions:
+        - !type:ReagentCondition
+          reagent: Stimulants
+          min: 5
+        - !type:ReagentCondition
+          reagent: Ephedrine
+          min: 5
+        amount: 5
+      # Goobstation end
       # Main effects
       - !type:HealthChange
         conditions:

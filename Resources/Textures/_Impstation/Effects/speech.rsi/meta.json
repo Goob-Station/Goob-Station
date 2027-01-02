@@ -1,0 +1,28 @@
+﻿{
+    "version": 1,
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "license": "CC-BY-SA-3.0",
+    "copyright": "anom sprites made by Doop and bobbble (Github)",
+    "states": [
+        {
+            "name": "anom0",
+            "delays": [
+                [
+                    0.2,
+                    0.3,
+                    0.3,
+                    0.5
+                ]
+            ]
+        },
+        {
+            "name": "anom1"
+        },
+        {
+            "name": "anom2"
+        }
+    ]
+}

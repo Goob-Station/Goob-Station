@@ -15,6 +15,8 @@ using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 using Content.Shared._Shitmed.Surgery;
+using Content.Server.Body.Components;
+using Content.Shared.Body.Events;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.Buckle.Components;
@@ -106,7 +108,7 @@ public sealed partial class SiteInfectionSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnSurgeryContamination(Entity<SurgeryTargetComponent> ent, ref SurgeryStepContaminationEvent args)
     {
-        if (ent.Comp.SepsisImmune || !CanInfect(args.Part))
+        if (IsImmune(ent) || !CanInfect(args.Part))
             return;
 
         var sanitizeEv = new SurgerySanitizationEvent();
@@ -169,6 +171,9 @@ public sealed partial class SiteInfectionSystem : EntitySystem
 
     private float MaskDroplets(EntityUid user)
     {
+        if (!HasComp<RespiratorComponent>(user))
+            return 0f;
+
         if (!_inventory.TryGetSlotEntity(user, "mask", out var mask))
             return NoMaskDroplets;
 
@@ -243,11 +248,23 @@ public sealed partial class SiteInfectionSystem : EntitySystem
         if (!TryComp<BodyPartComponent>(ent, out var part) || part.Body is not { } body)
             return;
 
+        if (IsImmune(body))
+        {
+            CureSepsis(body);
+            RemComp<SiteInfectionComponent>(ent);
+            return;
+        }
+
         if (TryComp<TemperatureComponent>(body, out var temperature) && temperature.CurrentTemperature < CryoTemperature)
             return;
 
         if (TryComp<MobStateComponent>(body, out var mobState) && _mobState.IsDead(body, mobState))
             return;
+
+        var metabolism = new GetMetabolicMultiplierEvent();
+        RaiseLocalEvent(body, ref metabolism);
+        if (metabolism.Multiplier > 0f)
+            dt /= metabolism.Multiplier;
 
         var comp = ent.Comp;
         if (comp.Sanitization > 0f)
@@ -371,7 +388,7 @@ public sealed partial class SiteInfectionSystem : EntitySystem
         var mobs = EntityQueryEnumerator<MobStateComponent, InventoryComponent>();
         while (mobs.MoveNext(out var uid, out var mobState, out _))
         {
-            if (_mobState.IsDead(uid, mobState) || HasComp<SurgeryTargetComponent>(uid) && Comp<SurgeryTargetComponent>(uid).SepsisImmune)
+            if (_mobState.IsDead(uid, mobState) || IsImmune(uid))
                 continue;
 
             var skin = _contamination.GetSkinGerms(uid);

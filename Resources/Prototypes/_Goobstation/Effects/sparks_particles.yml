@@ -1,0 +1,50 @@
+- type: particleEffect
+  id: SparkShower
+  sprite:
+    sprite: _Starfall/Particles/generic.rsi
+    state: curl
+  colorOverLifetime:
+  - time: 0.0
+    color: "#FFFFFFFF"
+  - time: 0.2
+    color: "#FFF4B0FF"
+  - time: 0.6
+    color: "#FFA63CFF"
+  - time: 1.0
+    color: "#FF5A1000"
+  shader: unshaded
+  lifetime: 0.7
+  lifetimeVariance: 0.25
+  speed: 1.6
+  speedVariance: 1.0
+  particleSize: 1
+  emissionRate: 0
+  maxCount: 14
+  burst: true
+  startHeight: 0.15
+  heightSpeed: 2
+  heightSpeedVariance: 1
+  heightGravity: 9
+  bounce: 0.45
+  killOnLand: false
+  groundDrag: 6
+  shape:
+    type: CircleFill
+    radius: 0.08
+
+- type: particleEffect
+  parent: ImpactDebrisSparks
+  id: SparkStreaks
+  maxCount: 6
+  spreadAngle: 360
+
+- type: particleEffect
+  parent: SparkShower
+  id: SparkTrail
+  burst: false
+  duration: 0.35
+  emissionRate: 36
+  maxCount: 12
+  speed: 0.8
+  speedVariance: 0.6
+  inheritVelocity: 0.5

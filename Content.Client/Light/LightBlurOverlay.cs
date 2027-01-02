@@ -33,14 +33,19 @@ public sealed class LightBlurOverlay : Overlay
 
         var beforeOverlay = _overlay.GetOverlay<BeforeLightTargetOverlay>();
         var beforeLightRes = beforeOverlay.GetCachedForViewport(args.Viewport);
+
+        if (!beforeLightRes.Drawn) // Goob
+            return;
+
         var res = _resources.GetForViewport(args.Viewport, static _ => new CachedResources());
 
         var size = beforeLightRes.EnlargedLightTarget.Size;
 
         if (res.BlurTarget?.Size != size)
         {
+            res.BlurTarget?.Dispose(); // Goob
             res.BlurTarget = _clyde
-                .CreateRenderTarget(size, new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb), name: "enlarged-light-blur");
+                .CreateRenderTarget(size, new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb), BeforeLightTargetOverlay.SmoothSampling, name: "enlarged-light-blur"); // Goob
         }
 
         var target = beforeLightRes.EnlargedLightTarget;

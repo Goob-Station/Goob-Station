@@ -420,14 +420,12 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
 
         if (bloodHeal == null)
         {
-            _blood.TryModifyBloodLevel((uid, blood),
+            _blood.TryRegulateBloodLevel((uid, blood),
                 blood.BloodReferenceSolution.Volume - blood.BloodSolution.Value.Comp.Solution.Volume);
         }
         else
         {
-            _blood.TryModifyBloodLevel((uid, blood),
-                FixedPoint2.Min(bloodHeal.Value,
-                    blood.BloodReferenceSolution.Volume - blood.BloodSolution.Value.Comp.Solution.Volume));
+            _blood.TryModifyBloodLevel((uid, blood), bloodHeal.Value);
         }
     }
 

@@ -15,7 +15,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Players.JobWhitelist;
 
-public sealed class JobWhitelistManager : IPostInjectInit
+public sealed partial class JobWhitelistManager : IPostInjectInit // Goob
 {
     [Dependency] private readonly IConfigurationManager _config = default!;
     [Dependency] private readonly IServerDbManager _db = default!;

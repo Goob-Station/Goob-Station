@@ -129,6 +129,7 @@ public sealed partial class ParticleAcceleratorSystem
             return;
 
         comp.Powered = true;
+        _ambient.SetAmbience(uid, true); // Goob
         UpdatePowerDraw(uid, comp);
         UpdateFiring(uid, comp);
         UpdatePartVisualStates(uid, comp);
@@ -143,6 +144,7 @@ public sealed partial class ParticleAcceleratorSystem
             return;
 
         comp.Powered = false;
+        _ambient.SetAmbience(uid, false); // Goob
         UpdatePowerDraw(uid, comp);
         UpdateFiring(uid, comp);
         UpdatePartVisualStates(uid, comp);

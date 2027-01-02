@@ -64,6 +64,8 @@ namespace Content.Shared.Chat
         /// </summary>
         Telepathic = ChatChannel.Telepathic,
 
+        Mentor = ChatChannel.Mentor, // Goob
+
         Console = ChatChannel.Unspecified
     }
 }

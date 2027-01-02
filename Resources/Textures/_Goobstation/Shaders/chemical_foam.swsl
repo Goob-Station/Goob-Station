@@ -1,0 +1,148 @@
+uniform sampler2D FIELD;
+uniform highp vec2 fieldOrigin;
+uniform highp vec2 fieldAxisX;
+uniform highp vec2 fieldAxisY;
+uniform highp vec2 fieldMin;
+uniform highp float fieldSize;
+uniform highp vec2 worldOrigin;
+uniform highp vec2 worldAxisX;
+uniform highp vec2 worldAxisY;
+
+highp float hash(highp vec2 p)
+{
+    highp vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+highp vec2 hash2(highp vec2 p)
+{
+    return vec2(hash(p), hash(p + vec2(19.19, 7.31)));
+}
+
+highp float vnoise(highp vec2 p)
+{
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    highp vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+               mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+
+highp float fbm(highp vec2 p)
+{
+    highp float sum = 0.0;
+    highp float amp = 0.5;
+    for (int i = 0; i < 3; i++)
+    {
+        sum += vnoise(p) * amp;
+        p = p * 2.03 + vec2(17.1, 9.4);
+        amp *= 0.5;
+    }
+    return sum;
+}
+
+highp vec2 toField(highp vec2 world)
+{
+    highp vec2 d = world - fieldOrigin;
+    return vec2(dot(d, fieldAxisX) / dot(fieldAxisX, fieldAxisX), dot(d, fieldAxisY) / dot(fieldAxisY, fieldAxisY));
+}
+
+highp vec4 sampleField(highp vec2 f)
+{
+    return texture2D(FIELD, f / fieldSize);
+}
+
+highp vec2 toLocal(highp vec2 f)
+{
+    return vec2(fieldMin.x + f.x, fieldMin.y - f.y);
+}
+
+const highp float PX = 0.03125;
+
+highp vec4 fieldAt(highp vec2 p)
+{
+    return sampleField(vec2(p.x - fieldMin.x, fieldMin.y - p.y));
+}
+
+highp vec2 pixelLocal()
+{
+    highp vec2 world = worldOrigin + worldAxisX * Pos.x + worldAxisY * Pos.y;
+    return (floor(toLocal(toField(world)) * 32.0) + 0.5) / 32.0;
+}
+
+highp vec3 foamTint(highp vec2 p, highp float whiten)
+{
+    highp vec4 here = fieldAt(p);
+    highp vec3 tint = zFromSrgb(vec4(here.rgb / max(here.a, 0.004), 1.0)).rgb;
+    return mix(tint, vec3(1.0), whiten);
+}
+
+highp float edgeAmount(highp vec2 p)
+{
+    highp vec2 warp = vec2(fbm(p * 1.4 + 3.0), fbm(p * 1.4 + 7.0)) - 0.5;
+    return fieldAt(p + warp * 0.3).a;
+}
+
+highp vec3 cream(highp vec2 p, highp float time)
+{
+    highp vec3 total = vec3(0.0);
+    for (int k = 0; k < 2; k++)
+    {
+        highp float size = k == 0 ? 0.8 : 0.45;
+        highp float weight = k == 0 ? 1.0 : 0.45;
+        highp float seed = float(k) * 41.0;
+        highp vec2 home = floor(p / size);
+        for (int y = -1; y <= 1; y++)
+        {
+            for (int x = -1; x <= 1; x++)
+            {
+                highp vec2 cell = home + vec2(float(x), float(y));
+                highp vec2 center = (cell + 0.5 + 0.28 * sin(time * 0.4 + 6.2831 * hash2(cell + seed))) * size;
+                highp vec2 d = (p - center) / size;
+                highp float bump = exp(-dot(d, d) * 5.5) * weight;
+                total += vec3(bump, d * bump * (-11.0 / size));
+            }
+        }
+    }
+    return total;
+}
+
+highp float covers(highp float amount, highp float lumps)
+{
+    return step(0.46, amount + (lumps - 0.75) * 0.22);
+}
+
+highp float mound(highp float amount)
+{
+    return smoothstep(0.2, 0.9, amount) * 0.55;
+}
+
+void fragment()
+{
+    highp vec2 p = pixelLocal();
+    COLOR = vec4(0.0);
+    if (fieldAt(p).a > 0.0)
+    {
+        highp float time = mod(TIME, 600.0);
+        highp float amount = edgeAmount(p);
+        highp vec3 lumps = cream(p, time);
+        if (covers(amount, lumps.x) > 0.5)
+        {
+            highp float reach = 1.5 * PX;
+            highp vec2 slope = vec2(mound(edgeAmount(p + vec2(reach, 0.0))), mound(edgeAmount(p + vec2(0.0, reach))));
+            slope = (slope - mound(amount)) / reach + lumps.yz * 0.5;
+            highp vec3 normal = normalize(vec3(-slope * 0.36, 1.0));
+            highp float light = clamp(dot(normal, normalize(vec3(-0.45, 0.75, 0.8))), 0.0, 1.0);
+            highp float tone = floor(light * 7.0 + 0.5) / 7.0;
+            highp vec3 foam = foamTint(p, 0.7);
+            highp vec3 color = mix(foam * 0.58, foam, smoothstep(0.2, 0.9, tone));
+            COLOR = vec4(mix(color, vec3(1.0), step(0.97, light) * 0.55), 0.97);
+        }
+        else
+        {
+            highp vec2 above = p + vec2(-PX, 3.0 * PX);
+            COLOR = vec4(0.0, 0.0, 0.0, covers(edgeAmount(above), cream(above, time).x) * 0.32);
+        }
+    }
+}

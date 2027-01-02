@@ -195,6 +195,8 @@
       - state: equipped-HAND-sealed-vox
       gloves-hydrakin:
       - state: equipped-HAND-sealed-hydrakin
+      gloves-anomalocarid:
+      - state: equipped-HAND-sealed-anomalocarid
   - type: Armor
     modifiers:
       coefficients:
@@ -247,6 +249,8 @@
       - state: equipped-HAND-sealed-vox
       gloves-hydrakin:
       - state: equipped-HAND-sealed-hydrakin
+      gloves-anomalocarid:
+      - state: equipped-HAND-sealed-anomalocarid
   - type: Armor
     modifiers:
       coefficients:
@@ -299,6 +303,8 @@
       - state: equipped-HAND-sealed-vox
       gloves-hydrakin:
       - state: equipped-HAND-sealed-hydrakin
+      gloves-anomalocarid:
+      - state: equipped-HAND-sealed-anomalocarid
   - type: Armor
     modifiers:
       coefficients:
@@ -382,6 +388,8 @@
         - state: equipped-HAND
         hands-resomi:
         - state: equipped-HAND-resomi
+        hands-anomalocarid:
+        - state: equipped-HAND-anomalocarid
   - type: DamageOnInteractProtection
     damageProtection:
       flatReductions:
@@ -407,6 +415,8 @@
       - state: equipped-HAND-sealed-vox
       gloves-hydrakin:
       - state: equipped-HAND-sealed-hydrakin
+      gloves-anomalocarid:
+      - state: equipped-HAND-sealed-anomalocarid
   - type: Armor
     modifiers:
       coefficients:
@@ -455,3 +465,5 @@
       - state: equipped-HAND-sealed
       gloves-vox:
       - state: equipped-HAND-sealed-vox
+      gloves-anomalocarid:
+      - state: equipped-HAND-sealed-anomalocarid

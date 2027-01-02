@@ -306,8 +306,34 @@
   complexity: 3
   solids:
     FoodMeatPattyCooked: 1
+    FoodChiliPepper: 2
+    FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerCold
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerCold
+  time: 3
+  complexity: 3
+  solids:
+    FoodMeatPattyCooked: 1
     FoodChillyPepper: 2
     FoodBreadBun: 1
+
+- type: mealRecipe
+  id: MealAssembleBurgerHotCold
+  method: Assemble
+  group: Burgers
+  result: FoodBurgerHotCold
+  time: 3
+  complexity: 3
+  solids:
+    FoodMeatPattyCooked: 1
+    FoodChillyPepper: 1
+    FoodChiliPepper: 1
+    FoodBreadBun: 1
+
 
 - type: mealRecipe
   id: MealAssembleBurgerRat

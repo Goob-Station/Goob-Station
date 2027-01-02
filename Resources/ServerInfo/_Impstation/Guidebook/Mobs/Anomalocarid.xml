@@ -1,0 +1,25 @@
+<Document>
+  # Anomalocarids
+
+  <Box>
+    <GuideEntityEmbed Entity="MobAnomalocarid" Caption=""/>
+  </Box>
+
+
+
+  ## Heat Vent
+  Anomalocarids are thermal vent dwellers, and to withstand the cold of the deep sea, their bodies developed a natural self heating ability through a mysterious chemical reaction. Outside of water this reaction can quickly spiral out of control, [color=#ffa500]requiring them to regularly vent their excess heat as water vapor.[/color]
+
+  ## Damage
+  Living near thermal vents has adapted Anomalocarids to the heat, giving them [color=#1e90ff]25% extra resistance to heat damage.[/color] Unfortunately, time spent out of the water has thinned their exoskeletons and made them more susceptible to cold temperatures, leaving them [color=#ffa500]25% more vulnerable to cold damage,[/color] and [color=#ffa500]15% more vulnerable to blunt and piercing damage. [/color].
+  Despite the softening of their exoskeletons, they still provide [color=#1e90ff]15% extra resistance against slashing damage.[/color]
+  Fortunately, their [color=#ffa500]strange origin[/color] has made them [color=#1e90ff]10% more resistant to poisons and radiation.[/color]
+
+  ## Herald of Cheap Alternatives
+  Anomalocarids, despite their [color=#ffa500]strange origin[/color] and being one of the newest species discovered by Nanotrasen, have known about Discount Dan before exposure to space-faring civilization. Large drawings in the sand displaying a human figure bestowing what could only be assumed to be a vending machine are found scattered across their homeworld and referenced in history. Anomalocarids may sometimes recount a false history of Discount Dan calling forth a rain of [color=#ffa500]golden tickets[/color] during a catacylsmic famine to stave off the extinction of their kind, however there isn't any evidence indicating these events to be true.
+  <Box>
+    <GuideEntityEmbed Entity="OrganAnomalocaridTongue" Caption=""/>
+  </Box>
+
+
+</Document>

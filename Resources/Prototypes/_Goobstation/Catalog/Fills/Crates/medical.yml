@@ -8,3 +8,16 @@
     contents:
       - id: MaterialBiomass
         amount: 1  #it was too op guys
+
+- type: entity
+  parent: CrateMedical
+  id: CrateMedicalBloodBags
+  name: blood bag crate
+  description: Contains six O- blood packs for reintroducing blood to patients.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: IVBagBlood
+          amount: 6

@@ -3,3 +3,6 @@ enable_during_round = false
 
 [hub]
 tags = "lang:en, rp:low, region:eu_w"
+
+[ban]
+server_tags = "lrp"

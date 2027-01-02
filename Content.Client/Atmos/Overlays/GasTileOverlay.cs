@@ -215,12 +215,17 @@ namespace Content.Client.Atmos.Overlays
                     // by chunk, even though its currently slower.
 
                     state.drawHandle.UseShader(null);
+                    var anyFire = false; // Goob
                     foreach (var chunk in comp.Chunks.Values)
                     {
+                        if (!chunk.IsVisible(localBounds)) // Goob
+                            continue;
+
                         var enumerator = new GasChunkEnumerator(chunk);
 
                         while (enumerator.MoveNext(out var gas))
                         {
+                            anyFire |= gas.FireState != 0; // Goob
                             if (gas.Opacity == null!)
                                 continue;
 
@@ -237,10 +242,16 @@ namespace Content.Client.Atmos.Overlays
                         }
                     }
 
+                    if (!anyFire) // Goob
+                        return true;
+
                     // And again for fire, with the unshaded shader
                     state.drawHandle.UseShader(state.shader);
                     foreach (var chunk in comp.Chunks.Values)
                     {
+                        if (!chunk.IsVisible(localBounds)) // Goob
+                            continue;
+
                         var enumerator = new GasChunkEnumerator(chunk);
 
                         while (enumerator.MoveNext(out var gas))

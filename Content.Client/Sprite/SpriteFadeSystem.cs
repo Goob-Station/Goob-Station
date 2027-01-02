@@ -15,7 +15,7 @@ using Robust.Shared.Physics;
 
 namespace Content.Client.Sprite;
 
-public sealed class SpriteFadeSystem : EntitySystem
+public sealed partial class SpriteFadeSystem : EntitySystem // Goob
 {
     /*
      * If the player entity is obstructed under the specified components then it will drop the alpha for that entity
@@ -87,6 +87,9 @@ public sealed class SpriteFadeSystem : EntitySystem
         {
             foreach (var (mapPos, excludeBB) in _points)
             {
+                if (!AnyFadeable(mapPos)) // Goob
+                    continue;
+
                 // Also want to handle large entities even if they may not be clickable.
                 foreach (var ent in state.GetClickableEntities(mapPos, excludeFaded: false))
                 {

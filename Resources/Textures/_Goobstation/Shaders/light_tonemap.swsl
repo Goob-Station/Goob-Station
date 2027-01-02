@@ -1,0 +1,27 @@
+light_mode unshaded;
+blend_mode none;
+
+uniform highp vec2 targetSize;
+uniform highp float knee;
+uniform highp float maxLight;
+
+highp float compress(highp float value)
+{
+    highp float range = max(maxLight - knee, 0.0001);
+    return knee + range * (1.0 - exp(-(value - knee) / range));
+}
+
+void fragment()
+{
+    highp vec3 rgb = zTextureSpec(TEXTURE, FRAGCOORD.xy / targetSize).rgb;
+
+    if (any(notEqual(rgb, rgb)))
+        rgb = vec3(0.0);
+    rgb = min(rgb, vec3(1000.0));
+
+    highp float peak = max(rgb.r, max(rgb.g, rgb.b));
+    if (peak > knee)
+        rgb *= compress(peak) / peak;
+
+    COLOR = vec4(rgb, 1.0);
+}

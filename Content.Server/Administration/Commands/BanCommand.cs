@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 using System.Linq;
+using Content.Server._Goobstation.Administration; // Goob
 using Content.Server.Administration.Managers;
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
@@ -19,6 +20,7 @@ public sealed class BanCommand : LocalizedCommands
     [Dependency] private readonly IPlayerLocator _locator = default!;
     [Dependency] private readonly IBanManager _bans = default!;
     [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private readonly BanScopeManager _banScope = default!; // Goob
     [Dependency] private readonly IPlayerManager _playerManager = default!;
     [Dependency] private readonly ILogManager _logManager = default!;
 
@@ -35,6 +37,15 @@ public sealed class BanCommand : LocalizedCommands
                 .Warning("Server ban severity could not be parsed from config! Defaulting to high.");
             severity = NoteSeverity.High;
         }
+
+        // Goob start
+        string? scope = null;
+        if (args.Length == 5)
+        {
+            scope = args[4];
+            args = args[..4];
+        }
+        // Goob end
 
         switch (args.Length)
         {
@@ -100,6 +111,9 @@ public sealed class BanCommand : LocalizedCommands
             banInfo.WithMinutes(minutes);
         banInfo.WithSeverity(severity);
 
+        if (!await _banScope.TryAddScopeArgument(shell, banInfo, scope)) // Goob
+            return;
+
         _bans.CreateServerBan(banInfo);
     }
 
@@ -141,6 +155,9 @@ public sealed class BanCommand : LocalizedCommands
 
             return CompletionResult.FromHintOptions(severities, Loc.GetString("cmd-ban-hint-severity"));
         }
+
+        if (args.Length == 5) // Goob
+            return _banScope.GetCompletion();
 
         return CompletionResult.Empty;
     }

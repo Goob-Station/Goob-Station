@@ -35,7 +35,7 @@ public sealed class AlignRCDConstruction : PlacementMode
     /// <summary>
     /// This placement mode is not on the engine because it is content specific (i.e., for the RCD)
     /// </summary>
-    public AlignRCDConstruction(PlacementManager pMan) : base(pMan)
+    public AlignRCDConstruction(PlacementSystem pMan) : base(pMan)
     {
         IoCManager.InjectDependencies(this);
         _mapSystem = _entityManager.System<SharedMapSystem>();
@@ -81,8 +81,8 @@ public sealed class AlignRCDConstruction : PlacementMode
 
         var locations = pManager.PlacementType switch
         {
-            PlacementManager.PlacementTypes.Line => LineCoordinates(),
-            PlacementManager.PlacementTypes.Grid => GridCoordinates(),
+            PlacementSystem.PlacementTypes.Line => LineCoordinates(),
+            PlacementSystem.PlacementTypes.Grid => GridCoordinates(),
             _ => SingleCoordinate(),
         };
 

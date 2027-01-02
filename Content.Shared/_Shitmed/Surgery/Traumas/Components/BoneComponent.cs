@@ -19,6 +19,12 @@ public sealed partial class BoneComponent : Component
     [AutoNetworkedField, ViewVariables]
     public BoneSeverity BoneSeverity = BoneSeverity.Normal;
 
+    [DataField, AutoNetworkedField]
+    public bool Splinted;
+
+    [DataField, AutoNetworkedField]
+    public bool Cast;
+
     [DataField]
     public Dictionary<BoneSeverity, FixedPoint2> HealSeverityFloor = new()
     {

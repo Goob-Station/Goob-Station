@@ -27,6 +27,7 @@ public sealed partial class ChannelFilterPopup : Popup
         ChatChannel.Radio,
         ChatChannel.Telepathic, //Nyano - Summary: adds telepathic chat to where it belongs in order in the chat.
         ChatChannel.CollectiveMind, // Goobstation - Starlight collective mind port
+        ChatChannel.Mentor, // Goob
         ChatChannel.Notifications,
         ChatChannel.LOOC,
         ChatChannel.OOC,

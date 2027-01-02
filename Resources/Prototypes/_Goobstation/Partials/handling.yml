@@ -1,0 +1,282 @@
+- type: !PartialOnly soundCollection
+  id: GenericPickup
+  files: !Clear
+  - /Audio/_Goobstation/Items/Handling/plastic_pick_up.ogg
+  - /Audio/_Goobstation/Items/Handling/component_pickup.ogg
+  - /Audio/_Goobstation/Items/Handling/disk_pickup.ogg
+
+- type: !PartialOnly entity
+  id: ClothingHeadset
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      collection: HeadsetPickup
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/headset_drop1.ogg
+  - type: Clothing
+    equipSound:
+      collection: HeadsetEquip
+
+- type: !PartialOnly entity
+  id: ClothingHandsBase
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/glove_pick_up.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/glove_drop.ogg
+
+- type: !PartialOnly entity
+  id: ClothingHeadBase
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      collection: ClothPickup
+  - type: EmitSoundOnLand
+    sound:
+      collection: ClothDrop
+
+- type: !PartialOnly entity
+  id: ClothingHeadHelmetBase
+  components:
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/helmet_drop1.ogg
+  - type: Clothing
+    equipSound:
+      path: /Audio/_Goobstation/Items/Equip/helmet_equip1.ogg
+
+- type: !PartialOnly entity
+  id: ClothingMaskBase
+  components:
+  - type: EmitSoundOnLand
+    sound:
+      collection: ClothDrop
+
+- type: !PartialOnly entity
+  id: ClothingNeckBase
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      collection: ClothPickup
+  - type: EmitSoundOnLand
+    sound:
+      collection: ClothDrop
+
+- type: !PartialOnly entity
+  id: ClothingOuterHardsuitBase
+  components:
+  - type: FootstepLayer
+    sound:
+      collection: FootstepLayerHeavy
+      params:
+        volume: -4
+        variation: 0.08
+
+- type: !PartialOnly entity
+  id: ClothingShoesBootsMagBase
+  components:
+  - type: FootstepLayer
+    requireActive: true
+    sound:
+      collection: FootstepHeavy
+      params:
+        variation: 0.1
+
+- type: !PartialOnly entity
+  id: DrinkBase
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      collection: LiquidSlosh
+
+- type: !PartialOnly entity
+  id: DrinkCanBaseFull
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      collection: PlasticBottleSlosh
+
+- type: !PartialOnly entity
+  id: DrinkGlass
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/drinkglass_pickup.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/drinkglass_drop.ogg
+
+- type: !PartialOnly entity
+  id: BaseMachineCircuitboard
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/component_pickup.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/component_drop.ogg
+
+- type: !PartialOnly entity
+  id: BaseComputerCircuitboard
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/component_pickup.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/component_drop.ogg
+
+- type: !PartialOnly entity
+  id: BaseElectronics
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/component_pickup.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/component_drop.ogg
+
+- type: !PartialOnly entity
+  id: SheetGlassBase
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/glass_pick_up.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/glass_drop.ogg
+
+- type: !PartialOnly entity
+  id: SheetMetalBase
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/metal_pick_up.ogg
+
+- type: !PartialOnly entity
+  id: PartRodMetal
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/iron_rod_pick_up.ogg
+
+- type: !PartialOnly entity
+  id: BoxBase
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/cardboard_pick_up.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/cardboard_drop.ogg
+
+- type: !PartialOnly entity
+  id: CoordinatesDisk
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/disk_pickup.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/disk_drop.ogg
+
+- type: !PartialOnly entity
+  id: Handcuffs
+  components:
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/handcuffs_drop.ogg
+
+- type: !PartialOnly entity
+  id: BasePaper
+  components:
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/paper_drop.ogg
+
+- type: !PartialOnly entity
+  id: BaseShield
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/plastic_shield_pick_up.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/plastic_shield_drop.ogg
+
+- type: !PartialOnly entity
+  id: BaseSyringe
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      collection: NeedlePickup
+  - type: EmitSoundOnLand
+    sound:
+      collection: NeedleDrop
+
+- type: !PartialOnly entity
+  id: BaseBeaker
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/beaker_pickup.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/beaker_place.ogg
+
+- type: !PartialOnly entity
+  id: PillCanister
+  components:
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/pill_bottle_place.ogg
+
+- type: !PartialOnly entity
+  id: SprayBottle
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/pepper_spray_pick_up.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/pepper_spray_drop.ogg
+
+- type: !PartialOnly entity
+  id: BaseHealingItem
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      collection: MeshPickup
+
+- type: !PartialOnly entity
+  id: GasAnalyzer
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/gas_analyzer_pickup.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/gas_analyzer_drop.ogg
+
+- type: !PartialOnly entity
+  id: GasTankBase
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/gas_tank_pick_up.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/gas_tank_drop.ogg
+
+- type: !PartialOnly entity
+  id: GrenadeBase
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/grenade_pick_up.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/Handling/grenade_drop.ogg

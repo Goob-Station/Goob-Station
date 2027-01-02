@@ -577,6 +577,11 @@ public abstract partial class SharedSurgerySystem
                 }
             }
         }
+        else if (_trauma.TryGetWoundableTrauma(args.Part, out var traumas, traumaType))
+        {
+            foreach (var trauma in traumas)
+                _trauma.RemoveTrauma(trauma);
+        }
     }
 
     private void OnTraumaTreatmentCheck(Entity<SurgeryTraumaTreatmentStepComponent> ent, ref SurgeryStepCompleteCheckEvent args)

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from Aurora.3 at https://github.com/Aurorastation/Aurora.3/blob/ba22d4386b93e3b8a8da6297911778598f70bf1e/icons/obj/item/clothing/department_uniforms/medical.dmi, in-hand sprites from tgstation at https://github.com/tgstation/tgstation/commit/c838ba21dae97db345e0113f99596decd1d66039, scaled down by potato1234_x",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "equipped-INNERCLOTHING",
+      "directions": 4
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    }
+  ]
+}

@@ -20,6 +20,11 @@
     layers:
     - state: off
       map: ["enum.CookingApplianceVisuals.State"]
+  - type: AppearanceParticles
+    key: enum.CookingApplianceVisuals.State
+    states:
+      Cooking:
+      - CookingSteam
   - type: GenericVisualizer
     visuals:
       enum.CookingApplianceVisuals.State:
@@ -77,6 +82,12 @@
     layers:
     - state: off
       map: ["enum.CookingApplianceVisuals.State"]
+  - type: AppearanceParticles
+    key: enum.CookingApplianceVisuals.State
+    placedStates:
+      Cooking:
+      - CookingSteam
+      - CookingSizzle
   - type: GenericVisualizer
     visuals:
       enum.CookingApplianceVisuals.State:
@@ -141,6 +152,15 @@
     - state: off
       map: ["enum.CookingApplianceVisuals.State"]
   - type: Appearance
+  - type: AppearanceParticles
+    key: enum.CookingApplianceVisuals.State
+    states:
+      On:
+      - CookingSmoke
+    placedStates:
+      Cooking:
+      - CookingSmoke
+      - CookingSizzle
   - type: GenericVisualizer
     visuals:
       enum.CookingApplianceVisuals.State:
@@ -227,6 +247,12 @@
     layers:
     - state: off
       map: ["enum.CookingApplianceVisuals.State"]
+  - type: AppearanceParticles
+    key: enum.CookingApplianceVisuals.State
+    states:
+      Cooking:
+      - CookingSteam
+      - CookingSizzle
   - type: GenericVisualizer
     visuals:
       enum.CookingApplianceVisuals.State:
@@ -338,6 +364,11 @@
   - type: Machine
     board: StoveMachineCircuitboard
   - type: Appearance
+  - type: AppearanceParticles
+    key: enum.SolutionHeaterVisuals.IsOn
+    placedStates:
+      True:
+      - CookingSteam
   - type: GenericVisualizer
     visuals:
       enum.SolutionHeaterVisuals.IsOn:

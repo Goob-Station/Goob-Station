@@ -1,3 +1,5 @@
+using Content.Goobstation.Common.Chat;
+using Content.Goobstation.Common.Medical;
 using Content.Shared._EinsteinEngines.Language;
 using Content.Shared._EinsteinEngines.Language.Systems;
 using Content.Shared.Chat;
@@ -9,6 +11,19 @@ namespace Content.Server.Chat.Systems;
 
 public sealed partial class ChatSystem
 {
+    private bool TryRedirectChat(EntityUid source, string message, ICommonSession? player, bool emote = false)
+    {
+        var ev = new ChatRedirectEvent(player, message, emote);
+        RaiseLocalEvent(source, ref ev);
+        return ev.Handled;
+    }
+
+    private InGameICChatType RestrictSoftCritSpeech(EntityUid source, InGameICChatType desiredType, bool ignoreActionBlocker, out bool softCrit)
+    {
+        softCrit = !ignoreActionBlocker && HasComp<SoftCritComponent>(source);
+        return softCrit && desiredType == InGameICChatType.Speak ? InGameICChatType.Whisper : desiredType;
+    }
+
     private SpeechVerbPrototype GetSpeechVerbWithOverride(EntityUid source, string message)
     {
         var nameEv = new TransformSpeakerNameEvent(source, Name(source));

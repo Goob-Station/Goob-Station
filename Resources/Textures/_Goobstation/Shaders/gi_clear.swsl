@@ -1,0 +1,13 @@
+light_mode unshaded;
+blend_mode none;
+
+uniform sampler2D STENCIL_TEXTURE;
+uniform highp vec2 targetSize;
+
+void fragment()
+{
+    if (texture2D(STENCIL_TEXTURE, FRAGCOORD.xy / targetSize).r < 0.5)
+        discard;
+
+    COLOR = vec4(0.0);
+}

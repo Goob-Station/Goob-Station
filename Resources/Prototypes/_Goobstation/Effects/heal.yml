@@ -11,6 +11,9 @@
     drawdepth: Effects
     sprite: _Goobstation/Blob/heals.rsi
     state: single
+  - type: ParticleEmitter
+    effect: RisingPluses
+    hideSprite: true
   - type: EffectVisuals
   - type: Tag
     tags:
@@ -64,6 +67,8 @@
   components:
   - type: Sprite
     color: yellow
+  - type: ParticleEmitter
+    colorOverride: yellow
 
 # - type: entity
   # id: EffectHealPlusTripleRed

@@ -98,6 +98,10 @@
   name: cloth
   suffix: Full
   components:
+  - type: Bandage # Goobstation
+    instantReduction: 0.25
+    bleedReduction: 0.025
+    absorbency: 15
   - type: Healing
     damageContainers:
       - Biological

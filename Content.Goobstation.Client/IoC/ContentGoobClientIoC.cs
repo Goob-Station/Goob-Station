@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Client.Graphics;
 using Content.Goobstation.Client.JoinQueue;
 using Content.Goobstation.Client.MisandryBox;
 using Content.Goobstation.Client.Polls;
@@ -22,6 +23,7 @@ internal static class ContentGoobClientIoC
     {
         var collection = IoCManager.Instance!;
 
+        collection.Register<GraphicsPresetManager>();
         collection.Register<RedialManager>();
         collection.Register<PollManager>();
         collection.Register<VoiceChatManager>();

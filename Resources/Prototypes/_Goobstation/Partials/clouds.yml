@@ -1,0 +1,33 @@
+- type: !PartialOnly entity
+  id: Smoke
+  components:
+  - type: !Remove Occluder
+  - type: Sprite
+    visible: false
+  - type: CloudVisuals
+    color: "#5c5753"
+
+- type: !PartialOnly entity
+  id: TearGasSmoke
+  components:
+  - type: Sprite
+    visible: false
+  - type: CloudVisuals
+    density: 0.6
+    color: "#c8c4b0"
+
+- type: !PartialOnly entity
+  id: TearGasSmokeWhite
+  components:
+  - type: CloudVisuals
+    color: "#e8e8e8"
+
+- type: !PartialOnly entity
+  id: Foam
+  components:
+  - type: Sprite
+    visible: false
+  - type: CloudVisuals
+    kind: Foam
+    reagentKinds:
+      SpaceCleaner: Bubbles

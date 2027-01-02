@@ -14,6 +14,7 @@ public sealed class AfterLightTargetOverlay : Overlay
     public override OverlaySpace Space => OverlaySpace.BeforeLighting;
 
     [Dependency] private readonly IOverlayManager _overlay = default!;
+    [Dependency] private readonly IClyde _clyde = default!; // Goob
 
     public const int ContentZIndex = LightBlurOverlay.ContentZIndex + 1;
 
@@ -35,14 +36,24 @@ public sealed class AfterLightTargetOverlay : Overlay
         var lightRes = lightOverlay.GetCachedForViewport(args.Viewport);
         var bounds = args.WorldBounds;
 
+        // Goob start
+        if (!lightRes.Drawn)
+        {
+            worldHandle.RenderInRenderTarget(viewport.LightRenderTarget, () => { }, _clyde.GetClearColor(args.MapUid));
+            return;
+        }
+        // Goob end
+
         // at 1-1 render scale it's mostly fine but at 4x4 it's way too fkn big
         var lightScale = viewport.LightRenderTarget.Size / (Vector2) viewport.Size;
         var newScale = viewport.RenderScale / (Vector2.One / lightScale);
 
         var localMatrix =
             viewport.LightRenderTarget.GetWorldToLocalMatrix(viewport.Eye, newScale);
-        var diff = (lightRes.EnlargedLightTarget.Size - viewport.LightRenderTarget.Size);
-        var halfDiff = diff / 2;
+        // Goob start
+        var croppedSize = viewport.Size * BeforeLightTargetOverlay.GetScale(viewport);
+        var halfDiff = (lightRes.EnlargedLightTarget.Size - croppedSize) / 2f;
+        // Goob end
 
         // Pixels -> Metres -> Half distance.
         // If we're zoomed in need to enlarge the bounds further.
@@ -50,10 +61,7 @@ public sealed class AfterLightTargetOverlay : Overlay
             () =>
             {
                 // We essentially need to draw the cropped version onto the lightrendertarget.
-                var subRegion = new UIBox2i(halfDiff.X,
-                    halfDiff.Y,
-                    viewport.LightRenderTarget.Size.X + halfDiff.X,
-                    viewport.LightRenderTarget.Size.Y + halfDiff.Y);
+                var subRegion = UIBox2.FromDimensions(halfDiff, croppedSize); // Goob
 
                 worldHandle.SetTransform(localMatrix);
                 worldHandle.DrawTextureRectRegion(lightRes.EnlargedLightTarget.Texture, bounds, subRegion: subRegion);

@@ -12,6 +12,8 @@ namespace Content.Goobstation.Client.Particles;
 /// </summary>
 public sealed partial class ParticleSystem
 {
+    public bool Enabled => _quality > 0;
+
     /// <summary>
     /// Spawns a particle effect at the map position of <paramref name="entity"/>,
     /// optionally attaching it so it follows the entity.

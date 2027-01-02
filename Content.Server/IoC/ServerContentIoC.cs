@@ -59,6 +59,7 @@ internal static class ServerContentIoC
         deps.Register<IGameMapManager, GameMapManager>();
         deps.Register<RulesManager, RulesManager>();
         deps.Register<IBanManager, BanManager>();
+        deps.Register<Content.Server._Goobstation.Administration.BanScopeManager>(); // Goob
         deps.Register<ContentNetworkResourceManager>();
         deps.Register<IAdminNotesManager, AdminNotesManager>();
         deps.Register<GhostKickManager>();

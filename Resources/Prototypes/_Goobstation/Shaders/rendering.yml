@@ -1,0 +1,98 @@
+- type: shader
+  id: ScreenPostProcess
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/screen_postprocess.swsl"
+
+- type: shader
+  id: BloomExtract
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/bloom_extract.swsl"
+
+- type: shader
+  id: LightCopy
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/light_copy.swsl"
+
+- type: shader
+  id: LightTonemap
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/light_tonemap.swsl"
+
+- type: shader
+  id: GiSeed
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/gi_seed.swsl"
+
+- type: shader
+  id: GiJumpFlood
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/gi_jump_flood.swsl"
+
+- type: shader
+  id: GiTrace
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/gi_trace.swsl"
+
+- type: shader
+  id: GiComposite
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/gi_composite.swsl"
+
+- type: shader
+  id: GiCopy
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/gi_copy.swsl"
+
+- type: shader
+  id: GiEmissionExtract
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/gi_emission_extract.swsl"
+
+- type: shader
+  id: GiEmissionSeed
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/gi_emission_seed.swsl"
+
+- type: shader
+  id: GiAlbedoExtract
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/gi_albedo_extract.swsl"
+
+- type: shader
+  id: GiClear
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/gi_clear.swsl"
+
+- type: shader
+  id: SmokeCloud
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/smoke_cloud.swsl"
+
+- type: shader
+  id: SmokeComposite
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/smoke_composite.swsl"
+
+- type: shader
+  id: TileMask
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/tile_mask.swsl"
+
+- type: shader
+  id: TileMaskStencil
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/tile_mask_stencil.swsl"
+  stencil:
+    ref: 1
+    op: Replace
+    func: Always
+
+- type: shader
+  id: ChemicalFoam
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/chemical_foam.swsl"
+
+- type: shader
+  id: ChemicalBubbles
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/chemical_bubbles.swsl"

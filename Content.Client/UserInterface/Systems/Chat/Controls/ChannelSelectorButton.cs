@@ -68,6 +68,7 @@ public sealed class ChannelSelectorButton : ChatPopupButton<ChannelSelectorPopup
             ChatSelectChannel.Dead => Color.MediumPurple,
             ChatSelectChannel.Admin => Color.HotPink,
             ChatSelectChannel.Telepathic => Color.PaleVioletRed, //Nyano - Summary: determines the color for the chat.
+            ChatSelectChannel.Mentor => Color.DeepSkyBlue, // Goob
             _ => Color.DarkGray
         };
     }

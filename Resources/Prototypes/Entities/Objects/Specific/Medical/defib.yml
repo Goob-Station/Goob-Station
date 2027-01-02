@@ -54,6 +54,17 @@
   parent: [ BaseDefibrillator, PowerCellSlotMediumItem ]
   components:
   - type: MultiHandedItem
+  # Goobstation start
+  - type: ManualDefibrillator
+  - type: ActivatableUI
+    key: enum.ManualDefibrillatorUiKey.Key
+    verbOnly: true
+    requireActiveHand: false
+  - type: UserInterface
+    interfaces:
+      enum.ManualDefibrillatorUiKey.Key:
+        type: ManualDefibrillatorBoundUserInterface
+  # Goobstation end
   - type: ToggleCellDraw
   - type: PowerCellDraw
     useCharge: 100
@@ -100,6 +111,7 @@
       types:
         Asphyxiation: -40
     doAfterDuration: 3 # Goob value
+    zapDelay: 8 # Goob
   - type: DoAfter
   - type: UseDelay
 

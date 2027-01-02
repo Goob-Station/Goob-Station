@@ -148,8 +148,8 @@ public partial class ConsciousnessSystem
     /// <param name="consciousness">consciousness component</param>
     private void SetConscious(EntityUid target, bool isConscious, ConsciousnessComponent? consciousness = null)
     {
-        if (!Resolve(target, ref consciousness))
-            return;
+        if (!Resolve(target, ref consciousness) || consciousness.IsConscious == isConscious)
+            return; //return early if nothing changed otherwise on high pop like half of PVS cpu time is spent on this shit
 
         consciousness.IsConscious = isConscious;
         Dirty(target, consciousness);
@@ -360,6 +360,9 @@ public partial class ConsciousnessSystem
             return false;
 
         var newModifier = new ConsciousnessModifier(Change: modifierChange, Time: _timing.CurTime + time, Type: type);
+        if (consciousness.Modifiers.TryGetValue((modifierOwner, identifier), out var oldModifier) && oldModifier == newModifier)
+            return true;
+
         consciousness.Modifiers[(modifierOwner, identifier)] = newModifier;
 
         UpdateConsciousnessModifiers(target, consciousness);

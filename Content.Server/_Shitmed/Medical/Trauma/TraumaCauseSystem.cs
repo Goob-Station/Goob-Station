@@ -5,6 +5,8 @@ using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Explosion;
+using Content.Shared.Throwing;
+using Robust.Shared.Physics.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
@@ -26,6 +28,7 @@ public sealed class TraumaCauseSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<BodyComponent, BeforeExplodeEvent>(OnBeforeExplode);
+        SubscribeLocalEvent<BodyComponent, ThrowDoHitEvent>(OnThrowHit);
 
         BuildIndex();
         _prototype.PrototypesReloaded += OnPrototypesReloaded;
@@ -86,6 +89,25 @@ public sealed class TraumaCauseSystem : EntitySystem
 
             if (TryPickPart(ent, cause, out var part))
                 _trauma.TryInflictTrauma(part, proto.ID, CausedTraumaSeverity);
+        }
+    }
+
+    private void OnThrowHit(Entity<BodyComponent> ent, ref ThrowDoHitEvent args)
+    {
+        if (!_causesByType.TryGetValue(typeof(ImpactCause), out var causes)
+            || !TryComp<PhysicsComponent>(ent, out var physics))
+            return;
+
+        var speed = physics.LinearVelocity.Length();
+        foreach (var (proto, causeBase) in causes)
+        {
+            var cause = (ImpactCause) causeBase;
+            if (speed < cause.MinSpeed
+                || !_random.Prob(Math.Clamp(cause.Chance, 0f, 1f))
+                || !TryPickPart(ent, cause, out var part))
+                continue;
+
+            _trauma.TryInflictTrauma(part, proto.ID, CausedTraumaSeverity);
         }
     }
 

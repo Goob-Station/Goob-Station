@@ -192,3 +192,15 @@
   id: AutoclaveMachineCircuitboard
   icon: { sprite: _Goobstation/Structures/Machines/autoclave.rsi, state: autoclave }
   result: AutoclaveMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
+  id: LifeSupportMachineCircuitboard
+  icon: { sprite: _Goobstation/Structures/Machines/life_support.rsi, state: base }
+  result: LifeSupportMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
+  id: AnesthesiaMachineCircuitboard
+  icon: { sprite: _Goobstation/Structures/Machines/anesthesia_machine.rsi, state: stand }
+  result: AnesthesiaMachineCircuitboard

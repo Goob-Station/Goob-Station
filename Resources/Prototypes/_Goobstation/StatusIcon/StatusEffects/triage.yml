@@ -1,0 +1,33 @@
+- type: healthIcon
+  id: TriageIcon
+  abstract: true
+  priority: 1
+  locationPreference: Left
+
+- type: healthIcon
+  parent: TriageIcon
+  id: TriageIconGreen
+  icon:
+    sprite: /Textures/_Goobstation/Interface/Misc/triage_icons.rsi
+    state: green
+
+- type: healthIcon
+  parent: TriageIcon
+  id: TriageIconYellow
+  icon:
+    sprite: /Textures/_Goobstation/Interface/Misc/triage_icons.rsi
+    state: yellow
+
+- type: healthIcon
+  parent: TriageIcon
+  id: TriageIconRed
+  icon:
+    sprite: /Textures/_Goobstation/Interface/Misc/triage_icons.rsi
+    state: red
+
+- type: healthIcon
+  parent: TriageIcon
+  id: TriageIconBlack
+  icon:
+    sprite: /Textures/_Goobstation/Interface/Misc/triage_icons.rsi
+    state: black

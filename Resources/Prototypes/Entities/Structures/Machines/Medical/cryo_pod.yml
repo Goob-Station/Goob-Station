@@ -6,6 +6,12 @@
   name: cryo pod
   description: A special machine intended to create a safe environment for the use of chemicals that react in cold environments.
   components:
+  - type: AmbientOnPowered # Goob
+  - type: AmbientSound # Goob
+    range: 3
+    volume: -8
+    sound:
+      path: /Audio/_Goobstation/Ambience/Machines/cryo_bubbling.ogg
   - type: Sprite
     sprite: Structures/Machines/Medical/cryopod.rsi
     drawdepth: Mobs
@@ -90,6 +96,7 @@
           components:
             - FitsInDispenser
   - type: HealthAnalyzer
+    advanced: true # Goobstation
     scanDelay: 0
   - type: UserInterface
     interfaces:

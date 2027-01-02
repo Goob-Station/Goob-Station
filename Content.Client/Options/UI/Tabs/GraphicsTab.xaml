@@ -15,11 +15,29 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
                 <!-- Quality -->
                 <Label Text="{Loc 'ui-options-quality-label'}" StyleClasses="LabelKeyText"/>
+                <ui:OptionDropDown Name="DropDownGraphicsPreset" Title="{Loc 'ui-options-graphics-preset'}" /> <!-- Goob -->
                 <ui:OptionDropDown Name="DropDownLightingQuality" Title="{Loc 'ui-options-lighting-label'}" />
                 <ui:OptionDropDown Name="DropDownParticleQuality" Title="{Loc 'ui-options-particles-label'}" /> <!-- Starfall: Particles -->
                 <CheckBox Name="ViewportLowResCheckBox" Text="{Loc 'ui-options-vp-low-res'}" />
                 <CheckBox Name="ParallaxLowQualityCheckBox" Text="{Loc 'ui-options-parallax-low-quality'}" />
                 <CheckBox Name="AmbientOcclusionCheckBox" Text="{Loc 'ui-options-ambient-occlusion'}" />
+                <ui:OptionSlider Name="SharpnessSlider" Title="{Loc 'ui-options-sharpness'}" />
+
+                <!-- Goob start -->
+                <Label Text="{Loc 'ui-options-effects-label'}" StyleClasses="LabelKeyText"/>
+                <CheckBox Name="SoftLightCheckBox" Text="{Loc 'ui-options-soft-light'}" />
+                <CheckBox Name="BounceLightCheckBox" Text="{Loc 'ui-options-bounce-light'}" />
+                <CheckBox Name="BloomCheckBox" Text="{Loc 'ui-options-bloom'}" />
+                <ui:OptionSlider Name="BloomStrengthSlider" Title="{Loc 'ui-options-bloom-strength'}" />
+                <CheckBox Name="DustMotesCheckBox" Text="{Loc 'ui-options-dust-motes'}" />
+                <CheckBox Name="AreaTintsCheckBox" Text="{Loc 'ui-options-area-tints'}" />
+                <CheckBox Name="VignetteCheckBox" Text="{Loc 'ui-options-vignette'}" />
+                <ui:OptionSlider Name="VignetteStrengthSlider" Title="{Loc 'ui-options-vignette-strength'}" />
+                <CheckBox Name="FilmGrainCheckBox" Text="{Loc 'ui-options-film-grain'}" />
+                <ui:OptionSlider Name="FilmGrainStrengthSlider" Title="{Loc 'ui-options-film-grain-strength'}" />
+                <CheckBox Name="HitColorSplitCheckBox" Text="{Loc 'ui-options-hit-color-split'}" />
+                <CheckBox Name="RadiationGrainCheckBox" Text="{Loc 'ui-options-radiation-grain'}" />
+                <!-- Goob end -->
 
                 <!-- Interface -->
                 <Label Text="{Loc 'ui-options-interface-label'}" StyleClasses="LabelKeyText"/>

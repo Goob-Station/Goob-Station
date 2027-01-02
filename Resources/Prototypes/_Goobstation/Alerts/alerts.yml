@@ -161,3 +161,27 @@
       sprite: /Textures/Interface/Alerts/essence_counter.rsi
       state: "0"
       offset: 0.375, 0
+
+- type: alert
+  id: RacingHeart
+  icons:
+  - sprite: /Textures/_Goobstation/Interface/Alerts/heart_rhythm.rsi
+    state: racing
+  name: alerts-racing-heart-name
+  description: alerts-racing-heart-desc
+
+- type: alert
+  id: CardiacArrest
+  icons:
+  - sprite: /Textures/_Goobstation/Interface/Alerts/heart_rhythm.rsi
+    state: stopped
+  name: alerts-cardiac-arrest-name
+  description: alerts-cardiac-arrest-desc
+
+- type: alert
+  id: WeakHeart
+  icons:
+  - sprite: /Textures/_Goobstation/Interface/Alerts/heart_rhythm.rsi
+    state: weak
+  name: alerts-weak-heart-name
+  description: alerts-weak-heart-desc

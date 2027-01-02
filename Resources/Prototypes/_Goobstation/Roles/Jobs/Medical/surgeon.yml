@@ -1,0 +1,49 @@
+- type: job
+  id: Surgeon
+  name: job-name-surgeon
+  description: job-description-surgeon
+  playTimeTracker: JobSurgeon
+  spawnPointJob: MedicalDoctor
+  requirements:
+  - !type:DepartmentTimeRequirement
+    department: Medical
+    time: 15h
+  startingGear: SurgeonGear
+  icon: JobIconSurgeon
+  supervisors: job-supervisors-cmo
+  goobcoins: 20
+  guides:
+  - Surgery
+  - MedicalDoctor
+  - Medical
+  - Medicine
+  access:
+  - Medical
+  - Maintenance
+  extendedAccess:
+  - Chemistry
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: SurgerySpeedModifier
+      speedModifier: 2
+
+- type: startingGear
+  id: SurgeonGear
+  equipment:
+    ears: ClothingHeadsetMedical
+    belt: ClothingBeltMedicalFilled
+  storage:
+    back:
+    - SurgeryTrayFilled
+
+- type: chameleonOutfit
+  id: SurgeonChameleonOutfit
+  job: Surgeon
+  equipment:
+    head: ClothingHeadHatSurgcapGreen
+    eyes: ClothingEyesHudMedical
+    mask: ClothingMaskSterile
+    neck: ClothingNeckStethoscope
+    outerClothing: ClothingOuterApronSurgeon
+    gloves: ClothingHandsGlovesLatex

@@ -1,0 +1,30 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+                      Title="{Loc 'mentor-help-title'}"
+                      SetSize="640 440"
+                      MinSize="420 280">
+    <BoxContainer Orientation="Horizontal" Margin="10" SeparationOverride="8">
+        <BoxContainer Name="TicketPanel" Orientation="Vertical" SetWidth="200" SeparationOverride="6" Visible="False">
+            <Button Name="AskButton" Text="{Loc 'mentor-help-ask'}" ToggleMode="True" />
+            <Label Name="EmptyLabel" Text="{Loc 'mentor-help-no-tickets'}" StyleClasses="LabelSubText" />
+            <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                <BoxContainer Name="TicketList" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2" />
+            </ScrollContainer>
+            <Button Name="HologramButton" ToolTip="{Loc 'mentor-help-hologram-tooltip'}" />
+        </BoxContainer>
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+            <RichTextLabel Name="StatusLabel" HorizontalExpand="True" />
+            <PanelContainer VerticalExpand="True" StyleClasses="Inset">
+                <OutputPanel Name="MessageOutput" Margin="6" />
+            </PanelContainer>
+            <HistoryLineEdit Name="MessageEdit" HorizontalExpand="True" />
+            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                <Button Name="AcceptButton" Text="{Loc 'mentor-help-accept'}" />
+                <Button Name="ProjectButton" />
+                <Button Name="ReleaseButton" Text="{Loc 'mentor-help-release'}" ToolTip="{Loc 'mentor-help-release-tooltip'}" />
+                <Control HorizontalExpand="True" />
+                <Button Name="EndButton" Text="{Loc 'mentor-help-end'}" />
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

@@ -6,6 +6,12 @@
   name: cloning pod
   description: A Cloning Pod. 50% reliable.
   components:
+  - type: AmbientSound # Goob
+    enabled: false
+    range: 3
+    volume: -8
+    sound:
+      path: /Audio/_Goobstation/Ambience/Machines/scanner_loop.ogg
   - type: CloningPod
   - type: DeviceList
   - type: DeviceNetwork

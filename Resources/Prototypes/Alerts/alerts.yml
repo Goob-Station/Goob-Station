@@ -8,6 +8,9 @@
   order:
   - category: Health
   - category: Stamina
+  - alertType: CardiacArrest # Goobstation
+  - alertType: RacingHeart # Goobstation
+  - alertType: WeakHeart # Goobstation
   - alertType: ChangelingBiomass # goobstation - changelings
   - alertType: ChangelingChemicals # goobstation - changelings
   - alertType: SuitPower

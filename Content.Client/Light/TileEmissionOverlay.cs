@@ -9,7 +9,7 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Client.Light;
 
-public sealed class TileEmissionOverlay : Overlay
+public sealed partial class TileEmissionOverlay : Overlay // Goob
 {
     public override OverlaySpace Space => OverlaySpace.BeforeLighting;
 
@@ -30,6 +30,7 @@ public sealed class TileEmissionOverlay : Overlay
     public TileEmissionOverlay(IEntityManager entManager)
     {
         IoCManager.InjectDependencies(this);
+        _entManager = entManager; // Goob
 
         _lookup = entManager.System<EntityLookupSystem>();
         _mapSystem = entManager.System<SharedMapSystem>();
@@ -41,22 +42,23 @@ public sealed class TileEmissionOverlay : Overlay
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (args.Viewport.Eye == null)
+        if (args.Viewport.Eye == null || _entManager.Count<TileEmissionComponent>() == 0) // Goob
             return;
 
         var mapId = args.MapId;
         var worldHandle = args.WorldHandle;
         var lightoverlay = _overlay.GetOverlay<BeforeLightTargetOverlay>();
         var bounds = lightoverlay.EnlargedBounds;
-        var target = lightoverlay.GetCachedForViewport(args.Viewport).EnlargedLightTarget;
+        var lightRes = lightoverlay.GetCachedForViewport(args.Viewport); // Goob
+        var target = lightRes.EnlargedLightTarget; // Goob
         var viewport = args.Viewport;
         _grids.Clear();
         _mapSystem.FindGridsIntersecting(mapId, bounds, ref _grids, approx: true);
 
-        if (_grids.Count == 0)
+        if (!AnyEmission(bounds)) // Goob
             return;
 
-        var lightScale = viewport.LightRenderTarget.Size / (Vector2) viewport.Size;
+        var lightScale = BeforeLightTargetOverlay.GetScale(viewport); // Goob
         var scale = viewport.RenderScale / (Vector2.One / lightScale);
 
         args.WorldHandle.RenderInRenderTarget(target,
@@ -92,6 +94,6 @@ public sealed class TileEmissionOverlay : Overlay
                     worldHandle.DrawRect(local, ent.Comp.Color);
                 }
             }
-        }, null);
+        }, lightoverlay.BeginDraw(lightRes, args.MapUid)); // Goob
     }
 }

@@ -727,6 +727,35 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.ToTable("ban_round", (string)null);
                 });
 
+            modelBuilder.Entity("Content.Server.Database.BanScope", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("ban_scope_id");
+
+                    b.Property<int>("BanId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("ban_id");
+
+                    b.Property<byte>("Type")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("type");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("value");
+
+                    b.HasKey("Id")
+                        .HasName("PK_ban_scope");
+
+                    b.HasIndex("BanId", "Type", "Value")
+                        .IsUnique();
+
+                    b.ToTable("ban_scope", (string)null);
+                });
+
             modelBuilder.Entity("Content.Server.Database.BanTemplate", b =>
                 {
                     b.Property<int>("Id")
@@ -2169,6 +2198,18 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.Navigation("Round");
                 });
 
+            modelBuilder.Entity("Content.Server.Database.BanScope", b =>
+                {
+                    b.HasOne("Content.Server.Database.Ban", "Ban")
+                        .WithMany("Scopes")
+                        .HasForeignKey("BanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_ban_scope_ban_ban_id");
+
+                    b.Navigation("Ban");
+                });
+
             modelBuilder.Entity("Content.Server.Database.ConnectionLog", b =>
                 {
                     b.HasOne("Content.Server.Database.Server", "Server")
@@ -2597,6 +2638,8 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.Navigation("Roles");
 
                     b.Navigation("Rounds");
+
+                    b.Navigation("Scopes");
 
                     b.Navigation("Unban");
                 });

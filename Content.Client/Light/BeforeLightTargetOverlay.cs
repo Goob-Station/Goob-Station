@@ -10,7 +10,7 @@ namespace Content.Client.Light;
 /// <summary>
 /// Handles an enlarged lighting target so content can use large blur radii.
 /// </summary>
-public sealed class BeforeLightTargetOverlay : Overlay
+public sealed partial class BeforeLightTargetOverlay : Overlay // Goob
 {
     public override OverlaySpace Space => OverlaySpace.BeforeLighting;
 
@@ -37,7 +37,7 @@ public sealed class BeforeLightTargetOverlay : Overlay
     {
         // Code is weird but I don't think engine should be enlarging the lighting render target arbitrarily either, maybe via cvar?
         // The problem is the blur has no knowledge of pixels outside the viewport so with a large enough blur radius you get sampling issues.
-        var size = args.Viewport.LightRenderTarget.Size + (int) (_skirting * EyeManager.PixelsPerMeter);
+        var size = GetTargetSize(args.Viewport, (int) (_skirting * EyeManager.PixelsPerMeter)); // Goob
         EnlargedBounds = args.WorldBounds.Enlarged(_skirting / 2f);
 
         var res = _resources.GetForViewport(args.Viewport, static _ => new CachedResources());
@@ -45,14 +45,12 @@ public sealed class BeforeLightTargetOverlay : Overlay
         // This just exists to copy the lightrendertarget and write back to it.
         if (res.EnlargedLightTarget?.Size != size)
         {
+            res.EnlargedLightTarget?.Dispose(); // Goob
             res.EnlargedLightTarget = _clyde
-                .CreateRenderTarget(size, new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb), name: "enlarged-light-copy");
+                .CreateRenderTarget(size, new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb), SmoothSampling, name: "enlarged-light-copy"); // Goob
         }
 
-        args.WorldHandle.RenderInRenderTarget(res.EnlargedLightTarget,
-            () =>
-            {
-            }, _clyde.GetClearColor(args.MapUid));
+        res.Drawn = false; // Goob
     }
 
     internal CachedResources GetCachedForViewport(IClydeViewport viewport)
@@ -72,6 +70,7 @@ public sealed class BeforeLightTargetOverlay : Overlay
     internal sealed class CachedResources : IDisposable
     {
         public IRenderTexture EnlargedLightTarget = default!;
+        public bool Drawn; // Goob
 
         public void Dispose()
         {

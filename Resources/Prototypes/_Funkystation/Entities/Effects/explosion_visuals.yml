@@ -83,6 +83,7 @@
 
 - type: particleEffect
   id: ExplosionFlash
+  affectedByAirflow: false
   renderLayer: 5
   sprite:
     sprite: _Starfall/Particles/generic.rsi
@@ -230,6 +231,7 @@
 
 - type: particleEffect
   id: ExplosionShrapnelTrail
+  affectedByAirflow: false
   sprite:
     sprite: _Starfall/Particles/generic.rsi
     state: dot

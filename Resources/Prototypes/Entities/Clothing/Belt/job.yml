@@ -197,6 +197,11 @@
       - Defibrillator # Goobstation
       - SyringeGun # Goobstation
       - GunApplySolution # Goobstation - Syndicate dart gun
+      - TraumaTreatmentItem # Goobstation
+      - Penlight # Goobstation
+      - BloodScanner # Goobstation
+      - IVBag # Goobstation
+      - TriageTag # Goobstation
   - type: ItemMapper
     sprite: *BeltOverlay
     mapLayers:

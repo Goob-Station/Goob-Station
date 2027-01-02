@@ -872,6 +872,8 @@
     hands:
     - item: HandheldHealthAnalyzer
     - item: ClothingNeckStethoscope
+    - item: BloodScanner # Goobstation
+    - item: Penlight # Goobstation
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: diagnosis-module }
 

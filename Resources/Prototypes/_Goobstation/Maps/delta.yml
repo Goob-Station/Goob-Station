@@ -35,6 +35,7 @@
             # medical
             ChiefMedicalOfficer: [ 1, 1 ]
             MedicalDoctor: [ 4, 5 ]
+            Surgeon: [ 1, 1 ]
             MedicalIntern: [ 3, 3 ]
             Psychologist: [ 1, 1 ]
             Paramedic: [ 2, 2 ]

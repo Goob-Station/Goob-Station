@@ -172,6 +172,10 @@ public sealed partial class AdminNotesLine : BoxContainer
                 sb.Append(Loc.GetString("admin-notes-minutes", ("minutes", banLength.TotalMinutes.ToString(".00"))));
         }
 
+        // Goob
+        if (Note.BanScopes is { Length: > 0 } scopes)
+            sb.Append($" ({Loc.GetString("ban-scope-only", ("scope", BanScopeDef.Format(scopes)))})");
+
         sb.Append(" - ");
         sb.Append(Note.Message);
         return sb.ToString();

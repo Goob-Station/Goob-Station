@@ -293,7 +293,7 @@ public abstract partial class SharedHandsSystem
         if (log)
             _adminLogger.Add(LogType.Pickup, LogImpact.Low, $"{ToPrettyString(uid):user} picked up {ToPrettyString(entity):entity}");
 
-        Dirty(uid, hands);
+        // Goob - no dirty cuz container already updates correctly, hopefully this doesnt break anything
 
         if (hand == hands.ActiveHandId)
             RaiseLocalEvent(entity, new HandSelectedEvent(uid));

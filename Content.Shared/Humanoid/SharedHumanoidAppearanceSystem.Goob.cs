@@ -1,9 +1,30 @@
+using System.Numerics;
+using Content.Shared.Humanoid.Prototypes;
 using Robust.Shared.GameObjects.Components.Localization;
 
 namespace Content.Shared.Humanoid;
 
 public abstract partial class SharedHumanoidAppearanceSystem
 {
+    private const float SizeRatioTolerance = 0.001f;
+
+    public static Vector2 GetValidSize(SpeciesPrototype species, Vector2 size)
+    {
+        if (size.X <= 0 || size.Y <= 0)
+            return new Vector2(species.DefaultWidth, species.DefaultHeight);
+
+        var height = Math.Clamp(size.Y, species.MinHeight, species.MaxHeight);
+        var width = Math.Clamp(size.X, species.MinWidth, species.MaxWidth);
+        var ratio = height / width;
+
+        if (ratio > species.SizeRatio + SizeRatioTolerance)
+            width = height / species.SizeRatio;
+        else if (ratio < 1 / species.SizeRatio - SizeRatioTolerance)
+            width = height * species.SizeRatio;
+
+        return new Vector2(Math.Clamp(width, species.MinWidth, species.MaxWidth), height);
+    }
+
     /// <summary>
     ///     Clones a humanoid's appearance to a target mob like <see cref="CloneAppearance"/>, but the target
     ///     keeps its own species; skin/markings the species can't have are dropped.
@@ -43,6 +64,7 @@ public abstract partial class SharedHumanoidAppearanceSystem
 
         _identity.QueueIdentityUpdate(target);
         Dirty(target, targetHumanoid);
+        _heightAdjust.SetScale(target, new Vector2(targetHumanoid.Width, targetHumanoid.Height));
         RaiseMarkingsChanged(target);
     }
 

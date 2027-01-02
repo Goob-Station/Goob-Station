@@ -735,6 +735,7 @@
         color: Red
         sound: /Audio/Ambience/Antag/traitor_wawa.ogg
       components:
+      - type: SiteInfectionImmune
       - type: RandomMetadata
         nameSegments:
         - NamesContractorPrefix

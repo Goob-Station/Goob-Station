@@ -19,8 +19,8 @@
     spitIncrease: 1
     hillProto: BongleHill
     bongleProto: MobBongle
-    pointsToSpread: 50
-    ascensionHillCount: 5
+    pointsToSpread: 30
+    ascensionHillCount: 10
     pointValues:
     - whitelist:
         components:
@@ -33,6 +33,10 @@
     - whitelist:
         components:
         - Material
+      points: 2
+    - whitelist:
+        tags:
+        - Organ
       points: 2
   - type: Sprite
     drawdepth: HighFloorObjects

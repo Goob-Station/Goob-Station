@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Goobstation.Common.CCVar;
+using Content.Goobstation.Server.MentorHelp;
 using Content.Goobstation.Shared.IntrinsicVoiceModulator.Components;
 using Content.Goobstation.Shared.Loudspeaker.Components;
 using Content.Goobstation.Shared.VoiceChat;
@@ -64,6 +65,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
     [Dependency] private VoiceRadioSystem _radioVoice = default!;
     [Dependency] private GameTicker _gameTicker = default!;
     [Dependency] private VoiceLogSystem _voiceLog = default!;
+    [Dependency] private MentorHologramSystem _mentorHologram = default!;
 
     private static readonly TimeSpan TransmissionGap = TimeSpan.FromMilliseconds(500);
     private static readonly TimeSpan PermissionRecheck = TimeSpan.FromSeconds(2);
@@ -78,6 +80,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
     private readonly Dictionary<NetUserId, Route> _routes = new();
     private readonly List<Relay> _relays = new();
     private readonly HashSet<ICommonSession> _broadcastRecipients = new();
+    private readonly HashSet<ICommonSession> _privateAudience = new();
     private readonly List<EntityUid> _radioReceivers = new();
     private readonly Dictionary<string, VoiceRadioMixer> _mixers = new();
     private readonly List<string> _idleMixers = new();
@@ -541,6 +544,12 @@ public sealed partial class VoiceChatSystem : EntitySystem
     private Route BuildRoute(ICommonSession speakerSession, EntityUid speakerUid, Speaker speaker, float directRange)
     {
         var route = new Route();
+        if (_mentorHologram.TryGetAudience(speakerUid, _privateAudience))
+        {
+            AddPrivateAudience(speakerSession, speakerUid, speaker, directRange, route);
+            return route;
+        }
+
         var ghostSpeaker = _ghostQuery.HasComp(speakerUid);
 
         var direct = GetDirectEmitter(speakerUid);
@@ -613,6 +622,19 @@ public sealed partial class VoiceChatSystem : EntitySystem
         }
 
         return route;
+    }
+
+    private void AddPrivateAudience(ICommonSession speakerSession, EntityUid speakerUid, Speaker speaker, float range, Route route)
+    {
+        foreach (var session in _privateAudience)
+        {
+            if (!_voice.Receives(session.UserId)
+                || session == speakerSession && !_voice.HearsSelf(session.UserId)
+                || _voice.IsSpeakerMuted(session.UserId, speaker.Id))
+                continue;
+
+            route.Add(GetNetEntity(speakerUid), VoiceRoute.Direct, false, range, session.Channel);
+        }
     }
 
     private void AssignRadio(ICommonSession session, MapCoordinates primary, MapCoordinates? secondary, Route route)

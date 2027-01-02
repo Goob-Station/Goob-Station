@@ -1,0 +1,9 @@
+chat-filter-no-character = no character
+chat-filter-admin-alert = Chat filter: {$username} ({$character}) said "{$match}" in {$channel}: {$message}
+chat-filter-discord-title = Chat filter
+chat-filter-discord-username = Username
+chat-filter-discord-character = Character
+chat-filter-discord-channel = Channel
+chat-filter-discord-match = Matched
+chat-filter-discord-time = Time
+chat-filter-discord-footer = {$server} | Round {$round}

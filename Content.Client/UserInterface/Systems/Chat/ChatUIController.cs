@@ -91,7 +91,8 @@ public sealed partial class ChatUIController : UIController
         {SharedChatSystem.RadioCommonPrefix, ChatSelectChannel.Radio},
         {SharedChatSystem.DeadPrefix, ChatSelectChannel.Dead},
         {SharedChatSystem.TelepathicPrefix, ChatSelectChannel.Telepathic}, //Nyano - Summary: adds the telepathic prefix =.
-        {SharedChatSystem.CollectiveMindPrefix, ChatSelectChannel.CollectiveMind} // Goobstation - Starlight collective mind port
+        {SharedChatSystem.CollectiveMindPrefix, ChatSelectChannel.CollectiveMind}, // Goobstation - Starlight collective mind port
+        {SharedChatSystem.MentorPrefix, ChatSelectChannel.Mentor}, // Goob
     };
 
     public static readonly Dictionary<ChatSelectChannel, char> ChannelPrefixes = new()
@@ -106,7 +107,8 @@ public sealed partial class ChatUIController : UIController
         {ChatSelectChannel.Radio, SharedChatSystem.RadioCommonPrefix},
         {ChatSelectChannel.Dead, SharedChatSystem.DeadPrefix},
         {ChatSelectChannel.Telepathic, SharedChatSystem.TelepathicPrefix }, //Nyano - Summary: associates telepathic with =.
-        {ChatSelectChannel.CollectiveMind, SharedChatSystem.CollectiveMindPrefix} // Goobstation - Starlight collective mind port
+        {ChatSelectChannel.CollectiveMind, SharedChatSystem.CollectiveMindPrefix}, // Goobstation - Starlight collective mind port
+        {ChatSelectChannel.Mentor, SharedChatSystem.MentorPrefix}, // Goob
     };
 
     /// <summary>
@@ -600,6 +602,8 @@ public sealed partial class ChatUIController : UIController
             CanSendChannels |= ChatSelectChannel.CollectiveMind;
         }
 
+        AddExtraChannels(); // Goob
+
         SelectableChannels = CanSendChannels;
 
         // Necessary so that we always have a channel to fall back to.
@@ -959,6 +963,10 @@ public sealed partial class ChatUIController : UIController
         switch (msg.Channel)
         {
             case ChatChannel.Local:
+                AddSpeechBubble(msg, SpeechBubble.SpeechType.Say);
+                break;
+
+            case ChatChannel.Mentor: // Goob
                 AddSpeechBubble(msg, SpeechBubble.SpeechType.Say);
                 break;
 
