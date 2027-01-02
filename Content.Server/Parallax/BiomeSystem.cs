@@ -485,6 +485,9 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
             idx++;
             var localIdx = idx;
 
+            if (loadedMarkers.TryGetValue(layer, out var loadedChunks) && chunks.IsSubsetOf(loadedChunks)) // Goob
+                continue;
+
             Parallel.ForEach(chunks, new ParallelOptions() { MaxDegreeOfParallelism = _parallel.ParallelProcessCount }, chunk =>
             {
                 if (loadedMarkers.TryGetValue(layer, out var mobChunks) && mobChunks.Contains(chunk))
