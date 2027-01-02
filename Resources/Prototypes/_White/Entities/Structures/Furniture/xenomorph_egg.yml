@@ -55,6 +55,7 @@
       types:
         Heat: 3
   - type: XenomorphEgg
+    faceHuggerPrototype: MobXenomorphFaceHuggerSentient
   - type: StepTrigger
     intersectRatio: 0.2
     requiredTriggeredSpeed: 0.0
