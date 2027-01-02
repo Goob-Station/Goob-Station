@@ -2,7 +2,6 @@ using System.Numerics;
 using Content.Client.Graphics;
 using Content.Client.Light.EntitySystems;
 using Content.Goobstation.Client.Atmos;
-using Content.Shared.Maps;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
@@ -33,7 +32,6 @@ public sealed partial class PostProcessOverlay : Overlay
     [Dependency] private ILightManager _light = default!;
     [Dependency] private ILogManager _log = default!;
     [Dependency] private IPrototypeManager _proto = default!;
-    [Dependency] private ITileDefinitionManager _tileDefs = default!;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
     public override bool RequestScreenTexture => true;
@@ -51,7 +49,6 @@ public sealed partial class PostProcessOverlay : Overlay
     private readonly SpriteSystem _sprite;
     private readonly ShaderInstance _shader;
     private readonly ShaderInstance _bloomShader;
-    private readonly Predicate<Tile> _isSolidFloor;
 
     public PostProcessOverlay(RenderingSystem rendering)
     {
@@ -72,8 +69,6 @@ public sealed partial class PostProcessOverlay : Overlay
         _emissionShader = _proto.Index(EmissionShader).InstanceUnique();
         _albedoShader = _proto.Index(AlbedoShader).InstanceUnique();
         _maskShader = _proto.Index(MaskShader).InstanceUnique();
-        _isSolidFloor = IsSolidFloor;
-        _isStationTile = IsStationTile;
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
@@ -152,11 +147,6 @@ public sealed partial class PostProcessOverlay : Overlay
             || !_tint.Current.IsIdentity;
     }
 
-    private bool IsSolidFloor(Tile tile)
-    {
-        return !tile.IsEmpty && _tileDefs[tile.TypeId] is ContentTileDefinition { MapAtmosphere: false, ShowsSpace: false };
-    }
-
     private static Vector2i GetScaledSize(IClydeViewport viewport, float scale)
     {
         return new Vector2i(
@@ -183,11 +173,11 @@ public sealed partial class PostProcessOverlay : Overlay
         var handle = args.WorldHandle;
         var matrix = target.GetWorldToLocalMatrix(viewport.Eye!, viewport.RenderScale * (size / (Vector2) viewport.Size));
         var bounds = args.WorldBounds.Enlarged(1f);
-        var solid = _gridStencil.GetTileStencil(args, "solid-floor", _isSolidFloor);
+        var mask = _gridStencil.GetNonSpaceStencil(args);
 
         _bloomShader.SetParameter("SCREEN_TEXTURE", ScreenTexture!);
         _bloomShader.SetParameter("LIGHT_TEXTURE", viewport.LightRenderTarget.Texture);
-        _bloomShader.SetParameter("STENCIL_TEXTURE", solid.Texture);
+        _bloomShader.SetParameter("STENCIL_TEXTURE", mask.Texture);
         _bloomShader.SetParameter("targetSize", (Vector2) size);
         _bloomShader.SetParameter("threshold", BloomThreshold);
 

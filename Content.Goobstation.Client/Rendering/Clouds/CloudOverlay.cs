@@ -1,6 +1,8 @@
 using System.Numerics;
+using Content.Client.Graphics;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
+using Robust.Shared.Graphics;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -15,6 +17,10 @@ public sealed partial class CloudOverlay : Overlay
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _proto = default!;
 
+    private static readonly ProtoId<ShaderPrototype> SmokeCompositeShader = "SmokeComposite";
+    private static readonly Color Empty = new(0f, 0f, 0f, 0f);
+
+    private const float SmokeScale = 0.5f;
     private const float MinDensity = 0.004f;
     private const float FlowRange = 2f;
     private static readonly TimeSpan FieldLifetime = TimeSpan.FromSeconds(10);
@@ -22,6 +28,9 @@ public sealed partial class CloudOverlay : Overlay
     private readonly CloudVisualsSystem _clouds;
     private readonly SharedTransformSystem _xform;
     private readonly List<EntityUid> _stale = new();
+    private readonly List<ShaderInstance> _smokeShaders = new();
+    private readonly OverlayResourceCache<CachedResources> _resources = new();
+    private readonly ShaderInstance _smokeComposite;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
 
@@ -32,6 +41,7 @@ public sealed partial class CloudOverlay : Overlay
 
         _clouds = clouds;
         _xform = _entMan.System<SharedTransformSystem>();
+        _smokeComposite = _proto.Index(SmokeCompositeShader).Instance();
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
@@ -43,10 +53,7 @@ public sealed partial class CloudOverlay : Overlay
     {
         DrawLayer(args, _clouds.Foam);
         DrawLayer(args, _clouds.Bubbles);
-        foreach (var (grid, smoke) in _clouds.Smoke)
-        {
-            DrawSmoke(args, grid, smoke);
-        }
+        DrawSmoke(args);
 
         args.WorldHandle.UseShader(null);
     }
@@ -102,10 +109,62 @@ public sealed partial class CloudOverlay : Overlay
             DrawField(args, field, matrix, tileSize);
     }
 
-    private void DrawSmoke(in OverlayDrawArgs args, EntityUid grid, SmokeGrid smoke)
+    private void DrawSmoke(in OverlayDrawArgs args)
+    {
+        _smokeShaders.Clear();
+        foreach (var (grid, smoke) in _clouds.Smoke)
+        {
+            if (TryUploadSmoke(args, grid, smoke))
+                _smokeShaders.Add(smoke.Field.Shader!);
+        }
+
+        if (_smokeShaders.Count == 0)
+            return;
+
+        var viewport = args.Viewport;
+        if (viewport.Eye is not { } eye)
+            return;
+
+        var res = _resources.GetForViewport(viewport, static _ => new CachedResources());
+        var size = new Vector2i(
+            Math.Max(1, (int) MathF.Ceiling(viewport.Size.X * SmokeScale)),
+            Math.Max(1, (int) MathF.Ceiling(viewport.Size.Y * SmokeScale)));
+
+        if (res.Smoke?.Size != size)
+        {
+            res.Smoke?.Dispose();
+            res.Smoke = _clyde.CreateRenderTarget(size,
+                new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb),
+                new TextureSampleParameters { Filter = true },
+                name: "smoke");
+        }
+
+        var target = res.Smoke;
+        var handle = args.WorldHandle;
+        var bounds = args.WorldBounds;
+        var matrix = target.GetWorldToLocalMatrix(eye, viewport.RenderScale * (size / (Vector2) viewport.Size));
+
+        handle.RenderInRenderTarget(target,
+            () =>
+            {
+                handle.SetTransform(matrix);
+                foreach (var shader in _smokeShaders)
+                {
+                    handle.UseShader(shader);
+                    handle.DrawRect(bounds, Color.White);
+                }
+            },
+            Empty);
+
+        handle.SetTransform(Matrix3x2.Identity);
+        handle.UseShader(_smokeComposite);
+        handle.DrawTextureRect(target.Texture, bounds);
+    }
+
+    private bool TryUploadSmoke(in OverlayDrawArgs args, EntityUid grid, SmokeGrid smoke)
     {
         if (!TryGetArea(args, grid, out var matrix, out var tileSize, out var area))
-            return;
+            return false;
 
         var field = smoke.Field;
         field.Begin(area);
@@ -129,12 +188,13 @@ public sealed partial class CloudOverlay : Overlay
         }
 
         if (!any || field.Shader == null)
-            return;
+            return false;
 
         var eye = args.Viewport.Eye;
         field.Shader.SetParameter("eyeWorld", eye?.Position.Position ?? args.WorldBounds.Center);
         field.Shader.SetParameter("blockSight", eye?.DrawFov ?? true ? 1f : 0f);
-        DrawField(args, field, matrix, tileSize);
+        field.Upload(_clyde, matrix, tileSize, args.WorldBounds);
+        return true;
     }
 
     private bool TryGetArea(in OverlayDrawArgs args, EntityUid grid, out Matrix3x2 matrix, out float tileSize, out Box2 area)
@@ -171,5 +231,21 @@ public sealed partial class CloudOverlay : Overlay
         handle.SetTransform(Matrix3x2.Identity);
         handle.UseShader(field.Shader);
         handle.DrawRect(args.WorldBounds, Color.White);
+    }
+    protected override void DisposeBehavior()
+    {
+        _resources.Dispose();
+        base.DisposeBehavior();
+    }
+
+    private sealed class CachedResources : IDisposable
+    {
+        public IRenderTexture? Smoke;
+
+        public void Dispose()
+        {
+            Smoke?.Dispose();
+            Smoke = null;
+        }
     }
 }

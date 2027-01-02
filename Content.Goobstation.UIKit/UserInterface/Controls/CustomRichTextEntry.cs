@@ -263,8 +263,12 @@ public struct CustomRichTextEntry
         float lineHeightScale = 1)
     {
         var screenHandle = (DrawingHandleScreen) handle;
-        // TODO: It should precalculate, instead of drawing, calculate and draw again
-        var bounds = DrawBoxContent(
+
+        // Draw background box
+        if (IsInBox)
+        {
+            // TODO: It should precalculate, instead of drawing, calculate and draw again
+            var bounds = DrawBoxContent(
                 tagManager,
                 handle,
                 defaultFont,
@@ -275,9 +279,6 @@ public struct CustomRichTextEntry
                 uiScale,
                 lineHeightScale);
 
-        // Draw background box
-        if (IsInBox)
-        {
             if (!context.Font.TryPeek(out var font))
                 font = defaultFont;
 

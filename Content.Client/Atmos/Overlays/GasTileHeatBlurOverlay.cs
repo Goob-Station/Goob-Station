@@ -87,6 +87,12 @@ public sealed partial class GasTileHeatBlurOverlay : Overlay
         if (args.MapId == MapId.Nullspace)
             return false;
 
+        // Goob start
+        CollectTiles(args);
+        if (_hotTiles.Count == 0)
+            return false;
+        // Goob end
+
         var res = _resources.GetForViewport(args.Viewport, static _ => new CachedResources());
 
         var target = args.Viewport.RenderTarget;
@@ -101,84 +107,16 @@ public sealed partial class GasTileHeatBlurOverlay : Overlay
                 name: nameof(GasTileHeatBlurOverlaySystem));
         }
 
-        var overlayQuery = _entManager.GetEntityQuery<GasTileOverlayComponent>();
-
         args.WorldHandle.UseShader(_proto.Index(UnshadedShader).Instance());
 
-        var mapId = args.MapId;
-        var worldAABB = args.WorldAABB;
-        var worldBounds = args.WorldBounds;
         var worldHandle = args.WorldHandle;
-        var worldToViewportLocal = args.Viewport.GetWorldToLocalMatrix();
-
-        // If there is no distortion after checking all visible tiles, we can bail early
-        var anyDistortion = false;
 
         // We're rendering in the context of the heat target texture, which will encode data as to where and how strong
         // the heat distortion will be
         args.WorldHandle.RenderInRenderTarget(res.HeatTarget,
-            () =>
-            {
-                _intersectingGrids.Clear();
-                _maps.FindGridsIntersecting(mapId, worldAABB, ref _intersectingGrids);
-                foreach (var grid in _intersectingGrids)
-                {
-                    if (!overlayQuery.TryGetComponent(grid.Owner, out var comp))
-                        continue;
-
-                    var (_, _, gridEntToWorld, worldToGridLocal) = _xformSys.GetWorldPositionRotationMatrixWithInv(grid.Owner);
-                    var gridEntToViewportLocal = gridEntToWorld * worldToViewportLocal;
-
-                    // Draw commands (like DrawRect) will be using grid coordinates from here
-                    worldHandle.SetTransform(gridEntToViewportLocal);
-
-                    // We only care about tiles that fit in these bounds
-                    var floatBounds = worldToGridLocal.TransformBox(worldBounds).Enlarged(grid.Comp.TileSize);
-
-                    var localBounds = new Box2i(
-                        (int)MathF.Floor(floatBounds.Left),
-                        (int)MathF.Floor(floatBounds.Bottom),
-                        (int)MathF.Ceiling(floatBounds.Right),
-                        (int)MathF.Ceiling(floatBounds.Top));
-
-                    // for each tile and its gas --->
-                    foreach (var chunk in comp.Chunks.Values)
-                    {
-                        var enumerator = new GasChunkEnumerator(chunk);
-
-                        while (enumerator.MoveNext(out var tileGas))
-                        {
-                            // Check and make sure the tile is within the viewport/screen
-                            var tilePosition = chunk.Origin + (enumerator.X, enumerator.Y);
-                            if (!localBounds.Contains(tilePosition))
-                                continue;
-
-                            // Get the distortion strength from the temperature and bail if it's not hot enough
-                            var strength = GetHeatDistortionStrength(tileGas.ByteGasTemperature);
-                            if (strength <= 0f)
-                                continue;
-
-                            anyDistortion = true;
-
-                            // Encode the strength in the red channel
-                            // alpha set to 1 as tile is active
-                            worldHandle.DrawTextureRect(
-                                _heatGradientTexture,
-                                Box2.CenteredAround(tilePosition + grid.Comp.TileSizeHalfVector,
-                                    grid.Comp.TileSizeVector * ShaderSpilling),
-                                    new Color(strength, 0f, 0f));
-                        }
-                    }
-                }
-            },
+            () => DrawTiles(worldHandle), // Goob
             // This clears the buffer to all zero first...
             EmptyColor);
-
-        // no distortion, no need to render
-        if (!anyDistortion)
-        {
-            return false;
-        }
 
         return true;
     }

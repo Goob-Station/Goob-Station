@@ -23,6 +23,7 @@ public sealed class StatusIconSystem : SharedStatusIconSystem
     [Dependency] private readonly IPlayerManager _playerManager = default!;
     [Dependency] private readonly EntityWhitelistSystem _entityWhitelist = default!;
 
+    private readonly List<StatusIconData> _icons = new(); // Goob
     private bool _globalEnabled;
     private bool _localEnabled;
 
@@ -56,7 +57,10 @@ public sealed class StatusIconSystem : SharedStatusIconSystem
 
     public List<StatusIconData> GetStatusIcons(EntityUid uid, MetaDataComponent? meta = null)
     {
-        var list = new List<StatusIconData>();
+        // Goob start
+        var list = _icons;
+        list.Clear();
+        // Goob end
         if (!Resolve(uid, ref meta))
             return list;
 

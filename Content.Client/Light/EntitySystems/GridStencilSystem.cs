@@ -37,14 +37,14 @@ public sealed partial class GridStencilSystem : EntitySystem
         return GetTileBoundsStencil(args,
             "non-space",
             "non-space-grid-stencil",
-            tile => !_turf.IsSpace(tile));
+            _getMaskColor); // Goob
     }
 
     private IRenderTexture GetTileBoundsStencil(
         in OverlayDrawArgs args,
         string key,
         string name,
-        Predicate<Tile> predicate)
+        Func<Tile, Color?> getColor) // Goob
     {
         var viewport = args.Viewport;
         var target = viewport.RenderTarget;
@@ -81,6 +81,7 @@ public sealed partial class GridStencilSystem : EntitySystem
             {
                 _grids.Clear();
                 _map.FindGridsIntersecting(mapId, worldBounds, ref _grids);
+                worldHandle.UseShader(_maskShader); // Goob
 
                 foreach (var grid in _grids)
                 {
@@ -91,17 +92,17 @@ public sealed partial class GridStencilSystem : EntitySystem
 
                     while (tiles.MoveNext(out var tileRef))
                     {
-                        if (!predicate(tileRef.Tile))
+                        if (getColor(tileRef.Tile) is not { } color) // Goob
                             continue;
 
                         var bounds = _lookup.GetLocalBounds(tileRef, grid.Comp.TileSize);
-                        _rects.Add(new WorldRect(bounds, Color.White));
+                        _rects.Add(new WorldRect(bounds, color)); // Goob
                     }
 
                     worldHandle.DrawRectsUnmodulated(CollectionsMarshal.AsSpan(_rects));
                 }
             },
-            Color.Transparent);
+            EmptyMask); // Goob
 
         return targetRes.Target!;
     }

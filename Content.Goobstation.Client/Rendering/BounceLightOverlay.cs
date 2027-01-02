@@ -61,6 +61,7 @@ public sealed partial class BounceLightOverlay : Overlay
     private const float Blur = 4f;
     private const float SurfaceTint = 0.6f;
     private const float FloorBounce = 10f;
+    private const float MaxLightScale = 0.5f;
 
     private readonly List<Vector2> _vertices = new(4096);
     private readonly List<ushort> _indices = new(6144);
@@ -109,10 +110,7 @@ public sealed partial class BounceLightOverlay : Overlay
         var viewport = args.Viewport;
         var eye = viewport.Eye!;
         var light = viewport.LightRenderTarget;
-        var resolution = _rendering.BounceResolution;
-        var size = new Vector2i(
-            Math.Max(1, (int) MathF.Ceiling(light.Size.X * resolution)),
-            Math.Max(1, (int) MathF.Ceiling(light.Size.Y * resolution)));
+        var size = GetTargetSize(viewport, _rendering.BounceResolution);
 
         var res = _resources.GetForViewport(viewport, static _ => new CachedResources());
         if (res.SeedA?.Size != size && !TryCreateTargets(res, size))
@@ -147,10 +145,6 @@ public sealed partial class BounceLightOverlay : Overlay
                     handle.DrawTextureRect(emissionTexture, sourceBounds);
                 }, Color.Black);
         }
-        else
-        {
-            handle.RenderInRenderTarget(emission, () => { }, Color.Black);
-        }
 
         var albedo = res.Albedo!;
         var hasAlbedo = hasEmission && albedoSource != null;
@@ -165,10 +159,6 @@ public sealed partial class BounceLightOverlay : Overlay
                     handle.SetTransform(giMatrix);
                     handle.DrawTextureRect(albedoTexture, sourceBounds);
                 }, Color.Transparent);
-        }
-        else
-        {
-            handle.RenderInRenderTarget(albedo, () => { }, Color.Transparent);
         }
 
         var mapId = args.MapId;
@@ -302,6 +292,15 @@ public sealed partial class BounceLightOverlay : Overlay
 
         handle.UseShader(null);
         handle.SetTransform(Matrix3x2.Identity);
+    }
+
+    private static Vector2i GetTargetSize(IClydeViewport viewport, float resolution)
+    {
+        var light = (Vector2) viewport.LightRenderTarget.Size;
+        var size = Vector2.Min(light, (Vector2) viewport.Size * MaxLightScale) * resolution;
+        return new Vector2i(
+            Math.Max(1, (int) MathF.Ceiling(size.X)),
+            Math.Max(1, (int) MathF.Ceiling(size.Y)));
     }
 
     private bool TryCreateTargets(CachedResources res, Vector2i size)

@@ -24,11 +24,37 @@ public sealed partial class LightToggleFadeSystem : EntitySystem
     private readonly HashSet<EntityUid> _ghosts = new();
     private readonly List<(EntityUid Uid, bool Enabled)> _toggled = new();
     private readonly List<EntityUid> _finished = new();
+    private bool _ticked;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        UpdatesOutsidePrediction = true;
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+        _ticked = true;
+    }
 
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
 
+        if (_ticked)
+        {
+            _ticked = false;
+            StartFades();
+        }
+
+        var step = MathF.Min(frameTime, MaxStep) / FadeTime;
+        UpdateRising(step);
+        UpdateFalling(step);
+    }
+
+    private void StartFades()
+    {
         FindToggled();
         foreach (var (uid, enabled) in _toggled)
         {
@@ -37,10 +63,6 @@ public sealed partial class LightToggleFadeSystem : EntitySystem
             else
                 FadeOut(uid);
         }
-
-        var step = MathF.Min(frameTime, MaxStep) / FadeTime;
-        UpdateRising(step);
-        UpdateFalling(step);
     }
 
     private void FindToggled()

@@ -1,0 +1,12 @@
+light_mode unshaded;
+
+void fragment()
+{
+    highp vec4 smoke = texture2D(TEXTURE, UV);
+    smoke.rgb /= max(smoke.a, 0.0001);
+#ifdef HAS_SRGB
+    COLOR = smoke;
+#else
+    COLOR = zFromSrgb(smoke);
+#endif
+}

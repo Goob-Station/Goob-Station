@@ -11,7 +11,7 @@ void fragment()
     highp vec2 uv = FRAGCOORD.xy / targetSize;
     highp vec3 screen = zTextureSpec(SCREEN_TEXTURE, uv).rgb;
     highp vec3 light = texture2D(LIGHT_TEXTURE, uv).rgb;
-    highp float station = step(0.5, texture2D(STENCIL_TEXTURE, uv).a);
+    highp float station = step(0.5, texture2D(STENCIL_TEXTURE, uv).r);
     highp float peak = max(light.r, max(light.g, light.b));
 
     highp vec3 known = step(vec3(peak * 0.1), light);

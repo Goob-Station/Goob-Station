@@ -209,7 +209,7 @@ public sealed partial class StainVisualsSystem : EntitySystem
     {
         foreach (var (uid, stained) in _stained)
         {
-            if (!TryComp<SpriteComponent>(uid, out var sprite) || !sprite.Visible)
+            if (!TryComp<SpriteComponent>(uid, out var sprite) || !sprite.Visible || sprite.ContainerOccluded)
                 continue;
 
             var facing = GetFacing((uid, sprite));

@@ -29,8 +29,6 @@ public sealed partial class GasTileVacuumOverlay : Overlay
     private static readonly ProtoId<ShaderPrototype> UnshadedShader = "unshaded";
     private static readonly ProtoId<ShaderPrototype> VacuumOverlayShader = "VacuumDesaturation";
     private static readonly Color EmptyColor = new(0, 0, 0, 0);
-    private const float FadeRate = 1.2f; // Goob
-    private const float MinLevel = 0.005f; // Goob
 
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private IPrototypeManager _proto = default!;
@@ -76,6 +74,12 @@ public sealed partial class GasTileVacuumOverlay : Overlay
 
         var res = _resources.GetForViewport(args.Viewport, static _ => new CachedResources());
 
+        // Goob start
+        CollectTiles(args, res);
+        if (_rects.Count == 0)
+            return false;
+        // Goob end
+
         var target = args.Viewport.RenderTarget;
 
         // Probably the resolution of the game window changed, remake the textures.
@@ -88,97 +92,15 @@ public sealed partial class GasTileVacuumOverlay : Overlay
                 name: $"{nameof(GasTileVacuumOverlay)}-blur");
         }
 
-        // Goob start
-        var now = _timing.RealTime;
-        var blend = 1f - MathF.Exp(-FadeRate * (float) (now - res.LastDraw).TotalSeconds);
-        res.LastDraw = now;
-        res.NextLevels.Clear();
-        // Goob end
-
-        var overlayQuery = _entManager.GetEntityQuery<GasTileOverlayComponent>();
-
         args.WorldHandle.UseShader(_unshader);
 
-        var mapId = args.MapId;
-        var worldAABB = args.WorldAABB;
-        var worldBounds = args.WorldBounds;
         var worldHandle = args.WorldHandle;
-        var worldToViewportLocal = args.Viewport.GetWorldToLocalMatrix();
-
-        // If there is no Vacuum after checking all visible tiles, we can bail early
-        var anyVacuum = false;
 
         // We're rendering in the context of the vacuum target texture, which will encode data as to where vacuum effect will be
         args.WorldHandle.RenderInRenderTarget(res.VacuumTarget,
-            () =>
-            {
-                _intersectingGrids.Clear();
-                _maps.FindGridsIntersecting(mapId, worldAABB, ref _intersectingGrids);
-                foreach (var grid in _intersectingGrids)
-                {
-                    if (!overlayQuery.TryGetComponent(grid.Owner, out var comp))
-                        continue;
-
-                    var (_, _, gridEntToWorld, worldToGridLocal) = _xformSys.GetWorldPositionRotationMatrixWithInv(grid.Owner);
-                    var gridEntToViewportLocal = gridEntToWorld * worldToViewportLocal;
-
-                    // Draw commands (like DrawRect) will be using grid coordinates from here
-                    worldHandle.SetTransform(gridEntToViewportLocal);
-
-                    // We only care about tiles that fit in these bounds
-                    var floatBounds = worldToGridLocal.TransformBox(worldBounds).Enlarged(grid.Comp.TileSize);
-
-                    var localBounds = new Box2i(
-                        (int)MathF.Floor(floatBounds.Left),
-                        (int)MathF.Floor(floatBounds.Bottom),
-                        (int)MathF.Ceiling(floatBounds.Right),
-                        (int)MathF.Ceiling(floatBounds.Top));
-
-                    // for each tile and its gas --->
-                    foreach (var chunk in comp.Chunks.Values)
-                    {
-                        var enumerator = new GasChunkEnumerator(chunk);
-
-                        while (enumerator.MoveNext(out var tileGas))
-                        {
-                            // Check and make sure the tile is within the viewport/screen
-                            var tilePosition = chunk.Origin + (enumerator.X, enumerator.Y);
-                            if (!localBounds.Contains(tilePosition))
-                                continue;
-
-                            // Goob start
-                            var key = (grid.Owner, tilePosition);
-                            var level = tileGas.AirThinness / (float) SharedGasTileOverlaySystem.MaxAirThinness;
-                            if (res.Levels.TryGetValue(key, out var previous))
-                                level = MathHelper.Lerp(previous, level, blend);
-
-                            res.NextLevels[key] = level;
-                            if (level < MinLevel)
-                                continue;
-                            // Goob end
-
-                            // Encode the strength in the red channel
-                            // alpha set to 1 as tile is active
-                            worldHandle.DrawRect(Box2.CenteredAround(tilePosition + grid.Comp.TileSizeHalfVector,
-                                    grid.Comp.TileSizeVector),
-                                Color.ToSrgb(new Color(level, 0f, 0f))); // Goob
-                            anyVacuum = true;
-                        }
-                    }
-                }
-            },
+            () => DrawTiles(worldHandle), // Goob
             // This clears the buffer to all zero first...
             EmptyColor);
-
-        (res.Levels, res.NextLevels) = (res.NextLevels, res.Levels); // Goob
-
-        // no distortion, no need to render
-        if (!anyVacuum)
-        {
-            args.WorldHandle.UseShader(null);
-            args.WorldHandle.SetTransform(Matrix3x2.Identity);
-            return false;
-        }
 
         return true;
     }
@@ -212,9 +134,9 @@ public sealed partial class GasTileVacuumOverlay : Overlay
         public IRenderTexture? VacuumTarget;
 
         // Goob start
-        public Dictionary<(EntityUid Grid, Vector2i Tile), float> Levels = new();
-        public Dictionary<(EntityUid Grid, Vector2i Tile), float> NextLevels = new();
+        public readonly Dictionary<(EntityUid Grid, Vector2i Chunk), ChunkFade> Fades = new();
         public TimeSpan LastDraw;
+        public uint Pass;
         // Goob end
 
         public void Dispose()
