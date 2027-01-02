@@ -110,7 +110,7 @@ namespace Content.Server.Bible
             }
 
             // <Goob>
-            var bibleUsedEv = new BibleUsedEvent();
+            var bibleUsedEv = new BibleUsedEvent(args.User);
             RaiseLocalEvent(args.Target.Value, ref bibleUsedEv);
             // </Goob>
 

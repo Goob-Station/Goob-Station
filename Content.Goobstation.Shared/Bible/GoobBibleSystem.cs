@@ -96,4 +96,4 @@ public record struct BibleSmiteUsed(EntityUid User);
 /// Raised on the target once bible gets used
 /// </summary>
 [ByRefEvent]
-public record struct BibleUsedEvent;
+public record struct BibleUsedEvent(EntityUid User);

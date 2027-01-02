@@ -1,7 +1,9 @@
 using Content.Goobstation.Shared.Wraith.Curses;
 using Content.Shared.Actions;
+using Content.Shared.DoAfter;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
 
 namespace Content.Goobstation.Shared.Wraith.Events;
 
@@ -59,3 +61,9 @@ public record struct CurseAppliedEvent(ProtoId<CursePrototype> Curse, EntityUid?
 /// </summary>
 [ByRefEvent]
 public record struct CurseEffectAppliedEvent(ProtoId<CursePrototype> Curse);
+
+/// <summary>
+/// For when someone who isn't the chaplain tries to cleanse a curse.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed partial class CurseCleanseDoAfterEvent : SimpleDoAfterEvent;

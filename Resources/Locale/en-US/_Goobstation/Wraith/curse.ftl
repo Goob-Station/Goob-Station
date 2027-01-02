@@ -29,3 +29,5 @@ curse-immune-fail = A strange force prevents you from cursing this being, your e
 curse-fail-robot = You cannot curse a machine.
 
 curse-not-anymore = You have been cured from the curses of an unknown spirit!
+curse-cleansed-other = You cleanse the curses from {THE($target)}!
+curse-cleansing-not-chaplain = You fumble around as you attempt to cleanse the curse! The chaplain makes it seem so easy...
