@@ -295,7 +295,7 @@
   - type: HitscanBasicDamage
     damage:
       types:
-        Heat: 30
+        Heat: 23
       armorPenetration: 0.1
   - type: HitscanBasicVisuals
     muzzleFlash:
@@ -315,7 +315,7 @@
   - type: HitscanBasicDamage
     damage:
       types:
-        Ion: 30
+        Ion: 23
   - type: HitscanBasicVisuals
     muzzleFlash:
       sprite: _Goobstation/Objects/Weapons/Guns/Projectiles/small_laser.rsi
@@ -334,8 +334,8 @@
   - type: HitscanBasicDamage
     damage:
       types:
-        Heat: 15
-        Radiation: 15
+        Heat: 12
+        Radiation: 12
   - type: HitscanBasicVisuals
     muzzleFlash:
       sprite: _Goobstation/Objects/Weapons/Guns/Projectiles/small_laser.rsi

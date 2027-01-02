@@ -130,3 +130,13 @@
     proto: SeniorOfficer
   equipment:
     jumpsuit: ClothingUniformJumpsuitMilitarySecuritySeniorOfficer
+
+- type: loadout
+  id: SecurityOfficerTaro
+  dummyEntity: WeaponLaserCellRevolver
+  equipment:
+    pocket1: WeaponLaserCellRevolver
+  storage:
+    back:
+    - PowerCellIRRevolver
+  groupBy: "Main weapon"

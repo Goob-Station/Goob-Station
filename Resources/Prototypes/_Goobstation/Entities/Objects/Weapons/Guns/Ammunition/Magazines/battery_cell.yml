@@ -282,8 +282,8 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Weapons/Guns/Ammunition/Magazine/energy_cell_revolver.rsi
   - type: Battery
-    maxCharge: 400
-    startingCharge: 400
+    maxCharge: 350
+    startingCharge: 350
   - type: BatteryDrinkerSource
     maxAmount: 100
   - type: Tag
@@ -374,8 +374,8 @@
             state: overcharge
             shader: null
   - type: Battery
-    maxCharge: 800
-    startingCharge: 800
+    maxCharge: 700
+    startingCharge: 700
   - type: BatteryAmmoProvider
     proto: RevolverOverchargedLaser
     fireCost: 100
