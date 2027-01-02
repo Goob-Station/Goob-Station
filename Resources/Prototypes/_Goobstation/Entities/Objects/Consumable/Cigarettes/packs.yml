@@ -26,3 +26,31 @@
       storagebase:
         id: CigaretteMedical
         amount: 10
+
+- type: entity
+  id: PackGroundTobacco
+  parent: [BaseStorageItem, BaseBagOpenClose]
+  name: pack of ground tobacco
+  description: A pack of ground tobacco, for DIY smokers.
+  components:
+  - type: Storage
+    grid:
+    - 0,0,2,1
+    whitelist:
+      tags:
+        - GroundHerbPackable
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: GroundTobaccoStack
+        amount: 6
+  - type: Sprite
+    sprite: _Goobstation/Objects/Consumable/Smokeables/Cigarettes/Packs/tobaccoPack.rsi
+    layers:
+    - state: closed
+      map: ["closeLayer"]
+    - state: open
+      map: ["openLayer"]
+      visible: false
+  - type: Item
+    sprite: _Goobstation/Objects/Consumable/Smokeables/Cigarettes/Packs/tobaccoPack.rsi
