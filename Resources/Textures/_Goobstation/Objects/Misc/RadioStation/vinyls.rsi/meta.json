@@ -90,6 +90,9 @@
     },
 	  {
       "name": "ttd-vinyl-disk"
+    },
+    {
+      "name": "sidewinder-vinyl-disk"
     }
   ]
 }

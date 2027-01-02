@@ -1,5 +1,6 @@
 using Content.Goobstation.Shared.StationRadio.Components;
 using Content.Goobstation.Shared.StationRadio.Events;
+using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Power;
 using Content.Shared.Power.EntitySystems;
@@ -11,56 +12,56 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPowerReceiverSystem _power = default!;
-    public override void Initialize()
+
+    [SubscribeLocalEvent]
+    private void OnExamine(Entity<StationRadioReceiverComponent> ent, ref ExaminedEvent args)
     {
-        base.Initialize();
-        SubscribeLocalEvent<StationRadioReceiverComponent, StationRadioMediaPlayedEvent>(OnMediaPlayed);
-        SubscribeLocalEvent<StationRadioReceiverComponent, StationRadioMediaStoppedEvent>(OnMediaStopped);
-        SubscribeLocalEvent<StationRadioReceiverComponent, ActivateInWorldEvent>(OnRadioToggle);
-        SubscribeLocalEvent<StationRadioReceiverComponent, PowerChangedEvent>(OnPowerChanged);
+        if (ent.Comp.CurrentSongData is not {} data)
+            return;
+
+        var text = Loc.GetString("radio-now-playing", ("Song", data.SongName), ("Artist", data.Artist));
+
+        args.PushMarkup(text);
     }
 
-    private void OnPowerChanged(EntityUid uid, StationRadioReceiverComponent comp, PowerChangedEvent args)
+    [SubscribeLocalEvent]
+    private void OnPowerChanged(Entity<StationRadioReceiverComponent> ent, ref PowerChangedEvent args)
     {
-        ClearStaleSound(comp);
-        if(comp.SoundEntity != null && args.Powered)
-            _audio.SetGain(comp.SoundEntity, comp.Active ? comp.DefaultParams.Volume : 0f);
-        else if(comp.SoundEntity != null)
-            _audio.SetGain(comp.SoundEntity, 0);
+        ClearStaleSound(ent.Comp);
+        if (ent.Comp.SoundEntity != null && args.Powered)
+            _audio.SetGain(ent.Comp.SoundEntity, ent.Comp.Active ? ent.Comp.DefaultParams.Volume : 0f);
+        else if(ent.Comp.SoundEntity != null)
+            _audio.SetGain(ent.Comp.SoundEntity, 0);
     }
 
-    private void OnRadioToggle(EntityUid uid, StationRadioReceiverComponent comp, ActivateInWorldEvent args)
+    [SubscribeLocalEvent]
+    private void OnMediaPlayAttempt(Entity<StationRadioReceiverComponent> ent, ref StationRadioMediaPlayAttemptEvent args)
     {
-        comp.Active = !comp.Active;
-        ClearStaleSound(comp);
-        if (comp.SoundEntity != null && _power.IsPowered(uid))
-            _audio.SetGain(comp.SoundEntity, comp.Active ? comp.DefaultParams.Volume : 0f);
+        if (!_power.IsPowered(ent.Owner))
+        {
+            args.Mute = true;
+            return;
+        }
+
+        args.Mute = !ent.Comp.Active;
     }
 
-    private void ClearStaleSound(StationRadioReceiverComponent comp)
+    [SubscribeLocalEvent]
+    private void OnMediaStopped(Entity<StationRadioReceiverComponent> ent, ref StationRadioMediaStoppedEvent args)
+    {
+        ClearStaleSound(ent);
+        if (ent.Comp.SoundEntity == null)
+            return;
+
+        ent.Comp.SoundEntity = _audio.Stop(ent.Comp.SoundEntity);
+        ent.Comp.CurrentSongData = null;
+
+        Dirty(ent);
+    }
+
+    public void ClearStaleSound(StationRadioReceiverComponent comp)
     {
         if (comp.SoundEntity is { } sound && TerminatingOrDeleted(sound))
             comp.SoundEntity = null;
-    }
-
-    private void OnMediaPlayed(EntityUid uid, StationRadioReceiverComponent comp, StationRadioMediaPlayedEvent args)
-    {
-        var audio = _audio.PlayPredicted(args.MediaPlayed, uid, uid, comp.DefaultParams);
-        if (audio != null && _power.IsPowered(uid) && comp.Active)
-            comp.SoundEntity = audio.Value.Entity;
-        else if (audio != null && !_power.IsPowered(uid) || !comp.Active && audio != null)
-        {
-            comp.SoundEntity = audio.Value.Entity;
-            _audio.SetGain(comp.SoundEntity, 0);
-        }
-    }
-
-    private void OnMediaStopped(EntityUid uid, StationRadioReceiverComponent comp, StationRadioMediaStoppedEvent args)
-    {
-        ClearStaleSound(comp);
-        if (comp.SoundEntity == null)
-            return;
-
-        comp.SoundEntity = _audio.Stop(comp.SoundEntity);
     }
 }

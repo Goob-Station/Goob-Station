@@ -6,6 +6,8 @@
   abstract: true
   components:
   - type: Vinyl
+    name: Advertisement
+    artist: Nanotrasen ad department
   - type: Sprite
     sprite: _Goobstation/Objects/Misc/RadioStation/cds.rsi
     state: icon
