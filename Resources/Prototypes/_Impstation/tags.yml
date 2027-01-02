@@ -2,3 +2,12 @@
 
 #- type: Tag
 #  id: AnomalocaridClaw
+
+- type: Tag
+  id: FoodSnackHardtack
+
+- type: Tag
+  id: EmergencyMedipenDiscountDan
+
+- type: Tag
+  id: RehydratableItem

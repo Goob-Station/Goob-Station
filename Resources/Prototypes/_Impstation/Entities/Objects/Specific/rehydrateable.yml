@@ -7,6 +7,9 @@
   name: water bottle cube
   description: Just add water! Wait hold on...
   components:
+  - type: Tag
+    tags:
+    - RehydratableItem
   - type: Sprite
     sprite: Objects/Misc/monkeycube.rsi
     state: cube
