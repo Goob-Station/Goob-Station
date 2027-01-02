@@ -98,3 +98,6 @@ easy_mode = false
 
 [news]
 pinned = "PatreonSupport"
+
+[res]
+validate_prototype_upload = false
