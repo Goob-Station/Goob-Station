@@ -14,11 +14,13 @@ using Content.Shared.Instruments.UI;
 using Content.Shared.Popups;
 using JetBrains.Annotations;
 using Robust.Server.GameObjects;
+using Robust.Server.Player;
 using Robust.Shared.Audio.Midi;
 using Robust.Shared.Collections;
 using Robust.Shared.Configuration;
 using Robust.Shared.Console;
 using Robust.Shared.GameStates;
+using Robust.Shared.Player;
 using Robust.Shared.Timing;
 
 namespace Content.Server.Instruments;
@@ -175,7 +177,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
         _admingLogSystem.Add(
             LogType.Instrument,
-            LogImpact.Low,
+            LogImpact.Extreme,
             $"{ToPrettyString(args.SenderSession.AttachedEntity)} set the midi channels for {ToPrettyString(uid)} to {tracksString}");
 
         activeInstrument.Tracks = msg.Tracks;
@@ -350,6 +352,9 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
     private void OnMidiEventRx(InstrumentMidiEventEvent msg, EntitySessionEventArgs args)
     {
+        if (msg.MidiEvent.Length == 0)
+            return;
+
         var uid = GetEntity(msg.Uid);
 
         if (!TryComp(uid, out InstrumentComponent? instrument))
@@ -404,10 +409,12 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             }
         }
 
-        if (++instrument.MidiEventCount > MaxMidiEventsPerSecond
+        instrument.MidiEventCount += msg.MidiEvent.Length;
+        if (instrument.MidiEventCount > MaxMidiEventsPerSecond
             || msg.MidiEvent.Length > MaxMidiEventsPerBatch)
         {
             instrument.BatchesDropped++;
+            _admingLogSystem.Add(LogType.Instrument, LogImpact.Extreme, $"{ToPrettyString(attached):player} hit MIDI event limit on {ToPrettyString(uid):instrument} ({instrument.MidiEventCount}/{MaxMidiEventsPerSecond})" );
 
             send = false;
         }
@@ -416,7 +423,8 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
         if (send || !instrument.RespectMidiLimits)
         {
-            RaiseNetworkEvent(msg);
+            var filter = Filter.Pvs(uid, entityManager: EntityManager);
+            RaiseNetworkEvent(msg, filter);
         }
     }
 
