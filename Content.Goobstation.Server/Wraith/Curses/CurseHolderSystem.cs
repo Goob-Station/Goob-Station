@@ -20,7 +20,7 @@ public sealed partial class CurseHolderSystem : SharedCurseHolderSystem
     {
         if (HasComp<BibleUserComponent>(args.User))
         {
-            Cleanse(ent);
+            Cleanse(ent, args.User);
             return;
         }
 
