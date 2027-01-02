@@ -28371,3 +28371,11 @@ Entries:
         set them higher, should be better.... i hope
   id: 3117
   time: '2027-01-02T00:42:24.0000000+00:00'
+- author: bobbble
+  changes:
+    - type: Add
+      message: >-
+        Anomalocarids are here from Impstation, they swam a long way to get
+        here, be nice!
+  id: 3118
+  time: '2027-01-02T00:43:02.0000000+00:00'
