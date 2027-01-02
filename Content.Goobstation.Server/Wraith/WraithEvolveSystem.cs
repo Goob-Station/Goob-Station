@@ -103,7 +103,8 @@ public sealed partial class WraithEvolveSystem : EntitySystem
 
         CopyComps(uid, newForm);
 
-        AnnounceEvolution(ent, newForm, evolve);
+        // Uncomment to give crew more time to prepare for evolved wraith
+        //AnnounceEvolution(ent, newForm, evolve);
 
         // Restore progression after the new form has initialized
         if (HasComp<WraithPointsComponent>(newForm))
